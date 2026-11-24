@@ -1,0 +1,4893 @@
+{
+  "assets": {},
+  "coverage": {
+    "captured": 219,
+    "complete": true,
+    "discovered": 219,
+    "excluded": [
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/ai-open-source-contribution"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/build-ghost"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/button-loading-animation"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/check-conduct"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/color-picker"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/config-provider-style"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/contributor-development-maintenance-guide"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/css-in-js"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/css-tricks"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/css-var-plan"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/extract-ssr"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/form-names"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/get-container"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/github-actions-workflow"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/happy-work"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/historical-debt"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/hydrate-cssinjs"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/issue-helper"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/line-ellipsis"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/mock-project-build"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/modal-hook-order"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/notification-stack"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/picker"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/render-times"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/semantic-beauty"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/suspense"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/table-scroll-ghost"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/testing-migrate"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/to-be-collaborator"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/to-be-what-you-see"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/tooltip-align"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/tree-shaking"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/type-util"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/v4-ood"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/v5-ood"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/virtual-table"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/visual-regression"
+      },
+      {
+        "reason": "blog post outside core documentation",
+        "url": "https://ant.design/docs/blog/why-not-static"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/changelog-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/_util-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/affix-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/alert-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/anchor-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/app-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/auto-complete-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/avatar-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/badge-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/border-beam-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/breadcrumb-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/button-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/calendar-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/card-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/carousel-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/cascader-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/changelog-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/checkbox-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/collapse-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/color-picker-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/config-provider-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/date-picker-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/descriptions-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/divider-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/drawer-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/dropdown-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/empty-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/flex-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/float-button-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/form-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/grid-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/icon-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/image-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/input-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/input-number-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/layout-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/list-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/listy-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/masonry-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/mentions-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/menu-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/message-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/modal-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/notification-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/overview-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/pagination-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/popconfirm-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/popover-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/progress-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/qr-code-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/radio-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/rate-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/result-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/segmented-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/select-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/skeleton-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/slider-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/space-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/spin-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/splitter-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/statistic-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/steps-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/switch-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/table-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/tabs-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/tag-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/time-picker-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/timeline-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/tooltip-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/tour-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/transfer-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/tree-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/tree-select-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/typography-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/upload-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/components/watermark-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/ai-open-source-contribution-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/build-ghost-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/button-loading-animation-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/check-conduct-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/color-picker-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/config-provider-style-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/contributor-development-maintenance-guide-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/css-in-js-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/css-tricks-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/css-var-plan-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/extract-ssr-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/form-names-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/get-container-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/github-actions-workflow-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/happy-work-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/historical-debt-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/hydrate-cssinjs-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/issue-helper-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/line-ellipsis-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/mock-project-build-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/modal-hook-order-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/notification-stack-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/picker-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/render-times-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/semantic-beauty-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/suspense-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/table-scroll-ghost-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/testing-migrate-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/to-be-collaborator-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/to-be-what-you-see-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/tooltip-align-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/tree-shaking-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/type-util-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/v4-ood-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/v5-ood-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/virtual-table-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/visual-regression-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/blog/why-not-static-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/cli-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/common-props-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/compatible-style-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/contributing-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/customize-theme-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/design-md-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/faq-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/for-agents-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/getting-started-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/i18n-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/introduce-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/llms-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/mcp-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/migration-v6-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/recommendation-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/server-side-rendering-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/sponsor-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-custom-date-library-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-with-farm-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-with-next-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-with-refine-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-with-rsbuild-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-with-umi-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/react/use-with-vite-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/resources-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/alignment-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/buttons-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/cases-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/colors-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/contrast-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/copywriting-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/dark-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/data-display-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/data-entry-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/data-format-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/data-list-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/detail-page-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/direct-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/feedback-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/font-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/icon-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/illustration-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/introduce-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/invitation-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/layout-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/lightweight-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/motion-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/navigation-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/overview-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/proximity-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/reaction-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/repetition-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-empty-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-exception-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-form-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-list-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-message-and-feedback-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-navigation-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-overview-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-result-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/research-workbench-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/shadow-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/stay-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/transition-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/values-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/visual-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/docs/spec/visualization-page-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/index-cn"
+      },
+      {
+        "reason": "different language (Chinese)",
+        "url": "https://ant.design/theme-editor-cn"
+      },
+      {
+        "reason": "interactive app or landing page",
+        "url": "https://ant.design/"
+      },
+      {
+        "reason": "interactive app or landing page",
+        "url": "https://ant.design/theme-editor"
+      }
+    ],
+    "failed": []
+  },
+  "created_at": "2026-11-24T09:36:23Z",
+  "documents": {
+    "Changelog.md": {
+      "content_hash": "sha256:917ea3951aae45e9c1d28a9a204f99fe2cfaefb69bc74841f9a887a9ff3f48af",
+      "keywords": [
+        "6.6.3",
+        "6.6.4",
+        "6.6.5",
+        "6.6.6",
+        "6.6.7",
+        "6.6.8",
+        "6.7.0",
+        "6.7.1",
+        "6.7.2",
+        "Changelog"
+      ],
+      "local_path": "Changelog.md",
+      "source_path": "/changelog",
+      "source_url": "https://ant.design/changelog",
+      "summary": "antd follows Semantic Versioning 2.0.0.",
+      "title": "Changelog",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Changelog.md": {
+      "content_hash": "sha256:b5fe53f38f562c47b9fb46a8c9332e6baae09b8b4203ee92facf2b851c8efe0c",
+      "keywords": [
+        "6.6.3",
+        "6.6.4",
+        "6.6.5",
+        "6.6.6",
+        "6.6.7",
+        "6.6.8",
+        "6.7.0",
+        "6.7.1",
+        "6.7.2",
+        "Changelog"
+      ],
+      "local_path": "Components/Changelog.md",
+      "source_path": "/components/changelog",
+      "source_url": "https://ant.design/components/changelog",
+      "summary": "antd follows Semantic Versioning 2.0.0.",
+      "title": "Changelog",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Components Overview.md": {
+      "content_hash": "sha256:0ab5e3fa62ee0c29f0eb29ca76daf2c1512c93cbb4803ccaefffe433a52450ac",
+      "keywords": [
+        "Components Overview",
+        "overview"
+      ],
+      "local_path": "Components/Components Overview.md",
+      "source_path": "/components/overview",
+      "source_url": "https://ant.design/components/overview",
+      "summary": "antd provides plenty of UI components to enrich your web applications, and we will improve components experience consistently. We also recommend some great Third-Party Libraries additionally.",
+      "title": "Components Overview",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Avatar.md": {
+      "content_hash": "sha256:57596ae6dd182581c9e703e529b4c0d17b4bc5ff27f7a2f25322cdb0bf71b142",
+      "keywords": [
+        "API",
+        "Avatar",
+        "Component Token (Avatar)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token"
+      ],
+      "local_path": "Components/Data Display/Avatar.md",
+      "source_path": "/components/avatar",
+      "source_url": "https://ant.design/components/avatar",
+      "summary": "Used to represent users or things, supporting the display of images, icons, or characters.",
+      "title": "Avatar",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Badge.md": {
+      "content_hash": "sha256:d4bb7240f10fd048c2090d9fc67f9eb5d4d48383e057f607795e89da18894294",
+      "keywords": [
+        "API",
+        "Badge",
+        "Component Token (Badge)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Badge.md",
+      "source_path": "/components/badge",
+      "source_url": "https://ant.design/components/badge",
+      "summary": "Small numerical value or status descriptor for UI elements.",
+      "title": "Badge",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Calendar.md": {
+      "content_hash": "sha256:815b2e7cb2976a4615068888e0f7713512ba4dded403abd422ef11a7c91195d5",
+      "keywords": [
+        "API",
+        "Calendar",
+        "Component Token (Calendar)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Calendar.md",
+      "source_path": "/components/calendar",
+      "source_url": "https://ant.design/components/calendar",
+      "summary": "A container that displays data in calendar form.",
+      "title": "Calendar",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Card.md": {
+      "content_hash": "sha256:90b4fd97b51c8f19bdf7ca768b2faf24b4b8ab440f77d494119e5d3d7b370ef8",
+      "keywords": [
+        "API",
+        "Card",
+        "Component Token (Card)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Card.md",
+      "source_path": "/components/card",
+      "source_url": "https://ant.design/components/card",
+      "summary": "A container for displaying information.",
+      "title": "Card",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Carousel.md": {
+      "content_hash": "sha256:7a48fe78360b555d5e1d3b90f91b3fbdc978ac731764cbb770d0d2b0dc4acfa5",
+      "keywords": [
+        "API",
+        "Carousel",
+        "Component Token (Carousel)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Methods",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Carousel.md",
+      "source_path": "/components/carousel",
+      "source_url": "https://ant.design/components/carousel",
+      "summary": "A set of carousel areas.",
+      "title": "Carousel",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Collapse.md": {
+      "content_hash": "sha256:8e908b4cb40a85f70d0ce59231fb324f6b238f4de0efd5fec552f7c53f1c26a9",
+      "keywords": [
+        "API",
+        "Collapse",
+        "Component Token (Collapse)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Collapse.md",
+      "source_path": "/components/collapse",
+      "source_url": "https://ant.design/components/collapse",
+      "summary": "A content area which can be collapsed and expanded.",
+      "title": "Collapse",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Descriptions.md": {
+      "content_hash": "sha256:89a40ad4027c121a480a595feeca664069d11acedb8cf4e490310dcdb4be1149",
+      "keywords": [
+        "API",
+        "Component Token (Descriptions)",
+        "Data Display",
+        "Descriptions",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Descriptions.md",
+      "source_path": "/components/descriptions",
+      "source_url": "https://ant.design/components/descriptions",
+      "summary": "Display multiple read-only fields in a group.",
+      "title": "Descriptions",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Empty.md": {
+      "content_hash": "sha256:6e9d6293e85be021e0da22253cfddb2f05206e820281c473ac3104538f65ff57",
+      "keywords": [
+        "API",
+        "Built-in images",
+        "Data Display",
+        "Design Token",
+        "Empty",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Empty.md",
+      "source_path": "/components/empty",
+      "source_url": "https://ant.design/components/empty",
+      "summary": "Empty state placeholder.",
+      "title": "Empty",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Image.md": {
+      "content_hash": "sha256:982c574749e67c63f3f631a25a5b7111b3f0ee174055814f223dee6e7afb71b3",
+      "keywords": [
+        "API",
+        "Component Token (Image)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Image",
+        "Interface",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Image.md",
+      "source_path": "/components/image",
+      "source_url": "https://ant.design/components/image",
+      "summary": "Preview-able image.",
+      "title": "Image",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/List.md": {
+      "content_hash": "sha256:657aa79b8c9a5303571805ed8f35cdc321b58bfde8f684b3e1b02b399c632c87",
+      "keywords": [
+        "API",
+        "Component Token (List)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "List",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/List.md",
+      "source_path": "/components/list",
+      "source_url": "https://ant.design/components/list",
+      "summary": "Basic list display, which can carry text, lists, pictures, paragraphs.",
+      "title": "List",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Listy.md": {
+      "content_hash": "sha256:fa9cbe4fa455679e46b3cf9a4ea6d140aa7464d2c16616c7914848bd5b7a937e",
+      "keywords": [
+        "API",
+        "Component Token (Listy)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Listy",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Listy.md",
+      "source_path": "/components/listy",
+      "source_url": "https://ant.design/components/listy",
+      "summary": "A high-performance list that supports grouping and can virtualize long data sets.",
+      "title": "Listy",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Popover.md": {
+      "content_hash": "sha256:759be60359e45d19f2d743e9d6c93dc41242d79969023e6fdf1d947dbf9485de",
+      "keywords": [
+        "API",
+        "Component Token (Popover)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Note",
+        "Popover",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Popover.md",
+      "source_path": "/components/popover",
+      "source_url": "https://ant.design/components/popover",
+      "summary": "The floating card pops up when clicking/mouse hovering over an element.",
+      "title": "Popover",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/QRCode.md": {
+      "content_hash": "sha256:7c9d931b7f8391677851ad46ae1757236b5bd7178776d8d8a89791c8bf299677",
+      "keywords": [
+        "API",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "QRCode",
+        "Semantic DOM",
+        "When To Use",
+        "qr-code"
+      ],
+      "local_path": "Components/Data Display/QRCode.md",
+      "source_path": "/components/qr-code",
+      "source_url": "https://ant.design/components/qr-code",
+      "summary": "Components that can convert text into QR codes, and support custom color and logo.",
+      "title": "QRCode",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Segmented.md": {
+      "content_hash": "sha256:fb35941dbdff99f1f1bfafbcbeda8da0fe7b8fc0f17c36a22647a8879d7ca97d",
+      "keywords": [
+        "API",
+        "Component Token (Segmented)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Segmented",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Segmented.md",
+      "source_path": "/components/segmented",
+      "source_url": "https://ant.design/components/segmented",
+      "summary": "Display multiple options and allow users to select a single option.",
+      "title": "Segmented",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Statistic.md": {
+      "content_hash": "sha256:72bb6812e17ee618e754c3f8de4717fdbecb351910d8b47f727872e96fc09edb",
+      "keywords": [
+        "API",
+        "Component Token (Statistic)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "Statistic",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Statistic.md",
+      "source_path": "/components/statistic",
+      "source_url": "https://ant.design/components/statistic",
+      "summary": "Display statistic number.",
+      "title": "Statistic",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Table.md": {
+      "content_hash": "sha256:7796d9095714b43cd9b211f508865788326863251a1f4f156ae92c7fb00756db",
+      "keywords": [
+        "API",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "How To Use",
+        "Promotion",
+        "Semantic DOM",
+        "Table",
+        "Using in TypeScript",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Table.md",
+      "source_path": "/components/table",
+      "source_url": "https://ant.design/components/table",
+      "summary": "A table displays rows of data.",
+      "title": "Table",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Tag.md": {
+      "content_hash": "sha256:bffc27f989e8d5d18816177b9add5e64aa119c25d33d5e05b091418b6c34fb35",
+      "keywords": [
+        "API",
+        "Component Token (Tag)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "Tag",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Tag.md",
+      "source_path": "/components/tag",
+      "source_url": "https://ant.design/components/tag",
+      "summary": "Used for marking and categorization.",
+      "title": "Tag",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Timeline.md": {
+      "content_hash": "sha256:5ae4ab11664f97fae411f2bd81d776fecfccaf97f1be0aa20152798ea718efed",
+      "keywords": [
+        "API",
+        "Component Token (Timeline)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "Timeline",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Timeline.md",
+      "source_path": "/components/timeline",
+      "source_url": "https://ant.design/components/timeline",
+      "summary": "Vertical display timeline.",
+      "title": "Timeline",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Tooltip.md": {
+      "content_hash": "sha256:9575702b87ef08c658fbfe76f4a5173ef574dc7d192b4728e18a02d8b9785cd0",
+      "keywords": [
+        "API",
+        "Component Token (Tooltip)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Semantic DOM",
+        "Tooltip",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Tooltip.md",
+      "source_path": "/components/tooltip",
+      "source_url": "https://ant.design/components/tooltip",
+      "summary": "Simple text popup box.",
+      "title": "Tooltip",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Tour.md": {
+      "content_hash": "sha256:e31b8e6b0922d1eebfdaed4c0204f05d5f6c3091c4fd560cad96ac72763a7c65",
+      "keywords": [
+        "API",
+        "Component Token (Tour)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "Tour",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Tour.md",
+      "source_path": "/components/tour",
+      "source_url": "https://ant.design/components/tour",
+      "summary": "A popup component for guiding users through a product.",
+      "title": "Tour",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Display/Tree.md": {
+      "content_hash": "sha256:4216477968b0c85f74cd27076c96e9ff95d200398cd02d5308511df9b9f584ac",
+      "keywords": [
+        "API",
+        "Component Token (Tree)",
+        "Data Display",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Note",
+        "Semantic DOM",
+        "Tree",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Display/Tree.md",
+      "source_path": "/components/tree",
+      "source_url": "https://ant.design/components/tree",
+      "summary": "Multiple-level structure list.",
+      "title": "Tree",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/AutoComplete.md": {
+      "content_hash": "sha256:32d39bafc1425078cbd10244611e1327aaa3b206b102f62805a11b1d77e381c5",
+      "keywords": [
+        "API",
+        "AutoComplete",
+        "Component Token (Select)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Methods",
+        "Semantic DOM",
+        "When To Use",
+        "auto-complete"
+      ],
+      "local_path": "Components/Data Entry/AutoComplete.md",
+      "source_path": "/components/auto-complete",
+      "source_url": "https://ant.design/components/auto-complete",
+      "summary": "Autocomplete function of input field.",
+      "title": "AutoComplete",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Cascader.md": {
+      "content_hash": "sha256:18b90879f2db9f26b79f4678a3a14acf942d55c7cab896314ca39412288c506b",
+      "keywords": [
+        "API",
+        "Cascader",
+        "Component Token (Cascader)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Methods",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Cascader.md",
+      "source_path": "/components/cascader",
+      "source_url": "https://ant.design/components/cascader",
+      "summary": "Cascade selection box.",
+      "title": "Cascader",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Checkbox.md": {
+      "content_hash": "sha256:fe7f3c3a85c1517979bf96426d12bbbcd324151c45d7058ef1b09cb44a9debba",
+      "keywords": [
+        "API",
+        "Checkbox",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Checkbox.md",
+      "source_path": "/components/checkbox",
+      "source_url": "https://ant.design/components/checkbox",
+      "summary": "Collect user's choices.",
+      "title": "Checkbox",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/ColorPicker.md": {
+      "content_hash": "sha256:7489ba329350c64e834afe4275e834e633686037223f318c3105166e6bfb38c4",
+      "keywords": [
+        "API",
+        "ColorPicker",
+        "Data Entry",
+        "Examples",
+        "FAQ",
+        "Semantic DOM",
+        "When To Use",
+        "color-picker"
+      ],
+      "local_path": "Components/Data Entry/ColorPicker.md",
+      "source_path": "/components/color-picker",
+      "source_url": "https://ant.design/components/color-picker",
+      "summary": "Used for color selection.",
+      "title": "ColorPicker",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/DatePicker.md": {
+      "content_hash": "sha256:a1d9d44cca966b620996f7bbf0be63ac1205b537228e593131a8e3f3b0ab2af0",
+      "keywords": [
+        "API",
+        "Component Token (DatePicker)",
+        "Data Entry",
+        "DatePicker",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use",
+        "date-picker"
+      ],
+      "local_path": "Components/Data Entry/DatePicker.md",
+      "source_path": "/components/date-picker",
+      "source_url": "https://ant.design/components/date-picker",
+      "summary": "To select or input a date.",
+      "title": "DatePicker",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Form.md": {
+      "content_hash": "sha256:2a7ae1b7e23cf4f414e474b6832abb2c9803b99bcc9416f010a965fe5f0c8ff5",
+      "keywords": [
+        "API",
+        "Data Entry",
+        "Examples",
+        "Form",
+        "Form.ErrorList",
+        "Form.Item",
+        "Form.List",
+        "Form.Provider",
+        "When to use",
+        "operation"
+      ],
+      "local_path": "Components/Data Entry/Form.md",
+      "source_path": "/components/form",
+      "source_url": "https://ant.design/components/form",
+      "summary": "High-performance form component with data domain management. Includes data entry, validation, and corresponding styles.",
+      "title": "Form",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Input.md": {
+      "content_hash": "sha256:0f0d4a71bcb2ab5f141486082b8d51c78837da06e3b406bcb6d4361f8eb5c52a",
+      "keywords": [
+        "API",
+        "Component Token (Input)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Input",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Input.md",
+      "source_path": "/components/input",
+      "source_url": "https://ant.design/components/input",
+      "summary": "Through mouse or keyboard input content, it is the most basic form field wrapper.",
+      "title": "Input",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/InputNumber.md": {
+      "content_hash": "sha256:163b5a3ff3a6e7bf13bbb5341ab0d7380ce0bfeebb531495c9bf75f67b3f2e70",
+      "keywords": [
+        "API",
+        "Component Token (InputNumber)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "InputNumber",
+        "Ref",
+        "Semantic DOM",
+        "When To Use",
+        "input-number"
+      ],
+      "local_path": "Components/Data Entry/InputNumber.md",
+      "source_path": "/components/input-number",
+      "source_url": "https://ant.design/components/input-number",
+      "summary": "Enter a number within certain range with the mouse or keyboard.",
+      "title": "InputNumber",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Mentions.md": {
+      "content_hash": "sha256:b919886ce5c17cc482ea65a029628ffd08db5a444e41e03d54f31ef3557e9c65",
+      "keywords": [
+        "API",
+        "Component Token (Mentions)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Mentions",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Mentions.md",
+      "source_path": "/components/mentions",
+      "source_url": "https://ant.design/components/mentions",
+      "summary": "Used to mention someone or something in an input.",
+      "title": "Mentions",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Radio.md": {
+      "content_hash": "sha256:8ccb8ec7298a45223b52d42ab0550484cb336d7988566b8c486cc286b64b1613",
+      "keywords": [
+        "API",
+        "Component Token (Radio)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Methods",
+        "Radio",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Radio.md",
+      "source_path": "/components/radio",
+      "source_url": "https://ant.design/components/radio",
+      "summary": "Used to select a single state from multiple options.",
+      "title": "Radio",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Rate.md": {
+      "content_hash": "sha256:d979bb2637140f2b7e88fd50387b0031ae926eae5c827d82b3f015e70c8d4705",
+      "keywords": [
+        "API",
+        "Component Token (Rate)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Methods",
+        "Rate",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Rate.md",
+      "source_path": "/components/rate",
+      "source_url": "https://ant.design/components/rate",
+      "summary": "Used for rating operation on something.",
+      "title": "Rate",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Select.md": {
+      "content_hash": "sha256:89464eef3183e462e0b5f2c4f46efda2cd44b2742693e43d545dfb190cf376c9",
+      "keywords": [
+        "API",
+        "Component Token (Select)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Select",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Select.md",
+      "source_path": "/components/select",
+      "source_url": "https://ant.design/components/select",
+      "summary": "A dropdown menu for displaying choices.",
+      "title": "Select",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Slider.md": {
+      "content_hash": "sha256:8d577e29f295ceafd7f4fb030b45f4a70ded1038d80136bad3651f0b64d0b954",
+      "keywords": [
+        "API",
+        "Component Token (Slider)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Methods",
+        "Semantic DOM",
+        "Slider",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Slider.md",
+      "source_path": "/components/slider",
+      "source_url": "https://ant.design/components/slider",
+      "summary": "A Slider component for displaying current value and intervals in range.",
+      "title": "Slider",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Switch.md": {
+      "content_hash": "sha256:e7433c174c7783fdfd27c616d69c1e2b9be84ffe2278528672aeb7b42c205a09",
+      "keywords": [
+        "API",
+        "Component Token (Switch)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Methods",
+        "Semantic DOM",
+        "Switch",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Switch.md",
+      "source_path": "/components/switch",
+      "source_url": "https://ant.design/components/switch",
+      "summary": "Used to toggle between two states.",
+      "title": "Switch",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/TimePicker.md": {
+      "content_hash": "sha256:69fdc24e8a183702770bc73ba7141cf4546163a4b68f44220848699bf4f4b124",
+      "keywords": [
+        "API",
+        "Component Token (DatePicker)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Methods",
+        "Semantic DOM",
+        "TimePicker",
+        "When To Use",
+        "time-picker"
+      ],
+      "local_path": "Components/Data Entry/TimePicker.md",
+      "source_path": "/components/time-picker",
+      "source_url": "https://ant.design/components/time-picker",
+      "summary": "To select/input a time.",
+      "title": "TimePicker",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Transfer.md": {
+      "content_hash": "sha256:17d6b5b5f7d94135f194746a1acdd382b07e9a3799eaad0099a66d3445eed280",
+      "keywords": [
+        "API",
+        "Component Token (Transfer)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "Transfer",
+        "Warning",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Transfer.md",
+      "source_path": "/components/transfer",
+      "source_url": "https://ant.design/components/transfer",
+      "summary": "Double column transfer choice box.",
+      "title": "Transfer",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/TreeSelect.md": {
+      "content_hash": "sha256:20087999edb9d168745c7359426e5f79e65663a40f1dac5db9de0d8c0b9d1567",
+      "keywords": [
+        "API",
+        "Component Token (TreeSelect)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Semantic DOM",
+        "TreeSelect",
+        "When To Use",
+        "tree-select"
+      ],
+      "local_path": "Components/Data Entry/TreeSelect.md",
+      "source_path": "/components/tree-select",
+      "source_url": "https://ant.design/components/tree-select",
+      "summary": "Tree selection control.",
+      "title": "TreeSelect",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Data Entry/Upload.md": {
+      "content_hash": "sha256:84e95a6f2a0b4d472e419a15ab6d50ab1740161041e402208a339b3a75199003",
+      "keywords": [
+        "API",
+        "Component Token (Upload)",
+        "Data Entry",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Interface",
+        "Semantic DOM",
+        "Upload",
+        "When To Use"
+      ],
+      "local_path": "Components/Data Entry/Upload.md",
+      "source_path": "/components/upload",
+      "source_url": "https://ant.design/components/upload",
+      "summary": "Used to select and upload files or drag and drop files.",
+      "title": "Upload",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Alert.md": {
+      "content_hash": "sha256:3206244230ad5ab7929a60511b200646edce625a34f36e4c24f43c20a7fe21ed",
+      "keywords": [
+        "API",
+        "Alert",
+        "Component Token (Alert)",
+        "Design Token",
+        "Examples",
+        "Feedback",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Alert.md",
+      "source_path": "/components/alert",
+      "source_url": "https://ant.design/components/alert",
+      "summary": "Display warning messages that require attention.",
+      "title": "Alert",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Drawer.md": {
+      "content_hash": "sha256:cc9c412a2a803cf01eaf7d71078ff96e8ff068303dc0aeecaecb1b5905f756a2",
+      "keywords": [
+        "API",
+        "Component Token (Drawer)",
+        "Design Token",
+        "Drawer",
+        "Examples",
+        "Feedback",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Drawer.md",
+      "source_path": "/components/drawer",
+      "source_url": "https://ant.design/components/drawer",
+      "summary": "A panel that slides out from the edge of the screen.",
+      "title": "Drawer",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Message.md": {
+      "content_hash": "sha256:444be6f5aba98369f8e74e3c9adacab155f606d8985468d6257a9eb5119d53f8",
+      "keywords": [
+        "API",
+        "Component Token (Message)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Feedback",
+        "Global Token",
+        "Message",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Message.md",
+      "source_path": "/components/message",
+      "source_url": "https://ant.design/components/message",
+      "summary": "Display global messages as feedback in response to user operations.",
+      "title": "Message",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Modal.md": {
+      "content_hash": "sha256:ed610ad0b7b9682c78a92e4ec35e753024ce577223c737bdb51caef6a80ed9b0",
+      "keywords": [
+        "API",
+        "Component Token (Modal)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Feedback",
+        "Global Token",
+        "Modal",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Modal.md",
+      "source_path": "/components/modal",
+      "source_url": "https://ant.design/components/modal",
+      "summary": "Display a modal dialog box, providing a title, content area, and action buttons.",
+      "title": "Modal",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Notification.md": {
+      "content_hash": "sha256:741820dbf91949191587b1637c00bf7c8635158055e392dd9a106deacdf18107",
+      "keywords": [
+        "API",
+        "Component Token (Notification)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Feedback",
+        "Global Token",
+        "Notification",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Notification.md",
+      "source_path": "/components/notification",
+      "source_url": "https://ant.design/components/notification",
+      "summary": "Prompt notification message globally.",
+      "title": "Notification",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Popconfirm.md": {
+      "content_hash": "sha256:20298c36a7bebc1cbc856c4fe60ebd4ebcd96bccc054e9b44c0376f03be4dc10",
+      "keywords": [
+        "API",
+        "Component Token (Popconfirm)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Feedback",
+        "Global Token",
+        "Popconfirm",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Popconfirm.md",
+      "source_path": "/components/popconfirm",
+      "source_url": "https://ant.design/components/popconfirm",
+      "summary": "Pop up a bubble confirmation box for an action.",
+      "title": "Popconfirm",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Progress.md": {
+      "content_hash": "sha256:a46a0680d800364d0f20142c428a369df703618c186a0c720e16681ca7197d13",
+      "keywords": [
+        "API",
+        "Component Token (Progress)",
+        "Design Token",
+        "Examples",
+        "Feedback",
+        "Global Token",
+        "Progress",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Progress.md",
+      "source_path": "/components/progress",
+      "source_url": "https://ant.design/components/progress",
+      "summary": "Display the current progress of the operation.",
+      "title": "Progress",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Result.md": {
+      "content_hash": "sha256:f762b12df27899262ec76317b9c1473ea680bb9a033694d768d70b648020a82e",
+      "keywords": [
+        "API",
+        "Component Token (Result)",
+        "Design Token",
+        "Examples",
+        "Feedback",
+        "Global Token",
+        "Result",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Result.md",
+      "source_path": "/components/result",
+      "source_url": "https://ant.design/components/result",
+      "summary": "Used to feedback the processing results of a series of operations.",
+      "title": "Result",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Skeleton.md": {
+      "content_hash": "sha256:ee5ad3dc2381cce3d751b7dc76d627d68552d268dfd482a94381c1f2a3f02436",
+      "keywords": [
+        "API",
+        "Component Token (Skeleton)",
+        "Design Token",
+        "Examples",
+        "Feedback",
+        "Global Token",
+        "Semantic DOM",
+        "Skeleton",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Skeleton.md",
+      "source_path": "/components/skeleton",
+      "source_url": "https://ant.design/components/skeleton",
+      "summary": "Provide a placeholder while you wait for content to load, or to visualize content that doesn't exist yet.",
+      "title": "Skeleton",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Spin.md": {
+      "content_hash": "sha256:d5ceb2f80c247e840cab9ed02648c09d0987062d022ef5f1f4cdf5c633116bac",
+      "keywords": [
+        "API",
+        "Component Token (Spin)",
+        "Design Token",
+        "Examples",
+        "Feedback",
+        "Global Token",
+        "Semantic DOM",
+        "Spin",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Spin.md",
+      "source_path": "/components/spin",
+      "source_url": "https://ant.design/components/spin",
+      "summary": "Used for the loading status of a page or a block.",
+      "title": "Spin",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Feedback/Watermark.md": {
+      "content_hash": "sha256:b7ba7a66ab977d41b66f32a0cb9a235e78d7729564117fa94400a40a68be632e",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Feedback",
+        "Watermark",
+        "When To Use"
+      ],
+      "local_path": "Components/Feedback/Watermark.md",
+      "source_path": "/components/watermark",
+      "source_url": "https://ant.design/components/watermark",
+      "summary": "Add specific text or patterns to the page.",
+      "title": "Watermark",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/General/Button.md": {
+      "content_hash": "sha256:523e22751300bbb42b7a13939d9575f32c8787ea9cd0ca8e111d0c8d5b427944",
+      "keywords": [
+        "API",
+        "Button",
+        "Component Token (Button)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "General",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/General/Button.md",
+      "source_path": "/components/button",
+      "source_url": "https://ant.design/components/button",
+      "summary": "To trigger an operation.",
+      "title": "Button",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/General/FloatButton.md": {
+      "content_hash": "sha256:95949cb15921cef39cf5f6f90a15402df961fa3ea53ca429e7b4f793374e6ccf",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "FloatButton",
+        "General",
+        "Global Token",
+        "Semantic DOM",
+        "When To Use",
+        "float-button"
+      ],
+      "local_path": "Components/General/FloatButton.md",
+      "source_path": "/components/float-button",
+      "source_url": "https://ant.design/components/float-button",
+      "summary": "A button that floats at the top of the page.",
+      "title": "FloatButton",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/General/Icon.md": {
+      "content_hash": "sha256:e95b399b27121be2483dcb2021accc2dcc6af0439fc6226bd54db2969513c82d",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "General",
+        "How to use",
+        "Icon",
+        "List of icons"
+      ],
+      "local_path": "Components/General/Icon.md",
+      "source_path": "/components/icon",
+      "source_url": "https://ant.design/components/icon",
+      "summary": "Semantic vector graphics.",
+      "title": "Icon",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/General/Typography.md": {
+      "content_hash": "sha256:800bb438915621ac1b5d76e53582ee25ca8db7049af07c8c41d041a638833121",
+      "keywords": [
+        "API",
+        "Component Token (Typography)",
+        "Design Token",
+        "Examples",
+        "General",
+        "Global Token",
+        "Semantic DOM",
+        "Typography",
+        "When To Use"
+      ],
+      "local_path": "Components/General/Typography.md",
+      "source_path": "/components/typography",
+      "source_url": "https://ant.design/components/typography",
+      "summary": "Basic text writing, including headings, body text, lists, and more.",
+      "title": "Typography",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Divider.md": {
+      "content_hash": "sha256:b7f8e7efd289819a843e8fc328fe6a72d0ac5e005ff3791e0cc7115eed30b7cd",
+      "keywords": [
+        "API",
+        "Component Token (Divider)",
+        "Design Token",
+        "Divider",
+        "Examples",
+        "Global Token",
+        "Layout",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Layout/Divider.md",
+      "source_path": "/components/divider",
+      "source_url": "https://ant.design/components/divider",
+      "summary": "A divider line separates different content.",
+      "title": "Divider",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Flex.md": {
+      "content_hash": "sha256:d28e0c128e8588d5be4971fff39f4857a6e1b0013491788993c6168c52ca96ee",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "Flex",
+        "Global Token",
+        "Layout",
+        "When To Use"
+      ],
+      "local_path": "Components/Layout/Flex.md",
+      "source_path": "/components/flex",
+      "source_url": "https://ant.design/components/flex",
+      "summary": "A flex layout container for alignment.",
+      "title": "Flex",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Grid.md": {
+      "content_hash": "sha256:75cdd0bdd974b60a06620b8495d18f51c35282daaa503ee3c7842385d7928814",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Design concept",
+        "Examples",
+        "Grid",
+        "Layout",
+        "Outline"
+      ],
+      "local_path": "Components/Layout/Grid.md",
+      "source_path": "/components/grid",
+      "source_url": "https://ant.design/components/grid",
+      "summary": "24 Grids System.",
+      "title": "Grid",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Layout.md": {
+      "content_hash": "sha256:3483e1ac4c6626082309d1a91ccb2a5a83281996c0c2c983c34fa470f85a8e1e",
+      "keywords": [
+        "API",
+        "Component Overview",
+        "Component Token (Layout)",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Layout",
+        "Semantic DOM",
+        "Specification"
+      ],
+      "local_path": "Components/Layout/Layout.md",
+      "source_path": "/components/layout",
+      "source_url": "https://ant.design/components/layout",
+      "summary": "Handling the overall layout of a page.",
+      "title": "Layout",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Masonry.md": {
+      "content_hash": "sha256:1fedb8e5df826298c5fbac2d1a673e0357ff9faf52613db359cab7b652a60da4",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Layout",
+        "Masonry",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Layout/Masonry.md",
+      "source_path": "/components/masonry",
+      "source_url": "https://ant.design/components/masonry",
+      "summary": "A masonry layout component for displaying content with different heights.",
+      "title": "Masonry",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Space.md": {
+      "content_hash": "sha256:b7969f5bb690dcaa60f51fd2ae198fd41dd058248efb2e1d5f15abd968c14913",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Layout",
+        "Semantic DOM",
+        "Space",
+        "When To Use"
+      ],
+      "local_path": "Components/Layout/Space.md",
+      "source_path": "/components/space",
+      "source_url": "https://ant.design/components/space",
+      "summary": "Set components spacing.",
+      "title": "Space",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Layout/Splitter.md": {
+      "content_hash": "sha256:1242307b666d84d2e766ff63b7e3f887218df6a604b97c38057b9fbad536d420",
+      "keywords": [
+        "API",
+        "Design Token",
+        "Examples",
+        "Layout",
+        "Semantic DOM",
+        "Splitter",
+        "When To Use"
+      ],
+      "local_path": "Components/Layout/Splitter.md",
+      "source_path": "/components/splitter",
+      "source_url": "https://ant.design/components/splitter",
+      "summary": "Resizable split panel layout",
+      "title": "Splitter",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Anchor.md": {
+      "content_hash": "sha256:de7fdc388fd33e2a68fef09ab806efe58f6fa2f9b489a216e85f41456ddbb29b",
+      "keywords": [
+        "API",
+        "Anchor",
+        "Component Token (Anchor)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Navigation",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Anchor.md",
+      "source_path": "/components/anchor",
+      "source_url": "https://ant.design/components/anchor",
+      "summary": "Hyperlinks to scroll on one page.",
+      "title": "Anchor",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Breadcrumb.md": {
+      "content_hash": "sha256:e48a74cf3e0a7db072fcc3ed7c7db8b6add874f29941dd7e0d7e22a2376729e1",
+      "keywords": [
+        "API",
+        "Breadcrumb",
+        "Component Token (Breadcrumb)",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Navigation",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Breadcrumb.md",
+      "source_path": "/components/breadcrumb",
+      "source_url": "https://ant.design/components/breadcrumb",
+      "summary": "Display the current location within a hierarchy. And allow going back to states higher up in the hierarchy.",
+      "title": "Breadcrumb",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Dropdown.md": {
+      "content_hash": "sha256:8d705a9bd580b53834aa6664c25518bccc210a246556b9e042f5829a697615b8",
+      "keywords": [
+        "API",
+        "Component Token (Dropdown)",
+        "Design Token",
+        "Dropdown",
+        "Examples",
+        "Global Token",
+        "Navigation",
+        "Note",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Dropdown.md",
+      "source_path": "/components/dropdown",
+      "source_url": "https://ant.design/components/dropdown",
+      "summary": "A dropdown list.",
+      "title": "Dropdown",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Menu.md": {
+      "content_hash": "sha256:c0c10d966f34026a1287d17fbcaea01b9df2ae5ecc129da022887fbada01c7ff",
+      "keywords": [
+        "API",
+        "Component Token (Menu)",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Menu",
+        "Navigation",
+        "Notes for developers",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Menu.md",
+      "source_path": "/components/menu",
+      "source_url": "https://ant.design/components/menu",
+      "summary": "A versatile menu for navigation.",
+      "title": "Menu",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Pagination.md": {
+      "content_hash": "sha256:74393029d0bda05f9c94abefbf2984ca8bb1a58e198cd8e3ae589ee417ba7c7b",
+      "keywords": [
+        "API",
+        "Component Token (Pagination)",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Navigation",
+        "Pagination",
+        "Semantic DOM",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Pagination.md",
+      "source_path": "/components/pagination",
+      "source_url": "https://ant.design/components/pagination",
+      "summary": "A long list can be divided into several pages, and only one page will be loaded at a time.",
+      "title": "Pagination",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Steps.md": {
+      "content_hash": "sha256:9e5324c9f3d7b4a7523384c82bac9a4db43a3d103c3d265d37ed852644dd7675",
+      "keywords": [
+        "API",
+        "Component Token (Steps)",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Navigation",
+        "Semantic DOM",
+        "Steps",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Steps.md",
+      "source_path": "/components/steps",
+      "source_url": "https://ant.design/components/steps",
+      "summary": "A navigation bar that guides users through the steps of a task.",
+      "title": "Steps",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Navigation/Tabs.md": {
+      "content_hash": "sha256:9747d07d69fd7ae1b73f9747cf777ac206eb116fc3eba0afbe0539bc47d74704",
+      "keywords": [
+        "API",
+        "Component Token (Tabs)",
+        "Design Token",
+        "Examples",
+        "Global Token",
+        "Navigation",
+        "Semantic DOM",
+        "Tabs",
+        "When To Use"
+      ],
+      "local_path": "Components/Navigation/Tabs.md",
+      "source_path": "/components/tabs",
+      "source_url": "https://ant.design/components/tabs",
+      "summary": "Tabs make it easy to explore and switch between different views.",
+      "title": "Tabs",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Other/Affix.md": {
+      "content_hash": "sha256:e64fd27f901ff2d23e4c4db5ad9ca52d037ec6f1e6e9aadc252087a1571aded1",
+      "keywords": [
+        "API",
+        "Affix",
+        "Examples",
+        "FAQ",
+        "Other",
+        "When To Use"
+      ],
+      "local_path": "Components/Other/Affix.md",
+      "source_path": "/components/affix",
+      "source_url": "https://ant.design/components/affix",
+      "summary": "Stick an element to the viewport.",
+      "title": "Affix",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Other/App.md": {
+      "content_hash": "sha256:9e96ff2c666af60a1cd0c9ecff46338d8a31379b43a1ed09ec9c91c523541174",
+      "keywords": [
+        "API",
+        "App",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "How to use",
+        "Other",
+        "When To Use"
+      ],
+      "local_path": "Components/Other/App.md",
+      "source_path": "/components/app",
+      "source_url": "https://ant.design/components/app",
+      "summary": "Application wrapper for some global usages.",
+      "title": "App",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Other/BorderBeam.md": {
+      "content_hash": "sha256:d66af2a7db1aafc2d6f7f4d8528982f1d997eef797f6db2eb610c672af770ed2",
+      "keywords": [
+        "API",
+        "BorderBeam",
+        "Design Token",
+        "Examples",
+        "FAQ",
+        "Global Token",
+        "Other",
+        "When To Use",
+        "border-beam"
+      ],
+      "local_path": "Components/Other/BorderBeam.md",
+      "source_path": "/components/border-beam",
+      "source_url": "https://ant.design/components/border-beam",
+      "summary": "Decorative component that renders a moving beam along a container border.",
+      "title": "BorderBeam",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Other/ConfigProvider.md": {
+      "content_hash": "sha256:7e2ca8433b882450385735688df7560cf03c7ba0f116fb4943f84ef864f85661",
+      "keywords": [
+        "API",
+        "ConfigProvider",
+        "Examples",
+        "FAQ",
+        "Other",
+        "Usage",
+        "config-provider"
+      ],
+      "local_path": "Components/Other/ConfigProvider.md",
+      "source_path": "/components/config-provider",
+      "source_url": "https://ant.design/components/config-provider",
+      "summary": "Provide a uniform configuration support for components.",
+      "title": "ConfigProvider",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Components/Other/Util.md": {
+      "content_hash": "sha256:2550853def59698c4e807ecb158e314c67afe4f91768b732eb8e479c02e45f21",
+      "keywords": [
+        "GetProp",
+        "GetProps",
+        "GetRef",
+        "Other",
+        "Util",
+        "_util"
+      ],
+      "local_path": "Components/Other/Util.md",
+      "source_path": "/components/_util",
+      "source_url": "https://ant.design/components/_util",
+      "summary": "Utilities are used to assist development and provide some common utility methods.",
+      "title": "Util",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design Language.md": {
+      "content_hash": "sha256:1e2d01e8350d9d50772ee140edad28bd1cd75bdd506ba5e3b0fda2812df0e010",
+      "keywords": [
+        "Ant Design Design Language (DESIGN.md)",
+        "Colors",
+        "Components",
+        "Do's and Don'ts",
+        "Elevation & Depth",
+        "Layout",
+        "Overview",
+        "Shapes",
+        "Typography",
+        "design"
+      ],
+      "local_path": "Design Language.md",
+      "source_path": "/design.md",
+      "source_url": "https://ant.design/design.md",
+      "summary": "Enterprise-grade React UI design system from Ant Group, built around the values Natural, Certain, Meaningful, and Growing.",
+      "title": "Ant Design Design Language (DESIGN.md)",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Ant Design/Cases.md": {
+      "content_hash": "sha256:8589e34c1a19e8b1751603f93ec57fdaaffe3266bdadaa7e6f174a679667b4e2",
+      "keywords": [
+        "Ant Design",
+        "Best Practices",
+        "Cases"
+      ],
+      "local_path": "Design/Ant Design/Cases.md",
+      "source_path": "/docs/spec/cases",
+      "source_url": "https://ant.design/docs/spec/cases",
+      "summary": "Starting in April 2015, more and more products of Ant Financial follow Ant Design specification, covering multiple business lines and more than 80 applications. Designed for enterprise-class complex U",
+      "title": "Cases",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Ant Design/Design Values.md": {
+      "content_hash": "sha256:47aaa2aa90e49a3135901dfd59ffbff34a9a4e556895b701672e2fdd2229836c",
+      "keywords": [
+        "Ant Design",
+        "Certain",
+        "Design Values",
+        "Growing",
+        "Meaningful",
+        "Natural",
+        "values"
+      ],
+      "local_path": "Design/Ant Design/Design Values.md",
+      "source_path": "/docs/spec/values",
+      "source_url": "https://ant.design/docs/spec/values",
+      "summary": "The design values of Ant Design provide designers with internal standards for evaluation, enlighten and inspire the design principles and design patterns, and then offer guidance and general solutions",
+      "title": "Design Values",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Ant Design/Introduction.md": {
+      "content_hash": "sha256:b389b9e52ac65e74d3f56c12073c7b0b94469be89b9479476abf7643bfab2a75",
+      "keywords": [
+        "Ant Design",
+        "Front-end Implementation",
+        "Guidelines and Resources",
+        "How to Contribute",
+        "Introduction",
+        "Who's using Ant Design",
+        "Words From Community",
+        "introduce"
+      ],
+      "local_path": "Design/Ant Design/Introduction.md",
+      "source_path": "/docs/spec/introduce",
+      "source_url": "https://ant.design/docs/spec/introduce",
+      "summary": "Ant Financial has a large number of enterprise-level products. With complex scenarios, designers and developers often need to respond fast due to frequent changes in product demands and concurrent R &",
+      "title": "Introduction",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Global Rules/Empty Status.md": {
+      "content_hash": "sha256:17cb33aa94b36e65ef3d572b8559da6a1527476d3e4d7cfb21ba0fd598b69500",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "Empty Status",
+        "Further Reading",
+        "Global Rules",
+        "Use Cases",
+        "research-empty"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Global Rules/Empty Status.md",
+      "source_path": "/docs/spec/research-empty",
+      "source_url": "https://ant.design/docs/spec/research-empty",
+      "summary": "- The empty state should provide a prompt to help users understand the reason for the empty state, avoiding confusion and misunderstanding;",
+      "title": "Empty Status",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Global Rules/Message and Feedback.md": {
+      "content_hash": "sha256:c5c3c818d6983d8dc705d1617e7363ed3f8226057d2ed52848b1723971595b64",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Feedback Methods",
+        "Global Rules",
+        "Message and Feedback",
+        "When to Use",
+        "research-message-and-feedback"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Global Rules/Message and Feedback.md",
+      "source_path": "/docs/spec/research-message-and-feedback",
+      "source_url": "https://ant.design/docs/spec/research-message-and-feedback",
+      "summary": "Used to provide feedback to the user on the results of their actions or to convey messages when necessary.",
+      "title": "Message and Feedback",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Global Rules/Navigation.md": {
+      "content_hash": "sha256:83ee2827be49f77aa5b5bdd0849b37704404ad6a15d7bee0c5942ed05dd6f48b",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "Design Suggestions",
+        "Further Reading",
+        "Global Rules",
+        "How to Validate Design Results",
+        "Navigation",
+        "Types",
+        "research-navigation"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Global Rules/Navigation.md",
+      "source_path": "/docs/spec/research-navigation",
+      "source_url": "https://ant.design/docs/spec/research-navigation",
+      "summary": "Navigation is used to display where the user is in the current product and where they can go.",
+      "title": "Navigation",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Overview.md": {
+      "content_hash": "sha256:8c40bfa5d887d884bb3b49a952c87f692657b5a997a57ee90a37f20b3f660eb7",
+      "keywords": [
+        "Design Patterns (Research)",
+        "Overview",
+        "research-overview"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Overview.md",
+      "source_path": "/docs/spec/research-overview",
+      "source_url": "https://ant.design/docs/spec/research-overview",
+      "summary": "In the Exploration channel, we will publicly share the design patterns we are researching and improving, as well as unfinished content. Most of the content can be built using existing antd components.",
+      "title": "Overview",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Template Document/Exception Page.md": {
+      "content_hash": "sha256:e4e95d24e97df3f06e9778951692365bf77a886bc6fe159d44508206a2189c92",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "Exception Page",
+        "Further Reading",
+        "Template Document",
+        "Types",
+        "research-exception"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Template Document/Exception Page.md",
+      "source_path": "/docs/spec/research-exception",
+      "source_url": "https://ant.design/docs/spec/research-exception",
+      "summary": "For displaying page error states.",
+      "title": "Exception Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Template Document/Form Page.md": {
+      "content_hash": "sha256:16519808259ec0c2a5d1693979bc0b15bc82b732604fc9ddec9a28a4bfaa43a9",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "Design Suggestions",
+        "Form Page",
+        "Further Reading",
+        "How to Design",
+        "Template Document",
+        "research-form"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Template Document/Form Page.md",
+      "source_path": "/docs/spec/research-form",
+      "source_url": "https://ant.design/docs/spec/research-form",
+      "summary": "A form page is a type of page used for information addition and entry. It ensures that users enter information according to requirements and submit it for system use or guide users in application sett",
+      "title": "Form Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Template Document/List Page.md": {
+      "content_hash": "sha256:ddd1e0732af8a41489606513b44c561977a3d1c79a789d690245d85243c247a0",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "Design Suggestions",
+        "Further Reading",
+        "How to Design",
+        "List Page",
+        "Template Document",
+        "research-list"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Template Document/List Page.md",
+      "source_path": "/docs/spec/research-list",
+      "source_url": "https://ant.design/docs/spec/research-list",
+      "summary": "A list page allows viewing and handling a large number of entries, often with navigation to detailed pages. Users can filter, compare, add, analyze entries, and drill down to complete detail pages fro",
+      "title": "List Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Template Document/Result Page.md": {
+      "content_hash": "sha256:de7c6a29535d3e8b07cc411f399c5ae7da3e164086a25a7a7d207e26c694fe0b",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "Design Suggestions",
+        "Further Reading",
+        "How to Design",
+        "Result Page",
+        "Template Document",
+        "When to Use",
+        "research-result"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Template Document/Result Page.md",
+      "source_path": "/docs/spec/research-result",
+      "source_url": "https://ant.design/docs/spec/research-result",
+      "summary": "A result page is a page that provides feedback on the outcome of an operation. It is the strongest form of feedback mode.",
+      "title": "Result Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns (Research)/Template Document/Workbench.md": {
+      "content_hash": "sha256:0dafaabf72133e1040cdd517eb1c2dbcf91ca669f47c8b6c663a698aa287e06e",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns (Research)",
+        "Design Principles",
+        "How to Design",
+        "Template Document",
+        "Workbench",
+        "research-workbench"
+      ],
+      "local_path": "Design/Design Patterns (Research)/Template Document/Workbench.md",
+      "source_path": "/docs/spec/research-workbench",
+      "source_url": "https://ant.design/docs/spec/research-workbench",
+      "summary": "The workbench is often used as the homepage of an application, providing a convenient hub for users. It offers common information entry points, navigating to various functional modules of the applicat",
+      "title": "Workbench",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Button.md": {
+      "content_hash": "sha256:04eeed28527e9624427decc633ceb368d8f103973d0ab572572c82c1c3d4f89f",
+      "keywords": [
+        "Button",
+        "Design Patterns",
+        "Design Principal",
+        "Global Rules",
+        "Label",
+        "Ordering",
+        "Placement",
+        "Types",
+        "buttons"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Button.md",
+      "source_path": "/docs/spec/buttons",
+      "source_url": "https://ant.design/docs/spec/buttons",
+      "summary": "- Guide users to achieve the desired actions.",
+      "title": "Button",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Copywriting.md": {
+      "content_hash": "sha256:ad6258c38b7023f395cb521201a2eaf9cc3b28dc1fcbe2e818bbeab49b5333c4",
+      "keywords": [
+        "Capitalization and punctuation",
+        "Copywriting",
+        "Design Patterns",
+        "Global Rules",
+        "Language",
+        "Tone"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Copywriting.md",
+      "source_path": "/docs/spec/copywriting",
+      "source_url": "https://ant.design/docs/spec/copywriting",
+      "summary": "In the interface, we need to resonate with users through dialogue. Accurate and clear words are easy to understand, and a suitable tone can build a sense of trust easily. Therefore, in the interface d",
+      "title": "Copywriting",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Data Display.md": {
+      "content_hash": "sha256:d6a8f2b5f70814e0473cd7acd06b8c16d1d490749823a83d660d25e4a41dfe5f",
+      "keywords": [
+        "Card",
+        "Carousel",
+        "Collapse",
+        "Data Display",
+        "Design Patterns",
+        "Global Rules",
+        "Table",
+        "Timeline",
+        "Tree",
+        "data-display"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Data Display.md",
+      "source_path": "/docs/spec/data-display",
+      "source_url": "https://ant.design/docs/spec/data-display",
+      "summary": "The suitable way to display data helps users quickly locate and browse data, and work together more efficiently. There are the following points to note when designing:",
+      "title": "Data Display",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Data Entry.md": {
+      "content_hash": "sha256:31414d0dea4d188bb0b0748d578003e514ec15fec594fd807887a3f563edbba4",
+      "keywords": [
+        "Data Entry",
+        "Design Patterns",
+        "Global Rules",
+        "Selection entry",
+        "Text Input Entry",
+        "Upload",
+        "data-entry"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Data Entry.md",
+      "source_path": "/docs/spec/data-entry",
+      "source_url": "https://ant.design/docs/spec/data-entry",
+      "summary": "Data Entry is an important interactive way to retrieve information of objects since users will frequently add, change or delete information. Diverse ways for text input entry and selection entry help",
+      "title": "Data Entry",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Data List.md": {
+      "content_hash": "sha256:fee9aae4573c65ba34d4cb12f433f8cdb275f17e8594fc7150ce618dc4758dd9",
+      "keywords": [
+        "Data List",
+        "Design Patterns",
+        "Design goals",
+        "Empty state",
+        "Global Rules",
+        "List type",
+        "Operation Behavior",
+        "data-list",
+        "layout"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Data List.md",
+      "source_path": "/docs/spec/data-list",
+      "source_url": "https://ant.design/docs/spec/data-list",
+      "summary": "- Make lists easy to scan.",
+      "title": "Data List",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Data format.md": {
+      "content_hash": "sha256:36a8c3910b6f946844d3b669077f79fb2dfa20a041b937f53b2885b5e2e57f45",
+      "keywords": [
+        "Data format",
+        "Design Goals",
+        "Design Patterns",
+        "Global Rules",
+        "Reference",
+        "Types",
+        "data-format"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Data format.md",
+      "source_path": "/docs/spec/data-format",
+      "source_url": "https://ant.design/docs/spec/data-format",
+      "summary": "Standardize data expression to ensure intuitive, accurate and consistent understanding of data.",
+      "title": "Data format",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Feedback.md": {
+      "content_hash": "sha256:dce33527b34337e5f5332b8c279cf200fe1c1926398a0969818c38fea2c1ed91",
+      "keywords": [
+        "Design Patterns",
+        "Feedback",
+        "Global Rules",
+        "Process feedback",
+        "Prompt message",
+        "Result feedback"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Feedback.md",
+      "source_path": "/docs/spec/feedback",
+      "source_url": "https://ant.design/docs/spec/feedback",
+      "summary": "In order to help users understand what the application is currently doing, and to refer to the user's next behavior, and to understand the results of the operation, when the user need to interact with",
+      "title": "Feedback",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Global Rules/Navigation.md": {
+      "content_hash": "sha256:abc6d4b16fe37fa80a0d4e7f3c6dcd8a5d61bfb739a7db7bdb376461a99ae722",
+      "keywords": [
+        "Breadcrumb",
+        "Design Patterns",
+        "Global Rules",
+        "Menu",
+        "Navigation",
+        "Pagination",
+        "Steps",
+        "Tabs"
+      ],
+      "local_path": "Design/Design Patterns/Global Rules/Navigation.md",
+      "source_path": "/docs/spec/navigation",
+      "source_url": "https://ant.design/docs/spec/navigation",
+      "summary": "Broadly speaking, anything telling users where they are, where to go and how to get there can be called navigation. When using navigation or customizing navigational structures, please pay attention t",
+      "title": "Navigation",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Overview.md": {
+      "content_hash": "sha256:37f8505e4818f5f1135ddd65ba1ea57b42d7e0b21bcf55b32159ef0f54ae4a5c",
+      "keywords": [
+        "Design Patterns",
+        "Framework Information",
+        "Overview",
+        "Resources"
+      ],
+      "local_path": "Design/Design Patterns/Overview.md",
+      "source_path": "/docs/spec/overview",
+      "source_url": "https://ant.design/docs/spec/overview",
+      "summary": "The use of design patterns in enterprise-level businesses can significantly increase the certainty of the R&D team, save unnecessary design and maintain system consistency, allowing designers to focus",
+      "title": "Overview",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Alignment.md": {
+      "content_hash": "sha256:a07bddaf6d8dbf5e6a7025c068af16671c1add3ecec094d749a5e2e67003e3c7",
+      "keywords": [
+        "Alignment",
+        "Design Patterns",
+        "Form Alignment",
+        "Numbers Alignment",
+        "Principles",
+        "Text Alignment"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Alignment.md",
+      "source_path": "/docs/spec/alignment",
+      "source_url": "https://ant.design/docs/spec/alignment",
+      "summary": "As is described in the Law of Continuity of Gestalt psychology, in the perceptual process, people usually tend to understand the object in the way that it is firstly perceived, to let the straight lin",
+      "title": "Alignment",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Contrast.md": {
+      "content_hash": "sha256:f777ecf986fd33960023aca773a4f87af848504ede1f9365563b3f93fee7ab97",
+      "keywords": [
+        "Contrast",
+        "Contrast of the state relation",
+        "Contrast of whole and part",
+        "Design Patterns",
+        "Principles"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Contrast.md",
+      "source_path": "/docs/spec/contrast",
+      "source_url": "https://ant.design/docs/spec/contrast",
+      "summary": "Contrast is one of the effective ways to add visual interest to your page, and to create an organizational hierarchy among different elements that aid user in finding the information quickly.",
+      "title": "Contrast",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Keep it Lightweight.md": {
+      "content_hash": "sha256:77da90d574ea5622e706e207948bd64610b4d08df87ca711952e70aa977122d9",
+      "keywords": [
+        "Always-Visible Tools",
+        "Design Patterns",
+        "Hover-Reveal Tools",
+        "Keep it Lightweight",
+        "Principles",
+        "Toggle-Reveal Tools",
+        "Visible Area ≠ Clickable Area",
+        "lightweight"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Keep it Lightweight.md",
+      "source_path": "/docs/spec/lightweight",
+      "source_url": "https://ant.design/docs/spec/lightweight",
+      "summary": "Fitts's Law is an ergonomic principle that ties the size of a target and its contextual proximity to ease of use. In other words, if a tool is close at hand and large enough to target, then we can imp",
+      "title": "Keep it Lightweight",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Make it Direct.md": {
+      "content_hash": "sha256:57afb40b461cfd1bb64f0c19d0e2cf7d2c4f3bd7472c3942c0a134eaa3f84236",
+      "keywords": [
+        "Design Patterns",
+        "Drag and Drop",
+        "In-Page Editing",
+        "Make it Direct",
+        "Principles",
+        "direct"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Make it Direct.md",
+      "source_path": "/docs/spec/direct",
+      "source_url": "https://ant.design/docs/spec/direct",
+      "summary": "As Alan Cooper states：「Where there is output, let there be input」. This is the principle of direct manipulation. eg：Instead of editing content on a separate page, do it directly in context.",
+      "title": "Make it Direct",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Provide an Invitation.md": {
+      "content_hash": "sha256:d80aaff5697790cb9fc306e35488b350871a72001e4cecddeb9ca0a4d151d3b0",
+      "keywords": [
+        "Design Patterns",
+        "Dynamic Invitations",
+        "Principles",
+        "Provide an Invitation",
+        "Static Invitations",
+        "invitation"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Provide an Invitation.md",
+      "source_path": "/docs/spec/invitation",
+      "source_url": "https://ant.design/docs/spec/invitation",
+      "summary": "A common problem with many of these rich interactions (e.g. Drag and Drop, Inline Editing, and Contextual Tools) is their lack of discoverability. Providing an invitation to the user is one of the key",
+      "title": "Provide an Invitation",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Proximity.md": {
+      "content_hash": "sha256:45dca2ca759fcca49117fc32ec264d8d3708060cd565aeaefb6c154549e88e9d",
+      "keywords": [
+        "Design Patterns",
+        "Principles",
+        "Proximity",
+        "Relationship of horizontal spacing",
+        "The relation of vertical spacing"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Proximity.md",
+      "source_path": "/docs/spec/proximity",
+      "source_url": "https://ant.design/docs/spec/proximity",
+      "summary": "When several items are in close proximity to each other, they become one visual unit rather than several separate units. Otherwise, their distance should be larger and look more like several visual un",
+      "title": "Proximity",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/React Immediately.md": {
+      "content_hash": "sha256:728eb7dbbf91e5481610ee5ea70e55deed718eae75d05db3a058910fbbd2847e",
+      "keywords": [
+        "Design Patterns",
+        "Live Suggest",
+        "Lookup Patterns",
+        "Principles",
+        "React Immediately",
+        "reaction"
+      ],
+      "local_path": "Design/Design Patterns/Principles/React Immediately.md",
+      "source_path": "/docs/spec/reaction",
+      "source_url": "https://ant.design/docs/spec/reaction",
+      "summary": "Invitations are powerful because they directly address discoverability and provide feedback before an interaction happens. Transitions are useful because they provide visual feedback during an interac",
+      "title": "React Immediately",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Repetition.md": {
+      "content_hash": "sha256:52f241e6be09fdf1d4e4ac80c83fd7793bcf53f0f1fa1a3dfa18924a29dd287e",
+      "keywords": [
+        "Design Patterns",
+        "Principles",
+        "Repetition",
+        "Repetitive elements"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Repetition.md",
+      "source_path": "/docs/spec/repetition",
+      "source_url": "https://ant.design/docs/spec/repetition",
+      "summary": "The same elements keep repeating in the whole interface, which not only could lower the user's learning cost effectively, but also help user recognize the relevance between these elements.",
+      "title": "Repetition",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Stay on the Page.md": {
+      "content_hash": "sha256:bef6e893df8c90ab42c141fd58126e72c4b00f251b215b50644b32aaf9455a37",
+      "keywords": [
+        "Design Patterns",
+        "Inlays",
+        "Overlays",
+        "Principles",
+        "Process Flows",
+        "Stay on the Page",
+        "Virtual Pages",
+        "stay"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Stay on the Page.md",
+      "source_path": "/docs/spec/stay",
+      "source_url": "https://ant.design/docs/spec/stay",
+      "summary": "Solve most of problems on the same page and avoid a new one, because the page refresh and forwarding can lead to change blindness, in addition to disrupting the user's mental flow.",
+      "title": "Stay on the Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Principles/Use Transition.md": {
+      "content_hash": "sha256:05811bd511070fad2c9acb9111b6701219a1703e50d3d02efd7ccae39ee47bb7",
+      "keywords": [
+        "Design Patterns",
+        "Explain What Just Happened",
+        "Improve Perceived Performance",
+        "Maintain Context While Changing Views",
+        "Natural Motion",
+        "Principles",
+        "Use Transition",
+        "transition"
+      ],
+      "local_path": "Design/Design Patterns/Principles/Use Transition.md",
+      "source_path": "/docs/spec/transition",
+      "source_url": "https://ant.design/docs/spec/transition",
+      "summary": "Our gray matter is wired to react to dynamic things like movement, shape change and color change. Transitions smooth out the jarring world of the Web, making changes appear more natural. The main purp",
+      "title": "Use Transition",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Template Document/Detail Page.md": {
+      "content_hash": "sha256:dcc356d4935101348bbecc1b34668259da2f3e08b9cfa39e6480909431de405c",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns",
+        "Design Principles",
+        "Design Suggestions",
+        "Detail Page",
+        "Read more",
+        "Template Document",
+        "Typical Templates",
+        "detail-page"
+      ],
+      "local_path": "Design/Design Patterns/Template Document/Detail Page.md",
+      "source_path": "/docs/spec/detail-page",
+      "source_url": "https://ant.design/docs/spec/detail-page",
+      "summary": "Detail Pages display the complete data to users. Users can edit the information or do other operations.",
+      "title": "Detail Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Design Patterns/Template Document/Visualization Page.md": {
+      "content_hash": "sha256:c9d09734e4d8ab21a2741069f51e7c02cc49f48d9c8eb5e5ad43ff76712c09eb",
+      "keywords": [
+        "Design Goals",
+        "Design Patterns",
+        "Design Principles",
+        "Read more",
+        "Template Document",
+        "Typical Templates",
+        "Visualization Page",
+        "visualization-page"
+      ],
+      "local_path": "Design/Design Patterns/Template Document/Visualization Page.md",
+      "source_path": "/docs/spec/visualization-page",
+      "source_url": "https://ant.design/docs/spec/visualization-page",
+      "summary": "Data visualization templates depict information and assist users to understand the data, by displaying a series of multiple charts. By viewing and interacting with the charts, users can analyze the da",
+      "title": "Visualization Page",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Global Styles/Colors.md": {
+      "content_hash": "sha256:461261615814fcf56e76c47ba43334daf43b1ae6f80a6e2b23d65bcffcdd2a77",
+      "keywords": [
+        "Color Model",
+        "Colors",
+        "Global Styles",
+        "Product-level Color System",
+        "System-level Color System"
+      ],
+      "local_path": "Design/Global Styles/Colors.md",
+      "source_path": "/docs/spec/colors",
+      "source_url": "https://ant.design/docs/spec/colors",
+      "summary": "Ant Design interprets the color system into two levels: a system-level color system and a product-level color system.",
+      "title": "Colors",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Global Styles/Dark Mode.md": {
+      "content_hash": "sha256:97b7280cc90026279e52504799b5011ff9070a18283fcc641d1ade712741d028",
+      "keywords": [
+        "Color",
+        "Dark Mode",
+        "Design Principles",
+        "Global Styles",
+        "When to use",
+        "dark"
+      ],
+      "local_path": "Design/Global Styles/Dark Mode.md",
+      "source_path": "/docs/spec/dark",
+      "source_url": "https://ant.design/docs/spec/dark",
+      "summary": "Dark mode is a theme where all UI elements are darkened.",
+      "title": "Dark Mode",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Global Styles/Font.md": {
+      "content_hash": "sha256:72450d0522f450acd3e31ea3511980bf52a6ca480fc4012eafea4fca02ee2e84",
+      "keywords": [
+        "Advanced Tips",
+        "Base Font Size",
+        "Font",
+        "Font Color",
+        "Font Family",
+        "Font Scale & Line Height",
+        "Font Weight",
+        "Global Styles"
+      ],
+      "local_path": "Design/Global Styles/Font.md",
+      "source_path": "/docs/spec/font",
+      "source_url": "https://ant.design/docs/spec/font",
+      "summary": "The font system is one of the most foundational parts of any interface design.",
+      "title": "Font",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Global Styles/Icons.md": {
+      "content_hash": "sha256:c13f399985e65930dae5ea1fc8689186519b92acd882857e11b449577f38941f",
+      "keywords": [
+        "Business Icons",
+        "Global Styles",
+        "Icons",
+        "System Icons",
+        "icon"
+      ],
+      "local_path": "Design/Global Styles/Icons.md",
+      "source_path": "/docs/spec/icon",
+      "source_url": "https://ant.design/docs/spec/icon",
+      "summary": "An icon is a graphical representation of meaning. Icons can be used to express actions, state, and even to categorize data. Ant Design's icons adhere to the following two principles and are designed f",
+      "title": "Icons",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Global Styles/Layout.md": {
+      "content_hash": "sha256:f5f234b89abb6a4d56e0e7f39158ea7c0c9dfd6856a6decc4644e2897eaf54d0",
+      "keywords": [
+        "Adaptation",
+        "Common Scales",
+        "Global Styles",
+        "Grid Unit",
+        "Inspiration, But Not Limitation",
+        "Layout",
+        "Raster",
+        "Unified Design Board Dimension"
+      ],
+      "local_path": "Design/Global Styles/Layout.md",
+      "source_path": "/docs/spec/layout",
+      "source_url": "https://ant.design/docs/spec/layout",
+      "summary": "Spatial layout is the starting point of systematic visual design. The difference from traditional graphic design is that the layout space of UI interface should be based on the dynamic and systematic",
+      "title": "Layout",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Global Styles/Shadow.md": {
+      "content_hash": "sha256:1f4f3ea79ad5366ddeed7ea443d327d72974e2c23991b4c1e359afd7c3def576",
+      "keywords": [
+        "Global Styles",
+        "Height",
+        "Light Source",
+        "Shadow",
+        "Shadow Values"
+      ],
+      "local_path": "Design/Global Styles/Shadow.md",
+      "source_path": "/docs/spec/shadow",
+      "source_url": "https://ant.design/docs/spec/shadow",
+      "summary": "Shadow originates from the physical phenomenon of reflecting the distance between objects in real life. For the user interface (UI), we often simulate this through element projection to inform the use",
+      "title": "Shadow",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Illustrations.md": {
+      "content_hash": "sha256:2c5a2ac71b7ffa8ba0cb781e44f0947ea046639c10e0d61d521a844541da5895",
+      "keywords": [
+        "Background information",
+        "Colors",
+        "Design Principles",
+        "Illustrations",
+        "illustration"
+      ],
+      "local_path": "Design/Illustrations.md",
+      "source_path": "/docs/spec/illustration",
+      "source_url": "https://ant.design/docs/spec/illustration",
+      "summary": "Illustrations are a key component of a brand's recognition. It is prevalent in both digital products and offline goods. Contrasting from Copyrighted information, illustrations not only carry informati",
+      "title": "Illustrations",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Motion.md": {
+      "content_hash": "sha256:98b441fc6f95629b5a2ebad6898be2d53373c0cf2bcb44febfb384916b9d4116",
+      "keywords": [
+        "Effectiveness of Animations",
+        "Motion",
+        "Principles",
+        "Values of Animations"
+      ],
+      "local_path": "Design/Motion.md",
+      "source_path": "/docs/spec/motion",
+      "source_url": "https://ant.design/docs/spec/motion",
+      "summary": "> Ant Motion is an animation library based on Ant Design's principles. It is more than just a single library, but also an entire React based solution for modern applications. The goal is to help devel",
+      "title": "Motion",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Design/Visualization.md": {
+      "content_hash": "sha256:00e0dff28220cb200e0baac6cc3308c5f61b769e82e09405d884deb92dc07dea",
+      "keywords": [
+        "Chart usage",
+        "Design Resources",
+        "Front end implementation",
+        "How to Design",
+        "Visualization",
+        "visual"
+      ],
+      "local_path": "Design/Visualization.md",
+      "source_path": "/docs/spec/visual",
+      "source_url": "https://ant.design/docs/spec/visual",
+      "summary": "The visual language is based on a set of design guidelines with data visualization features derived from the intermediate design language Ant Design, which makes the data expression more in line with",
+      "title": "Visualization",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/AI/CLI.md": {
+      "content_hash": "sha256:e4699f47c186581c0047b0bf7f77c26caaa1b7274a9e55890f4ca4b7910bd601",
+      "keywords": [
+        "AI",
+        "CLI",
+        "Commands",
+        "Highlights",
+        "Install",
+        "Learn More",
+        "Quick Start",
+        "Usage with AI Tools",
+        "What is Ant Design CLI?"
+      ],
+      "local_path": "Development/AI/CLI.md",
+      "source_path": "/docs/react/cli",
+      "source_url": "https://ant.design/docs/react/cli",
+      "summary": "This guide explains how to use @ant-design/cli to query Ant Design component knowledge, analyze project usage, and guide migrations from the command line.",
+      "title": "CLI",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/AI/For Agents.md": {
+      "content_hash": "sha256:e6eeed99a2ae83e1c6d5f3e74b8dfa191bf6f3404565e59f5508a5c5f1e5013a",
+      "keywords": [
+        "AI",
+        "Copy this prompt",
+        "For Agents",
+        "What the agent gets",
+        "for-agents"
+      ],
+      "local_path": "Development/AI/For Agents.md",
+      "source_path": "/docs/react/for-agents",
+      "source_url": "https://ant.design/docs/react/for-agents",
+      "summary": "This page provides a ready-to-use prompt that lets any AI coding agent work with Ant Design effectively.",
+      "title": "For Agents",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/AI/LLMs.txt.md": {
+      "content_hash": "sha256:8c3530fe2b0ac1dd5d0c9797a2aa66ad3541b070e420c21ac79a48a84c72cc9b",
+      "keywords": [
+        "AI",
+        "Available Resources",
+        "LLMs.txt",
+        "Usage with AI Tools",
+        "What is LLMs.txt?",
+        "llms"
+      ],
+      "local_path": "Development/AI/LLMs.txt.md",
+      "source_path": "/docs/react/llms",
+      "source_url": "https://ant.design/docs/react/llms",
+      "summary": "This guide explains how to enable AI tools to better understand Ant Design.",
+      "title": "LLMs.txt",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/AI/MCP Server.md": {
+      "content_hash": "sha256:65cf6cac9ad498f70e147253b917b23922704da4ce2852e8448004253fd85e8f",
+      "keywords": [
+        "AI",
+        "Alternative: Using LLMs.txt",
+        "Community MCP Server",
+        "Learn More",
+        "MCP Server",
+        "Official MCP Server",
+        "Usage with AI Tools",
+        "What is MCP?",
+        "mcp"
+      ],
+      "local_path": "Development/AI/MCP Server.md",
+      "source_path": "/docs/react/mcp",
+      "source_url": "https://ant.design/docs/react/mcp",
+      "summary": "This guide explains how to use Ant Design with AI tools through Model Context Protocol (MCP).",
+      "title": "MCP Server",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/AI/design.md.md": {
+      "content_hash": "sha256:283d8e51dd66e9b68010b80a9661f2af7f328771f579ec4738436ca6bf19f592",
+      "keywords": [
+        "AI",
+        "Read Online",
+        "Related",
+        "Use Cases",
+        "Use the CLI",
+        "What is design.md?",
+        "What's Included",
+        "design-md",
+        "design.md"
+      ],
+      "local_path": "Development/AI/design.md.md",
+      "source_path": "/docs/react/design-md",
+      "source_url": "https://ant.design/docs/react/design-md",
+      "summary": "This guide explains how to use Ant Design's design.md to help AI design tools understand Ant Design's visual language.",
+      "title": "design.md",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Advanced/CSS Compatible.md": {
+      "content_hash": "sha256:d10f82007f3b107d47f3e29197019643751899b364f590a548d439c2374f0b9c",
+      "keywords": [
+        "Advanced",
+        "CSS Compatible",
+        "CSS Logical Properties",
+        "Default Style Compatibility",
+        "Rem Adaptation",
+        "Shadow DOM Usage",
+        "autoPrefixer",
+        "compatible-style",
+        "layer`",
+        "where` in selector"
+      ],
+      "local_path": "Development/Advanced/CSS Compatible.md",
+      "source_path": "/docs/react/compatible-style",
+      "source_url": "https://ant.design/docs/react/compatible-style",
+      "summary": "Ant Design supports the last 2 versions of modern browsers. If you need to be compatible with legacy browsers, please perform downgrade processing according to actual needs:",
+      "title": "CSS Compatible",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Advanced/Common Props.md": {
+      "content_hash": "sha256:cc5fba24edb9aa0cad019dbf92b65dd87c406b62dab713f642b976a2776c1fc6",
+      "keywords": [
+        "Advanced",
+        "Common Props",
+        "common-props"
+      ],
+      "local_path": "Development/Advanced/Common Props.md",
+      "source_path": "/docs/react/common-props",
+      "source_url": "https://ant.design/docs/react/common-props",
+      "summary": "> Tips: The following generic properties apply to most antd components; those not supported are described separately.",
+      "title": "Common Props",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Advanced/Customize Theme.md": {
+      "content_hash": "sha256:0d10e361f627a3f34ec7fbc0d0077ce799503a43968e942094ee968a7dcd88f7",
+      "keywords": [
+        "API",
+        "Advanced",
+        "Basic Usage",
+        "Customize Theme",
+        "Design Token",
+        "FAQ",
+        "customize-theme"
+      ],
+      "local_path": "Development/Advanced/Customize Theme.md",
+      "source_path": "/docs/react/customize-theme",
+      "source_url": "https://ant.design/docs/react/customize-theme",
+      "summary": "Ant Design allows you to customize our design tokens to satisfy UI diversity from business or brand requirements, including primary color, border radius, border color, etc.",
+      "title": "Customize Theme",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Advanced/Internationalization.md": {
+      "content_hash": "sha256:03ace333f3af15cef12615f93b4a1eec4b49e935be1729405c07b65fa8f67d05",
+      "keywords": [
+        "Adding new language",
+        "Advanced",
+        "ConfigProvider",
+        "Internationalization",
+        "i18n"
+      ],
+      "local_path": "Development/Advanced/Internationalization.md",
+      "source_path": "/docs/react/i18n",
+      "source_url": "https://ant.design/docs/react/i18n",
+      "summary": "The default language of antd is currently English. If you wish to use other languages, follow the instructions below.",
+      "title": "Internationalization",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Advanced/Server Side Rendering.md": {
+      "content_hash": "sha256:ab5677bab9f4eb652fac9191a568af1fdfd1fa92373a60d6a624fcfa240f3572",
+      "keywords": [
+        "Advanced",
+        "Extract on demand",
+        "Inline Style",
+        "Server Side Rendering",
+        "Whole Export",
+        "server-side-rendering"
+      ],
+      "local_path": "Development/Advanced/Server Side Rendering.md",
+      "source_path": "/docs/react/server-side-rendering",
+      "source_url": "https://ant.design/docs/react/server-side-rendering",
+      "summary": "There are two options for server-side rendering styles, each with advantages and disadvantages:",
+      "title": "Server Side Rendering",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Advanced/Use custom date library.md": {
+      "content_hash": "sha256:052ad1e993f583c4efd2adc6ce4a4c0e05b9c660f04ce30ec5b1c66b3b4f6fe2",
+      "keywords": [
+        "Advanced",
+        "Custom component",
+        "Use custom date library",
+        "Use date-fns",
+        "Use luxon",
+        "antd-moment-webpack-plugin",
+        "use-custom-date-library"
+      ],
+      "local_path": "Development/Advanced/Use custom date library.md",
+      "source_path": "/docs/react/use-custom-date-library",
+      "source_url": "https://ant.design/docs/react/use-custom-date-library",
+      "summary": "By default, Ant Design uses Day.js to handle time and date. Day.js is an immutable date-time library alternative to Moment.js with the same API.",
+      "title": "Use custom date library",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Ant Design of React.md": {
+      "content_hash": "sha256:b4c8f227cc3440e29d65158d3e626941887b459e2cb1ac25a82976a16b83753e",
+      "keywords": [
+        "Ant Design of React",
+        "Companies using antd",
+        "Environment Support",
+        "Features",
+        "Installation",
+        "Links",
+        "Non-React Implementations",
+        "Usage",
+        "Version",
+        "introduce"
+      ],
+      "local_path": "Development/Ant Design of React.md",
+      "source_path": "/docs/react/introduce",
+      "source_url": "https://ant.design/docs/react/introduce",
+      "summary": "Following the Ant Design specification, we developed a React UI library antd (<Audio id=\"antd-audio\">Pronunciation</Audio>) that contains a set of high quality components and demos for building rich,",
+      "title": "Ant Design of React",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Getting Started.md": {
+      "content_hash": "sha256:866720628d199f1107030f6493503527e0a16e6d3bf7c699d3ee06b58f9a53f0",
+      "keywords": [
+        "Basic Usage",
+        "Customize your Workflow",
+        "Getting Started",
+        "Import on Demand",
+        "Your First Example",
+        "getting-started"
+      ],
+      "local_path": "Development/Basic Usage/Getting Started.md",
+      "source_path": "/docs/react/getting-started",
+      "source_url": "https://ant.design/docs/react/getting-started",
+      "summary": "Ant Design React is dedicated to providing a **good development experience** for programmers. Before starting, it is recommended to learn React first, and correctly install and configure Node.js v16 o",
+      "title": "Getting Started",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Usage with Farm.md": {
+      "content_hash": "sha256:4c2c6e696090b823840c9ff95cc02f81a75e9b9c112696d265dbaf98c396a817",
+      "keywords": [
+        "Basic Usage",
+        "Import antd",
+        "Install and Initialization",
+        "Usage with Farm",
+        "use-with-farm"
+      ],
+      "local_path": "Development/Basic Usage/Usage with Farm.md",
+      "source_path": "/docs/react/use-with-farm",
+      "source_url": "https://ant.design/docs/react/use-with-farm",
+      "summary": "Farm is a Rust-Based Web Building Engine to Facilitate Your Web Program and JavaScript Library. This article will try to use Farm to create a project and import antd.",
+      "title": "Usage with Farm",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Usage with Next.js.md": {
+      "content_hash": "sha256:caad1214b1164a93a328a36655a1d80176155f8a39eb31db19b54714690969a8",
+      "keywords": [
+        "Basic Usage",
+        "Import antd",
+        "Install and Initialization",
+        "Usage with Next.js",
+        "Using App Router <Badge>Updated</Badge>",
+        "Using Pages Router",
+        "use-with-next"
+      ],
+      "local_path": "Development/Basic Usage/Usage with Next.js.md",
+      "source_path": "/docs/react/use-with-next",
+      "source_url": "https://ant.design/docs/react/use-with-next",
+      "summary": "Next.js is currently the most popular React server-side isomorphic framework in the world. This article will try to use antd components in projects created by Next.js.",
+      "title": "Usage with Next.js",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Usage with Refine.md": {
+      "content_hash": "sha256:74010824de81d3417297525e722d1dd5c1f3e19afc95a3c03a158b5a5b462b3a",
+      "keywords": [
+        "Basic Usage",
+        "Inspection the code",
+        "Install and Initialization",
+        "Usage with Refine",
+        "use-with-refine"
+      ],
+      "local_path": "Development/Basic Usage/Usage with Refine.md",
+      "source_path": "/docs/react/use-with-refine",
+      "source_url": "https://ant.design/docs/react/use-with-refine",
+      "summary": "Refine is a React meta-framework designed for CRUD-heavy web applications. Its core hooks and components streamline development by offering solutions for authentication, access control, routing, netwo",
+      "title": "Usage with Refine",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Usage with Rsbuild.md": {
+      "content_hash": "sha256:98d8fdbc55596024439d73e9b97148214adb40614f76d88b876dca193309d595",
+      "keywords": [
+        "Basic Usage",
+        "Import antd",
+        "Install and Initialization",
+        "Usage with Rsbuild",
+        "use-with-rsbuild"
+      ],
+      "local_path": "Development/Basic Usage/Usage with Rsbuild.md",
+      "source_path": "/docs/react/use-with-rsbuild",
+      "source_url": "https://ant.design/docs/react/use-with-rsbuild",
+      "summary": "Rsbuild is a build tool driven by Rspack. This article will try to use Rsbuild to create a project and import antd.",
+      "title": "Usage with Rsbuild",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Usage with Umi.md": {
+      "content_hash": "sha256:6bc7b8675af858fb704f31ca2539cf6d97e0828293d82df7601467bcfa3da72b",
+      "keywords": [
+        "Basic Usage",
+        "Build Application",
+        "Complete Products Page",
+        "Create New Routes",
+        "Implementing Product UI components",
+        "Initialization Project",
+        "Preparing Mock Data",
+        "ProLayout",
+        "Usage with Umi",
+        "use-with-umi"
+      ],
+      "local_path": "Development/Basic Usage/Usage with Umi.md",
+      "source_path": "/docs/react/use-with-umi",
+      "source_url": "https://ant.design/docs/react/use-with-umi",
+      "summary": "In real project development, besides UI libraries like Ant Design, you may also need build tools, routing solutions, CSS solutions, data flow solutions, request libraries and request solutions, i18n s",
+      "title": "Usage with Umi",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Basic Usage/Usage with Vite.md": {
+      "content_hash": "sha256:a4b54094ea165415ade75710ddc1fc4b5d28a7ec56127bbbb5bf593506b79091",
+      "keywords": [
+        "Basic Usage",
+        "Import antd",
+        "Install and Initialization",
+        "Usage with Vite",
+        "use-with-vite"
+      ],
+      "local_path": "Development/Basic Usage/Usage with Vite.md",
+      "source_path": "/docs/react/use-with-vite",
+      "source_url": "https://ant.design/docs/react/use-with-vite",
+      "summary": "Vite is one of the best React application development tools. Let's use antd within it.",
+      "title": "Usage with Vite",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Migration/From v5 to v6.md": {
+      "content_hash": "sha256:1b58a4475e485a5287543226e34c710fab175e70c1bc9e5ed9c4a5d611640bd9",
+      "keywords": [
+        "Before you upgrade",
+        "From v5 to v6",
+        "Migration",
+        "Need help?",
+        "Upgrade checklist",
+        "Use CLI to assist the upgrade",
+        "What incompatible changes are in v6",
+        "migration-v6"
+      ],
+      "local_path": "Development/Migration/From v5 to v6.md",
+      "source_path": "/docs/react/migration-v6",
+      "source_url": "https://ant.design/docs/react/migration-v6",
+      "summary": "This document will help you upgrade antd from version 5.x to 6.x. This release is primarily a technical upgrade, most component APIs remain compatible, you will need to ensure your environment meets t",
+      "title": "From v5 to v6",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Other/Contributing.md": {
+      "content_hash": "sha256:2a23b7cb6f5e4e2f96814ec1b67cd5ece264f6ee6556e69daa6900972fc15765",
+      "keywords": [
+        "Branch Organization",
+        "Bugs",
+        "Code of Conduct",
+        "Contributing",
+        "Development Workflow",
+        "Open Development",
+        "Other",
+        "Proposing a Change",
+        "Sending a Pull Request",
+        "Your First Pull Request"
+      ],
+      "local_path": "Development/Other/Contributing.md",
+      "source_path": "/docs/react/contributing",
+      "source_url": "https://ant.design/docs/react/contributing",
+      "summary": "The following is a set of guidelines for contributing to Ant Design. Please spend several minutes reading these guidelines before you create an issue or pull request.",
+      "title": "Contributing",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Other/FAQ.md": {
+      "content_hash": "sha256:49f401fc20b00d81b23c551f2e4ceea735a6d2507a613eacd3d8f781ec69236c",
+      "keywords": [
+        "Does `antd` have a mirror in China?",
+        "FAQ",
+        "How do I extend antd's components?",
+        "How to disable motion?",
+        "How to spell Ant Design correctly?",
+        "How to support SSR？",
+        "Other",
+        "antd overrides my global styles",
+        "antd` doesn't work well in mobile."
+      ],
+      "local_path": "Development/Other/FAQ.md",
+      "source_path": "/docs/react/faq",
+      "source_url": "https://ant.design/docs/react/faq",
+      "summary": "Here are the frequently asked questions about Ant Design and antd that you should look up before you ask in the community or create a new issue. We also maintain a FAQ issues label for common GitHub i",
+      "title": "FAQ",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Other/Third-Party Libraries.md": {
+      "content_hash": "sha256:52f60bc0df822981d6ed558eb6b1b53f696139314c13815f75f1909d2d8dd6cb",
+      "keywords": [
+        "Other",
+        "Products we are using ✨",
+        "Third-Party Libraries",
+        "recommendation"
+      ],
+      "local_path": "Development/Other/Third-Party Libraries.md",
+      "source_path": "/docs/react/recommendation",
+      "source_url": "https://ant.design/docs/react/recommendation",
+      "summary": "antd is built to implement a set of high-quality React UI components which follow Ant Design specification. It is impossible to include all useful components in one package, so we also recommend that",
+      "title": "Third-Party Libraries",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Development/Others/Sponsor.md": {
+      "content_hash": "sha256:3a2a99acb6a72a78bd56a4e990e02b739109e93904581ef47e5bf71d88a819c8",
+      "keywords": [
+        "How to sponsor",
+        "Others",
+        "Sponsor"
+      ],
+      "local_path": "Development/Others/Sponsor.md",
+      "source_path": "/docs/react/sponsor",
+      "source_url": "https://ant.design/docs/react/sponsor",
+      "summary": "Help sustain Ant Design development via OpenCollective.",
+      "title": "Sponsor",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Resources.md": {
+      "content_hash": "sha256:8fdd84f075898d1caa4ce11d4433aced66d81a0f94214fb814be6d8cfa3a8742",
+      "keywords": [
+        "Articles",
+        "Design Resources",
+        "Reference",
+        "Resources"
+      ],
+      "local_path": "Resources.md",
+      "source_path": "/docs/resources",
+      "source_url": "https://ant.design/docs/resources",
+      "summary": "List all the resources that are related with Ant Design here.",
+      "title": "Resources",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Alert.md": {
+      "content_hash": "sha256:66c1c92634dd888feb60cad0c857024d03dad65aba83581de4c885452fea58a0",
+      "keywords": [
+        "Alert Semantic DOM",
+        "alert",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Alert.md",
+      "source_path": "/components/alert/semantic.md",
+      "source_url": "https://ant.design/components/alert/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with border, background, padding, border-radius, and positioning styles for the alert container",
+      "title": "Alert Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Anchor.md": {
+      "content_hash": "sha256:0ee431c7594befec58fda8b53ace37dd1655c03b141f0d264817d86a7335a181",
+      "keywords": [
+        "Anchor Semantic DOM",
+        "anchor",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Anchor.md",
+      "source_path": "/components/anchor/semantic.md",
+      "source_url": "https://ant.design/components/anchor/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with layout positioning, padding, margin, background color and other basic styles",
+      "title": "Anchor Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/AutoComplete.md": {
+      "content_hash": "sha256:0130df211ccc56f350a2ce98bc128bef2b3db06587110e629715934d66b6156b",
+      "keywords": [
+        "AutoComplete",
+        "AutoComplete Semantic DOM",
+        "auto-complete",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/AutoComplete.md",
+      "source_path": "/components/auto-complete/semantic.md",
+      "source_url": "https://ant.design/components/auto-complete/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-flex layout, cursor styles, transitions, border and other basic selector container styles",
+      "title": "AutoComplete Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Badge (Ribbon).md": {
+      "content_hash": "sha256:595dc9abc8c10d744a61611368951fa30ec6f7294e9e439921f4c6674ba2d97c",
+      "keywords": [
+        "Badge (Ribbon) Semantic DOM",
+        "Badge.Ribbon",
+        "badge",
+        "classNames",
+        "semantic",
+        "semantic_ribbon",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Badge (Ribbon).md",
+      "source_path": "/components/badge/semantic_ribbon.md",
+      "source_url": "https://ant.design/components/badge/semantic_ribbon.md",
+      "summary": "- root（semantic-mark-root）: Root element, set relative positioning and wrapper container styles",
+      "title": "Badge (Ribbon) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Badge.md": {
+      "content_hash": "sha256:5e91c740b0f59d88b38b9d9cb9e16ed81f7d1cdca8d818e11c26e35578508f20",
+      "keywords": [
+        "Badge Semantic DOM",
+        "badge",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Badge.md",
+      "source_path": "/components/badge/semantic.md",
+      "source_url": "https://ant.design/components/badge/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-block display, and fit-content width for basic layout",
+      "title": "Badge Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Blog (Semantic Beauty).md": {
+      "content_hash": "sha256:ac7d53f05ba75941ab5056c030bfcb01bd41935c239676df0ab74e9c8200ecae",
+      "keywords": [
+        "Before v6",
+        "Blog (Semantic Beauty) Semantic DOM",
+        "Now in v6",
+        "blog",
+        "classNames",
+        "semantic",
+        "semantic-beauty",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Blog (Semantic Beauty).md",
+      "source_path": "/docs/blog/semantic-beauty",
+      "source_url": "https://ant.design/docs/blog/semantic-beauty",
+      "summary": "Before Ant Design v6, the experience of customizing styles based on open tokens was already great, but there were still some pain points that were difficult to solve. Ant Design v6 made many changes a",
+      "title": "Blog (Semantic Beauty) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Breadcrumb.md": {
+      "content_hash": "sha256:676a665402b0ffbcb8fe616d1e9c3b77d9c758bd63f7bd218c32ca6259310827",
+      "keywords": [
+        "Breadcrumb Semantic DOM",
+        "breadcrumb",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Breadcrumb.md",
+      "source_path": "/components/breadcrumb/semantic.md",
+      "source_url": "https://ant.design/components/breadcrumb/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with text color, font size, icon size and other basic styles, using flex layout with ordered list",
+      "title": "Breadcrumb Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Button.md": {
+      "content_hash": "sha256:cce144920e5059787b7b140862b64b4ca9ffe71f28cf4ac2b134ef343f5f5d10",
+      "keywords": [
+        "Button Semantic DOM",
+        "button",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Button.md",
+      "source_path": "/components/button/semantic.md",
+      "source_url": "https://ant.design/components/button/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with comprehensive button styling including border, background, padding, border-radius, box-shadow, transitions, cursor, font-weight, alignment, and layout pro",
+      "title": "Button Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Calendar.md": {
+      "content_hash": "sha256:92b4fb7513cb7798553c2d672992f824a85c120bdf478cdac43687a8126f2534",
+      "keywords": [
+        "Calendar Semantic DOM",
+        "calendar",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Calendar.md",
+      "source_path": "/components/calendar/semantic.md",
+      "source_url": "https://ant.design/components/calendar/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element containing background, border, border-radius and overall layout structure of the calendar component",
+      "title": "Calendar Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Card (Meta).md": {
+      "content_hash": "sha256:c1ac84ac0113d26784352e7bb716083399d2a0e0eeddd48751cfa75f52e0880b",
+      "keywords": [
+        "Card (Meta) Semantic DOM",
+        "Card.Meta",
+        "card",
+        "classNames",
+        "semantic",
+        "semantic_meta",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Card (Meta).md",
+      "source_path": "/components/card/semantic_meta.md",
+      "source_url": "https://ant.design/components/card/semantic_meta.md",
+      "summary": "- root（semantic-mark-root）: set root of Card.Meta",
+      "title": "Card (Meta) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Card.md": {
+      "content_hash": "sha256:131fdb0aa3a78b44549bb8a363fb5c45d45301c5dd4dd20e14bb03791e2de26e",
+      "keywords": [
+        "Card Semantic DOM",
+        "card",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Card.md",
+      "source_path": "/components/card/semantic.md",
+      "source_url": "https://ant.design/components/card/semantic.md",
+      "summary": "- root（semantic-mark-root）: Card root element with positioning, background, border, border-radius, box-shadow, padding and other container styles",
+      "title": "Card Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Cascader.md": {
+      "content_hash": "sha256:a49b1b0ce34c6eb79b649a9de6fc4608f4922e1d55f14595e98ddf3828d0eb9a",
+      "keywords": [
+        "Cascader Semantic DOM",
+        "cascader",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Cascader.md",
+      "source_path": "/components/cascader/semantic.md",
+      "source_url": "https://ant.design/components/cascader/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-flex layout, cursor styles, transitions, border and other basic selector container styles",
+      "title": "Cascader Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Checkbox (Group).md": {
+      "content_hash": "sha256:c6030890e8528b1113e52b29378b0e4c1ba3ac157b4f2b94268c8ec38c4c5e18",
+      "keywords": [
+        "Checkbox (Group) Semantic DOM",
+        "Checkbox.Group",
+        "checkbox",
+        "classNames",
+        "semantic",
+        "semantic_group",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Checkbox (Group).md",
+      "source_path": "/components/checkbox/semantic_group.md",
+      "source_url": "https://ant.design/components/checkbox/semantic_group.md",
+      "summary": "- root（semantic-mark-root）: Root element of the checkbox group container, including layout, spacing and arrangement styles",
+      "title": "Checkbox (Group) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Checkbox.md": {
+      "content_hash": "sha256:110f25d5e94ab4e90b8e43cb4fca3445a44fb5ac7d61ba6ceedb2d87d28e833b",
+      "keywords": [
+        "Checkbox Semantic DOM",
+        "checkbox",
+        "classNames",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Checkbox.md",
+      "source_path": "/components/checkbox/semantic.md",
+      "source_url": "https://ant.design/components/checkbox/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with inline-flex layout, baseline alignment, cursor style, reset styles and other basic checkbox container styles",
+      "title": "Checkbox Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Collapse.md": {
+      "content_hash": "sha256:4025e69635089efe8eaabcacc4043578c74a6050c100c608aa96224ca6c5de79",
+      "keywords": [
+        "Collapse Semantic DOM",
+        "classNames",
+        "collapse",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Collapse.md",
+      "source_path": "/components/collapse/semantic.md",
+      "source_url": "https://ant.design/components/collapse/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with border, border-radius, background color and container styles that control the overall layout and appearance of collapse panels",
+      "title": "Collapse Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/ColorPicker.md": {
+      "content_hash": "sha256:7121f3acebcbb2dfa4b082dc2d348a122a1cbe0d58e56a3c0384f10365f95b35",
+      "keywords": [
+        "ColorPicker",
+        "ColorPicker Semantic DOM",
+        "classNames",
+        "color-picker",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/ColorPicker.md",
+      "source_path": "/components/color-picker/semantic.md",
+      "source_url": "https://ant.design/components/color-picker/semantic.md",
+      "summary": "- root（semantic-mark-root）: Trigger container with border styles, transition animations, size controls, displaying color block and text content",
+      "title": "ColorPicker Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/DatePicker.md": {
+      "content_hash": "sha256:1860605bd27c960fa9109087356b64c8a77f4ef6e3ec28ecf5920341d20e236b",
+      "keywords": [
+        "DatePicker",
+        "DatePicker Semantic DOM",
+        "classNames",
+        "date-picker",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/DatePicker.md",
+      "source_path": "/components/date-picker/semantic.md",
+      "source_url": "https://ant.design/components/date-picker/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-flex layout, padding, border-radius, transition animations and other basic styles for date picker container",
+      "title": "DatePicker Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Descriptions.md": {
+      "content_hash": "sha256:6c5d5742c07f67dce0db43e46b34b79757e07f7460d97cc18356d609610ada05",
+      "keywords": [
+        "Descriptions Semantic DOM",
+        "classNames",
+        "descriptions",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Descriptions.md",
+      "source_path": "/components/descriptions/semantic.md",
+      "source_url": "https://ant.design/components/descriptions/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with basic styles, reset styles, border styles, layout direction and other overall styles for description list container",
+      "title": "Descriptions Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Divider.md": {
+      "content_hash": "sha256:0f165aab617d13eb7057167a7a3450a6bab601dd505b16e1e66f109a6319a5fd",
+      "keywords": [
+        "Divider Semantic DOM",
+        "classNames",
+        "divider",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Divider.md",
+      "source_path": "/components/divider/semantic.md",
+      "source_url": "https://ant.design/components/divider/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with border-top style, divider styling and other basic divider container styles",
+      "title": "Divider Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Drawer.md": {
+      "content_hash": "sha256:426088076da7d4ca761b1cb40ed5cbee720cb2b9f2c5abfbdf1371e4542d9fe2",
+      "keywords": [
+        "Drawer Semantic DOM",
+        "classNames",
+        "drawer",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Drawer.md",
+      "source_path": "/components/drawer/semantic.md",
+      "source_url": "https://ant.design/components/drawer/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with fixed positioning, z-index control, pointer events, color and other basic styles and layout control for drawer container",
+      "title": "Drawer Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Dropdown.md": {
+      "content_hash": "sha256:32cce5b5eeacedf7cac4e1044f033d353aba92d2edca256ed9b2967b980295b6",
+      "keywords": [
+        "Dropdown Semantic DOM",
+        "classNames",
+        "dropdown",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Dropdown.md",
+      "source_path": "/components/dropdown/semantic.md",
+      "source_url": "https://ant.design/components/dropdown/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element of dropdown, sets positioning, z-index and container styles",
+      "title": "Dropdown Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Empty.md": {
+      "content_hash": "sha256:4846d15d6672880db8e173573209ab72a44e428a8793b7daad619b24c535f879",
+      "keywords": [
+        "Empty Semantic DOM",
+        "classNames",
+        "empty",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Empty.md",
+      "source_path": "/components/empty/semantic.md",
+      "source_url": "https://ant.design/components/empty/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, sets text alignment, font and line height styles",
+      "title": "Empty Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/FloatButton (Group).md": {
+      "content_hash": "sha256:61cbdd5812c0a6645831a9a2cab9595bb8c9cf9e3f99056771aa02da894ee66b",
+      "keywords": [
+        "FloatButton (Group) Semantic DOM",
+        "FloatButton.Group",
+        "classNames",
+        "float-button",
+        "semantic",
+        "semantic_group",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/FloatButton (Group).md",
+      "source_path": "/components/float-button/semantic_group.md",
+      "source_url": "https://ant.design/components/float-button/semantic_group.md",
+      "summary": "- root（semantic-mark-root）: Root element with float button group container styles, fixed positioning, z-index, padding, gap, direction mode and other combined layout styles",
+      "title": "FloatButton (Group) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/FloatButton.md": {
+      "content_hash": "sha256:ca4fab015a8f5929ee43d93b490a4d32d8a2edfe631b1ae5bc8f761468025346",
+      "keywords": [
+        "FloatButton",
+        "FloatButton Semantic DOM",
+        "classNames",
+        "float-button",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/FloatButton.md",
+      "source_path": "/components/float-button/semantic.md",
+      "source_url": "https://ant.design/components/float-button/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with float button base styles, shape size, type theme, fixed positioning, z-index, shadow, spacing and other container styles",
+      "title": "FloatButton Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Form.md": {
+      "content_hash": "sha256:d2f243a284d4f535426c3ec85e116001a25fbd6d623e6c66eee7d43fbd3dc9fb",
+      "keywords": [
+        "Form Semantic DOM",
+        "classNames",
+        "form",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Form.md",
+      "source_path": "/components/form/semantic.md",
+      "source_url": "https://ant.design/components/form/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with form item margin-bottom, vertical-align, transitions, hidden states, error/warning states and other basic form item container styles",
+      "title": "Form Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Image.md": {
+      "content_hash": "sha256:a545bd9be230a6c3861006eed6d1b58bddd9230695140027174bfc5116f6cf15",
+      "keywords": [
+        "Image Semantic DOM",
+        "classNames",
+        "image",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Image.md",
+      "source_path": "/components/image/semantic.md",
+      "source_url": "https://ant.design/components/image/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, sets relative positioning and inline-block layout styles",
+      "title": "Image Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Input (Input).md": {
+      "content_hash": "sha256:ec8ebfe78031dc3e530323482d9337dc9cc694506fe4a6e1306e760c19ffad1c",
+      "keywords": [
+        "Input (Input) Semantic DOM",
+        "Input.Input",
+        "classNames",
+        "input",
+        "semantic",
+        "semantic_input",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Input (Input).md",
+      "source_path": "/components/input/semantic_input.md",
+      "source_url": "https://ant.design/components/input/semantic_input.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-block display, width, min-width, padding, colors, fonts, line-height, border-radius, transitions and other input container ba",
+      "title": "Input (Input) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Input (Otp).md": {
+      "content_hash": "sha256:79f09f05eb9821ca7f6a06024ad64b43d5ea11cca390c42db27429c8cd944517",
+      "keywords": [
+        "Input (Otp) Semantic DOM",
+        "Input.Otp",
+        "classNames",
+        "input",
+        "semantic",
+        "semantic_otp",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Input (Otp).md",
+      "source_path": "/components/input/semantic_otp.md",
+      "source_url": "https://ant.design/components/input/semantic_otp.md",
+      "summary": "- root（semantic-mark-root）: Root element, set inline flex layout, alignment, column gap and wrapper styles",
+      "title": "Input (Otp) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Input (Password).md": {
+      "content_hash": "sha256:0deafb04a4a2fb751878f5ee183cbb1e5cf9de339edf33a72e2559ad9b236f6f",
+      "keywords": [
+        "Input (Password) Semantic DOM",
+        "Input.Password",
+        "classNames",
+        "input",
+        "semantic",
+        "semantic_password",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Input (Password).md",
+      "source_path": "/components/input/semantic_password.md",
+      "source_url": "https://ant.design/components/input/semantic_password.md",
+      "summary": "- root（semantic-mark-root）: root element",
+      "title": "Input (Password) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Input (Search).md": {
+      "content_hash": "sha256:765e970bb5a4a04c573f7c0447a3306f5461c349f50237f012e8dc07771a1edb",
+      "keywords": [
+        "Input (Search) Semantic DOM",
+        "Input.Search",
+        "classNames",
+        "input",
+        "semantic",
+        "semantic_search",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Input (Search).md",
+      "source_path": "/components/input/semantic_search.md",
+      "source_url": "https://ant.design/components/input/semantic_search.md",
+      "summary": "- root（semantic-mark-root）: root element",
+      "title": "Input (Search) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Input (Textarea).md": {
+      "content_hash": "sha256:f620d9ce08933a79d75a5b4f53e914d95e556951f7011074e517161eaf8b2c03",
+      "keywords": [
+        "Input (Textarea) Semantic DOM",
+        "Input.Textarea",
+        "classNames",
+        "input",
+        "semantic",
+        "semantic_textarea",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Input (Textarea).md",
+      "source_path": "/components/input/semantic_textarea.md",
+      "source_url": "https://ant.design/components/input/semantic_textarea.md",
+      "summary": "- root（semantic-mark-root）: Root element with textarea wrapper styles, border, border radius, transition animation and state control",
+      "title": "Input (Textarea) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/InputNumber.md": {
+      "content_hash": "sha256:0475a8890fab1ec78372046ac1edbc056d7c0b227984669b671a10b7dd2f88c4",
+      "keywords": [
+        "InputNumber",
+        "InputNumber Semantic DOM",
+        "classNames",
+        "input-number",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/InputNumber.md",
+      "source_path": "/components/input-number/semantic.md",
+      "source_url": "https://ant.design/components/input-number/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, sets inline-block layout, width, border radius and reset styles",
+      "title": "InputNumber Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Layout.md": {
+      "content_hash": "sha256:054040bfc3d7111b1a9bc71f6fa9378f1d5674ba52adc315816caa5c03ccc325",
+      "keywords": [
+        "Layout Semantic DOM",
+        "classNames",
+        "layout",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Layout.md",
+      "source_path": "/components/layout/semantic.md",
+      "source_url": "https://ant.design/components/layout/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with Sider layout, theme, width and collapsed state styles",
+      "title": "Layout Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/List.md": {
+      "content_hash": "sha256:b14f1729f55941f32c790fb399d58e5f8b6c1c4efad6010804b9ae8c45954220",
+      "keywords": [
+        "List Semantic DOM",
+        "classNames",
+        "list",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/List.md",
+      "source_path": "/components/list/semantic.md",
+      "source_url": "https://ant.design/components/list/semantic.md",
+      "summary": "- extra（semantic-mark-extra）: set extra of List.Item",
+      "title": "List Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Listy.md": {
+      "content_hash": "sha256:c9df227c3da334e02b053085c654a88d037981f6f0a21d69db704f505ec3fa1e",
+      "keywords": [
+        "Listy Semantic DOM",
+        "classNames",
+        "listy",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Listy.md",
+      "source_path": "/components/listy/semantic.md",
+      "source_url": "https://ant.design/components/listy/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, the scroll container, with font and relative positioning",
+      "title": "Listy Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Masonry.md": {
+      "content_hash": "sha256:c6cd1ee463aa345aa5e9ab770d6b6e47e610b69ffa3635cfc6ef4178bc716ff9",
+      "keywords": [
+        "Masonry Semantic DOM",
+        "classNames",
+        "masonry",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Masonry.md",
+      "source_path": "/components/masonry/semantic.md",
+      "source_url": "https://ant.design/components/masonry/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, sets relative positioning, flex layout and masonry container styles",
+      "title": "Masonry Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Mentions.md": {
+      "content_hash": "sha256:e78c9c8713402d7dd2e93a4d8253a536d58a00b054402c5a6cc214419d8bb499",
+      "keywords": [
+        "Mentions Semantic DOM",
+        "classNames",
+        "mentions",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Mentions.md",
+      "source_path": "/components/mentions/semantic.md",
+      "source_url": "https://ant.design/components/mentions/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, set inline flex layout, relative positioning, padding and border styles",
+      "title": "Mentions Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Menu.md": {
+      "content_hash": "sha256:32ed4570af5ef664e044f3441a2b5dad5d763925db43d2b9796e70e309dddbe8",
+      "keywords": [
+        "Menu Semantic DOM",
+        "classNames",
+        "menu",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Menu.md",
+      "source_path": "/components/menu/semantic.md",
+      "source_url": "https://ant.design/components/menu/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with basic menu container styles and layout",
+      "title": "Menu Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Message.md": {
+      "content_hash": "sha256:15ded7c0f658e8354fd5e0065600edead75ce9bec21ec6bd980520c4094cfd3c",
+      "keywords": [
+        "Message Semantic DOM",
+        "classNames",
+        "message",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Message.md",
+      "source_path": "/components/message/semantic.md",
+      "source_url": "https://ant.design/components/message/semantic.md",
+      "summary": "- list（semantic-mark-list）: Message list root element, set positioning, z-index, width, scroll area and placement styles",
+      "title": "Message Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Modal.md": {
+      "content_hash": "sha256:b5475caf993de51ce19e59b40675731feddcc202f9b071bf7b8157e70c238a5b",
+      "keywords": [
+        "Modal Semantic DOM",
+        "classNames",
+        "modal",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Modal.md",
+      "source_path": "/components/modal/semantic.md",
+      "source_url": "https://ant.design/components/modal/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, top position, width, max-width, margins, bottom padding and other basic layout styles for modal container",
+      "title": "Modal Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Notification.md": {
+      "content_hash": "sha256:6ae7e9d9be8c619d990a61d2be6afc11b853845748235c280138e563aa9d94c2",
+      "keywords": [
+        "Notification Semantic DOM",
+        "classNames",
+        "notification",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Notification.md",
+      "source_path": "/components/notification/semantic.md",
+      "source_url": "https://ant.design/components/notification/semantic.md",
+      "summary": "- list（semantic-mark-list）: Notification list root element, set positioning, z-index, width, scroll area and placement styles",
+      "title": "Notification Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Pagination.md": {
+      "content_hash": "sha256:19fc1f5bfdadeb4a4b243d79d6dc8f63d909a96b825db7e36d570ad602f913c0",
+      "keywords": [
+        "Pagination Semantic DOM",
+        "classNames",
+        "pagination",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Pagination.md",
+      "source_path": "/components/pagination/semantic.md",
+      "source_url": "https://ant.design/components/pagination/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, set flex layout, alignment, flex wrap and list styles",
+      "title": "Pagination Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Popconfirm.md": {
+      "content_hash": "sha256:4f74e4a9ebea794446d6d4c43f0eeac62b88a94c8f797fff6b72381a471705d0",
+      "keywords": [
+        "Popconfirm Semantic DOM",
+        "classNames",
+        "popconfirm",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Popconfirm.md",
+      "source_path": "/components/popconfirm/semantic.md",
+      "source_url": "https://ant.design/components/popconfirm/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, set absolute positioning, z-index, transform origin, arrow direction and popover container styles",
+      "title": "Popconfirm Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Popover.md": {
+      "content_hash": "sha256:82676eb83d9620ba2fd2a585e336765136dddb8324e6b39314ac9223d9271755",
+      "keywords": [
+        "Popover Semantic DOM",
+        "classNames",
+        "popover",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Popover.md",
+      "source_path": "/components/popover/semantic.md",
+      "source_url": "https://ant.design/components/popover/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, set absolute positioning, z-index, transform origin, arrow direction and popover container styles",
+      "title": "Popover Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Progress.md": {
+      "content_hash": "sha256:52e86f3603d08a1eb6fc736e111c3ca42f836289d212deb5e559194b8dcb9a37",
+      "keywords": [
+        "Progress Semantic DOM",
+        "classNames",
+        "progress",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Progress.md",
+      "source_path": "/components/progress/semantic.md",
+      "source_url": "https://ant.design/components/progress/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, set relative positioning and basic container styles",
+      "title": "Progress Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/QRCode.md": {
+      "content_hash": "sha256:3074ab49b673dea917b4e46f897a70c016bef02330923dba5f3efa90d1a93cfa",
+      "keywords": [
+        "QRCode Semantic DOM",
+        "QrCode",
+        "classNames",
+        "qr-code",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/QRCode.md",
+      "source_path": "/components/qr-code/semantic.md",
+      "source_url": "https://ant.design/components/qr-code/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element, set flex layout, padding, background color, border, border radius and relative positioning styles",
+      "title": "QRCode Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Radio (Group).md": {
+      "content_hash": "sha256:e18e7227df9aaea9d2cd9a1f8a7d84613819d89410fff8aec5e5947935f6a46a",
+      "keywords": [
+        "Radio (Group) Semantic DOM",
+        "Radio.Group",
+        "classNames",
+        "radio",
+        "semantic",
+        "semantic_group",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Radio (Group).md",
+      "source_path": "/components/radio/semantic_group.md",
+      "source_url": "https://ant.design/components/radio/semantic_group.md",
+      "summary": "- root（semantic-mark-root）: Root element of the radio group container, including layout direction, spacing, button style and other group layout styles",
+      "title": "Radio (Group) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Radio.md": {
+      "content_hash": "sha256:e869dfa059d2890f9c43f074ad1f00aa62391779e6493aaac90aebc7abcaccd0",
+      "keywords": [
+        "Radio Semantic DOM",
+        "classNames",
+        "radio",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Radio.md",
+      "source_path": "/components/radio/semantic.md",
+      "source_url": "https://ant.design/components/radio/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with layout styles, cursor styles, disabled text color and other basic container styles",
+      "title": "Radio Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Result.md": {
+      "content_hash": "sha256:393de5a13c1104118586c7b586ba980556cf9c3f726a269bc48981f0831ad356",
+      "keywords": [
+        "Result Semantic DOM",
+        "classNames",
+        "result",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Result.md",
+      "source_path": "/components/result/semantic.md",
+      "source_url": "https://ant.design/components/result/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with text alignment, layout styles and other basic container styles",
+      "title": "Result Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Segmented.md": {
+      "content_hash": "sha256:8c988b5269926390296ced9eef582386d3b18e57d5052fc2ea0f5940afec884b",
+      "keywords": [
+        "Segmented Semantic DOM",
+        "classNames",
+        "segmented",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Segmented.md",
+      "source_path": "/components/segmented/semantic.md",
+      "source_url": "https://ant.design/components/segmented/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with inline-block layout, padding, background, border radius, transition and container styles",
+      "title": "Segmented Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Select.md": {
+      "content_hash": "sha256:e3f8314e61ff405b450cbf064944f88cd9e1d8ab6bb6661b44ab8be5b6a7c556",
+      "keywords": [
+        "Select Semantic DOM",
+        "classNames",
+        "select",
+        "semantic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Select.md",
+      "source_path": "/components/select/semantic.md",
+      "source_url": "https://ant.design/components/select/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-flex layout, cursor styles, transitions, border and other basic selector container styles",
+      "title": "Select Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Skeleton (Element).md": {
+      "content_hash": "sha256:1fd11d4cdad3948badb4951e5e2f706e3dc5a48ea074ea6af8a10da80b44d691",
+      "keywords": [
+        "Skeleton (Element) Semantic DOM",
+        "Skeleton.Element",
+        "classNames",
+        "semantic",
+        "semantic_element",
+        "skeleton",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Skeleton (Element).md",
+      "source_path": "/components/skeleton/semantic_element.md",
+      "source_url": "https://ant.design/components/skeleton/semantic_element.md",
+      "summary": "- root（semantic-mark-root）: Root element",
+      "title": "Skeleton (Element) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Skeleton.md": {
+      "content_hash": "sha256:73009db18428557526872bb5af08d28e65816e5984ad2e972bef85faef030bed",
+      "keywords": [
+        "Skeleton Semantic DOM",
+        "classNames",
+        "semantic",
+        "skeleton",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Skeleton.md",
+      "source_path": "/components/skeleton/semantic.md",
+      "source_url": "https://ant.design/components/skeleton/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with table display, width, animation effects, border radius and other skeleton container basic styles",
+      "title": "Skeleton Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Slider.md": {
+      "content_hash": "sha256:521bd6faabf08b1ecb22db70c58a68a340075b9b63563f72268e4f0287776382",
+      "keywords": [
+        "Slider Semantic DOM",
+        "classNames",
+        "semantic",
+        "slider",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Slider.md",
+      "source_path": "/components/slider/semantic.md",
+      "source_url": "https://ant.design/components/slider/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, height, margin, padding, cursor style and touch action control",
+      "title": "Slider Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Space.md": {
+      "content_hash": "sha256:ddc5ea342415510ef28f872ae9adfa31b6507b4af4fea90ee027c5e8896c38c5",
+      "keywords": [
+        "Space Semantic DOM",
+        "classNames",
+        "semantic",
+        "space",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Space.md",
+      "source_path": "/components/space/semantic.md",
+      "source_url": "https://ant.design/components/space/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with flex layout, gap settings, alignment, wrap and other spacing container basic styles",
+      "title": "Space Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Spin.md": {
+      "content_hash": "sha256:34adea08cef8060591fb126e602da5d11a44298b83b7de62af44001dc35bffca",
+      "keywords": [
+        "Spin Semantic DOM",
+        "classNames",
+        "semantic",
+        "spin",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Spin.md",
+      "source_path": "/components/spin/semantic.md",
+      "source_url": "https://ant.design/components/spin/semantic.md",
+      "summary": "- root（semantic-mark-root）: The root element, which sets absolute positioning, display control, color, font size, text alignment, vertical alignment, opacity, and transition animation (only effective",
+      "title": "Spin Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Splitter.md": {
+      "content_hash": "sha256:125aa64ff1abc59e4d9b47c36c661f7b0502fcaaac1e808e47d12b5d6a24c2cd",
+      "keywords": [
+        "Splitter Semantic DOM",
+        "classNames",
+        "semantic",
+        "splitter",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Splitter.md",
+      "source_path": "/components/splitter/semantic.md",
+      "source_url": "https://ant.design/components/splitter/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with flex layout, width and height, alignment and stretch styles",
+      "title": "Splitter Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Statistic.md": {
+      "content_hash": "sha256:2cacdd908feceeb03b13dc5340bb4893f259a7bf7d63de38d676ae16b53e026d",
+      "keywords": [
+        "Statistic Semantic DOM",
+        "classNames",
+        "semantic",
+        "statistic",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Statistic.md",
+      "source_path": "/components/statistic/semantic.md",
+      "source_url": "https://ant.design/components/statistic/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with reset styles and overall container styles for statistic component",
+      "title": "Statistic Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Steps (Items).md": {
+      "content_hash": "sha256:9e839390f032b72820945b66320b1686021676fb1a15187e804aba965d8f3f83",
+      "keywords": [
+        "Steps (Items) Semantic DOM",
+        "Steps.Items",
+        "classNames",
+        "semantic",
+        "semantic_items",
+        "steps",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Steps (Items).md",
+      "source_path": "/components/steps/semantic_items.md",
+      "source_url": "https://ant.design/components/steps/semantic_items.md",
+      "summary": "- root（semantic-mark-root）: Root element",
+      "title": "Steps (Items) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Steps.md": {
+      "content_hash": "sha256:11aee0b561f42588bc1e361ab506c99450e2c8161d39e3ef28ea4c5a7f7f6f31",
+      "keywords": [
+        "Steps Semantic DOM",
+        "classNames",
+        "semantic",
+        "steps",
+        "styles"
+      ],
+      "local_path": "Semantic DOM/Steps.md",
+      "source_path": "/components/steps/semantic.md",
+      "source_url": "https://ant.design/components/steps/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with flex layout, nowrap, alignment, CSS variables and other basic step container styles",
+      "title": "Steps Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Switch.md": {
+      "content_hash": "sha256:22e2f9ea37fdb0c8275fe6f18d9f28bf4e802d3b177adc938d6a7841c9944950",
+      "keywords": [
+        "Switch Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "switch"
+      ],
+      "local_path": "Semantic DOM/Switch.md",
+      "source_path": "/components/switch/semantic.md",
+      "source_url": "https://ant.design/components/switch/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with min-width, height, line-height, vertical alignment, background color, border, border radius, cursor style, transition animations, user selection and other",
+      "title": "Switch Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Table.md": {
+      "content_hash": "sha256:cd6bade97211b1932816800b6ff16b495b1a96bd58dc4b36ccb06146c6e87a77",
+      "keywords": [
+        "Table Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "table"
+      ],
+      "local_path": "Semantic DOM/Table.md",
+      "source_path": "/components/table/semantic.md",
+      "source_url": "https://ant.design/components/table/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with font-size, background, border-radius, scrollbar-color and other basic table container styles",
+      "title": "Table Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Tabs.md": {
+      "content_hash": "sha256:f6a600a35af8987f15662fa08b162286c4256803dbc816bb82308061700fea2f",
+      "keywords": [
+        "Tabs Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "tabs"
+      ],
+      "local_path": "Semantic DOM/Tabs.md",
+      "source_path": "/components/tabs/semantic.md",
+      "source_url": "https://ant.design/components/tabs/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with basic tab container styles, layout and direction control",
+      "title": "Tabs Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Tag (Group).md": {
+      "content_hash": "sha256:3e02c3dc763baf189be64ff4760eced1a3bdb002ce1feb678edc5017df2902fd",
+      "keywords": [
+        "Tag (Group) Semantic DOM",
+        "Tag.Group",
+        "classNames",
+        "semantic",
+        "semantic_group",
+        "styles",
+        "tag"
+      ],
+      "local_path": "Semantic DOM/Tag (Group).md",
+      "source_path": "/components/tag/semantic_group.md",
+      "source_url": "https://ant.design/components/tag/semantic_group.md",
+      "summary": "- root（semantic-mark-root）: Root element with tag group container styles and layout",
+      "title": "Tag (Group) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Tag.md": {
+      "content_hash": "sha256:363a9762c3d40c8725e48601e93bb71956b1500728ed717a0894f2fbc07d0290",
+      "keywords": [
+        "Tag Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "tag"
+      ],
+      "local_path": "Semantic DOM/Tag.md",
+      "source_path": "/components/tag/semantic.md",
+      "source_url": "https://ant.design/components/tag/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with inline-block display, auto height, padding, font size, line height, nowrap, background color, border, border radius, opacity, transition animations, text",
+      "title": "Tag Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/TimePicker.md": {
+      "content_hash": "sha256:2af7553d5563f0842f966ed19dd63b4e17e3bb22f11fdf3f0c25b924cd992f2c",
+      "keywords": [
+        "TimePicker",
+        "TimePicker Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "time-picker"
+      ],
+      "local_path": "Semantic DOM/TimePicker.md",
+      "source_path": "/components/time-picker/semantic.md",
+      "source_url": "https://ant.design/components/time-picker/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with relative positioning, inline-flex layout, padding, border-radius, transition animations and other basic styles for date picker container",
+      "title": "TimePicker Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Timeline (Items).md": {
+      "content_hash": "sha256:96cf37f66a3cd8c4099df4db13be7f41c223b5caffe28dc14ab2f04212362b4b",
+      "keywords": [
+        "Timeline (Items) Semantic DOM",
+        "Timeline.Items",
+        "classNames",
+        "semantic",
+        "semantic_items",
+        "styles",
+        "timeline"
+      ],
+      "local_path": "Semantic DOM/Timeline (Items).md",
+      "source_path": "/components/timeline/semantic_items.md",
+      "source_url": "https://ant.design/components/timeline/semantic_items.md",
+      "summary": "- root（semantic-mark-root）: Root element",
+      "title": "Timeline (Items) Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Timeline.md": {
+      "content_hash": "sha256:1c8a3ccc495d37c8fd2849fe6bae8a5533b5b3f8704b6b3ce63e0ff6f0059ae8",
+      "keywords": [
+        "Timeline Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "timeline"
+      ],
+      "local_path": "Semantic DOM/Timeline.md",
+      "source_path": "/components/timeline/semantic.md",
+      "source_url": "https://ant.design/components/timeline/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with timeline container list style reset, vertical layout, dot icon, outlined style, alternate layout and other basic container styles",
+      "title": "Timeline Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Tooltip.md": {
+      "content_hash": "sha256:2245f3222ad0c4525a82dd900c56e79dbb7a3c2bc009b4663fa50c554c58fe4a",
+      "keywords": [
+        "Tooltip Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "tooltip"
+      ],
+      "local_path": "Semantic DOM/Tooltip.md",
+      "source_path": "/components/tooltip/semantic.md",
+      "source_url": "https://ant.design/components/tooltip/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element (including arrows, content elements) with absolute positioning, z-index, block display, max width, visibility, transform origin and arrow background color",
+      "title": "Tooltip Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Tour.md": {
+      "content_hash": "sha256:6b012c4efb03e5b1e329fe0637ddfe0c5b58d3a2de533faf65fdcd924202cbc8",
+      "keywords": [
+        "Tour Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "tour"
+      ],
+      "local_path": "Semantic DOM/Tour.md",
+      "source_path": "/components/tour/semantic.md",
+      "source_url": "https://ant.design/components/tour/semantic.md",
+      "summary": "- root（semantic-mark-root）: Tour root container with absolute positioning, z-index control, max width, visibility, arrow background color variable, theme styles and other container styles",
+      "title": "Tour Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Transfer.md": {
+      "content_hash": "sha256:304bc729f3834956b0a9ff8ed4574977cb9ceba7723ebfab29f0d68a5fbeaa22",
+      "keywords": [
+        "Transfer Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "transfer"
+      ],
+      "local_path": "Semantic DOM/Transfer.md",
+      "source_path": "/components/transfer/semantic.md",
+      "source_url": "https://ant.design/components/transfer/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with flex layout, transfer container base styles and layout control",
+      "title": "Transfer Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Tree.md": {
+      "content_hash": "sha256:4ad28b6f1a2ce23d642740fa6cdea34f3713d57e987f8b1973a258db7d9726bd",
+      "keywords": [
+        "Tree Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "tree"
+      ],
+      "local_path": "Semantic DOM/Tree.md",
+      "source_path": "/components/tree/semantic.md",
+      "source_url": "https://ant.design/components/tree/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with tree control base styles, layout and container control",
+      "title": "Tree Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/TreeSelect.md": {
+      "content_hash": "sha256:2c7f619cac6ca80301018212364bc9a758f880216fc68b669ebc36aae3955cfb",
+      "keywords": [
+        "TreeSelect",
+        "TreeSelect Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "tree-select"
+      ],
+      "local_path": "Semantic DOM/TreeSelect.md",
+      "source_path": "/components/tree-select/semantic.md",
+      "source_url": "https://ant.design/components/tree-select/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with tree selector base styles, border, border radius container styles",
+      "title": "TreeSelect Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Typography.md": {
+      "content_hash": "sha256:766574b30513f9103f370bfec51d661562e9822ac442c026eab505b054b4988d",
+      "keywords": [
+        "Typography Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "typography"
+      ],
+      "local_path": "Semantic DOM/Typography.md",
+      "source_path": "/components/typography/semantic.md",
+      "source_url": "https://ant.design/components/typography/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root element with base typography styles, layout, and positioning",
+      "title": "Typography Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    },
+    "Semantic DOM/Upload.md": {
+      "content_hash": "sha256:4cb0aed3667ae91316041474e4c8b71d0baaa6b6b1ed15454074063cfd0df75d",
+      "keywords": [
+        "Upload Semantic DOM",
+        "classNames",
+        "semantic",
+        "styles",
+        "upload"
+      ],
+      "local_path": "Semantic DOM/Upload.md",
+      "source_path": "/components/upload/semantic.md",
+      "source_url": "https://ant.design/components/upload/semantic.md",
+      "summary": "- root（semantic-mark-root）: Root container element with layout styles, disabled text color, user-select control, cursor styles and other basic styles",
+      "title": "Upload Semantic DOM",
+      "updated_at": "2026-11-24T09:36:23Z"
+    }
+  },
+  "last_sync_at": "2026-11-24T09:36:23Z",
+  "schema_version": 1,
+  "wiki": {
+    "input_urls": [
+      "https://ant.design/docs/react/introduce"
+    ],
+    "language": "English (en-US)",
+    "license": "MIT License (Copyright (c) 2015-present Ant UED; full text in references/LICENSE-UPSTREAM.txt)",
+    "scope": "Ant Design official English docs: Development (docs/react/*, 24 pages), Components (components/*, 75 pages), Semantic DOM (components/*/semantic*.md, 75 pages), Design Spec (docs/spec/*, 42 pages), Design Language (design.md), Resources (docs/resources), and Changelog (changelog). Excludes -cn Chinese duplicates, docs/blog/*, landing page, and theme-editor.",
+    "skill_name": "ant-design-wiki",
+    "source_root": "https://ant.design",
+    "title": "Ant Design"
+  }
+}

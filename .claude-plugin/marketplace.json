@@ -414,6 +414,15 @@
       "skills": [
         "./skills/langchain-wiki"
       ]
+    },
+    {
+      "name": "ant-design-wiki",
+      "description": "Ant Design (antd) 官方英文文档离线 Wiki，覆盖 React 开发指南、75 篇组件文档与代码示例、75 篇 Semantic DOM 样式规范、42 篇设计规范、DESIGN.md 与 Changelog，支持本地全文检索与增量同步",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/ant-design-wiki"
+      ]
     }
   ]
 }

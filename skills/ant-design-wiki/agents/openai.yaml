@@ -1,0 +1,4 @@
+interface:
+  display_name: "Ant Design Wiki"
+  short_description: "Ant Design 离线 Wiki 检索与有依据问答"
+  default_prompt: "Use $ant-design-wiki to answer my question with documentation-backed guidance."

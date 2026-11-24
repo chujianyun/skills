@@ -18,6 +18,7 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 
 | Skill | 模式 | 适用场景 |
 |---|---|---|
+| [ant-design-wiki](skills/ant-design-wiki/SKILL.md) | Tool Wrapper | 检索 Ant Design (antd) 官方英文文档，覆盖 React 开发指南、全部 75 篇组件文档与代码示例、75 篇 Semantic DOM 规范、42 篇设计规范、DESIGN.md 与 Changelog |
 | [dify-wiki](skills/dify-wiki/SKILL.md) | Tool Wrapper | 检索 Dify 中文 Cloud 全部使用、学习与开发者文档，回答工作流、节点、知识库、CLI、插件与 API 问题 |
 | [langchain-wiki](skills/langchain-wiki/SKILL.md) | Tool Wrapper | 检索 LangChain Python 官方文档，回答 Agent、模型、工具、中间件、记忆、MCP、多智能体、RAG、测试部署与排障问题；支持全文检索和增量更新 |
 | [langgraph-wiki](skills/langgraph-wiki/SKILL.md) | Tool Wrapper | 检索 LangGraph Python 官方文档，回答 Graph / Functional API、持久化、人工介入、流式输出、子图、部署和排障问题 |

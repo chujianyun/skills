@@ -1,0 +1,9 @@
+{
+  "llms_docs_en": 105,
+  "llms_components_en": 75,
+  "llms_semantic_en": 75,
+  "sitemap_total": 366,
+  "in_scope_total": 219,
+  "excluded_total": 223,
+  "missing_from_llms_vs_sitemap": []
+}
