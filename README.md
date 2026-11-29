@@ -26,7 +26,7 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 | [llama-index-wiki](skills/llama-index-wiki/SKILL.md) | Tool Wrapper | 检索 LlamaIndex Python 用户文档，回答 RAG、索引、检索、Agent、Workflow、集成、评估、部署与 LlamaParse 问题 |
 | [wuming-ontology](skills/wuming-ontology/SKILL.md) | Tool Wrapper + Generator | 基于 Palantir Foundry Ontology 官方文档进行本体建模，生成 OWL 本体（.ttl）和离线 HTML 可视化，附中文离线检索 |
 | [qianwenai-wiki](skills/qianwenai-wiki/SKILL.md) | Tool Wrapper | 检索千问AI平台官方文档，回答模型接入、OpenAI 兼容与 DashScope API、文本/多模态生成、Realtime、计费和排障问题 |
-| [qoder-wiki](skills/qoder-wiki/SKILL.md) | Tool Wrapper | 用户询问 Qoder 的安装、使用、功能、定价、MCP、快捷键、Quest Mode、Repo Wiki 等 |
+| [qoder-cn-wiki](skills/qoder-cn-wiki/SKILL.md) | Tool Wrapper | 查询 Qoder CN 国内版 11 个官方文档栏目，包括 IDE、JetBrains、CLI、Agent SDK、Cloud Agents CN、QoderWake CN 与企业版；支持白泽本地构建 |
 | [qwenwork-wiki](skills/qwenwork-wiki/SKILL.md) | Tool Wrapper | 查询千问办公网页端、桌面端、技能与连接器、定时任务、IM、企业管理与排障，按需定位官方 API 文档 |
 | [tokendance-wiki](skills/tokendance-wiki/SKILL.md) | Tool Wrapper | 检索 TokenDance（词元跳动）全部公开文档：开始使用、集成指南、模型与协议、更新与支持；保留截图、来源和增量同步能力 |
 | [typesafe-wiki](skills/typesafe-wiki/SKILL.md) | Tool Wrapper | 查询 TypeSafe AI 官方文档：Jev System One 模型、Choice/Score/Noul 原语、置信度、Patterns、Python/JavaScript SDK、HTTP API 与 Cookbooks |

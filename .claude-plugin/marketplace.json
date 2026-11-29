@@ -20,12 +20,12 @@
       ]
     },
     {
-      "name": "qoder-wiki",
-      "description": "Qoder 官方文档知识库，包含产品介绍、用户指南、功能配置、扩展能力、账户定价和故障排查",
+      "name": "qoder-cn-wiki",
+      "description": "Qoder CN 国内版官方文档导航，覆盖全部 11 个栏目，提供白泽离线构建流程",
       "source": "./",
       "strict": false,
       "skills": [
-        "./skills/qoder-wiki"
+        "./skills/qoder-cn-wiki"
       ]
     },
     {
