@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -71,18 +71,23 @@
         "x-codeSamples": [
           {
             "lang": "curl",
+            "label": "cURL - 图生视频（v6-max）",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-v6-max-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 5,\n    \"audio\": true,\n    \"watermark\": true\n  }\n}'"
+          },
+          {
+            "lang": "curl",
             "label": "cURL - 图生视频（c1）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 5,\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 5,\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 图生视频多镜头（c1，prompt 方式）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头1：从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。镜头2：远景，海龟旁边围绕着海草，海草也在左右摇摆\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 8,\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头1：从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。镜头2：远景，海龟旁边围绕着海草，海草也在左右摇摆\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 8,\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 图生视频多镜头（v6，shot_type 参数）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-v6-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头1：从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。镜头2：远景，海龟旁边围绕着海草，海草也在左右摇摆\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 8,\n    \"shot_type\": \"multi\",\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-v6-it2v\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image_url\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp\"\n      }\n    ],\n    \"prompt\": \"镜头1：从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。镜头2：远景，海龟旁边围绕着海草，海草也在左右摇摆\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"duration\": 8,\n    \"shot_type\": \"multi\",\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
           }
         ]
       }
@@ -189,7 +194,7 @@
           {
             "lang": "curl",
             "label": "cURL - 查询任务结果",
-            "source": "# 将 {task_id} 替换为创建任务接口返回的 task_id\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为创建任务接口返回的 task_id\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -213,8 +218,9 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称。可选值：\n- `pixverse/pixverse-c1-it2v`：针对打斗、法术特效及高速运动等动态场景\n- `pixverse/pixverse-v6-it2v`：通用场景\n- `pixverse/pixverse-v5.6-it2v`：建议升级至 v6",
+            "description": "模型名称。可选值：\n\n- `pixverse/pixverse-v6-max-it2v`：新一代旗舰模型，推荐使用\n- `pixverse/pixverse-c1-it2v`：针对打斗、法术特效及高速运动等动态场景\n- `pixverse/pixverse-v6-it2v`：通用场景\n- `pixverse/pixverse-v5.6-it2v`：旧版模型，建议升级至 v6",
             "enum": [
+              "pixverse/pixverse-v6-max-it2v",
               "pixverse/pixverse-c1-it2v",
               "pixverse/pixverse-v6-it2v",
               "pixverse/pixverse-v5.6-it2v"
@@ -230,7 +236,7 @@
             "properties": {
               "prompt": {
                 "type": "string",
-                "description": "文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-c1-it2v 和 pixverse-v6-it2v 不超过 5000 个字符，pixverse-v5.6-it2v 不超过 2048 个字符，超过部分会自动截断。",
+                "description": "文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-v6-max-it2v、pixverse-c1-it2v 和 pixverse-v6-it2v 不超过 5000 个字符，pixverse-v5.6-it2v 不超过 2048 个字符，超过部分会自动截断。",
                 "example": "镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。"
               },
               "media": {
@@ -285,7 +291,7 @@
           },
           "duration": {
             "type": "integer",
-            "description": "生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。\n- pixverse-c1-it2v 和 pixverse-v6-it2v：取值范围 [1, 15] 之间的整数\n- pixverse-v5.6-it2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8",
+            "description": "生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。\n- pixverse-v6-max-it2v、pixverse-c1-it2v 和 pixverse-v6-it2v：取值范围 [1, 15] 之间的整数\n- pixverse-v5.6-it2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8",
             "minimum": 1,
             "maximum": 15
           },

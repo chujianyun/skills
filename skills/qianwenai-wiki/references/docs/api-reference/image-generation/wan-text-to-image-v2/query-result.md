@@ -37,7 +37,7 @@ info:
   description: 使用 Wan 文生图模型系列，根据文本描述生成图像。支持多种艺术风格和写实摄影效果，满足多样化的创意需求。本 API 采用异步任务模式：先通过 POST 请求提交任务，再通过 GET 请求轮询结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 阿里云 DashScope
 security:
   - BearerAuth: []
@@ -148,7 +148,7 @@ paths:
           label: cURL - Query task result
           source: |-
             # 将 {task_id} 替换为提交响应中的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -213,13 +213,14 @@ components:
       properties:
         model:
           type: string
-          description: 模型名称。支持以下模型：`wan2.5-t2i-preview`、`wan2.2-t2i-plus`、`wan2.2-t2i-flash`、`wan2.1-t2i-plus`、`wan2.1-t2i-turbo`。
+          description: 模型名称。支持以下模型：`wan2.5-t2i-preview`、`wan2.2-t2i-plus`、`wan2.2-t2i-flash`、`wanx2.1-t2i-plus`、`wanx2.1-t2i-turbo`、`wanx2.0-t2i-turbo`。
           enum:
             - wan2.5-t2i-preview
             - wan2.2-t2i-plus
             - wan2.2-t2i-flash
-            - wan2.1-t2i-plus
-            - wan2.1-t2i-turbo
+            - wanx2.1-t2i-plus
+            - wanx2.1-t2i-turbo
+            - wanx2.0-t2i-turbo
           example: wan2.5-t2i-preview
         input:
           type: object
@@ -229,7 +230,7 @@ components:
           properties:
             prompt:
               type: string
-              description: 正向提示词，描述期望的图像内容。支持中英文。各模型最大长度不同：wan2.5-t2i-preview（2,000 字符）、wan2.2、wan2.1 系列（500 字符）。
+              description: 正向提示词，描述期望的图像内容。支持中英文。各模型最大长度不同：wan2.5-t2i-preview（2,000 字符）、wan2.2、wan2.1 系列（500 字符）、wanx2.0-t2i-turbo（800 字符）。
               example: A flower shop with exquisite windows, a beautiful wooden door, and flowers on display
             negative_prompt:
               type: string
@@ -422,7 +423,7 @@ components:
                 - RUNNING
                 - SUCCEEDED
                 - FAILED
-                - CANCELLED
+                - CANCELED
             choices:
               type: array
               description: 输出内容（wan2.6-t2i 格式），当 task_status 为 SUCCEEDED 时返回。

@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -72,22 +72,22 @@
           {
             "lang": "curl",
             "label": "cURL - 720P",
-            "source": "curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"video-style-transform\",\n  \"input\": {\n    \"video_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n  },\n  \"parameters\": {\n    \"style\": 0,\n    \"video_fps\": 15\n  }\n}'"
+            "source": "curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"video-style-transform\",\n  \"input\": {\n    \"video_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n  },\n  \"parameters\": {\n    \"style\": 0,\n    \"video_fps\": 15\n  }\n}'"
           },
           {
             "lang": "python",
             "label": "Python - 720P",
-            "source": "import requests\nimport os\n\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\nvideo_url = \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n\nresponse = requests.post(\n  \"https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis\",\n  headers={\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\",\n    \"X-DashScope-Async\": \"enable\"\n  },\n  json={\n    \"model\": \"video-style-transform\",\n    \"input\": {\n      \"video_url\": video_url\n    },\n    \"parameters\": {\n      \"style\": 0,\n      \"video_fps\": 15\n    }\n  })\nprint(response.json())"
+            "source": "import requests\nimport os\n\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\nvideo_url = \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n\nresponse = requests.post(\n  \"https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis\",\n  headers={\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\",\n    \"X-DashScope-Async\": \"enable\"\n  },\n  json={\n    \"model\": \"video-style-transform\",\n    \"input\": {\n      \"video_url\": video_url\n    },\n    \"parameters\": {\n      \"style\": 0,\n      \"video_fps\": 15\n    }\n  })\nprint(response.json())"
           },
           {
             "lang": "curl",
             "label": "cURL - 540P",
-            "source": "curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"video-style-transform\",\n  \"input\": {\n    \"video_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n  },\n  \"parameters\": {\n    \"style\": 0,\n    \"video_fps\": 15,\n    \"min_len\": 540\n  }\n}'"
+            "source": "curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"video-style-transform\",\n  \"input\": {\n    \"video_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n  },\n  \"parameters\": {\n    \"style\": 0,\n    \"video_fps\": 15,\n    \"min_len\": 540\n  }\n}'"
           },
           {
             "lang": "python",
             "label": "Python - 540P",
-            "source": "import requests\nimport os\n\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\nvideo_url = \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n\nresponse = requests.post(\n  \"https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis\",\n  headers={\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\",\n    \"X-DashScope-Async\": \"enable\"\n  },\n  json={\n    \"model\": \"video-style-transform\",\n    \"input\": {\n      \"video_url\": video_url\n    },\n    \"parameters\": {\n      \"style\": 0,\n      \"video_fps\": 15,\n      \"min_len\": 540\n    }\n  })\nprint(response.json())"
+            "source": "import requests\nimport os\n\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\nvideo_url = \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4\"\n\nresponse = requests.post(\n  \"https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis\",\n  headers={\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\",\n    \"X-DashScope-Async\": \"enable\"\n  },\n  json={\n    \"model\": \"video-style-transform\",\n    \"input\": {\n      \"video_url\": video_url\n    },\n    \"parameters\": {\n      \"style\": 0,\n      \"video_fps\": 15,\n      \"min_len\": 540\n    }\n  })\nprint(response.json())"
           }
         ]
       }
@@ -191,12 +191,12 @@
           {
             "lang": "curl",
             "label": "cURL - 查询任务结果",
-            "source": "# 将 {task_id} 替换为提交任务时返回的实际任务 ID\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为提交任务时返回的实际任务 ID\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           },
           {
             "lang": "python",
             "label": "Python - 查询任务结果",
-            "source": "import requests\nimport os\n\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\ntask_id = \"0c9c33e6-b2e7-41e5-8d3f-xxxxxxxxxxxx\"\n\ntask_response = requests.get(\n  f\"https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}\",\n  headers={\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\"\n  })\nprint(task_response.json())"
+            "source": "import requests\nimport os\n\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\ntask_id = \"0c9c33e6-b2e7-41e5-8d3f-xxxxxxxxxxxx\"\n\ntask_response = requests.get(\n  f\"https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}\",\n  headers={\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\"\n  })\nprint(task_response.json())"
           }
         ]
       }

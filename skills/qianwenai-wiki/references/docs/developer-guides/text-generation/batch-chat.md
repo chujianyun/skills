@@ -26,11 +26,11 @@
 
 支持的模型：
 
-- **[文本生成模型](/developer-guides/text-generation/quickstart)**：qwen3.8-max、qwen3.7-max、qwen3.7-plus、qwen3.7-flash、qwen3.6-plus、qwen3.6-flash、qwen3.5-plus、qwen3.5-flash、qwen3-max、qwen-plus、qwen-flash、deepseek-v3.2
-- **[图像与视频理解模型](/developer-guides/multimodal/vision)**：qwen3.8-max、qwen3.7-plus、qwen3.7-flash、qwen3.6-plus、qwen3.6-flash、qwen3.5-plus、qwen3.5-flash、qwen3.5-omni-plus、qwen3-vl-plus、qwen3-vl-flash
+- **[文本生成模型](/developer-guides/text-generation/quickstart)**：qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus、qwen3.7-flash、qwen3.6-plus、qwen3.6-flash、qwen3.5-plus、qwen3.5-flash、qwen-plus、qwen-flash
+- **[图像与视频理解模型](/developer-guides/multimodal/vision)**：qwen3.8-max、qwen3.8-flash、qwen3.7-plus、qwen3.7-flash、qwen3.6-plus、qwen3.6-flash、qwen3.5-plus、qwen3.5-flash、qwen3.5-omni-plus、qwen3.5-omni-flash、qwen3-vl-plus
 
 <Warning>
-  * 在 Batch 场景下，`qwen3.8-max`、`qwen3.7-max`、`qwen3.7-plus`、`qwen3.7-flash`、`qwen3.6-plus`、`qwen3.6-flash`、`qwen3.5-plus`、`qwen3.5-flash` 和 `qwen3.5-omni-plus` 单次请求的上下文 Token 数最大支持 256K。`qwen3.5-omni-plus` 不支持语音输出。
+  * 在 Batch 场景下，`qwen3.8-max`、`qwen3.8-flash`、`qwen3.7-max`、`qwen3.7-plus`、`qwen3.7-flash`、`qwen3.6-plus`、`qwen3.6-flash`、`qwen3.5-plus`、`qwen3.5-flash`、`qwen3.5-omni-flash` 和 `qwen3.5-omni-plus` 单次请求的上下文 Token 数最大支持 256K。`qwen3.5-omni-plus`、`qwen3.5-omni-flash` 不支持语音输出。
   * 部分模型支持思考模式，开启后会产生思考 `tokens` 导致成本增加。
   * `qwen3.8`、`qwen3.7`、`qwen3.6` 和 `qwen3.5` 系列模型默认开启思考模式。建议使用混合思考模型时，显式设置 `enable_thinking` 参数（`true` 开启 / `false` 关闭）。
   * 在 JSONL 请求体中，`enable_thinking` 为 `body` 的顶层参数，须与 `model` 同级传入，不能放在 `extra_body` 中。
@@ -356,12 +356,12 @@ pip3 install -U openai
 
 <Note>
   * 批量推理为独立计费项，不支持免费额度等优惠，以及[上下文缓存](/developer-guides/run-and-scale/context-cache)等功能。
-  * 部分模型（如 qwen3.8-max、qwen3.7-max、qwen3.7-plus 及 qwen3.6、qwen3.5 系列）默认开启思考模式，会产生额外的思考 tokens，并按输出 token 价格计费，导致成本增加。建议根据任务复杂度设置 `enable_thinking` 参数以控制成本，具体请参考[深度思考](/developer-guides/text-generation/thinking)。
+  * 部分模型（如 qwen3.8-max、qwen3.8-flash、qwen3.7-max、qwen3.7-plus 及 qwen3.6、qwen3.5 系列）默认开启思考模式，会产生额外的思考 tokens，并按输出 token 价格计费，导致成本增加。建议根据任务复杂度设置 `enable_thinking` 参数以控制成本，具体请参考[深度思考](/developer-guides/text-generation/thinking)。
 </Note>
 
 ## 错误码
 
-如果模型调用失败并返回报错信息，请参见[错误信息](/api-reference/preparation/error-messages)进行解决。
+如果模型调用失败并返回报错信息，请参见[错误码](/api-reference/preparation/error-messages)进行解决。
 
 ## 常见问题
 

@@ -33,7 +33,7 @@
   * **时长**：单次运行默认在 1 小时后被终止。自部署环境要运行更长时间，可将 `APP_MAX_EXECUTION_TIME`、`WORKFLOW_MAX_EXECUTION_TIME` 和 `DIFY_AGENT_RUN_TIMEOUT_SECONDS` 都调高到目标时长以上。这些变量的说明详见 [环境变量](https://docs.dify.ai/zh/self-host/deploy/configuration/environments.md)。
   * **模型请求次数**：最多 500 次。
 
-* **[停止响应](../../%E5%BA%94%E7%94%A8%20API/%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF/%E5%81%9C%E6%AD%A2%E5%93%8D%E5%BA%94.md)**：在回复完成前中断流式输出。
+* **[停止对话消息生成](../../%E5%BA%94%E7%94%A8%20API/%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF/%E5%81%9C%E6%AD%A2%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF%E7%94%9F%E6%88%90.md)**：在回复完成前中断流式输出。
 
 * **[获取下一轮建议问题列表](../../%E5%BA%94%E7%94%A8%20API/%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF/%E8%8E%B7%E5%8F%96%E4%B8%8B%E4%B8%80%E8%BD%AE%E5%BB%BA%E8%AE%AE%E9%97%AE%E9%A2%98%E5%88%97%E8%A1%A8.md)**：回复完成后，基于当前对话内容推荐后续问题。
 

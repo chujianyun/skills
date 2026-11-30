@@ -26,8 +26,8 @@ info:
   description: Wan2.7 图像生成与编辑 API，支持文生图、多图编辑、边界框交互式编辑以及图像集生成。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -71,7 +71,7 @@ paths:
         - lang: curl
           label: cURL (text-to-image, async)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Async: enable' \
@@ -99,7 +99,7 @@ paths:
         - lang: curl
           label: cURL (image editing, async)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Async: enable' \
@@ -132,7 +132,7 @@ paths:
         - lang: curl
           label: cURL (interactive editing, async)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Async: enable' \
@@ -166,7 +166,7 @@ paths:
         - lang: curl
           label: cURL (image set generation, async)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Async: enable' \
@@ -200,8 +200,8 @@ paths:
             from dashscope.aigc.image_generation import ImageGeneration
             from dashscope.api_entities.dashscope_response import Message
 
-            # 需要 SDK 版本 >= 1.25.15
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            # 需要 DashScope Python SDK 版本 >= 2.0.1
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
             api_key = os.getenv("DASHSCOPE_API_KEY")
 
@@ -255,8 +255,8 @@ paths:
             from dashscope.aigc.image_generation import ImageGeneration
             from dashscope.api_entities.dashscope_response import Message
 
-            # 需要 SDK 版本 >= 1.25.15
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            # 需要 DashScope Python SDK 版本 >= 2.0.1
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
             api_key = os.getenv("DASHSCOPE_API_KEY")
 
@@ -330,7 +330,7 @@ paths:
             public class Main {
 
                 static {
-                    Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
 
                 static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -422,7 +422,7 @@ paths:
             public class Main {
 
                 static {
-                    Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
 
                 static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -599,11 +599,11 @@ components:
 
             **注意：** `n` 的值直接影响费用。费用 = 单价 × 成功生成的图像数量。
 
-            - 未启用图像集模式（`enable_sequential=false`）：表示生成图像的数量，范围 1–4，默认为 4。
+            - 未启用图像集模式（`enable_sequential=false`）：表示生成图像的数量，范围 1–4，默认为 1。
             - 启用图像集模式（`enable_sequential=true`）：表示最多生成的图像数量，范围 1–12，默认为 12。实际数量由模型决定，不超过 `n`。
           minimum: 1
           maximum: 12
-          default: 4
+          default: 1
         enable_sequential:
           type: boolean
           description: |-
@@ -660,7 +660,7 @@ components:
               ratio: 15.00%
         watermark:
           type: boolean
-          description: 在图像右下角添加固定文字水印"AI Generated"。
+          description: 在图像右下角添加固定文字水印"AI生成"。
           default: false
         seed:
           type: integer

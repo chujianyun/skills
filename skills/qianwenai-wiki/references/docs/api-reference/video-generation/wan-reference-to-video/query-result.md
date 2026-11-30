@@ -28,7 +28,7 @@ info:
   description: Wan 参考驱动视频生成 API，支持通过参考图片或视频结合多模态输入（文本、图片、视频）生成表演视频，覆盖单人或多人互动、多镜头叙事及音视频同步等场景。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -103,7 +103,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

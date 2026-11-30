@@ -104,7 +104,7 @@ Response in INTENT_MODE.
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {'role': 'system', 'content': system_prompt},
@@ -121,7 +121,7 @@ Response in INTENT_MODE.
 
       <Tab title="cURL">
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" \
+        curl -X POST "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -148,7 +148,12 @@ Response in INTENT_MODE.
         ```python
         import os
         import json
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 定义工具
         tools = [
@@ -183,20 +188,18 @@ Response in INTENT_MODE.
           {'role': 'system', 'content': system_prompt},
           {'role': 'user', 'content': "杭州天气"}
         ]
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message"
         )
 
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         ```
       </Tab>
 
       <Tab title="cURL">
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -345,7 +348,7 @@ Just reply with the chosen tag.
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {'role': 'system', 'content': system_prompt},
@@ -368,7 +371,12 @@ Just reply with the chosen tag.
         ```python
         import os
         import json
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         intent_dict = {
           "play_game": "玩游戏",
@@ -400,14 +408,12 @@ Just reply with the chosen tag.
           {'role': 'system', 'content': system_prompt},
           {'role': 'user', 'content': "周五早上九点叫醒我"}
         ]
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message"
         )
 
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         ```
       </Tab>
     </Tabs>
@@ -461,7 +467,7 @@ alarm_set
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {"role": "system", "content": system_prompt},
@@ -484,7 +490,12 @@ alarm_set
         ```python
         import os
         import json
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         intent_dict = {
           "A": "玩游戏",
@@ -516,14 +527,12 @@ alarm_set
           {"role": "system", "content": system_prompt},
           {"role": "user", "content": "从北京去杭州最早的飞机是？"},
         ]
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message",
         )
 
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         ```
       </Tab>
     </Tabs>
@@ -592,7 +601,7 @@ Response in NORMAL_MODE.
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {'role': 'system', 'content': system_prompt},
@@ -615,7 +624,12 @@ Response in NORMAL_MODE.
         ```python
         import os
         import json
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 定义工具
         tools = [
@@ -650,14 +664,12 @@ Response in NORMAL_MODE.
           {'role': 'system', 'content': system_prompt},
           {'role': 'user', 'content': "杭州天气"}
         ]
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message"
         )
 
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         ```
       </Tab>
     </Tabs>
@@ -738,7 +750,7 @@ def parse_text(text):
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {"role": "system", "content": system_prompt},
@@ -772,7 +784,12 @@ def parse_text(text):
         ```python
         import os
         import json
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 定义工具
         tools = [
@@ -808,31 +825,27 @@ def parse_text(text):
           # 第一轮对话提出的问题
           {"role": "user", "content": "我想查天气"},
         ]
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message",
         )
         print("查询问题：我想查天气")
         print("第一轮输出：\n")
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
 
         messages.append(
-          {"role": "assistant", "content": response.output.choices[0].message.content}
+          {"role": "assistant", "content": response.choices[0].message.content}
         )
         # 第二轮对话提出的问题
         messages.append({"role": "user", "content": "杭州"})
 
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message",
         )
         print("\n查询问题：杭州")
         print("第二轮输出：\n")
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         ```
       </Tab>
     </Tabs>
@@ -907,7 +920,7 @@ def parse_text(text):
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {"role": "system", "content": system_prompt},
@@ -939,7 +952,12 @@ def parse_text(text):
         ```python
         import os
         import json
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 定义工具
         tools = [
@@ -974,28 +992,24 @@ def parse_text(text):
           {"role": "system", "content": system_prompt},
           {"role": "user", "content": "我想查天气"},
         ]
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message",
         )
         print("查询问题：我想查天气")
         print("第一轮输出：\n")
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         messages.append(
-          {"role": "assistant", "content": response.output.choices[0].message.content}
+          {"role": "assistant", "content": response.choices[0].message.content}
         )
         messages.append({"role": "user", "content": "杭州"})
-        response = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="tongyi-intent-detect-v3",
           messages=messages,
-          result_format="message",
         )
         print("\n查询问题：杭州")
         print("第二轮输出：\n")
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
         ```
       </Tab>
     </Tabs>

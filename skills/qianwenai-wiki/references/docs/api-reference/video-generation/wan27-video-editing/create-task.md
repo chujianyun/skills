@@ -17,7 +17,7 @@ info:
   description: 基于 Wan 2.7 模型，通过多模态输入（文本、图片、视频）对视频进行编辑。提交异步任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -59,7 +59,7 @@ paths:
         - lang: curl
           label: cURL - 视频风格转换
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -83,7 +83,7 @@ paths:
         - lang: curl
           label: cURL - 参考图视频编辑
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -114,15 +114,14 @@ paths:
             import os
             import base64
             import mimetypes
-            from http import HTTPStatus
-            # dashscope sdk >= 1.25.16
-            from dashscope import VideoSynthesis
             import dashscope
-
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
 
             # 从环境变量获取 DashScope API Key
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # ========== 参考图像输入方式（三选一）==========
             # [方式一] 使用公网图片 URL
@@ -142,29 +141,31 @@ paths:
 
             def sync_call():
               print('please wait...')
-              rsp = VideoSynthesis.call(
-                api_key=api_key,
-                model='wan2.7-videoedit',
-                prompt='将视频中女孩的衣服替换为图片中的衣服',
-                media=[
-                  {
-                    "type": "video",
-                    "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260403/nlspwm/T2VA_22.mp4"
-                  },
-                  {
-                    "type": "reference_image",
-                    "url": reference_image_url
-                  }
-                ],
-                resolution='720P',
-                prompt_extend=True,
-                watermark=True)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
+              try:
+                # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+                job = client.videos.generate(
+                  model='wan2.7-videoedit',
+                  prompt='将视频中女孩的衣服替换为图片中的衣服',
+                  media=[
+                    {
+                      "type": "video",
+                      "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260403/nlspwm/T2VA_22.mp4"
+                    },
+                    {
+                      "type": "reference_image",
+                      "url": reference_image_url
+                    }
+                  ],
+                  resolution='720P',
+                  prompt_extend=True,
+                  watermark=True)
+                print(job)
+                print(job.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sync_call()
@@ -191,7 +192,7 @@ paths:
             public class VideoEdit {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // 从环境变量获取 DashScope API Key
@@ -256,15 +257,14 @@ paths:
             import os
             import base64
             import mimetypes
-            from http import HTTPStatus
-            # dashscope sdk >= 1.25.16
-            from dashscope import VideoSynthesis
             import dashscope
-
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
 
             # 从环境变量获取 DashScope API Key
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # ========== 参考图像输入方式（三选一）==========
             # [方式一] 使用公网图片 URL
@@ -283,44 +283,50 @@ paths:
             # reference_image_url = encode_file("/path/to/image.png")
 
             def async_call():
-              rsp = VideoSynthesis.async_call(
-                api_key=api_key,
-                model='wan2.7-videoedit',
-                prompt='将视频中女孩的衣服替换为图片中的衣服',
-                media=[
-                  {
-                    "type": "video",
-                    "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260403/nlspwm/T2VA_22.mp4"
-                  },
-                  {
-                    "type": "reference_image",
-                    "url": reference_image_url
-                  }
-                ],
-                resolution='720P',
-                prompt_extend=True,
-                watermark=True)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print("task_id: %s" % rsp.output.task_id)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
+              try:
+                job = client.videos.jobs.create(
+                  model='wan2.7-videoedit',
+                  prompt='将视频中女孩的衣服替换为图片中的衣服',
+                  media=[
+                    {
+                      "type": "video",
+                      "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260403/nlspwm/T2VA_22.mp4"
+                    },
+                    {
+                      "type": "reference_image",
+                      "url": reference_image_url
+                    }
+                  ],
+                  resolution='720P',
+                  prompt_extend=True,
+                  watermark=True)
+                print(job)
+                print("task_id: %s" % job.task_id)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
+                return
               # 查询任务状态
-              status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
-              if status.status_code == HTTPStatus.OK:
-                print(status.output.task_status)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (status.status_code, status.code, status.message))
-              # 等待任务完成
-              rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
+              try:
+                snapshot = client.videos.jobs.fetch(job.task_id)
+                print(snapshot.status)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
+              # 等待任务完成（指数退避轮询，默认总预算24小时）
+              try:
+                done = client.videos.jobs.wait(job)
+                print(done)
+                print(done.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               async_call()
@@ -349,7 +355,7 @@ paths:
             public class VideoEdit {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // 从环境变量获取 DashScope API Key

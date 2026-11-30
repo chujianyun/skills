@@ -8,9 +8,9 @@
 
 ## 配置对外部API的访问
 
-默认情况下，Python函数不允许调用外部API。要启用从Python函数调用外部系统，必须在[数据连接](https://www.palantir.com/docs/foundry/data-connection/overview/)中[配置一个来源](https://www.palantir.com/docs/foundry/data-connection/set-up-source/)，以允许Foundry连接到外部系统。
+默认情况下，Python函数不允许调用外部API。要启用从Python函数调用外部系统，必须在[数据连接](https://www.palantir.com/docs/zh/foundry/data-connection/overview/)中[配置一个来源](https://www.palantir.com/docs/zh/foundry/data-connection/set-up-source/)，以允许Foundry连接到外部系统。
 
-为使Python函数安全地连接到来源的外部系统，必须配置来源以[启用导出](https://www.palantir.com/docs/foundry/data-connection/export-overview/#enable-exports-for-source)并允许[将来源导入代码库](https://www.palantir.com/docs/foundry/data-integration/external-transforms-source-based/#prerequisite-import-a-source-into-code)。这两项都可以通过导航到数据连接中的来源并打开**连接设置**部分进行配置。在这里，您会找到**代码导入配置**选项卡，如果来源尚未拥有API名称，也可以在此配置API名称。此API名称将在代码中用于引用您的来源。
+为使Python函数安全地连接到来源的外部系统，必须配置来源以[启用导出](https://www.palantir.com/docs/zh/foundry/data-connection/export-overview/#enable-exports-for-source)并允许[将来源导入代码库](https://www.palantir.com/docs/zh/foundry/data-integration/external-transforms-source-based/#prerequisite-import-a-source-into-code)。这两项都可以通过导航到数据连接中的来源并打开**连接设置**部分进行配置。在这里，您会找到**代码导入配置**选项卡，如果来源尚未拥有API名称，也可以在此配置API名称。此API名称将在代码中用于引用您的来源。
 
 ## 在函数中使用外部来源
 

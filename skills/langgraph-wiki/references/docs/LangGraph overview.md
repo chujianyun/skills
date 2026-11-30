@@ -62,13 +62,13 @@ LangGraph provides the runtime primitives for stateful, long-running workflows. 
 
 ## Integrations, deployment, and observability
 
-LangGraph works on its own. However, you can also pair it with other LangCHain products:
+LangGraph works on its own. However, you can also pair it with other LangChain products:
 
 > [card] [LangChain](https://docs.langchain.com/oss/python/langchain/overview.md)
 >
 > Integrations and agent abstractions built on LangGraph.
 
-> [card] [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md)
+> [card] [LangSmith Agent Server](https://docs.langchain.com/langsmith/deploy-overview.md)
 >
 > Deploy and scale stateful agents, with visual prototyping in Studio.
 
@@ -80,5 +80,5 @@ LangGraph works on its own. However, you can also pair it with other LangCHain p
 
 * [LangGraph quickstart](Get%20started/Quickstart.md)
 * [Graph API overview](Build%20with%20the%20Graph%20API/Graph%20API%20overview.md)
-* [Choosing between Graph and Functional APIs](Get%20started/Choosing%20between%20Graph%20and%20Functional%20APIs.md)
 * [Frameworks, runtimes, and harnesses](https://docs.langchain.com/oss/python/concepts/products.md)
+* [Incorporate existing code and other frameworks](https://docs.langchain.com/langsmith/deploy-other-frameworks.md) (wrap a non-LangGraph agent for LangSmith Agent Server)

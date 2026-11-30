@@ -21,7 +21,7 @@ info:
   description: Wan 文本生成视频 API。支持多模态输入（文字、图像、音频），可生成最长 15 秒、分辨率高达 1080P 的视频。采用异步任务模式——先提交任务，再轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -64,64 +64,79 @@ paths:
           label: Python（同步调用）
           source: |-
             import os
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
+            from dashscope import DashScopeError
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-            api_key = os.getenv("DASHSCOPE_API_KEY", "YOUR_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             print('please wait...')
-            rsp = VideoSynthesis.call(api_key=api_key,
-                                      model='wan2.6-t2v',
-                                      prompt='A thrilling detective chase story with cinematic storytelling. Shot 1 [0–3 s]: Wide shot of a rainy New York street at night, neon lights flickering, a detective in a black trench coat walking briskly. Shot 2 [3–6 s]: Medium shot of the detective entering an old building, rain soaking his coat, the door closing slowly behind him. Shot 3 [6–9 s]: Close-up of the detective\'s focused, determined eyes as distant sirens wail and he frowns slightly in thought. Shot 4 [9–12 s]: Medium shot of the detective moving carefully down a dim hallway, his flashlight illuminating the path ahead. Shot 5 [12–15 s]: Close-up of the detective discovering a key clue, his face lighting up with sudden realization.',
-                                      size="1280*720",
-                                      duration=15,
-                                      shot_type="multi",
-                                      prompt_extend=True,
-                                      watermark=True)
-            print(rsp)
-            if rsp.status_code == HTTPStatus.OK:
-              print("video_url:", rsp.output.video_url)
-            else:
-              print('Failed, status_code: %s, code: %s, message: %s' % (rsp.status_code, rsp.code, rsp.message))
+            try:
+              # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+              # shot_type 不在具名签名内，经 parameters 透传
+              job = client.videos.generate(
+                model='wan2.6-t2v',
+                prompt='A thrilling detective chase story with cinematic storytelling. Shot 1 [0–3 s]: Wide shot of a rainy New York street at night, neon lights flickering, a detective in a black trench coat walking briskly. Shot 2 [3–6 s]: Medium shot of the detective entering an old building, rain soaking his coat, the door closing slowly behind him. Shot 3 [6–9 s]: Close-up of the detective\'s focused, determined eyes as distant sirens wail and he frowns slightly in thought. Shot 4 [9–12 s]: Medium shot of the detective moving carefully down a dim hallway, his flashlight illuminating the path ahead. Shot 5 [12–15 s]: Close-up of the detective discovering a key clue, his face lighting up with sudden realization.',
+                size="1280*720",
+                duration=15,
+                prompt_extend=True,
+                watermark=False,
+                parameters={'shot_type': "multi"})
+              print(job)
+              print("video_url:", job.video_url)
+            except DashScopeError as e:
+              print(f"HTTP返回码：{e.status_code}")
+              print(f"错误码：{e.code}")
+              print(f"错误信息：{e.message}")
+              print("请参考文档：/api-reference/preparation/error-messages")
         - lang: python
           label: Python（异步调用）
           source: |-
             import os
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
+            from dashscope import DashScopeError
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             def sample_async_call_t2v():
               # 异步调用，返回 task_id
-              rsp = VideoSynthesis.async_call(api_key=api_key,
-                              model='wan2.6-t2v',
-                              prompt='A vision of harmony between future technology and nature. Shot 1 [0–2 s]: Wide shot of an aerial garden in a futuristic city, floating plants swaying gently in the breeze. Shot 2 [2–4 s]: A robot gardener carefully trims plants with precise, graceful movements. Shot 3 [4–7 s]: Sunlight streams through a transparent dome, illuminating the entire garden and showcasing perfect fusion of technology and nature. Shot 4 [7–10 s]: The camera pulls back to reveal the grand scale of the entire futuristic city, with the aerial garden just one part of it.',
-                              size='1280*720',
-                              shot_type="multi",  # 多镜头
-                              duration=10,
-                              prompt_extend=True,
-                              watermark=True,
-                              negative_prompt="",
-                              seed=12345)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print("task_id: %s" % rsp.output.task_id)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' % (rsp.status_code, rsp.code, rsp.message))
+              try:
+                # negative_prompt 为 input 段字段，不在具名签名内，经 extra_input 透传
+                # shot_type（多镜头） 不在具名签名内，经 parameters 透传
+                job = client.videos.jobs.create(
+                  model='wan2.6-t2v',
+                  prompt='A vision of harmony between future technology and nature. Shot 1 [0–2 s]: Wide shot of an aerial garden in a futuristic city, floating plants swaying gently in the breeze. Shot 2 [2–4 s]: A robot gardener carefully trims plants with precise, graceful movements. Shot 3 [4–7 s]: Sunlight streams through a transparent dome, illuminating the entire garden and showcasing perfect fusion of technology and nature. Shot 4 [7–10 s]: The camera pulls back to reveal the grand scale of the entire futuristic city, with the aerial garden just one part of it.',
+                  size='1280*720',
+                  duration=10,
+                  prompt_extend=True,
+                  watermark=False,
+                  extra_input={'negative_prompt': ""},
+                  seed=12345,
+                  parameters={'shot_type': "multi"})
+                print(job)
+                print("task_id: %s" % job.task_id)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
+                return
 
               # 等待异步任务完成
-              rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' % (rsp.status_code, rsp.code, rsp.message))
+              try:
+                done = client.videos.jobs.wait(job)
+                print(done)
+                print(done.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_async_call_t2v()
@@ -140,7 +155,7 @@ paths:
             public class Text2Video {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -156,7 +171,7 @@ paths:
                         .size("1280*720")
                         .shotType("multi")
                         .promptExtend(true)
-                        .watermark(true)
+                        .watermark(false)
                         .build();
                 System.out.println("please wait...");
                 VideoSynthesisResult result = vs.call(param);
@@ -186,7 +201,7 @@ paths:
 
             public class Text2Video {
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -203,7 +218,7 @@ paths:
                         .shotType("multi")
                         .duration(10)
                         .promptExtend(true)
-                        .watermark(true)
+                        .watermark(false)
                         .seed(12345)
                         .build();
                 // 异步调用
@@ -228,7 +243,7 @@ paths:
         - lang: curl
           label: cURL - 快速入门
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -240,7 +255,7 @@ paths:
               "parameters": {
                 "size": "1280*720",
                 "prompt_extend": true,
-                "watermark": true,
+                "watermark": false,
                 "duration": 15,
                 "shot_type": "multi"
               }
@@ -248,7 +263,7 @@ paths:
         - lang: curl
           label: cURL - 多镜头视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -262,15 +277,14 @@ paths:
                 "shot_type": "multi",
                 "duration": 10,
                 "prompt_extend": true,
-                "watermark": true,
-                "negative_prompt": "",
+                "watermark": false,
                 "seed": 12345
               }
             }'
         - lang: curl
           label: cURL - 音频同步
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -285,15 +299,14 @@ paths:
                 "shot_type": "multi",
                 "duration": 10,
                 "prompt_extend": true,
-                "watermark": true,
-                "negative_prompt": "",
+                "watermark": false,
                 "seed": 12345
               }
             }'
         - lang: curl
           label: cURL - 静音视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -305,7 +318,7 @@ paths:
               "parameters": {
                 "size": "832*480",
                 "prompt_extend": true,
-                "watermark": true,
+                "watermark": false,
                 "seed": 12345
               }
             }'
@@ -329,8 +342,8 @@ components:
             - wan2.6-t2v
             - wan2.5-t2v-preview
             - wan2.2-t2v-plus
-            - wan2.1-t2v-turbo
-            - wan2.1-t2v-plus
+            - wanx2.1-t2v-turbo
+            - wanx2.1-t2v-plus
           example: wan2.6-t2v
         input:
           type: object
@@ -342,6 +355,9 @@ components:
               type: string
               description: "描述目标视频内容的文字提示词。生成多镜头视频（wan2.6）时，请使用以下格式：`Shot 1 [0–3 s]: 内容描述。Shot 2 [3–6 s]: 内容描述。` 以此类推。"
               example: A thrilling detective chase story with cinematic storytelling.
+            negative_prompt:
+              type: string
+              description: 反向提示词，用来描述不希望在视频画面中看到的内容，可以对视频画面进行限制。支持中英文，长度不超过 500 个字符，超过部分会自动截断。
             audio_url:
               type: string
               format: uri
@@ -359,8 +375,8 @@ components:
             - **wan2.6-t2v**：`1280*720`（720P）、`1920*1080`（1080P）
             - **wan2.5-t2v-preview**：`832*480`（480P）、`1280*720`（720P）、`1920*1080`（1080P）
             - **wan2.2-t2v-plus**：`832*480`（480P）、`1920*1080`（1080P）
-            - **wan2.1-t2v-turbo**：`832*480`（480P）、`1280*720`（720P）
-            - **wan2.1-t2v-plus**：`1280*720`（720P）
+            - **wanx2.1-t2v-turbo**：`832*480`（480P）、`1280*720`（720P）
+            - **wanx2.1-t2v-plus**：`1280*720`（720P）
           example: 1280*720
         duration:
           type: integer
@@ -372,20 +388,19 @@ components:
           example: 15
         shot_type:
           type: string
-          description: 镜头构成模式。设置为 `"multi"` 可启用多镜头叙事，自动进行镜头切换。**仅 wan2.6 系列支持。**
+          description: 指定生成视频的镜头类型。`single`：输出单镜头视频（默认）；`multi`：输出多镜头视频。仅当 `prompt_extend` 为 `true` 时生效。**仅 wan2.6 系列支持。**
           enum:
+            - single
             - multi
+          default: single
         prompt_extend:
           type: boolean
           description: 启用提示词优化。`true`（默认）：模型对提示词进行优化以提升生成效果。`false`：直接使用原始提示词。生成多镜头视频时建议启用。
           default: true
         watermark:
           type: boolean
-          description: 在生成的视频上添加水印。默认值：`true`。
-          default: true
-        negative_prompt:
-          type: string
-          description: 描述不希望出现在视频中的内容。
+          description: 在生成的视频上添加水印。默认值：`false`。
+          default: false
         seed:
           type: integer
           description: 随机数种子，用于结果复现。取值范围：[0, 2147483647]。在相同参数下使用相同种子可获得更一致（但不完全相同）的结果。

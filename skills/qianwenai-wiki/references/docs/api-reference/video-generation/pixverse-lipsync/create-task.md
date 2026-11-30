@@ -15,6 +15,64 @@
 
 两种方式二选一，不能同时传入音频与 TTS 参数。
 
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    media = [{'type': 'video_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4'}, {'type': 'audio_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/aumwir/stella2-%E6%9C%89%E5%A3%B0%E4%B9%A67.wav'}]
+
+    def sample_async_call():
+      # 异步提交视频生成任务
+      try:
+        job = client.videos.jobs.create(model='pixverse/pixverse-lipsync',
+                        media=media,
+                        watermark=True)
+        print(job)
+        print("task_id: %s" % job.task_id)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+        return
+
+      # 查询任务状态
+      try:
+        snapshot = client.videos.jobs.fetch(job.task_id)
+        print(snapshot.status)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+      # 等待任务完成
+      try:
+        done = client.videos.jobs.wait(job)
+        print(done)
+        print(done.video_url)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+      sample_async_call()
+    ```
+  </Tab>
+</Tabs>
+
 ## OpenAPI
 
 ````yaml post /services/aigc/video-generation/video-synthesis
@@ -24,7 +82,7 @@ info:
   description: 爱诗 PixVerse 视频对口型模型支持输入视频和音频（或 TTS 文本），生成与音频同步的对口型视频。API 采用异步调用方式：先 POST 创建任务获取 task_id，再 GET 轮询查询任务状态与结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -66,7 +124,7 @@ paths:
         - lang: curl
           label: cURL - 音频驱动
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -91,7 +149,7 @@ paths:
         - lang: curl
           label: cURL - TTS 文本驱动
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \

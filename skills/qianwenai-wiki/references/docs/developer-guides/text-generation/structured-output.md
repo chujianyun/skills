@@ -15,7 +15,7 @@
 | 输出合法 JSON            | 是                                 | 是                                                               |
 | 严格遵循 Schema          | 否                                 | 是                                                               |
 | 支持模型                 | 千问大部分模型、Kimi、GLM、DeepSeek、Stepfun | 仅支持部分模型                                                         |
-| `response_format` 设置 | `{"type": "json_object"}`         | `{"type": "json_schema", "json_schema": {...}, "strict": true}` |
+| `response_format` 设置 | `{"type": "json_object"}`         | `{"type": "json_schema", "json_schema": {..., "strict": true}}` |
 | 提示词要求                | 必须包含 "JSON"                       | 建议明确说明                                                          |
 | 适用场景                 | 灵活的 JSON 输出                       | 精确的结构验证                                                         |
 
@@ -24,13 +24,15 @@
 1. 将请求体中的 `response_format` 参数设置为 `{"type": "json_object"}`。
 2. System Message 或 User Message 中包含 "JSON" 关键词（不区分大小写），否则会报错：`'messages' must contain the word 'json' in some form, to use 'response_format' of type 'json_object'.`
 
-**JSON Schema 模式**：确保输出内容为指定的结构。将 `response_format` 设置为 `{"type": "json_schema", "json_schema": {...}, "strict": true}`。
+**JSON Schema 模式**：确保输出内容为指定的结构。将 `response_format` 设置为 `{"type": "json_schema", "json_schema": {..., "strict": true}}`。
+
+> 以上参数适用于 Chat Completions API。如果使用 Responses API，请改为设置 `text.format`，取值格式相同，示例见下文。JSON Object 模式下，Responses API 同样要求提示词包含 "JSON" 关键词，否则返回 400 错误。
 
 <Note>
   JSON Schema 模式下，提示词无需包含 "JSON" 关键词。
 </Note>
 
-## 支持的模型
+## 支持的模型 <span id="7a8e438e89xeq" />
 
 ### JSON Object
 
@@ -39,13 +41,12 @@
 
   **文本生成模型**
 
-  - **千问 Max**：Qwen3.8-Max 系列、Qwen3.7-Max 系列
+  - **千问 Max**：Qwen4-Max（`qwen4-max`）、Qwen3.8-Max 系列、Qwen3.7-Max 系列
   - **千问 Max**（非思考模式）：Qwen3.6-Max 系列、Qwen3-Max 系列、Qwen-Max 系列
   - **千问 Plus**：Qwen3.7-Plus 系列
   - **千问 Plus**（非思考模式）：Qwen3.6-Plus 系列、Qwen3.5-Plus 系列、Qwen-Plus 系列
-  - **千问 Flash**：Qwen3.7-Flash 系列
+  - **千问 Flash**：Qwen3.8-Flash 系列、Qwen3.7-Flash 系列
   - **千问 Flash**（非思考模式）：Qwen3.6-Flash 系列、Qwen3.5-Flash 系列、Qwen-Flash 系列
-  - **千问 Turbo**（非思考模式）：Qwen-Turbo 系列
   - **千问 Coder**：Qwen3-Coder 系列
   - **千问 Long**：Qwen-Long 系列
   - **开源系列**：Qwen3.8 开源系列
@@ -54,25 +55,26 @@
 
   **多模态模型**（非思考模式）
 
-  - **千问 VL**：Qwen3-VL-Plus 系列、Qwen3-VL-Flash 系列、Qwen-VL-Max 系列（不包括最新版与快照版模型）、Qwen-VL-Plus 系列（不包括最新版与快照版模型）
-  - **千问 Omni**：Qwen3.5-Omni-Plus 系列
+  - **千问 VL**：Qwen3-VL-Plus 系列
+  - **千问 Omni**：Qwen3.8-Omni-Flash、Qwen3.5-Omni-Plus 系列
   - **开源系列**：Qwen3-VL 开源系列
 
   #### Kimi
 
   **千问AI平台部署**
 
-  - `kimi-k2-thinking`
+  - `kimi-k3.1-pro`
+  - `kimi-k3`
 
   **月之暗面部署**
 
-  - `kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`、`kimi/kimi-k2.6`、`kimi/kimi-k2.5`
+  - `kimi/kimi-k3.1-pro`、`kimi/kimi-k3.1-pro-highspeed`、`kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`、`kimi/kimi-k2.6`、`kimi/kimi-k2.5`
 
   #### DeepSeek
 
   **千问AI平台部署**
 
-  - `deepseek-v4-pro-0813`、`deepseek-v4-pro`、`deepseek-v4-flash`
+  - `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`、`deepseek-v4-pro-0813`、`deepseek-v4-pro`、`deepseek-v4-flash-0731`
 
   **快手万擎部署**
 
@@ -80,25 +82,37 @@
 
   #### GLM
 
-  - `glm-5.1`、`glm-4.5`、`glm-4.5-air`
-  - 非思考模式：`glm-5`、`glm-4.7`、`glm-4.6`
+  - `glm-5.1`、`glm-5.2`
+  - 非思考模式：`glm-5`
 
   #### Stepfun
 
-  - 混合思考模式：`stepfun/step-3.7-flash`
+  - 仅思考模式：`stepfun/step-3.7-flash`、`stepfun/step-5-preview`
+
+  #### Ling
+
+  - `antdigital/Ling-3.1-flash`
+
+  #### Xing
+
+  - `Xing/Xing4.1-Preview`
 </Accordion>
 
 <Note>
-  标注为"非思考模式"的模型，在思考模式下将 `response_format` 设置为 `{"type": "json_object"}` 不会报错，但结构化输出可能失效。如需稳定获取标准 JSON，请参见[常见问题](#常见问题)。
+  标注为"非思考模式"的模型，仅在非思考模式下支持结构化输出。
 </Note>
 
 ### JSON Schema
 
-Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
+Qwen3.7-Plus 系列、Qwen3.7-Flash 系列、Qwen3.7-Max 系列、Qwen4-Max（`qwen4-max`）、Qwen3.8-Max 系列、Qwen3.8-Flash 系列，以及 DeepSeek：`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`、`deepseek-v4-pro`。
+
+千问AI平台部署的 `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`：OpenAI 兼容 Chat Completions API 支持 JSON Schema 模式，思考模式与非思考模式均支持。
 
 ## 快速开始
 
 以从个人简介中抽取信息为例，演示 JSON Object 模式的基本用法。
+
+> JSON Object 模式不保证键名与字段类型稳定，不同提示词或不同次调用的返回结果可能存在差异。如需固定结构，请使用 JSON Schema 模式。
 
 <Info>
   调用前需先[获取 API Key](/api-reference/preparation/api-key) 并[配置到环境变量](/api-reference/preparation/export-api-key-env)。通过 OpenAI SDK 或 DashScope SDK 调用还需[安装 SDK](/api-reference/preparation/install-sdk)。
@@ -114,13 +128,13 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       client = OpenAI(
         # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       completion = client.chat.completions.create(
         model="qwen3.8-max",
         messages=[
-          {"role": "system", "content": "请抽取用户的姓名与年龄信息，以JSON格式返回"},
+          {"role": "system", "content": "请抽取用户的姓名与年龄信息，以JSON格式返回，键名使用 name 和 age"},
           {"role": "user", "content": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"},
         ],
         response_format={"type": "json_object"},
@@ -135,13 +149,13 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       const openai = new OpenAI({
         // 若没有配置环境变量，请将下行替换为：apiKey: "sk-xxx"
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       const completion = await openai.chat.completions.create({
-        model: "qwen3.8-max",
+        model: "qwen4-max",
         messages: [
-          { role: "system", content: "请抽取用户的姓名与年龄信息，以JSON格式返回" },
+          { role: "system", content: "请抽取用户的姓名与年龄信息，以JSON格式返回，键名使用 name 和 age" },
           { role: "user", content: "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游" }
         ],
         response_format: { type: "json_object" }
@@ -151,13 +165,13 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       ```
 
       ```bash curl {10}
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.8-max",
+        "model": "qwen4-max",
         "messages": [
-          {"role": "system", "content": "请抽取用户的姓名与年龄信息，以JSON格式返回"},
+          {"role": "system", "content": "请抽取用户的姓名与年龄信息，以JSON格式返回，键名使用 name 和 age"},
           {"role": "user", "content": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}
         ],
         "response_format": {"type": "json_object"}
@@ -169,19 +183,21 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
 
     ```json
     {
-      "姓名": "刘五",
-      "年龄": 34
+      "name": "刘五",
+      "age": 34
     }
     ```
 
     <Accordion title="curl 完整响应">
+      以下为 `qwen3.8-max` 的历史返回示例，用于说明响应字段。
+
       ```json
       {
         "choices": [
           {
             "message": {
               "role": "assistant",
-              "content": "{\"姓名\":\"刘五\",\"年龄\":34}"
+              "content": "{\"name\":\"刘五\",\"age\":34}"
             },
             "finish_reason": "stop",
             "index": 0,
@@ -206,27 +222,93 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
     </Accordion>
   </Tab>
 
+  <Tab title="OpenAI 兼容 - Responses">
+    <CodeGroup>
+      ```python Python {13}
+      from openai import OpenAI
+      import os
+
+      client = OpenAI(
+        # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+      )
+
+      response = client.responses.create(
+        model="qwen3.8-max",
+        input="大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游。请抽取姓名与年龄信息，以JSON格式返回",
+        text={"format": {"type": "json_object"}},
+      )
+
+      print(response.output_text)
+      ```
+
+      ```javascript Node.js {12}
+      import OpenAI from "openai";
+
+      const openai = new OpenAI({
+        // 若没有配置环境变量，请将下行替换为：apiKey: "sk-xxx"
+        apiKey: process.env.DASHSCOPE_API_KEY,
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
+      });
+
+      const response = await openai.responses.create({
+        model: "qwen4-max",
+        input: "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游。请抽取姓名与年龄信息，以JSON格式返回",
+        text: { format: { type: "json_object" } }
+      });
+
+      console.log(response.output_text);
+      ```
+
+      ```bash curl
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
+      -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      -H "Content-Type: application/json" \
+      -d '{
+        "model": "qwen4-max",
+        "input": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游。请抽取姓名与年龄信息，以JSON格式返回",
+        "text": {
+          "format": {
+            "type": "json_object"
+          }
+        }
+      }'
+      ```
+    </CodeGroup>
+
+    SDK 返回结果：
+
+    ```json
+    {"姓名": "刘五", "年龄": 34}
+    ```
+
+    参数详情参见 [Responses API](/api-reference/chat/openai-responses)。
+  </Tab>
+
   <Tab title="DashScope">
     <CodeGroup>
-      ```python Python {16}
+      ```python Python {18}
       import os
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
-        {"role": "system", "content": [{"text": "请抽取用户的姓名与年龄信息，以JSON格式返回"}]},
+        {"role": "system", "content": [{"text": "请抽取用户的姓名与年龄信息，以JSON格式返回，键名使用 name 和 age"}]},
         {"role": "user", "content": [{"text": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}]},
       ]
 
-      response = dashscope.MultiModalConversation.call(
-        # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
+      response = client.multimodal.chat.create(
         model="qwen3.8-max",
         messages=messages,
         response_format={'type': 'json_object'},
       )
-      json_string = response.output.choices[0].message.content[0]["text"]
+      json_string = response.choices[0].message.content
       print(json_string)
       ```
 
@@ -247,7 +329,7 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
 
         public static void simpleMultiModalConversationCall()
@@ -255,7 +337,7 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
           MultiModalConversation conv = new MultiModalConversation();
           MultiModalMessage systemMessage = MultiModalMessage.builder().role(Role.SYSTEM.getValue())
               .content(Arrays.asList(
-                  Collections.singletonMap("text", "请抽取用户的姓名与年龄信息，以JSON格式返回"))).build();
+                  Collections.singletonMap("text", "请抽取用户的姓名与年龄信息，以JSON格式返回，键名使用 name 和 age"))).build();
           MultiModalMessage userMessage = MultiModalMessage.builder().role(Role.USER.getValue())
               .content(Arrays.asList(
                   Collections.singletonMap("text", "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"))).build();
@@ -282,14 +364,14 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       ```
 
       ```bash curl {13}
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.8-max",
+        "model": "qwen4-max",
         "input": {
           "messages": [
-            {"role": "system", "content": [{"text": "请抽取用户的姓名与年龄信息，以JSON格式返回"}]},
+            {"role": "system", "content": [{"text": "请抽取用户的姓名与年龄信息，以JSON格式返回，键名使用 name 和 age"}]},
             {"role": "user", "content": [{"text": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}]}
           ]
         },
@@ -306,8 +388,8 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
 
     ```json
     {
-      "姓名": "刘五",
-      "年龄": 34
+      "name": "刘五",
+      "age": 34
     }
     ```
 
@@ -322,7 +404,7 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
                 "role": "assistant",
                 "content": [
                   {
-                    "text": "{\n  \"姓名\": \"刘五\",\n  \"年龄\": 34\n}"
+                    "text": "{\n  \"name\": \"刘五\",\n  \"age\": 34\n}"
                   }
                 ]
               }
@@ -342,6 +424,8 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
   </Tab>
 </Tabs>
 
+> 思考模型（如 qwen4-max、qwen3.8-max）默认开启深度思考，使用结构化输出时无需额外设置 `enable_thinking`。如需在流式输出中区分思考过程与回复内容，请参见[思考模型的流式输出](/developer-guides/run-and-scale/streaming#思考模式下的流式输出)。
+
 ## 从图片和视频中提取结构化数据
 
 多模态模型同样支持对图像和视频数据进行结构化输出。通过 JSON Object 模式，可以从视觉内容中提取结构化数据，例如票据字段、图像中的目标位置或视频中的事件信息。
@@ -359,7 +443,7 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       completion = client.chat.completions.create(
@@ -393,12 +477,12 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function main() {
         const response = await openai.chat.completions.create({
-          model: "qwen3.8-max",
+          model: "qwen4-max",
           messages: [
             {
               role: "system",
@@ -427,11 +511,11 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       ```
 
       ```bash curl {16}
-      curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+      curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "qwen3.8-max",
+        "model": "qwen4-max",
         "messages": [
           {"role":"system","content":[{"type": "text", "text": "You are a helpful assistant."}]},
           {
@@ -454,7 +538,10 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       import os
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {
@@ -470,13 +557,12 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
         }
       ]
 
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
+      response = client.multimodal.chat.create(
         model='qwen3.8-max',
         messages=messages,
         response_format={'type': 'json_object'},
       )
-      json_string = response.output.choices[0].message.content[0]["text"]
+      json_string = response.choices[0].message.content
       print(json_string)
       ```
 
@@ -497,7 +583,7 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
 
         public static void simpleMultiModalConversationCall()
@@ -532,11 +618,11 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
       ```
 
       ```bash curl {19}
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
-        "model": "qwen3.8-max",
+        "model": "qwen4-max",
         "input": {
           "messages": [
             {"role": "system", "content": [{"text": "You are a helpful assistant."}]},
@@ -579,320 +665,6 @@ Qwen3.8-Max 系列、Qwen3.7-Max 系列、Qwen3.7-Plus 系列。
   ]
 }
 ```
-
-## 思考模型的结构化输出
-
-启用[思考模式](/developer-guides/text-generation/thinking)后，模型会先进行推理再生成 JSON，输出结果通常比非思考模式更准确。思考模式下需开启流式输出。
-
-<Tabs>
-  <Tab title="OpenAI 兼容">
-    <CodeGroup>
-      ```python Python {17,20}
-      from openai import OpenAI
-      import os
-
-      client = OpenAI(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
-      )
-
-      messages = [
-        {"role": "system", "content": "请抽取用户的姓名与年龄信息，以JSON格式返回"},
-        {"role": "user", "content": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"},
-      ]
-
-      completion = client.chat.completions.create(
-        model="qwen3.8-max",
-        messages=messages,
-        extra_body={"enable_thinking": True},
-        stream=True,
-        stream_options={"include_usage": True},
-        response_format={"type": "json_object"},
-      )
-
-      reasoning_content = ""  # 完整思考过程
-      answer_content = ""     # 完整回复
-      is_answering = False    # 是否进入回复阶段
-
-      print("\n" + "=" * 20 + "思考过程" + "=" * 20 + "\n")
-      for chunk in completion:
-        if not chunk.choices:
-          print("\nUsage:")
-          print(chunk.usage)
-          continue
-        delta = chunk.choices[0].delta
-        # 只收集思考内容
-        if hasattr(delta, "reasoning_content") and delta.reasoning_content is not None:
-          if not is_answering:
-            print(delta.reasoning_content, end="", flush=True)
-          reasoning_content += delta.reasoning_content
-        # 收到 content，开始进行回复
-        if hasattr(delta, "content") and delta.content:
-          if not is_answering:
-            print("\n" + "=" * 20 + "完整回复" + "=" * 20 + "\n")
-            is_answering = True
-          print(delta.content, end="", flush=True)
-          answer_content += delta.content
-      ```
-
-      ```javascript Node.js {23,24}
-      import OpenAI from "openai";
-      import process from 'process';
-
-      const openai = new OpenAI({
-        apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
-      });
-
-      let reasoningContent = '';
-      let answerContent = '';
-      let isAnswering = false;
-
-      async function main() {
-        try {
-          const messages = [
-            { role: "system", content: "请抽取用户的姓名与年龄信息，以JSON格式返回" },
-            { role: "user", content: "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游" }
-          ];
-          const stream = await openai.chat.completions.create({
-            model: 'qwen3.8-max',
-            messages,
-            stream: true,
-            enable_thinking: true,
-            response_format: { type: 'json_object' }
-          });
-          console.log('\n' + '='.repeat(20) + '思考过程' + '='.repeat(20) + '\n');
-          for await (const chunk of stream) {
-            if (!chunk.choices?.length) {
-              console.log('\nUsage:');
-              console.log(chunk.usage);
-              continue;
-            }
-            const delta = chunk.choices[0].delta;
-            // 只收集思考内容
-            if (delta.reasoning_content !== undefined && delta.reasoning_content !== null) {
-              if (!isAnswering) {
-                process.stdout.write(delta.reasoning_content);
-              }
-              reasoningContent += delta.reasoning_content;
-            }
-            // 收到 content，开始进行回复
-            if (delta.content !== undefined && delta.content) {
-              if (!isAnswering) {
-                console.log('\n' + '='.repeat(20) + '完整回复' + '='.repeat(20) + '\n');
-                isAnswering = true;
-              }
-              process.stdout.write(delta.content);
-              answerContent += delta.content;
-            }
-          }
-        } catch (error) {
-          console.error('Error:', error);
-        }
-      }
-
-      main();
-      ```
-
-      ```bash curl {12,13}
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
-      -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
-      -H "Content-Type: application/json" \
-      -d '{
-        "model": "qwen3.8-max",
-        "messages": [
-          {"role": "system", "content": "请抽取用户的姓名与年龄信息，以JSON格式返回"},
-          {"role": "user", "content": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}
-        ],
-        "stream": true,
-        "stream_options": {"include_usage": true},
-        "enable_thinking": true,
-        "response_format": {"type": "json_object"}
-      }'
-      ```
-    </CodeGroup>
-  </Tab>
-
-  <Tab title="DashScope">
-    <CodeGroup>
-      ```python Python {15,16}
-      import os
-      import dashscope
-
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
-
-      messages = [
-        {"role": "system", "content": [{"text": "请抽取用户的姓名与年龄信息，以JSON格式返回"}]},
-        {"role": "user", "content": [{"text": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}]},
-      ]
-
-      completion = dashscope.MultiModalConversation.call(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
-        model="qwen3.8-max",
-        messages=messages,
-        enable_thinking=True,
-        response_format={"type": "json_object"},
-        stream=True,
-        incremental_output=True,
-      )
-
-      reasoning_content = ""  # 完整思考过程
-      answer_content = ""     # 完整回复
-      is_answering = False    # 是否结束思考过程并开始回复
-
-      print("=" * 20 + "思考过程" + "=" * 20)
-      for chunk in completion:
-        message = chunk.output.choices[0].message
-        # 如果思考过程与回复皆为空，则忽略
-        if not message.content and message.reasoning_content == "":
-          continue
-        # 如果当前为思考过程
-        if message.reasoning_content != "" and not message.content:
-          print(message.reasoning_content, end="", flush=True)
-          reasoning_content += message.reasoning_content
-        # 如果当前为回复
-        elif message.content:
-          if not is_answering:
-            print("\n" + "=" * 20 + "完整回复" + "=" * 20)
-            is_answering = True
-          print(message.content[0]["text"], end="", flush=True)
-          answer_content += message.content[0]["text"]
-      ```
-
-      ```java Java {57,60}
-      // DashScope Java SDK 版本需要不低于 2.22.1
-      import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;
-      import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;
-      import com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;
-      import com.alibaba.dashscope.common.MultiModalMessage;
-      import com.alibaba.dashscope.common.ResponseFormat;
-      import com.alibaba.dashscope.common.Role;
-      import com.alibaba.dashscope.exception.ApiException;
-      import com.alibaba.dashscope.exception.NoApiKeyException;
-      import com.alibaba.dashscope.exception.UploadFileException;
-      import io.reactivex.Flowable;
-      import java.util.Arrays;
-      import java.util.Collections;
-      import java.util.List;
-      import java.util.Map;
-      import com.alibaba.dashscope.utils.Constants;
-      import org.slf4j.Logger;
-      import org.slf4j.LoggerFactory;
-
-      public class Main {
-        static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
-        }
-
-        private static final Logger logger = LoggerFactory.getLogger(Main.class);
-        private static StringBuilder reasoningContent = new StringBuilder();
-        private static StringBuilder finalContent = new StringBuilder();
-        private static boolean isFirstPrint = true;
-
-        private static void handleResult(MultiModalConversationResult message) {
-          String reasoning = message.getOutput().getChoices().get(0).getMessage().getReasoningContent();
-          List<Map<String, Object>> content = message.getOutput().getChoices().get(0).getMessage().getContent();
-          if (reasoning != null && !reasoning.isEmpty()) {
-            reasoningContent.append(reasoning);
-            if (isFirstPrint) {
-              System.out.println("====================思考过程====================");
-              isFirstPrint = false;
-            }
-            System.out.print(reasoning);
-          }
-          if (content != null && !content.isEmpty()) {
-            String text = (String) content.get(0).get("text");
-            finalContent.append(text);
-            if (!isFirstPrint) {
-              System.out.println("\n====================完整回复====================");
-              isFirstPrint = true;
-            }
-            System.out.print(text);
-          }
-        }
-
-        private static MultiModalConversationParam buildParam(List<MultiModalMessage> msgs) {
-          ResponseFormat jsonMode = ResponseFormat.builder().type("json_object").build();
-          return MultiModalConversationParam.builder()
-              .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .model("qwen3.8-max")
-              .enableThinking(true)
-              .incrementalOutput(true)
-              .messages(msgs)
-              .responseFormat(jsonMode)
-              .build();
-        }
-
-        public static void streamCall(MultiModalConversation conv, List<MultiModalMessage> msgs)
-            throws NoApiKeyException, ApiException, UploadFileException {
-          MultiModalConversationParam param = buildParam(msgs);
-          Flowable<MultiModalConversationResult> result = conv.streamCall(param);
-          result.blockingForEach(message -> handleResult(message));
-        }
-
-        public static void main(String[] args) {
-          try {
-            MultiModalConversation conv = new MultiModalConversation();
-            MultiModalMessage systemMsg = MultiModalMessage.builder().role(Role.SYSTEM.getValue())
-                .content(Arrays.asList(Collections.singletonMap("text", "请抽取用户的姓名与年龄信息，以JSON格式返回"))).build();
-            MultiModalMessage userMsg = MultiModalMessage.builder().role(Role.USER.getValue())
-                .content(Arrays.asList(Collections.singletonMap("text", "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"))).build();
-            List<MultiModalMessage> msgs = Arrays.asList(systemMsg, userMsg);
-            streamCall(conv, msgs);
-          } catch (ApiException | NoApiKeyException | UploadFileException e) {
-            logger.error("An exception occurred: {}", e.getMessage());
-          }
-        }
-      }
-      ```
-
-      ```bash curl {14,16}
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
-      -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
-      -H "Content-Type: application/json" \
-      -H "X-DashScope-SSE: enable" \
-      -d '{
-        "model": "qwen3.8-max",
-        "input": {
-          "messages": [
-            {"role": "system", "content": [{"text": "请抽取用户的姓名与年龄信息，以JSON格式返回"}]},
-            {"role": "user", "content": [{"text": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}]}
-          ]
-        },
-        "parameters": {
-          "enable_thinking": true,
-          "incremental_output": true,
-          "response_format": {"type": "json_object"}
-        }
-      }'
-      ```
-    </CodeGroup>
-  </Tab>
-</Tabs>
-
-<Accordion title="返回结果（含思考过程）">
-  ```text
-  ====================思考过程====================
-  用户要求抽取姓名与年龄信息，并以JSON格式返回。
-  从文本中可以看到：
-  - 姓名：刘五
-  - 年龄：34
-  - 邮箱：liuwu@example.com（但用户只要求姓名和年龄）
-  - 爱好：打篮球和旅游（但用户只要求姓名和年龄）
-  根据要求，只需要提取姓名和年龄信息，并以JSON格式返回。
-  考虑到用户使用的是中文提问，使用中文键名可能更合适。
-  最终输出：
-  {
-    "姓名": "刘五",
-    "年龄": 34
-  }
-  ====================完整回复====================
-  {"姓名":"刘五","年龄":34}
-
-  Usage:
-  CompletionUsage(completion_tokens=203, prompt_tokens=48, total_tokens=251, completion_tokens_details=CompletionTokensDetails(reasoning_tokens=190))
-  ```
-</Accordion>
 
 ## 优化提示词
 
@@ -948,7 +720,7 @@ A：{"info":{"name":"孙七","age":"35岁","email":"sunqi@example.com"}}
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       system_prompt = """..."""  # 替换为上文的 System Prompt
@@ -969,13 +741,13 @@ A：{"info":{"name":"孙七","age":"35岁","email":"sunqi@example.com"}}
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       const systemPrompt = `...`;  // 替换为上文的 System Prompt
 
       const completion = await openai.chat.completions.create({
-        model: "qwen3.8-max",
+        model: "qwen4-max",
         messages: [
           { role: "system", content: systemPrompt },
           { role: "user", content: "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游" }
@@ -989,11 +761,14 @@ A：{"info":{"name":"孙七","age":"35岁","email":"sunqi@example.com"}}
 
   <Tab title="DashScope">
     <CodeGroup>
-      ```python Python {17}
+      ```python Python {19}
       import os
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       system_prompt = """..."""  # 替换为上文的 System Prompt
 
@@ -1002,13 +777,12 @@ A：{"info":{"name":"孙七","age":"35岁","email":"sunqi@example.com"}}
         {"role": "user", "content": [{"text": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游"}]},
       ]
 
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.multimodal.chat.create(
         model="qwen3.8-max",
         messages=messages,
         response_format={"type": "json_object"},
       )
-      print(response.output.choices[0].message.content[0]["text"])
+      print(response.choices[0].message.content)
       ```
 
       ```java Java {35}
@@ -1028,7 +802,7 @@ A：{"info":{"name":"孙七","age":"35岁","email":"sunqi@example.com"}}
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
 
         // 替换为上文的 System Prompt
@@ -1078,6 +852,10 @@ A：{"info":{"name":"孙七","age":"35岁","email":"sunqi@example.com"}}
 JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都可能与预期不符。对于自动化解析、API 互操作等需要严格类型约束的场景，将 `type` 设为 `json_schema`，模型会严格按照给定的 Schema 输出。
 
 `response_format` 的结构如下：
+
+<Note>
+  多模态输入（图像、视频、音频等）不支持 `json_schema`，会自动降级为 `json_object`，schema 约束不生效。
+</Note>
 
 <CodeGroup>
   ```json 结构
@@ -1142,7 +920,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       class UserInfo(BaseModel):
@@ -1150,7 +928,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
         age: int = Field(description="用户的年龄，单位为岁")
 
       completion = client.chat.completions.parse(
-        model="qwen3.8-max",
+        model="qwen4-max",
         messages=[
           {"role": "system", "content": "提取姓名与年龄信息。"},
           {"role": "user", "content": "我叫刘五，今年25岁。"},
@@ -1168,7 +946,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       const UserInfo = z.object({
@@ -1177,7 +955,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
       });
 
       const completion = await openai.chat.completions.parse({
-        model: "qwen3.8-max",
+        model: "qwen4-max",
         messages: [
           { role: "system", content: "提取姓名与年龄信息。" },
           { role: "user", content: "我叫刘五，今年25岁。" },
@@ -1191,17 +969,56 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
     </CodeGroup>
   </Tab>
 
+  <Tab title="OpenAI 兼容 - Responses">
+    Responses API 通过 `text.format` 参数配置结构化输出，支持 `json_schema` 与 `json_object` 两种类型。OpenAI SDK 的 `parse` 方法同样适用：将 Pydantic 类或 Zod 对象传入 `text_format`。
+
+    ```python
+    from pydantic import BaseModel, Field
+    from openai import OpenAI
+    import os
+
+    client = OpenAI(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+    )
+
+    class UserInfo(BaseModel):
+      name: str = Field(description="用户姓名")
+      age: int = Field(description="用户年龄")
+
+    response = client.responses.parse(
+      model="qwen3.8-max",
+      input="我叫刘五，今年25岁。",
+      text_format=UserInfo,
+    )
+
+    result = response.output_parsed
+    print(f"姓名：{result.name}，年龄：{result.age}")
+    ```
+
+    运行代码后输出：
+
+    ```plaintext
+    姓名：刘五，年龄：25
+    ```
+
+    参数详情参见 [Responses API](/api-reference/chat/openai-responses)。
+  </Tab>
+
   <Tab title="DashScope">
     <Note>
       DashScope 的 JSON Schema 模式暂不支持 Java SDK。
     </Note>
 
-    ```python Python {18}
+    ```python Python {22}
     import os
     import json
     import dashscope
 
-    dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
     messages = [
       {
@@ -1210,8 +1027,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
       },
     ]
 
-    response = dashscope.MultiModalConversation.call(
-      api_key=os.getenv("DASHSCOPE_API_KEY"),
+    response = client.multimodal.chat.create(
       model="qwen3.8-max",
       messages=messages,
       response_format={
@@ -1231,7 +1047,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
         },
       },
     )
-    json_object = json.loads(response.output.choices[0].message.content[0]["text"])
+    json_object = json.loads(response.choices[0].message.content)
     print(f"姓名：{json_object['name']}，年龄：{json_object['age']}")
     ```
   </Tab>
@@ -1301,6 +1117,32 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
   <Accordion title="支持的数据类型">
     `string`、`number`、`integer`、`boolean`、`object`、`array`、`enum`。
   </Accordion>
+
+  <Accordion title="支持的 JSON Schema 关键字">
+    以下列出 JSON Schema 模式（strict 模式）所支持的关键字。标记为"不支持"的关键字提交后会返回 400 错误。关键字的完整定义请参考 [JSON Schema 官方规范](https://json-schema.org/draft/2020-12)。
+
+    **Schema 层面公共关键字**
+
+| 关键字                                              | 说明                                                                                              |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------- |
+| `type`                                           | 支持 `string`、`number`、`integer`、`boolean`、`null`、`array`、`object`；也支持联合类型，如 `["string", "null"]` |
+| `enum` / `const`                                 | `enum` 限制取值范围，`const` 限制为固定值                                                                    |
+| `$defs` + `$ref`                                 | 支持本地引用（如 `#/$defs/address`）；外部 URL 引用不报错但不生效                                                    |
+| `anyOf` / `oneOf` / `allOf` / `not`              | 支持组合与条件约束。其中 `oneOf` 不严格保证 exactly-one 语义                                                       |
+| `if` / `then` / `else`                           | 支持条件 Schema，可根据字段值动态切换校验规则                                                                      |
+| `title` / `description` / `default` / `examples` | 可正常提交，作为模型生成的语义提示，不参与硬性校验                                                                       |
+| `$schema` / `$id` / `$comment`                   | 元标识符，可正常提交，不影响校验行为                                                                              |
+| `deprecated` / `readOnly` / `writeOnly`          | 注解关键字，可正常提交，不影响校验行为                                                                             |
+
+    **各类型专属关键字**
+
+| 类型                   | 支持的关键字                                                                                                                                        | 不支持的关键字（400 错误）                                                        |
+| -------------------- | --------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------- |
+| `string`             | `minLength`、`maxLength`、`pattern`、`format`（如 `email`、`date`）、`contentMediaType`、`contentEncoding`                                             | -                                                                      |
+| `number` / `integer` | `minimum`、`maximum`、`exclusiveMinimum`、`exclusiveMaximum`                                                                                     | `multipleOf`                                                           |
+| `array`              | `items`、`prefixItems`（元组模式）、`minItems`、`maxItems`、`unevaluatedItems`                                                                          | `uniqueItems`、`contains`、`minContains`、`maxContains`、`additionalItems` |
+| `object`             | `properties`、`required`、`additionalProperties`、`minProperties`、`maxProperties`、`dependentRequired`、`dependentSchemas`、`unevaluatedProperties` | `patternProperties`、`propertyNames`                                    |
+  </Accordion>
 </AccordionGroup>
 
 ## 应用于生产环境
@@ -1326,7 +1168,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   class UserInfo(BaseModel):
@@ -1335,7 +1177,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
     email: Optional[str] = None        # 可选字段
 
   completion = client.chat.completions.parse(
-    model="qwen3.8-max",
+    model="qwen4-max",
     messages=[
       {"role": "system", "content": "提取姓名与年龄信息。"},
       {"role": "user", "content": "我叫刘五，今年25岁。"},
@@ -1353,7 +1195,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
 
   const client = new OpenAI({
     apiKey: process.env.DASHSCOPE_API_KEY,
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
   });
 
   const UserInfo = z.object({
@@ -1363,7 +1205,7 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
   });
 
   const completion = await client.chat.completions.parse({
-    model: "qwen3.8-max",
+    model: "qwen4-max",
     messages: [
       { role: "system", content: "提取姓名与年龄信息。" },
       { role: "user", content: "我叫刘五，今年25岁。" },
@@ -1373,79 +1215,6 @@ JSON Object 模式只保证输出是合法 JSON，字段名、类型、层级都
   console.log(completion.choices[0].message.parsed);
   ```
 </CodeGroup>
-
-## 常见问题
-
-<Accordion title="标注为“非思考模式”的模型，开启思考后如何获得结构化输出？">
-  [支持的模型](#支持的模型)中标注为"非思考模式"的模型，在思考模式下返回的内容可能不是严格的标准 JSON。可采用两步法：先调用思考模型获取高质量输出，再把格式不正确的 JSON 交给支持 JSON Object 模式的模型修复。
-
-  **第一步：获取思考模式下的输出**
-
-  <Note>
-    开启思考模式时设置 `response_format` 为 `{"type": "json_object"}` 不会报错。以下为兜底示例，仅在模型返回内容不是标准 JSON 时用于演示两步修复法，因此未设置 `response_format`。
-  </Note>
-
-  ```python {11}
-  completion = client.chat.completions.create(
-    model="qwen3.8-max",
-    messages=[
-      {"role": "system", "content": system_prompt},
-      {
-        "role": "user",
-        "content": "大家好，我叫刘五，今年34岁，邮箱是liuwu@example.com，平时喜欢打篮球和旅游",
-      },
-    ],
-    # 开启思考模式；本兜底示例未设置 response_format 参数（直接设置不会报错）
-    extra_body={"enable_thinking": True},
-    # 思考模式下需要开启流式输出
-    stream=True,
-  )
-  # 拼接模型生成的 JSON 结果
-  json_string = ""
-  for chunk in completion:
-    if not chunk.choices:
-      continue
-    if chunk.choices[0].delta.content is not None:
-      json_string += chunk.choices[0].delta.content
-  ```
-
-  **第二步：校验并修复输出**
-
-  尝试解析上一步得到的 `json_string`。若是有效 JSON，直接使用；若无效，调用支持结构化输出的模型修复（建议选择速度快、成本低的模型，如非思考模式的 `qwen-flash`）。
-
-  ```python {28}
-  import json
-  from openai import OpenAI
-  import os
-
-  # 若前面的代码块未定义 client 变量，请取消下面的注释
-  # client = OpenAI(
-  #   api_key=os.getenv("DASHSCOPE_API_KEY"),
-  #   base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
-  # )
-
-  try:
-    json_object_from_thinking_model = json.loads(json_string)
-    print("生成标准格式JSON字符串")
-  except json.JSONDecodeError:
-    print("未生成标准格式JSON字符串，通过支持结构化输出的模型进行修复")
-    completion = client.chat.completions.create(
-      model="qwen3.8-max",
-      messages=[
-        {
-          "role": "system",
-          "content": "你是一个json格式修复专家，请将用户输入的json字符串修复为标准格式",
-        },
-        {
-          "role": "user",
-          "content": json_string,
-        },
-      ],
-      response_format={"type": "json_object"},
-    )
-    json_object_from_thinking_model = json.loads(completion.choices[0].message.content)
-  ```
-</Accordion>
 
 ## 错误码
 

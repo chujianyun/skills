@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -72,22 +72,22 @@
           {
             "lang": "curl",
             "label": "cURL - 仅参考图像",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq2_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"男人坐在靠窗的椅子上，手持吉他，在咖啡厅旁演奏一首舒缓的美国乡村民谣\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"size\": \"1280*720\",\n    \"resolution\": \"720P\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq2_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"男人坐在靠窗的椅子上，手持吉他，在咖啡厅旁演奏一首舒缓的美国乡村民谣\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"size\": \"1280*720\",\n    \"resolution\": \"720P\",\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 参考图像+视频",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq2-pro_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"video\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"男人坐在靠窗的椅子上，手持吉他，在咖啡厅旁演奏一首舒缓的美国乡村民谣\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"size\": \"1280*720\",\n    \"resolution\": \"720P\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq2-pro_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"video\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"男人坐在靠窗的椅子上，手持吉他，在咖啡厅旁演奏一首舒缓的美国乡村民谣\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"size\": \"1280*720\",\n    \"resolution\": \"720P\",\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 广告参考生视频",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-ad_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"产品广告展示，镜头从近景推向远景，产品细节清晰可见\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"resolution\": \"720P\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-ad_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"产品广告展示，镜头从近景推向远景，产品细节清晰可见\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"resolution\": \"720P\",\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 精品剧参考生视频",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-drama_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"角色走进房间，缓缓坐下，表情凝重，灯光从窗外洒落\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"resolution\": \"1080P\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-drama_reference2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n      }\n    ],\n    \"prompt\": \"角色走进房间，缓缓坐下，表情凝重，灯光从窗外洒落\"\n  },\n  \"parameters\": {\n    \"duration\": 5,\n    \"resolution\": \"1080P\",\n    \"watermark\": true\n  }\n}'"
           }
         ]
       }
@@ -132,7 +132,7 @@
                       },
                       "usage": {
                         "duration": 5,
-                        "size": "960*528",
+                        "size": "1024*576",
                         "output_video_duration": 5,
                         "fps": 24,
                         "audio": false,
@@ -193,7 +193,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -219,12 +219,15 @@
             "type": "string",
             "description": "模型名称。\n\n| 模型 | 参考输入 | 最大时长 |\n|------|---------|--------|\n| `vidu/viduq2_reference2video` | 1～7 张图像 | 10 秒 |\n| `vidu/viduq2-pro_reference2video` | 1～4 张图像 + 0～2 个视频 | 10 秒 |\n| `vidu/viduq3-ad_reference2video` | 广告视频场景 | 15 秒 |\n| `vidu/viduq3-drama_reference2video` | 精品剧/AI漫剧场景 | 15 秒 |\n\n**如何选择模型：**\n- 广告视频：选择 `viduq3-ad_reference2video`\n- 精品剧/AI漫剧：选择 `viduq3-drama_reference2video`\n- 通用场景：选择 `viduq2-pro_reference2video` 或 `viduq2_reference2video`（viduq3-mix）\n- 追求速度与性价比：选择 `viduq2_reference2video`（viduq3-turbo）",
             "enum": [
-              "vidu/viduq2_reference2video",
-              "vidu/viduq2-pro_reference2video",
+              "vidu/viduq3-mix_reference2video",
+              "vidu/viduq3_reference2video",
+              "vidu/viduq3-turbo_reference2video",
               "vidu/viduq3-ad_reference2video",
-              "vidu/viduq3-drama_reference2video"
+              "vidu/viduq3-drama_reference2video",
+              "vidu/viduq2_reference2video",
+              "vidu/viduq2-pro_reference2video"
             ],
-            "example": "vidu/viduq2_reference2video"
+            "example": "vidu/viduq3-mix_reference2video"
           },
           "input": {
             "type": "object",
@@ -241,7 +244,7 @@
               },
               "media": {
                 "type": "array",
-                "description": "媒体素材列表，用于指定视频生成所需的参考图像或参考视频。\n\n**vidu/viduq2_reference2video 模型：**\n- 仅支持图像，数量为 1～7 张。\n- type 固定为 `image`。\n\n**vidu/viduq2-pro_reference2video 模型：**\n- 图像：必选，数量为 1～4 张。\n- 视频：可选，数量为 1～2 个。\n- 仅参考图像时，图像数量为 1～7 张。\n- 参考图像和视频同时使用时，图像数量为 1～4 张，视频数量为 1～2 个。\n\n**图像限制：**\n- 格式：JPEG、JPG、PNG、WEBP\n- 宽高比：1:4～4:1\n- 文件大小：不超过 50MB\n\n**视频限制（仅 pro 模型）：**\n- 格式：mp4、avi、mov\n- 分辨率：总像素值不小于 128×128\n- 宽高比：1:4～4:1\n- 时长：1～5 秒\n- 文件大小：不超过 50MB",
+                "description": "媒体素材列表，用于指定视频生成所需的参考图像或参考视频。\n\n**vidu/viduq2_reference2video 模型：**\n- 仅支持图像，数量为 1～7 张。\n- type 固定为 `image`。\n\n**vidu/viduq2-pro_reference2video 模型：**\n- 图像：必选，数量为 1～4 张。\n- 视频：可选，数量为 1～2 个。\n- 仅参考图像时，图像数量为 1～7 张。\n- 参考图像和视频同时使用时，图像数量为 1～4 张，视频数量为 1～2 个。\n\n**图像限制：**\n- 格式：JPEG、JPG、PNG、WEBP\n- 宽高比：1:4～4:1\n- 文件大小：不超过 50MB\n\n**视频限制（仅 pro 模型）：**\n- 格式：mp4、avi、mov\n- 分辨率：总像素值不小于 128×128\n- 宽高比：1:4～4:1\n- 时长：传入 1 个参考视频时为 1～8 秒；传入 2 个参考视频时各为 1～5 秒\n- 文件大小：不超过 50MB",
                 "minItems": 1,
                 "items": {
                   "type": "object",
@@ -280,7 +283,7 @@
         "properties": {
           "resolution": {
             "type": "string",
-            "description": "生成视频的分辨率。\n\n> resolution 直接影响费用，请在调用前确认模型价格。\n\n可选值：\n- `540P`\n- `720P`：默认值\n- `1080P`\n\n各模型默认值：\n- `vidu/viduq3-ad_reference2video`：可选720P、1080P。默认值为720P\n- `vidu/viduq3-drama_reference2video`：可选720P、1080P。默认值为1080P",
+            "description": "生成视频的分辨率。\n\n> resolution 直接影响费用，请在调用前确认模型价格。\n\n可选值：\n- `540P`\n- `720P`：默认值\n- `1080P`\n\n各模型默认值：\n- `vidu/viduq3-ad_reference2video`：可选720P、1080P。默认值为720P\n- `vidu/viduq3-drama_reference2video`：可选720P、1080P。默认值为1080P\n- `vidu/viduq3-mix_reference2video`：可选540P、720P、1080P。默认值为720P",
             "enum": [
               "540P",
               "720P",
@@ -291,14 +294,14 @@
           },
           "size": {
             "type": "string",
-            "description": "生成视频的分辨率，格式为 宽*高 的像素值。\n\n默认值根据 resolution 而定：\n- resolution=540P 时，size 默认为 960*528\n- resolution=720P 时，size 默认为 1280*720\n- resolution=1080P 时，size 默认为 1920*1080\n\n各模型支持的宽高比有所不同：\n- vidu/viduq3-drama_reference2video：仅支持 16:9 和 9:16。\n- 其他模型：支持 16:9、4:3、1:1、3:4、9:16。\n\n> 推荐 resolution 和 size 同时传入，以精准控制生成视频的宽高比。\n\n**各分辨率档位下 size 的取值：**\n\n| 分辨率 | 宽高比 | size 取值 |\n|--------|--------|----------|\n| 540P | 16:9 | 960*540 |\n| 540P | 4:3 | 720*540 |\n| 540P | 1:1 | 540*540 |\n| 540P | 3:4 | 540*720 |\n| 540P | 9:16 | 540*960 |\n| 720P | 16:9 | 1280*720 |\n| 720P | 4:3 | 960*720 |\n| 720P | 1:1 | 720*720 |\n| 720P | 3:4 | 720*960 |\n| 720P | 9:16 | 720*1280 |\n| 1080P | 16:9 | 1920*1080 |\n| 1080P | 4:3 | 1440*1080 |\n| 1080P | 1:1 | 1080*1080 |\n| 1080P | 3:4 | 1080*1440 |\n| 1080P | 9:16 | 1080*1920 |",
+            "description": "生成视频的分辨率，格式为 宽*高 的像素值。\n\n默认值根据 resolution 而定：\n- resolution=540P 时，size 默认为 1024*576\n- resolution=720P 时，size 默认为 1280*720\n- resolution=1080P 时，size 默认为 1920*1080\n\n各模型支持的宽高比有所不同：\n- vidu/viduq3-drama_reference2video：仅支持 16:9 和 9:16。\n- 其他模型：支持 16:9、4:3、1:1、3:4、9:16。\n\n> 推荐 resolution 和 size 同时传入，以精准控制生成视频的宽高比。\n\n**各分辨率档位下 size 的取值：**\n\n| 分辨率 | 宽高比 | size 取值 |\n|--------|--------|----------|\n| 540P | 16:9 | 1024*576 |\n| 540P | 9:16 | 576*1024 |\n| 540P | 1:1 | 1024*1024 |\n| 540P | 4:3 | 1024*768 |\n| 540P | 3:4 | 768*1024 |\n| 720P | 16:9 | 1280*720 |\n| 720P | 9:16 | 720*1280 |\n| 720P | 1:1 | 1280*1280 |\n| 720P | 4:3 | 1280*960 |\n| 720P | 3:4 | 960*1280 |\n| 1080P | 16:9 | 1920*1080 |\n| 1080P | 9:16 | 1080*1920 |\n| 1080P | 1:1 | 1808*1808 |\n| 1080P | 4:3 | 1920*1440 |\n| 1080P | 3:4 | 1440*1920 |",
             "example": "1280*720"
           },
           "duration": {
             "type": "integer",
-            "description": "生成视频的时长，单位为秒。\n\n> duration 直接影响费用，按秒计费，请在调用前确认模型价格。\n\n**vidu/viduq2-pro_reference2video：**\n- 取值为 [1, 10] 之间的整数，默认值为 5\n- 支持设置为 0，表示自动规划时长，上限不超过 10 秒\n- 若上传 1 个参考视频：生成视频时长通常等于该参考视频时长\n- 若上传 2 个参考视频：生成视频时长通常等于\"主要参考视频\"的时长\n\n**vidu/viduq2_reference2video：**\n- 取值为 [1, 10] 之间的整数，默认值为 5\n\n**vidu/viduq3-ad_reference2video：**\n- 取值为[3, 15]之间的整数，默认值为5\n\n**vidu/viduq3-drama_reference2video：**\n- 取值为[2, 15]之间的整数，默认值为5",
+            "description": "生成视频的时长，单位为秒。\n\n> duration 直接影响费用，按秒计费，请在调用前确认模型价格。\n\n**vidu/viduq3-ad_reference2video：**\n- 取值为[3, 15]之间的整数，默认值为5\n\n**vidu/viduq3-drama_reference2video：**\n- 取值为[2, 15]之间的整数，默认值为5\n- 当分镜数量过多或明显少于 duration 时，模型可能自动调整时长以保障故事完整性，实际视频时长可能多于或少于 duration 设定值。计费按实际输出时长计算。\n\n**vidu/viduq3-mix_reference2video：**\n- 取值为[1, 16]之间的整数，默认值为5\n\n**vidu/viduq3_reference2video：**\n- 取值为[1, 16]之间的整数，默认值为5\n\n**vidu/viduq3-turbo_reference2video：**\n- 取值为[1, 16]之间的整数，默认值为5\n\n**vidu/viduq2-pro_reference2video：**\n- 取值为 [1, 10] 之间的整数，默认值为 5\n- 支持设置为 0，表示自动规划时长，上限不超过 10 秒\n- 若上传 1 个参考视频：生成视频时长通常等于该参考视频时长\n- 若上传 2 个参考视频：生成视频时长通常等于\"主要参考视频\"的时长\n\n**vidu/viduq2_reference2video：**\n- 取值为 [1, 10] 之间的整数，默认值为 5",
             "minimum": 0,
-            "maximum": 15,
+            "maximum": 16,
             "default": 5,
             "example": 5
           },
@@ -315,9 +318,9 @@
             "maximum": 2147483647,
             "example": 12345
           },
-          "sound_effect": {
+          "audio": {
             "type": "boolean",
-            "description": "是否为生成的视频添加 AI 音效。\n\n- `false`：默认值，输出无声视频\n- `true`：输出有声视频\n\n**支持的模型：** `vidu/viduq3-ad_reference2video`。\n\n> `vidu/viduq3-drama_reference2video` 默认生成有声视频，不支持此参数。",
+            "description": "是否生成有声视频。开启后模型将根据视频内容自动生成匹配的背景音乐或音效。\n\n- `false`：默认值，输出无声视频。\n- `true`：输出有声视频。\n\n**支持模型**：vidu/viduq3-ad_reference2video、vidu/viduq3-mix_reference2video、vidu/viduq3_reference2video、vidu/viduq3-turbo_reference2video。\n\n> vidu/viduq3-drama_reference2video 不支持该参数，默认输出有声视频。",
             "default": false,
             "example": false
           }
@@ -433,8 +436,8 @@
               },
               "size": {
                 "type": "string",
-                "description": "生成视频的分辨率。示例值：960*528。",
-                "example": "960*528"
+                "description": "生成视频的分辨率。格式为 宽*高 的像素值。",
+                "example": "1024*576"
               },
               "output_video_duration": {
                 "type": "integer",

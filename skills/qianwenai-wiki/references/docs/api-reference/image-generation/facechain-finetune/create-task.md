@@ -19,8 +19,8 @@ info:
   description: 提交 FaceChain 人物形象训练任务，使用 1-10 张人像图片训练专属人像模型。训练完成后，使用 `finetuned_output` 中的模型名称调用人物写真生成 API 生成写真。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -152,7 +152,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/fine-tunes' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/fine-tunes' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{

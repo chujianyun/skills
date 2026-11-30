@@ -1,0 +1,625 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Agent Studio API — 查询用量汇总",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/agentstudio/usage/summary": {
+      "post": {
+        "operationId": "getUsageSummary",
+        "summary": "查询用量汇总",
+        "description": "查询工作空间或 Agent 在指定时间范围内的用量汇总，或查询单个 Session 自创建以来的累计用量，返回总量及按模型、工具分组的明细。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "dimension"
+                ],
+                "properties": {
+                  "dimension": {
+                    "type": "string",
+                    "enum": [
+                      "workspace",
+                      "agent",
+                      "session"
+                    ],
+                    "description": "查询维度，区分大小写。取值仅为 workspace、agent、session"
+                  },
+                  "agent_id": {
+                    "type": "string",
+                    "description": "dimension=agent 时必填，指定一个 Agent；其他维度不传"
+                  },
+                  "agent_version": {
+                    "type": [
+                      "string",
+                      "null"
+                    ],
+                    "description": "仅 dimension=agent 可用。指定 Agent 版本；不传或为 null 时合并全部版本。不能是空字符串或纯空白；按原始字符串精确匹配，不自动去除首尾空格"
+                  },
+                  "session_id": {
+                    "type": "string",
+                    "description": "dimension=session 时必填。使用创建 Session 时返回的 ID；必须为非空、非纯空白的单个字符串，其他维度不传"
+                  },
+                  "time_range": {
+                    "type": "object",
+                    "description": "workspace、agent 维度必填；session 维度不接受。时间范围按 UTC+8 对齐",
+                    "required": [
+                      "start_time",
+                      "end_time"
+                    ],
+                    "properties": {
+                      "start_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "带时区的秒级 RFC 3339 字符串，例如 2026-11-02T10:15:30+08:00；秒可以非零，无需对齐整分钟。不接受小数秒"
+                      },
+                      "end_time": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "结束时间，格式同上，必须晚于开始时间"
+                      }
+                    }
+                  },
+                  "granularity": {
+                    "type": "string",
+                    "enum": [
+                      "hour",
+                      "day",
+                      "month"
+                    ],
+                    "description": "workspace、agent 维度可用；不传时自动选择。影响实际统计区间的对齐方式。session 维度不传。不接受显式 null"
+                  }
+                }
+              },
+              "example": {
+                "dimension": "workspace",
+                "time_range": {
+                  "start_time": "2026-11-02T10:15:30+08:00",
+                  "end_time": "2026-11-02T14:00:01+08:00"
+                },
+                "granularity": "hour"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求标识，可用于问题排查"
+                    },
+                    "data": {
+                      "type": "object",
+                      "description": "用量查询结果",
+                      "properties": {
+                        "query_range": {
+                          "description": "实际统计区间。仅 workspace、agent 维度返回；session 维度不返回该字段",
+                          "$ref": "#/components/schemas/QueryRange"
+                        },
+                        "data_updated_at": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "description": "本次返回用量记录中最近的已知更新时间，固定使用 +08:00 时区；无记录或更新时间未知时为 null"
+                        },
+                        "usage": {
+                          "$ref": "#/components/schemas/Usage"
+                        }
+                      }
+                    }
+                  }
+                },
+                "example": {
+                  "request_id": "req_summary_example",
+                  "data": {
+                    "query_range": {
+                      "start_time": "2026-11-02T10:00:00+08:00",
+                      "end_time": "2026-11-02T15:00:00+08:00"
+                    },
+                    "data_updated_at": "2026-11-02T14:10:00+08:00",
+                    "usage": {
+                      "total": {
+                        "input_tokens": {
+                          "value": 1000,
+                          "unit": "tokens"
+                        },
+                        "output_tokens": {
+                          "value": 200,
+                          "unit": "tokens"
+                        },
+                        "total_tokens": {
+                          "value": 1200,
+                          "unit": "tokens"
+                        },
+                        "cache_read_tokens": {
+                          "value": 400,
+                          "unit": "tokens"
+                        },
+                        "cache_creation_tokens": {
+                          "value": 100,
+                          "unit": "tokens"
+                        },
+                        "cache_hit_ratio": {
+                          "value": 0.4,
+                          "unit": "ratio"
+                        },
+                        "model_call_count": {
+                          "value": 5,
+                          "unit": "count"
+                        },
+                        "tool_call_count": {
+                          "value": 3,
+                          "unit": "count"
+                        },
+                        "builtin_tool_call_count": {
+                          "value": 0,
+                          "unit": "count"
+                        },
+                        "mcp_tool_call_count": {
+                          "value": 3,
+                          "unit": "count"
+                        },
+                        "custom_tool_call_count": {
+                          "value": 0,
+                          "unit": "count"
+                        },
+                        "turns": {
+                          "value": 2,
+                          "unit": "count"
+                        },
+                        "steps": {
+                          "value": 8,
+                          "unit": "count"
+                        },
+                        "interrupt_error_count": {
+                          "value": 0,
+                          "unit": "count"
+                        },
+                        "model_failed_count": {
+                          "value": 1,
+                          "unit": "count"
+                        },
+                        "tool_failed_count": {
+                          "value": 1,
+                          "unit": "count"
+                        },
+                        "runtime_ms": {
+                          "value": 60000,
+                          "unit": "ms"
+                        }
+                      },
+                      "models": [
+                        {
+                          "model_name": "qwen-plus",
+                          "usage": {
+                            "input_tokens": {
+                              "value": 1000,
+                              "unit": "tokens"
+                            },
+                            "output_tokens": {
+                              "value": 200,
+                              "unit": "tokens"
+                            },
+                            "total_tokens": {
+                              "value": 1200,
+                              "unit": "tokens"
+                            },
+                            "cache_read_tokens": {
+                              "value": 400,
+                              "unit": "tokens"
+                            },
+                            "cache_creation_tokens": {
+                              "value": 100,
+                              "unit": "tokens"
+                            },
+                            "cache_hit_ratio": {
+                              "value": 0.4,
+                              "unit": "ratio"
+                            },
+                            "call_count": {
+                              "value": 5,
+                              "unit": "count"
+                            },
+                            "failed_count": {
+                              "value": 1,
+                              "unit": "count"
+                            }
+                          }
+                        }
+                      ],
+                      "tools": [
+                        {
+                          "source": "mcp",
+                          "tool_name": "web_search",
+                          "usage": {
+                            "call_count": {
+                              "value": 3,
+                              "unit": "count"
+                            },
+                            "failed_count": {
+                              "value": 1,
+                              "unit": "count"
+                            }
+                          }
+                        }
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "参数不合法或明细超过上限",
+            "content": {
+              "application/json": {
+                "examples": {
+                  "invalid_parameter": {
+                    "value": {
+                      "type": "error",
+                      "error": {
+                        "code": "invalid_parameter",
+                        "message": "dimension is invalid."
+                      },
+                      "request_id": "req_xxx"
+                    }
+                  },
+                  "query_limit_exceeded": {
+                    "value": {
+                      "type": "error",
+                      "error": {
+                        "code": "query_limit_exceeded",
+                        "message": "The number of model and tool detail items exceeds 100000."
+                      },
+                      "request_id": "req_xxx"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 缺失或无效",
+            "content": {
+              "application/json": {
+                "example": {
+                  "request_id": "req_auth_error_example",
+                  "code": "InvalidApiKey",
+                  "message": "Invalid API-key provided."
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "无权访问工作空间，或工作空间不存在",
+            "content": {
+              "application/json": {
+                "example": {
+                  "request_id": "req_auth_error_example",
+                  "code": "Endpoint.AccessDenied",
+                  "message": "Access denied to the workspace."
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session 不存在或不属于当前账号和工作空间",
+            "content": {
+              "application/json": {
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "code": "not_found",
+                    "message": "The session does not exist."
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "429": {
+            "description": "请求频率超限",
+            "content": {
+              "application/json": {
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "code": "rate_limit",
+                    "message": "Too many requests; retry later."
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "500": {
+            "description": "服务内部异常",
+            "content": {
+              "application/json": {
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "code": "internal_error",
+                    "message": "Internal server error."
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "用量查询服务暂不可用",
+            "content": {
+              "application/json": {
+                "example": {
+                  "type": "error",
+                  "error": {
+                    "code": "service_unavailable",
+                    "message": "The service is temporarily unavailable; retry later."
+                  },
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "DashScope API Key"
+      }
+    },
+    "schemas": {
+      "Metric": {
+        "type": "object",
+        "description": "指标值与单位。指标未知时保留对象和单位，value 为 null；已知零用量返回 0。不要将 null 当作零",
+        "required": [
+          "value",
+          "unit"
+        ],
+        "properties": {
+          "value": {
+            "type": [
+              "integer",
+              "number",
+              "null"
+            ],
+            "description": "指标值。tokens、count、ms 为整数，ratio 为小数"
+          },
+          "unit": {
+            "type": "string",
+            "enum": [
+              "tokens",
+              "count",
+              "ms",
+              "ratio"
+            ],
+            "description": "指标单位"
+          }
+        }
+      },
+      "QueryRange": {
+        "type": "object",
+        "description": "实际统计区间，左闭右开。仅 workspace、agent 维度返回；session 维度不返回该字段",
+        "properties": {
+          "start_time": {
+            "type": "string",
+            "description": "对齐后的开始时间，包含该时刻，固定使用 +08:00 时区"
+          },
+          "end_time": {
+            "type": "string",
+            "description": "对齐后的结束时间，不包含该时刻，固定使用 +08:00 时区"
+          }
+        }
+      },
+      "UsageTotal": {
+        "type": "object",
+        "description": "查询范围内的汇总指标",
+        "properties": {
+          "input_tokens": {
+            "description": "模型输入 Token 数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "output_tokens": {
+            "description": "模型输出 Token 数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "total_tokens": {
+            "description": "输入与输出 Token 之和；任一项未知时为 null",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "cache_read_tokens": {
+            "description": "从缓存读取的输入 Token 数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "cache_creation_tokens": {
+            "description": "创建缓存的输入 Token 数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "cache_hit_ratio": {
+            "description": "cache_read_tokens / input_tokens。输入为 0、输入未知或缓存读取量未知时为 null；结果保留 8 位小数，四舍五入",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "model_call_count": {
+            "description": "模型调用次数，按已记录的模型请求结束事件统计，包含成功和失败调用",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "tool_call_count": {
+            "description": "工具调用次数，按调用开始统计，包含成功、失败和尚未结束的调用",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "builtin_tool_call_count": {
+            "description": "内置工具调用次数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "mcp_tool_call_count": {
+            "description": "MCP 工具调用次数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "custom_tool_call_count": {
+            "description": "自定义工具调用次数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "turns": {
+            "description": "交互轮数，按 role=user 的事件计数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "steps": {
+            "description": "执行步骤数，每次模型请求结束、每次工具调用开始各计一步",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "interrupt_error_count": {
+            "description": "非模型、工具调用类的错误事件数；模型和工具调用失败分别计入对应失败数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "model_failed_count": {
+            "description": "模型调用失败次数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "tool_failed_count": {
+            "description": "已确认的工具调用失败次数",
+            "$ref": "#/components/schemas/Metric"
+          },
+          "runtime_ms": {
+            "description": "已结算运行片段的累计时长，尚未结算的运行片段暂不计入",
+            "$ref": "#/components/schemas/Metric"
+          }
+        }
+      },
+      "ModelUsage": {
+        "type": "object",
+        "description": "按模型名称分组的用量明细",
+        "properties": {
+          "model_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "模型名称"
+          },
+          "usage": {
+            "type": "object",
+            "description": "当前模型的用量指标",
+            "properties": {
+              "input_tokens": {
+                "description": "当前模型的输入 Token 数",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "output_tokens": {
+                "description": "当前模型的输出 Token 数",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "total_tokens": {
+                "description": "当前模型的输入与输出 Token 之和；任一项未知时为 null",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "cache_read_tokens": {
+                "description": "当前模型的缓存读取 Token 数",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "cache_creation_tokens": {
+                "description": "当前模型的缓存创建 Token 数",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "cache_hit_ratio": {
+                "description": "当前模型的缓存命中率，计算规则与汇总相同",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "call_count": {
+                "description": "当前模型的调用次数",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "failed_count": {
+                "description": "当前模型的调用失败次数",
+                "$ref": "#/components/schemas/Metric"
+              }
+            }
+          }
+        }
+      },
+      "ToolUsage": {
+        "type": "object",
+        "description": "按工具来源和名称分组的用量明细；同名但来源不同的工具分别返回",
+        "properties": {
+          "source": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "工具来源：builtin（内置工具）、mcp（MCP 工具）、custom（自定义工具）；未知时为 null"
+          },
+          "tool_name": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "工具名称"
+          },
+          "usage": {
+            "type": "object",
+            "description": "当前工具的用量指标。工具明细不包含 Token 或运行时长指标",
+            "properties": {
+              "call_count": {
+                "description": "调用次数",
+                "$ref": "#/components/schemas/Metric"
+              },
+              "failed_count": {
+                "description": "已确认的调用失败次数",
+                "$ref": "#/components/schemas/Metric"
+              }
+            }
+          }
+        }
+      },
+      "Usage": {
+        "type": "object",
+        "description": "总量及分组明细。total、models、tools 是同一范围的不同统计视图，不应将总量与明细重复相加",
+        "properties": {
+          "total": {
+            "$ref": "#/components/schemas/UsageTotal"
+          },
+          "models": {
+            "type": "array",
+            "description": "按模型名称分组的用量明细，无明细时为 []",
+            "items": {
+              "$ref": "#/components/schemas/ModelUsage"
+            }
+          },
+          "tools": {
+            "type": "array",
+            "description": "按工具来源和名称分组的用量明细，无明细时为 []",
+            "items": {
+              "$ref": "#/components/schemas/ToolUsage"
+            }
+          }
+        }
+      }
+    }
+  }
+}

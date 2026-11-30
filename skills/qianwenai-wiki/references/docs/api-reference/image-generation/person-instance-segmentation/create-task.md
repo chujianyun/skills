@@ -19,7 +19,7 @@ info:
   description: 人物实例分割 API。对输入图像中的每个人物实例进行分割，输出每个实例的分割掩码图像和可视化结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: Beijing
 security:
   - BearerAuth: []
@@ -131,7 +131,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \

@@ -6,9 +6,13 @@
 
 > 通过API调用小米直供的 MiMo 系列模型进行对话。
 
+<Tip>
+  小米直供模型 xiaomi/mimo-v2.5-pro 将于2026年10月21日下线，推荐使用 xiaomi/mimo-v2.6-pro-ultraspeed 替代。
+</Tip>
+
 ## 快速开始
 
-mimo-v2.5-pro 是小米直供的混合推理模型，默认开启思考模式（`enable_thinking`默认为`true`），如需直接输出结果可显式传入`enable_thinking: false`。运行以下代码快速调用思考模式的 mimo-v2.5-pro 模型。
+xiaomi/mimo-v2.6-pro-ultraspeed 是小米直供的混合推理模型，提供思考与非思考两种模式，可通过 `enable_thinking` 控制。运行以下代码快速调用思考模式的 xiaomi/mimo-v2.6-pro-ultraspeed 模型。
 
 需要已获取API Key并完成环境配置。如果通过SDK调用，需要安装 OpenAI SDK。
 
@@ -26,12 +30,12 @@ mimo-v2.5-pro 是小米直供的混合推理模型，默认开启思考模式（
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     messages = [{"role": "user", "content": "1+1 等于多少？"}]
     completion = client.chat.completions.create(
-      model="xiaomi/mimo-v2.5-pro",
+      model="xiaomi/mimo-v2.6-pro-ultraspeed",
       messages=messages,
       stream=True,
       stream_options={
@@ -90,7 +94,7 @@ mimo-v2.5-pro 是小米直供的混合推理模型，默认开启思考模式（
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+      baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
     });
 
     let reasoningContent = '';
@@ -102,7 +106,7 @@ mimo-v2.5-pro 是小米直供的混合推理模型，默认开启思考模式（
         const messages = [{ role: 'user', content: '1+1 等于多少？' }];
 
         const stream = await openai.chat.completions.create({
-          model: 'xiaomi/mimo-v2.5-pro',
+          model: 'xiaomi/mimo-v2.6-pro-ultraspeed',
           messages,
           stream: true,
           stream_options: {
@@ -165,11 +169,11 @@ mimo-v2.5-pro 是小米直供的混合推理模型，默认开启思考模式（
     ### 示例代码
 
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-        "model": "xiaomi/mimo-v2.5-pro",
+        "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
         "messages": [
             {
                 "role": "user",
@@ -185,35 +189,101 @@ mimo-v2.5-pro 是小米直供的混合推理模型，默认开启思考模式（
   </Tab>
 </Tabs>
 
+## 多模态输入
+
+xiaomi/mimo-v2.6-pro-ultraspeed 支持图片、音频和视频输入。在 user 消息的 `content` 数组中同时传入文本和多模态内容：图片使用 `image_url`，音频使用 `input_audio` 并通过 `format` 指定音频格式，视频使用 `video_url`。
+
+<Tabs>
+  <Tab title="图片">
+    ```bash
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
+    -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "图中描绘的是什么景象？"},
+                    {"type": "image_url", "image_url": {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"}}
+                ]
+            }
+        ]
+    }'
+    ```
+  </Tab>
+
+  <Tab title="音频">
+    ```bash
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
+    -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "音频中说的内容是什么？"},
+                    {"type": "input_audio", "input_audio": {"data": "http://paas-aliyun-beijing.oss-cn-beijing.aliyuncs.com/qwen-translation/Cindy.wav", "format": "wav"}}
+                ]
+            }
+        ]
+    }'
+    ```
+  </Tab>
+
+  <Tab title="视频">
+    ```bash
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
+    -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+    -H "Content-Type: application/json" \
+    -d '{
+        "model": "xiaomi/mimo-v2.6-pro-ultraspeed",
+        "messages": [
+            {
+                "role": "user",
+                "content": [
+                    {"type": "text", "text": "视频里面有什么？"},
+                    {"type": "video_url", "video_url": {"url": "http://paas-aliyun-beijing.oss-cn-beijing.aliyuncs.com/qwen-translation/normal_video.mp4"}}
+                ]
+            }
+        ]
+    }'
+    ```
+  </Tab>
+</Tabs>
+
 ## 其它功能
 
-| **功能**           | **支持情况** | **备注**                                                         |
-| ---------------- | -------- | -------------------------------------------------------------- |
-| 多轮对话             | ✓        | 思考模式下需在每轮 assistant 消息中保留 `reasoning_content` 字段，否则会报错         |
-| Function Calling | ✓        | `tool_choice` 仅支持 `auto`；工具函数名只能包含 a-z、A-Z、0-9、下划线、连字符，最大长度 64 |
-| 上下文缓存            | ✓        | 隐式缓存，自动开启                                                      |
-| 结构化输出            | ✓        | `response_format`不支持 json\_schema                              |
-| 联网搜索             | —        | —                                                              |
-| 代码解释器            | —        | —                                                              |
-| 多模态输入            | —        | —                                                              |
+| **功能**           | **支持情况** | **备注**                                                                |
+| ---------------- | -------- | --------------------------------------------------------------------- |
+| 多轮对话             | ✓        | 思考模式下需在每轮 assistant 消息中保留 `reasoning_content` 字段，否则会报错                |
+| Function Calling | ✓        | `tool_choice` 仅支持 `auto`；工具函数名只能包含 a-z、A-Z、0-9、下划线、连字符，最大长度 64        |
+| 上下文缓存            | ✓        | 隐式缓存，自动开启                                                             |
+| 结构化输出            | ✓        | `response_format`不支持 json\_schema                                     |
+| 联网搜索             | —        | —                                                                     |
+| 前缀续写             | —        | —                                                                     |
+| 多模态输入            | 因模型而异    | xiaomi/mimo-v2.6-pro-ultraspeed 支持图片、音频和视频输入；xiaomi/mimo-v2.5-pro 不支持 |
 
 mimo-v2.5-pro 不支持以下参数：`top_k`、`reasoning_effort`、`thinking_budget`、`modalities`、`repetition_penalty`、`vl_high_resolution_images`、`preserve_thinking`、`tool_stream`、`enable_code_interpreter`、`parallel_tool_calls`、`seed`、`logprobs`、`top_logprobs`、`n`、`audio`、`enable_search`、`search_options`、`X-DashScope-DataInspection`、`skill`。
 
 支持的参数中，部分参数取值范围与功能与千问AI平台不一致：
 
-| **参数**             | **千问AI平台**         | **MiMo**                |
-| ------------------ | ------------------ | ----------------------- |
-| `temperature`      | 范围为 \[0, 2)        | 范围 \[0, 1.5]，默认 1.0     |
-| `top_p`            | 范围为 (0, 1.0]       | 范围 \[0.01, 1.0]，默认 0.95 |
-| `presence_penalty` | —                  | 范围为 \[-2, 2]，默认值为 0     |
-| `stop`             | —                  | 最多 4 个序列                |
-| `max_tokens`       | 不限制模型思维链长度，仅限制输出长度 | 限制模型的输出和思维链长度           |
+| **参数**             | **千问AI平台**         | **MiMo**                                                                               |
+| ------------------ | ------------------ | -------------------------------------------------------------------------------------- |
+| `temperature`      | 范围为 \[0, 2)        | mimo-v2.5-pro：范围 \[0, 1.5]，默认 1.0；mimo-v2.6-pro-ultraspeed：不支持自定义，传入其他值时仍按 1.0 生效      |
+| `top_p`            | 范围为 (0, 1.0]       | mimo-v2.5-pro：范围 \[0.01, 1.0]，默认 0.95；mimo-v2.6-pro-ultraspeed：不支持自定义，传入其他值时仍按 0.95 生效 |
+| `presence_penalty` | —                  | 范围为 \[-2, 2]，默认值为 0                                                                    |
+| `stop`             | —                  | 最多 4 个序列                                                                               |
+| `max_tokens`       | 不限制模型思维链长度，仅限制输出长度 | 限制模型的输出和思维链长度                                                                          |
 
 ## 模型列表与计费
 
 MiMo 系列模型是小米直供的混合推理模型，提供思考与非思考两种模式。
 
-模型上下文长度与价格信息请参见[千问AI平台控制台](https://www.qianwenai.com/models)。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 计费。
 

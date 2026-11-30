@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "阿里云 DashScope"
     }
   ],
@@ -58,17 +58,17 @@
           {
             "lang": "curl",
             "label": "cURL - wan2.6-t2i (sync)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"negative_prompt\": \"\",\n    \"size\": \"1280*1280\"\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"negative_prompt\": \"\",\n    \"size\": \"1280*1280\"\n  }\n}'"
           },
           {
             "lang": "python",
             "label": "Python - wan2.6-t2i (sync, DashScope SDK)",
-            "source": "import os\nimport dashscope\nfrom dashscope.aigc.image_generation import ImageGeneration\nfrom dashscope.api_entities.dashscope_response import Message\n\n# wan2.6-t2i 需要 SDK 版本 1.25.7 或更高版本\ndashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\n\nmessage = Message(\n  role=\"user\",\n  content=[\n    {\n      'text': 'A flower shop with exquisite windows, a beautiful wooden door, and flowers on display'\n    }\n  ]\n)\nprint(\"----sync call, please wait a moment----\")\nrsp = ImageGeneration.call(\n  model=\"wan2.6-t2i\",\n  api_key=api_key,\n  messages=[message],\n  negative_prompt=\"\",\n  prompt_extend=True,\n  watermark=False,\n  n=1,\n  size=\"1280*1280\"\n)\nprint(rsp)"
+            "source": "import os\nimport dashscope\n\n# 需要 DashScope Python SDK 版本 >= 2.0.1\n\n# 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key=\"sk-xxx\"\nclient = dashscope.Client(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\nprint(\"----sync call, please wait a moment----\")\n# generate 为一步式调用（提交任务并等待完成），返回已完成的 Job\njob = client.images.generate(\n  model=\"wan2.6-t2i\",\n  prompt=\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\",\n  negative_prompt=\"\",\n  prompt_extend=True,\n  watermark=False,\n  n=1,\n  size=\"1280*1280\"\n)\nprint(job)\nprint(job.image_urls)"
           },
           {
             "lang": "java",
             "label": "Java - wan2.6-t2i (sync, DashScope SDK)",
-            "source": "import com.alibaba.dashscope.aigc.imagegeneration.*;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\nimport java.util.Collections;\n\npublic class Main {\n\n  static {\n    Constants.baseHttpApiUrl = \"https://dashscope.aliyuncs.com/api/v1\";\n  }\n\n  // wan2.6-t2i 需要 SDK 版本 2.22.6 或更高版本\n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n\n  public static void basicCall() throws ApiException, NoApiKeyException, UploadFileException {\n    ImageGenerationMessage message = ImageGenerationMessage.builder()\n        .role(\"user\")\n        .content(Collections.singletonList(\n            Collections.singletonMap(\"text\", \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n        )).build();\n\n    ImageGenerationParam param = ImageGenerationParam.builder()\n        .apiKey(apiKey)\n        .model(\"wan2.6-t2i\")\n        .n(1)\n        .size(\"1280*1280\")\n        .negativePrompt(\"\")\n        .promptExtend(true)\n        .watermark(false)\n        .messages(Collections.singletonList(message))\n        .build();\n\n    ImageGeneration imageGeneration = new ImageGeneration();\n    ImageGenerationResult result = null;\n    try {\n      System.out.println(\"---sync call, please wait a moment----\");\n      result = imageGeneration.call(param);\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n  }\n\n  public static void main(String[] args) {\n    try {\n      basicCall();\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      System.out.println(e.getMessage());\n    }\n  }\n}"
+            "source": "import com.alibaba.dashscope.aigc.imagegeneration.*;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\nimport java.util.Collections;\n\npublic class Main {\n\n  static {\n    Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n  }\n\n  // wan2.6-t2i 需要 SDK 版本 2.22.6 或更高版本\n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n\n  public static void basicCall() throws ApiException, NoApiKeyException, UploadFileException {\n    ImageGenerationMessage message = ImageGenerationMessage.builder()\n        .role(\"user\")\n        .content(Collections.singletonList(\n            Collections.singletonMap(\"text\", \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n        )).build();\n\n    ImageGenerationParam param = ImageGenerationParam.builder()\n        .apiKey(apiKey)\n        .model(\"wan2.6-t2i\")\n        .n(1)\n        .size(\"1280*1280\")\n        .negativePrompt(\"\")\n        .promptExtend(true)\n        .watermark(false)\n        .messages(Collections.singletonList(message))\n        .build();\n\n    ImageGeneration imageGeneration = new ImageGeneration();\n    ImageGenerationResult result = null;\n    try {\n      System.out.println(\"---sync call, please wait a moment----\");\n      result = imageGeneration.call(param);\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n  }\n\n  public static void main(String[] args) {\n    try {\n      basicCall();\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      System.out.println(e.getMessage());\n    }\n  }\n}"
           }
         ]
       }
@@ -76,8 +76,8 @@
     "/services/aigc/image-generation/generation": {
       "post": {
         "operationId": "createWanTextToImage",
-        "summary": "创建文生图任务",
-        "description": "创建一个文生图生成任务。",
+        "summary": "创建任务（Wan 2.6）",
+        "description": "Wan 2.6 使用此端点，输入使用 messages。Wan 2.5 及更早版本请使用[Wan 2.5 及以下创建接口](/api-reference/image-generation/wan-text-to-image-v2/create-legacy-task)。",
         "parameters": [
           {
             "name": "X-DashScope-Async",
@@ -97,14 +97,7 @@
           "content": {
             "application/json": {
               "schema": {
-                "oneOf": [
-                  {
-                    "$ref": "#/components/schemas/Wan26TextToImageRequest"
-                  },
-                  {
-                    "$ref": "#/components/schemas/WanLegacyTextToImageRequest"
-                  }
-                ]
+                "$ref": "#/components/schemas/Wan26TextToImageRequest"
               }
             }
           }
@@ -135,47 +128,17 @@
           {
             "lang": "curl",
             "label": "cURL - wan2.6-t2i (async)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'X-DashScope-Async: enable' \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"negative_prompt\": \"\",\n    \"size\": \"1280*1280\"\n  }\n}'"
-          },
-          {
-            "lang": "curl",
-            "label": "cURL - wan2.5-t2i-preview (async, legacy endpoint)",
-            "source": "# 注意：wan2.5 及更早版本的模型使用不同的端点路径：\n# POST /services/aigc/text2image/image-synthesis\ncurl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.5-t2i-preview\",\n  \"input\": {\n    \"prompt\": \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*1280\",\n    \"n\": 1\n  }\n}'"
-          },
-          {
-            "lang": "curl",
-            "label": "cURL - wan2.2-t2i-flash with negative prompt (async, legacy endpoint)",
-            "source": "# 注意：wan2.2 及更早版本的模型使用不同的端点路径：\n# POST /services/aigc/text2image/image-synthesis\ncurl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.2-t2i-flash\",\n  \"input\": {\n    \"prompt\": \"Snowy ground, a small white chapel, aurora borealis, winter scene, soft light.\",\n    \"negative_prompt\": \"person\"\n  },\n  \"parameters\": {\n    \"size\": \"1024*1024\",\n    \"n\": 1\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'X-DashScope-Async: enable' \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"negative_prompt\": \"\",\n    \"size\": \"1280*1280\"\n  }\n}'"
           },
           {
             "lang": "python",
             "label": "Python - wan2.6-t2i (async, DashScope SDK)",
-            "source": "import os\nimport dashscope\nfrom dashscope.aigc.image_generation import ImageGeneration\nfrom dashscope.api_entities.dashscope_response import Role, Message\nfrom http import HTTPStatus\n\n# wan2.6-t2i 需要 SDK 版本 1.25.7 或更高版本\ndashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\n\n# 创建异步任务\ndef create_async_task():\n  print(\"Creating async task...\")\n  message = Message(\n    role=\"user\",\n    content=[{'text': 'A flower shop with exquisite windows, a beautiful wooden door, and flowers on display'}]\n  )\n  response = ImageGeneration.async_call(\n    model=\"wan2.6-t2i\",\n    api_key=api_key,\n    messages=[message],\n    negative_prompt=\"\",\n    prompt_extend=True,\n    watermark=False,\n    n=1,\n    size=\"1280*1280\"\n  )\n  \n  if response.status_code == 200:\n    print(\"Task created successfully:\", response)\n    return response\n  else:\n    raise Exception(f\"Failed to create task: {response.code} - {response.message}\")\n\n# 等待任务完成\ndef wait_for_completion(task_response):\n  print(\"Waiting for task completion...\")\n  status = ImageGeneration.wait(task=task_response, api_key=api_key)\n  \n  if status.output.task_status == \"SUCCEEDED\":\n    print(\"Task succeeded!\")\n    print(\"Response:\", status)\n  else:\n    raise Exception(f\"Task failed with status: {status.output.task_status}\")\n\n# 获取异步任务信息\ndef fetch_task_status(task):\n  print(\"Fetching task status...\")\n  status = ImageGeneration.fetch(task=task, api_key=api_key)\n  \n  if status.status_code == HTTPStatus.OK:\n    print(\"Task status:\", status.output.task_status)\n    print(\"Response details:\", status)\n  else:\n    print(f\"Failed to fetch status: {status.code} - {status.message}\")\n\n# 取消异步任务\ndef cancel_task(task):\n  print(\"Canceling task...\")\n  response = ImageGeneration.cancel(task=task, api_key=api_key)\n  \n  if response.status_code == HTTPStatus.OK:\n    print(\"Task canceled successfully:\", response.output.task_status)\n  else:\n    print(f\"Failed to cancel task: {response.code} - {response.message}\")\n\n# 主执行流程\nif __name__ == \"__main__\":\n  task = create_async_task()\n  wait_for_completion(task)"
-          },
-          {
-            "lang": "python",
-            "label": "Python - wan2.5 and earlier (sync, DashScope SDK)",
-            "source": "from http import HTTPStatus\nfrom urllib.parse import urlparse, unquote\nfrom pathlib import PurePosixPath\nimport requests\nfrom dashscope import ImageSynthesis\nimport os\nimport dashscope\n\n# wan2.5 及更早版本的模型需要 SDK 版本 1.25.2 或更高版本\ndashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\n\nprint('----sync call, please wait a moment----')\nrsp = ImageSynthesis.call(api_key=api_key,\n                          model=\"wan2.5-t2i-preview\",\n                          prompt=\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\",\n                          negative_prompt=\"\",\n                          n=1,\n                          size='1280*1280',\n                          prompt_extend=True,\n                          watermark=False,\n                          seed=12345)\nprint('response: %s' % rsp)\nif rsp.status_code == HTTPStatus.OK:\n  # 将图像保存到当前目录\n  for result in rsp.output.results:\n    file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]\n    with open('./%s' % file_name, 'wb+') as f:\n      f.write(requests.get(result.url).content)\nelse:\n  print('sync_call Failed, status_code: %s, code: %s, message: %s' %\n          (rsp.status_code, rsp.code, rsp.message))"
-          },
-          {
-            "lang": "python",
-            "label": "Python - wan2.5 and earlier (async, DashScope SDK)",
-            "source": "from http import HTTPStatus\nfrom urllib.parse import urlparse, unquote\nfrom pathlib import PurePosixPath\nimport requests\nfrom dashscope import ImageSynthesis\nimport os\nimport dashscope\n\n# wan2.5 及更早版本的模型需要 SDK 版本 1.25.2 或更高版本\ndashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\n\ndef async_call():\n  print('----create task----')\n  task_info = create_async_task()\n  print('----wait task done then save image----')\n  wait_async_task(task_info)\n\n\n# 创建异步任务\ndef create_async_task():\n  rsp = ImageSynthesis.async_call(api_key=api_key,\n                  model=\"wan2.5-t2i-preview\",\n                  prompt=\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\",\n                  negative_prompt=\"\",\n                  n=1,\n                  size='1280*1280',\n                  prompt_extend=True,\n                  watermark=False,\n                  seed=12345)\n  print(rsp)\n  if rsp.status_code == HTTPStatus.OK:\n    print(rsp.output)\n  else:\n    print('Failed, status_code: %s, code: %s, message: %s' %\n              (rsp.status_code, rsp.code, rsp.message))\n  return rsp\n\n\n# 等待异步任务完成\ndef wait_async_task(task):\n  rsp = ImageSynthesis.wait(task=task, api_key=api_key)\n  print(rsp)\n  if rsp.status_code == HTTPStatus.OK:\n    print(rsp.output)\n    # 将文件保存到当前目录\n    for result in rsp.output.results:\n      file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]\n      with open('./%s' % file_name, 'wb+') as f:\n        f.write(requests.get(result.url).content)\n  else:\n    print('Failed, status_code: %s, code: %s, message: %s' %\n              (rsp.status_code, rsp.code, rsp.message))\n\n\n# 获取异步任务信息\ndef fetch_task_status(task):\n  status = ImageSynthesis.fetch(task=task, api_key=api_key)\n  print(status)\n  if status.status_code == HTTPStatus.OK:\n    print(status.output.task_status)\n  else:\n    print('Failed, status_code: %s, code: %s, message: %s' %\n              (status.status_code, status.code, status.message))\n\n\n# 取消异步任务。只有处于 PENDING 状态的任务才能被取消。\ndef cancel_task(task):\n  rsp = ImageSynthesis.cancel(task=task, api_key=api_key)\n  print(rsp)\n  if rsp.status_code == HTTPStatus.OK:\n    print(rsp.output.task_status)\n  else:\n    print('Failed, status_code: %s, code: %s, message: %s' %\n              (rsp.status_code, rsp.code, rsp.message))\n\n\nif __name__ == '__main__':\n  async_call()"
+            "source": "import os\nimport dashscope\nfrom dashscope import DashScopeError\n\n# 需要 DashScope Python SDK 版本 >= 2.0.1\n\n# 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key=\"sk-xxx\"\nclient = dashscope.Client(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\n# 创建异步任务\ndef create_async_task():\n  print(\"Creating async task...\")\n  job = client.images.jobs.create(\n    model=\"wan2.6-t2i\",\n    prompt=\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\",\n    negative_prompt=\"\",\n    prompt_extend=True,\n    watermark=False,\n    n=1,\n    size=\"1280*1280\"\n  )\n  print(\"Task created successfully:\", job)\n  return job\n\n# 等待任务完成（指数退避轮询，任务 FAILED 或被取消时抛出 DashScopeError）\ndef wait_for_completion(task):\n  print(\"Waiting for task completion...\")\n  done = client.images.jobs.wait(task)\n  print(\"Task succeeded!\")\n  print(\"Response:\", done)\n  print(\"Image URLs:\", done.image_urls)\n\n# 获取异步任务信息\ndef fetch_task_status(task):\n  print(\"Fetching task status...\")\n  status = client.images.jobs.fetch(task)\n  print(\"Task status:\", status.status)\n\n# 取消异步任务\ndef cancel_task(task):\n  print(\"Canceling task...\")\n  response = client.images.jobs.cancel(task)\n  print(\"Task canceled successfully:\", response.status)\n\n# 主执行流程\nif __name__ == \"__main__\":\n  try:\n    task = create_async_task()\n    wait_for_completion(task)\n  except DashScopeError as e:\n    print(f\"HTTP返回码：{e.status_code}\")\n    print(f\"错误码：{e.code}\")\n    print(f\"错误信息：{e.message}\")\n    print(\"请参考文档：/api-reference/preparation/error-messages\")"
           },
           {
             "lang": "java",
             "label": "Java - wan2.6-t2i (async, DashScope SDK)",
-            "source": "import com.alibaba.dashscope.aigc.imagegeneration.*;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\nimport java.util.Collections;\n\npublic class Main {\n\n  static {\n    Constants.baseHttpApiUrl = \"https://dashscope.aliyuncs.com/api/v1\";\n  }\n\n  // wan2.6-t2i 需要 SDK 版本 2.22.6 或更高版本\n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n\n  public static void asyncCall() throws ApiException, NoApiKeyException, UploadFileException {\n    ImageGenerationMessage message = ImageGenerationMessage.builder()\n        .role(\"user\")\n        .content(Collections.singletonList(\n            Collections.singletonMap(\"text\", \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n        )).build();\n\n    ImageGenerationParam param = ImageGenerationParam.builder()\n        .apiKey(apiKey)\n        .model(\"wan2.6-t2i\")\n        .n(1)\n        .size(\"1280*1280\")\n        .negativePrompt(\"\")\n        .promptExtend(true)\n        .watermark(false)\n        .messages(Collections.singletonList(message))\n        .build();\n\n    ImageGeneration imageGeneration = new ImageGeneration();\n    ImageGenerationResult result = null;\n    try {\n      System.out.println(\"---async call, creating task----\");\n      result = imageGeneration.asyncCall(param);\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n\n    String taskId = result.getOutput().getTaskId();\n    // 等待任务完成\n    waitTask(taskId);\n  }\n\n  public static void waitTask(String taskId) throws ApiException, NoApiKeyException {\n    ImageGeneration imageGeneration = new ImageGeneration();\n    ImageGenerationResult result = imageGeneration.wait(taskId, apiKey);\n    System.out.println(JsonUtils.toJson(result));\n  }\n\n  public static void main(String[] args) {\n    try {\n      asyncCall();\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      System.out.println(e.getMessage());\n    }\n  }\n}"
-          },
-          {
-            "lang": "java",
-            "label": "Java - wan2.5 and earlier (sync, DashScope SDK)",
-            "source": "// Copyright (c) Alibaba, Inc. and its affiliates.\n\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesis;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisListResult;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisParam;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisResult;\nimport com.alibaba.dashscope.task.AsyncTaskListParam;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n\n  static {\n     // wan2.5 及更早版本的模型需要 SDK 版本 2.22.2 或更高版本。\n     Constants.baseHttpApiUrl = \"https://dashscope.aliyuncs.com/api/v1\";\n  }\n  \n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n  \n  public static void basicCall() throws ApiException, NoApiKeyException {\n        // 设置参数\n        Map<String, Object> parameters = new HashMap<>();\n        parameters.put(\"prompt_extend\", true);\n        parameters.put(\"watermark\", false);\n        parameters.put(\"seed\", 12345);\n\n        ImageSynthesisParam param =\n                ImageSynthesisParam.builder()\n                        .apiKey(apiKey)\n                        .model(\"wan2.5-t2i-preview\")\n                        .prompt(\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n                        .n(1)\n                        .size(\"1280*1280\")\n                        .negativePrompt(\"\")\n                        .parameters(parameters)\n                        .build();\n\n        ImageSynthesis imageSynthesis = new ImageSynthesis();\n        ImageSynthesisResult result = null;\n        try {\n            System.out.println(\"---sync call, please wait a moment----\");\n            result = imageSynthesis.call(param);\n        } catch (ApiException | NoApiKeyException e){\n            throw new RuntimeException(e.getMessage());\n        }\n        System.out.println(JsonUtils.toJson(result));\n    }\n\n    public static void main(String[] args){\n        try{\n            basicCall();\n        }catch(ApiException|NoApiKeyException e){\n            System.out.println(e.getMessage());\n        }\n    }\n}"
-          },
-          {
-            "lang": "java",
-            "label": "Java - wan2.5 and earlier (async, DashScope SDK)",
-            "source": "// Copyright (c) Alibaba, Inc. and its affiliates.\n\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesis;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisParam;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisResult;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n  static {\n    // wan2.5 及更早版本的模型需要 SDK 版本 2.22.2 或更高版本。\n    Constants.baseHttpApiUrl = \"https://dashscope.aliyuncs.com/api/v1\";\n  }\n  \n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n  \n  public void asyncCall() {\n    System.out.println(\"---create task----\");\n    String taskId = this.createAsyncTask();\n    System.out.println(\"---wait task done then return image url----\");\n    this.waitAsyncTask(taskId);\n  }\n\n  /**\n     * 创建异步任务\n     * @return taskId\n     */\n  public String createAsyncTask() {\n    // 设置参数\n    Map<String, Object> parameters = new HashMap<>();\n    parameters.put(\"prompt_extend\", true);\n    parameters.put(\"watermark\", false);\n    parameters.put(\"seed\", 12345);\n\n    ImageSynthesisParam param =\n        ImageSynthesisParam.builder()\n            .apiKey(apiKey)\n            .model(\"wan2.5-t2i-preview\")\n            .prompt(\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n            .n(1)\n            .size(\"1280*1280\")\n            .negativePrompt(\"\")\n            .parameters(parameters)\n            .build();\n\n    ImageSynthesis imageSynthesis = new ImageSynthesis();\n    ImageSynthesisResult result = null;\n    try {\n      result = imageSynthesis.asyncCall(param);\n    } catch (Exception e){\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n    String taskId = result.getOutput().getTaskId();\n    System.out.println(\"taskId=\" + taskId);\n    return taskId;\n  }\n\n  /**\n     * 等待异步任务完成\n     * @param taskId 任务 ID\n     */\n  public void waitAsyncTask(String taskId) {\n    ImageSynthesis imageSynthesis = new ImageSynthesis();\n    ImageSynthesisResult result = null;\n    try {\n      result = imageSynthesis.wait(taskId, apiKey);\n    } catch (ApiException | NoApiKeyException e){\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n    System.out.println(JsonUtils.toJson(result.getOutput()));\n  }\n\n  public static void main(String[] args){\n    Main main = new Main();\n    main.asyncCall();\n  }\n}"
+            "source": "import com.alibaba.dashscope.aigc.imagegeneration.*;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\nimport java.util.Collections;\n\npublic class Main {\n\n  static {\n    Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n  }\n\n  // wan2.6-t2i 需要 SDK 版本 2.22.6 或更高版本\n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n\n  public static void asyncCall() throws ApiException, NoApiKeyException, UploadFileException {\n    ImageGenerationMessage message = ImageGenerationMessage.builder()\n        .role(\"user\")\n        .content(Collections.singletonList(\n            Collections.singletonMap(\"text\", \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n        )).build();\n\n    ImageGenerationParam param = ImageGenerationParam.builder()\n        .apiKey(apiKey)\n        .model(\"wan2.6-t2i\")\n        .n(1)\n        .size(\"1280*1280\")\n        .negativePrompt(\"\")\n        .promptExtend(true)\n        .watermark(false)\n        .messages(Collections.singletonList(message))\n        .build();\n\n    ImageGeneration imageGeneration = new ImageGeneration();\n    ImageGenerationResult result = null;\n    try {\n      System.out.println(\"---async call, creating task----\");\n      result = imageGeneration.asyncCall(param);\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n\n    String taskId = result.getOutput().getTaskId();\n    // 等待任务完成\n    waitTask(taskId);\n  }\n\n  public static void waitTask(String taskId) throws ApiException, NoApiKeyException {\n    ImageGeneration imageGeneration = new ImageGeneration();\n    ImageGenerationResult result = imageGeneration.wait(taskId, apiKey);\n    System.out.println(JsonUtils.toJson(result));\n  }\n\n  public static void main(String[] args) {\n    try {\n      asyncCall();\n    } catch (ApiException | NoApiKeyException | UploadFileException e) {\n      System.out.println(e.getMessage());\n    }\n  }\n}"
           }
         ]
       }
@@ -329,7 +292,92 @@
           {
             "lang": "curl",
             "label": "cURL - Query task result",
-            "source": "# 将 {task_id} 替换为提交响应中的实际任务 ID\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为提交响应中的实际任务 ID\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+          }
+        ]
+      }
+    },
+    "/services/aigc/text2image/image-synthesis": {
+      "post": {
+        "operationId": "createWanTextToImage_legacy",
+        "summary": "创建任务（Wan 2.5 及以下）",
+        "description": "Wan 2.5 及更早版本使用此端点，输入使用 prompt；任务结果查询接口不变。",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "description": "必须设置为 `enable` 以创建异步任务。",
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/WanLegacyTextToImageRequest"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "任务创建成功。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/AsyncTaskSubmitResponse"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/DashScopeErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "cURL - wan2.5-t2i-preview (async, legacy endpoint)",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.5-t2i-preview\",\n  \"input\": {\n    \"prompt\": \"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*1280\",\n    \"n\": 1\n  }\n}'"
+          },
+          {
+            "lang": "curl",
+            "label": "cURL - wan2.2-t2i-flash with negative prompt (async, legacy endpoint)",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.2-t2i-flash\",\n  \"input\": {\n    \"prompt\": \"Snowy ground, a small white chapel, aurora borealis, winter scene, soft light.\",\n    \"negative_prompt\": \"person\"\n  },\n  \"parameters\": {\n    \"size\": \"1024*1024\",\n    \"n\": 1\n  }\n}'"
+          },
+          {
+            "lang": "python",
+            "label": "Python - wan2.5 and earlier (sync, DashScope SDK)",
+            "source": "from urllib.parse import urlparse, unquote\nfrom pathlib import PurePosixPath\nimport requests\nfrom dashscope import DashScopeError\n\n# 需要 DashScope Python SDK 版本 >= 2.0.1\nimport os\nimport dashscope\n\n# 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key=\"sk-xxx\"\nclient = dashscope.Client(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\nprint('----sync call, please wait a moment----')\ntry:\n  # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job\n  job = client.images.generate(\n    model=\"wan2.5-t2i-preview\",\n    prompt=\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\",\n    negative_prompt=\"\",\n    n=1,\n    size='1280*1280',\n    prompt_extend=True,\n    watermark=False,\n    seed=12345\n  )\n  print('response: %s' % job)\n  # 将图像保存到当前目录\n  for url in job.image_urls:\n    file_name = PurePosixPath(unquote(urlparse(url).path)).parts[-1]\n    with open('./%s' % file_name, 'wb+') as f:\n      f.write(requests.get(url).content)\nexcept DashScopeError as e:\n  print(f\"HTTP返回码：{e.status_code}\")\n  print(f\"错误码：{e.code}\")\n  print(f\"错误信息：{e.message}\")\n  print(\"请参考文档：/api-reference/preparation/error-messages\")"
+          },
+          {
+            "lang": "python",
+            "label": "Python - wan2.5 and earlier (async, DashScope SDK)",
+            "source": "from urllib.parse import urlparse, unquote\nfrom pathlib import PurePosixPath\nimport requests\nfrom dashscope import DashScopeError\n\n# 需要 DashScope Python SDK 版本 >= 2.0.1\nimport os\nimport dashscope\n\n# 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key=\"sk-xxx\"\nclient = dashscope.Client(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\ndef async_call():\n  print('----create task----')\n  task_info = create_async_task()\n  print('----wait task done then save image----')\n  wait_async_task(task_info)\n\n\n# 创建异步任务\ndef create_async_task():\n  job = client.images.jobs.create(\n    model=\"wan2.5-t2i-preview\",\n    prompt=\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\",\n    negative_prompt=\"\",\n    n=1,\n    size='1280*1280',\n    prompt_extend=True,\n    watermark=False,\n    seed=12345\n  )\n  print(job)\n  print(job.task_id, job.status)\n  return job\n\n\n# 等待异步任务结束（指数退避轮询，默认总预算24小时）\ndef wait_async_task(task):\n  done = client.images.jobs.wait(task)\n  print(done)\n  # 将文件保存到当前目录\n  for url in done.image_urls:\n    file_name = PurePosixPath(unquote(urlparse(url).path)).parts[-1]\n    with open('./%s' % file_name, 'wb+') as f:\n      f.write(requests.get(url).content)\n\n\n# 获取异步任务信息\ndef fetch_task_status(task):\n  status = client.images.jobs.fetch(task)\n  print(status.status)\n\n\n# 取消异步任务。只有处于 PENDING 状态的任务才能被取消。\ndef cancel_task(task):\n  rsp = client.images.jobs.cancel(task)\n  print(rsp.status)\n\n\nif __name__ == '__main__':\n  try:\n    async_call()\n  except DashScopeError as e:\n    print(f\"HTTP返回码：{e.status_code}\")\n    print(f\"错误码：{e.code}\")\n    print(f\"错误信息：{e.message}\")\n    print(\"请参考文档：/api-reference/preparation/error-messages\")"
+          },
+          {
+            "lang": "java",
+            "label": "Java - wan2.5 and earlier (sync, DashScope SDK)",
+            "source": "// Copyright (c) Alibaba, Inc. and its affiliates.\n\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesis;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisListResult;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisParam;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisResult;\nimport com.alibaba.dashscope.task.AsyncTaskListParam;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n\n  static {\n     // wan2.5 及更早版本的模型需要 SDK 版本 2.22.2 或更高版本。\n     Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n  }\n  \n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n  \n  public static void basicCall() throws ApiException, NoApiKeyException {\n        // 设置参数\n        Map<String, Object> parameters = new HashMap<>();\n        parameters.put(\"prompt_extend\", true);\n        parameters.put(\"watermark\", false);\n        parameters.put(\"seed\", 12345);\n\n        ImageSynthesisParam param =\n                ImageSynthesisParam.builder()\n                        .apiKey(apiKey)\n                        .model(\"wan2.5-t2i-preview\")\n                        .prompt(\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n                        .n(1)\n                        .size(\"1280*1280\")\n                        .negativePrompt(\"\")\n                        .parameters(parameters)\n                        .build();\n\n        ImageSynthesis imageSynthesis = new ImageSynthesis();\n        ImageSynthesisResult result = null;\n        try {\n            System.out.println(\"---sync call, please wait a moment----\");\n            result = imageSynthesis.call(param);\n        } catch (ApiException | NoApiKeyException e){\n            throw new RuntimeException(e.getMessage());\n        }\n        System.out.println(JsonUtils.toJson(result));\n    }\n\n    public static void main(String[] args){\n        try{\n            basicCall();\n        }catch(ApiException|NoApiKeyException e){\n            System.out.println(e.getMessage());\n        }\n    }\n}"
+          },
+          {
+            "lang": "java",
+            "label": "Java - wan2.5 and earlier (async, DashScope SDK)",
+            "source": "// Copyright (c) Alibaba, Inc. and its affiliates.\n\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesis;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisParam;\nimport com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesisResult;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\nimport java.util.HashMap;\nimport java.util.Map;\n\npublic class Main {\n  static {\n    // wan2.5 及更早版本的模型需要 SDK 版本 2.22.2 或更高版本。\n    Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n  }\n  \n  static String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n  \n  public void asyncCall() {\n    System.out.println(\"---create task----\");\n    String taskId = this.createAsyncTask();\n    System.out.println(\"---wait task done then return image url----\");\n    this.waitAsyncTask(taskId);\n  }\n\n  /**\n     * 创建异步任务\n     * @return taskId\n     */\n  public String createAsyncTask() {\n    // 设置参数\n    Map<String, Object> parameters = new HashMap<>();\n    parameters.put(\"prompt_extend\", true);\n    parameters.put(\"watermark\", false);\n    parameters.put(\"seed\", 12345);\n\n    ImageSynthesisParam param =\n        ImageSynthesisParam.builder()\n            .apiKey(apiKey)\n            .model(\"wan2.5-t2i-preview\")\n            .prompt(\"A flower shop with exquisite windows, a beautiful wooden door, and flowers on display\")\n            .n(1)\n            .size(\"1280*1280\")\n            .negativePrompt(\"\")\n            .parameters(parameters)\n            .build();\n\n    ImageSynthesis imageSynthesis = new ImageSynthesis();\n    ImageSynthesisResult result = null;\n    try {\n      result = imageSynthesis.asyncCall(param);\n    } catch (Exception e){\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n    String taskId = result.getOutput().getTaskId();\n    System.out.println(\"taskId=\" + taskId);\n    return taskId;\n  }\n\n  /**\n     * 等待异步任务完成\n     * @param taskId 任务 ID\n     */\n  public void waitAsyncTask(String taskId) {\n    ImageSynthesis imageSynthesis = new ImageSynthesis();\n    ImageSynthesisResult result = null;\n    try {\n      result = imageSynthesis.wait(taskId, apiKey);\n    } catch (ApiException | NoApiKeyException e){\n      throw new RuntimeException(e.getMessage());\n    }\n    System.out.println(JsonUtils.toJson(result));\n    System.out.println(JsonUtils.toJson(result.getOutput()));\n  }\n\n  public static void main(String[] args){\n    Main main = new Main();\n    main.asyncCall();\n  }\n}"
           }
         ]
       }
@@ -421,13 +469,14 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称。支持以下模型：`wan2.5-t2i-preview`、`wan2.2-t2i-plus`、`wan2.2-t2i-flash`、`wan2.1-t2i-plus`、`wan2.1-t2i-turbo`。",
+            "description": "模型名称。支持以下模型：`wan2.5-t2i-preview`、`wan2.2-t2i-plus`、`wan2.2-t2i-flash`、`wanx2.1-t2i-plus`、`wanx2.1-t2i-turbo`、`wanx2.0-t2i-turbo`。",
             "enum": [
               "wan2.5-t2i-preview",
               "wan2.2-t2i-plus",
               "wan2.2-t2i-flash",
-              "wan2.1-t2i-plus",
-              "wan2.1-t2i-turbo"
+              "wanx2.1-t2i-plus",
+              "wanx2.1-t2i-turbo",
+              "wanx2.0-t2i-turbo"
             ],
             "example": "wan2.5-t2i-preview"
           },
@@ -440,7 +489,7 @@
             "properties": {
               "prompt": {
                 "type": "string",
-                "description": "正向提示词，描述期望的图像内容。支持中英文。各模型最大长度不同：wan2.5-t2i-preview（2,000 字符）、wan2.2、wan2.1 系列（500 字符）。",
+                "description": "正向提示词，描述期望的图像内容。支持中英文。各模型最大长度不同：wan2.5-t2i-preview（2,000 字符）、wan2.2、wan2.1 系列（500 字符）、wanx2.0-t2i-turbo（800 字符）。",
                 "example": "A flower shop with exquisite windows, a beautiful wooden door, and flowers on display"
               },
               "negative_prompt": {
@@ -696,7 +745,7 @@
                   "RUNNING",
                   "SUCCEEDED",
                   "FAILED",
-                  "CANCELLED"
+                  "CANCELED"
                 ]
               },
               "choices": {

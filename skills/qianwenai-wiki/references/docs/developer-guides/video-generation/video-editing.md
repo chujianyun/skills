@@ -15,7 +15,7 @@
 | **模型**                | **功能**                         | **输入模态** | **输出视频规格**                                  |
 | --------------------- | ------------------------------ | -------- | ------------------------------------------- |
 | wan2.7-videoedit `推荐` | 音频（自动/保留原声）、风格迁移、物体替换、参考图编辑    | 文本、图片、视频 | 分辨率：720P、1080P。时长：最长 10 秒。30 fps，MP4（H.264） |
-| wan2.1-vace-plus      | 视频无音频。多图参考、视频重绘、局部编辑、视频延展、画面扩展 | 文本、图片、视频 | 分辨率：720P。时长：最长 5 秒。30 fps，MP4（H.264 编码）     |
+| wanx2.1-vace-plus     | 视频无音频。多图参考、视频重绘、局部编辑、视频延展、画面扩展 | 文本、图片、视频 | 分辨率：720P。时长：最长 5 秒。30 fps，MP4（H.264 编码）     |
 
 ## Wan 2.7 视频编辑
 
@@ -43,7 +43,7 @@
     **第 1 步：创建任务**
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
     --header 'X-DashScope-Async: enable' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
@@ -71,7 +71,7 @@
     将 `{task_id}` 替换为上一步 API 返回的 `task_id` 值。
 
     ```bash
-    curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+    curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -83,7 +83,7 @@
     import requests
 
     API_KEY = os.environ.get("DASHSCOPE_API_KEY")
-    BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+    BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
 
     # 第 1 步：提交任务
     response = requests.post(
@@ -138,7 +138,7 @@
 通过参考图替换视频中的物体：
 
 ```bash
-curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
@@ -167,7 +167,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
 
 ## Wan 2.1 视频编辑（VACE）
 
-`wan2.1-vace-plus` 模型支持 5 种专业编辑功能，通过 `function` 参数选择。
+`wanx2.1-vace-plus` 模型支持 5 种专业编辑功能，通过 `function` 参数选择。
 
 ### 核心功能
 
@@ -215,12 +215,12 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     **第 1 步：创建任务获取任务 ID**
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
     --header 'X-DashScope-Async: enable' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-      "model": "wan2.1-vace-plus",
+      "model": "wanx2.1-vace-plus",
       "input": {
         "function": "image_reference",
         "prompt": "In the video, a girl gracefully walks out from a misty, ancient forest. Her steps are light, and the camera captures her every nimble moment. When she stops and looks around at the lush woods, a smile of surprise and joy blossoms on her face. This scene, frozen in a moment of interplay between light and shadow, records her wonderful encounter with nature.",
@@ -242,7 +242,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     将 `{task_id}` 替换为上一步 API 返回的 `task_id` 值。
 
     ```bash
-    curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+    curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -253,7 +253,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import requests
     import time
 
-    BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+    BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
     API_KEY = os.environ.get("DASHSCOPE_API_KEY")
 
     def create_task():
@@ -267,7 +267,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
             "Content-Type": "application/json"
           },
           json={
-            "model": "wan2.1-vace-plus",
+            "model": "wanx2.1-vace-plus",
             "input": {
               "function": "image_reference",
               "prompt": "In the video, a girl walks out from the depths of an ancient, misty forest. Her steps are light, and the camera captures her every graceful moment. When she stops and looks around at the lush trees, a smile of surprise and joy blossoms on her face. This scene, frozen in a moment of intertwined light and shadow, records her wonderful encounter with nature.",
@@ -324,7 +324,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import java.util.Map;
 
     public class VideoSynthesis {
-      static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+      static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
       static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
       private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -422,7 +422,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
       // 第 1 步：创建任务
       public static String createTask() throws Exception {
         JSONObject body = new JSONObject()
-            .put("model", "wan2.1-vace-plus")
+            .put("model", "wanx2.1-vace-plus")
             .put("input", new JSONObject()
                 .put("function", "image_reference")
                 .put("prompt", "In the video, a girl walks out from the depths of an ancient, misty forest. Her steps are light, and the camera captures her every graceful moment. When she stops and looks around at the lush trees, a smile of surprise and joy blossoms on her face. This scene, frozen in a moment of intertwined light and shadow, records her wonderful encounter with nature.")
@@ -515,12 +515,12 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     **第 1 步：创建任务获取任务 ID**
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
     --header 'X-DashScope-Async: enable' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-      "model": "wan2.1-vace-plus",
+      "model": "wanx2.1-vace-plus",
       "input": {
         "function": "video_repainting",
         "prompt": "The video shows a black steampunk-style car driven by a gentleman. The car is decorated with gears and copper pipes. The background features a steam-powered candy factory and retro elements, creating a vintage and playful scene.",
@@ -538,7 +538,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     将 `{task_id}` 替换为上一步 API 返回的 `task_id` 值。
 
     ```bash
-    curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+    curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -549,7 +549,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import requests
     import time
 
-    BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+    BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
     API_KEY = os.environ.get("DASHSCOPE_API_KEY")
 
     def create_task():
@@ -563,7 +563,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
             "Content-Type": "application/json"
           },
           json={
-            "model": "wan2.1-vace-plus",
+            "model": "wanx2.1-vace-plus",
             "input": {
               "function": "video_repainting",
               "prompt": "The video shows a black steampunk-style car driven by a gentleman, adorned with gears and copper pipes. The background is a steam-powered candy factory with retro elements, creating a vintage and playful scene.",
@@ -620,7 +620,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import java.util.Map;
 
     public class VideoRepainting {
-      static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+      static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
       static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
       private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -687,7 +687,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
       // 第 1 步：创建视频重绘任务
       public static String createTask() throws Exception {
         JSONObject body = new JSONObject()
-            .put("model", "wan2.1-vace-plus")
+            .put("model", "wanx2.1-vace-plus")
             .put("input", new JSONObject()
                 .put("function", "video_repainting")
                 .put("prompt", "The video shows a black steampunk-style car driven by a gentleman, adorned with gears and copper pipes. The background is a steam-powered candy factory with retro elements, creating a vintage and playful scene.")
@@ -792,12 +792,12 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     **第 1 步：创建任务获取任务 ID**
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
     --header 'X-DashScope-Async: enable' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-      "model": "wan2.1-vace-plus",
+      "model": "wanx2.1-vace-plus",
       "input": {
         "function": "video_edit",
         "prompt": "The video shows a Parisian-style French cafe where a lion in a suit is elegantly sipping coffee. It holds a coffee cup in one hand, taking a gentle sip with a relaxed expression. The cafe is tastefully decorated, with soft hues and warm lighting illuminating the area where the lion is.",
@@ -819,7 +819,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     将 `{task_id}` 替换为上一步 API 返回的 `task_id` 值。
 
     ```bash
-    curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+    curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -830,7 +830,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import requests
     import time
 
-    BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+    BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
     API_KEY = os.environ.get("DASHSCOPE_API_KEY")
 
     def create_task():
@@ -844,7 +844,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
             "Content-Type": "application/json"
           },
           json={
-            "model": "wan2.1-vace-plus",
+            "model": "wanx2.1-vace-plus",
             "input": {
               "function": "video_edit",
               "prompt": "The video shows a Parisian-style French cafe where a lion in a suit is elegantly sipping coffee. It holds a coffee cup in one hand, taking a gentle sip with a relaxed expression. The cafe is tastefully decorated, with soft tones and warm lighting illuminating the area where the lion is.",
@@ -905,7 +905,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import java.util.Map;
 
     public class VideoRegionalEdit {
-      static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+      static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
       static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
       private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -960,7 +960,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
       // 第 1 步：创建局部编辑任务
       public static String createTask() throws Exception {
         JSONObject body = new JSONObject()
-            .put("model", "wan2.1-vace-plus")
+            .put("model", "wanx2.1-vace-plus")
             .put("input", new JSONObject()
                 .put("function", "video_edit")
                 .put("prompt", "The video shows a Parisian-style French cafe where a lion in a suit is elegantly sipping coffee. It holds a coffee cup in one hand, taking a gentle sip with a relaxed expression. The cafe is tastefully decorated, with soft tones and warm lighting illuminating the area where the lion is.")
@@ -1040,12 +1040,12 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     **第 1 步：创建任务获取任务 ID**
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
     --header 'X-DashScope-Async: enable' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-      "model": "wan2.1-vace-plus",
+      "model": "wanx2.1-vace-plus",
       "input": {
         "function": "video_extension",
         "prompt": "A dog wearing sunglasses is skateboarding on the street, 3D cartoon.",
@@ -1062,7 +1062,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     将 `{task_id}` 替换为上一步 API 返回的 `task_id` 值。
 
     ```bash
-    curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+    curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -1073,7 +1073,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import requests
     import time
 
-    BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+    BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
     API_KEY = os.environ.get("DASHSCOPE_API_KEY")
 
     def create_task():
@@ -1087,7 +1087,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
             "Content-Type": "application/json"
           },
           json={
-            "model": "wan2.1-vace-plus",
+            "model": "wanx2.1-vace-plus",
             "input": {
               "function": "video_extension",
               "prompt": "A dog wearing sunglasses is skateboarding on the street, 3D cartoon.",
@@ -1143,7 +1143,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import java.util.Map;
 
     public class VideoExtension {
-      static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+      static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
       static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
       private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -1198,7 +1198,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
       // 第 1 步：创建视频延展任务
       public static String createTask() throws Exception {
         JSONObject body = new JSONObject()
-            .put("model", "wan2.1-vace-plus")
+            .put("model", "wanx2.1-vace-plus")
             .put("input", new JSONObject()
                 .put("function", "video_extension")
                 .put("prompt", "A dog wearing sunglasses is skateboarding on the street, 3D cartoon.")
@@ -1273,12 +1273,12 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     **第 1 步：创建任务获取任务 ID**
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
     --header 'X-DashScope-Async: enable' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
     --data '{
-      "model": "wan2.1-vace-plus",
+      "model": "wanx2.1-vace-plus",
       "input": {
         "function": "video_outpainting",
         "prompt": "An elegant lady is passionately playing the violin, with a full symphony orchestra behind her.",
@@ -1299,7 +1299,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     将 `{task_id}` 替换为上一步 API 返回的 `task_id` 值。
 
     ```bash
-    curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+    curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -1310,7 +1310,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import requests
     import time
 
-    BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+    BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
     API_KEY = os.environ.get("DASHSCOPE_API_KEY")
 
     def create_task():
@@ -1324,7 +1324,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
             "Content-Type": "application/json"
           },
           json={
-            "model": "wan2.1-vace-plus",
+            "model": "wanx2.1-vace-plus",
             "input": {
               "function": "video_outpainting",
               "prompt": "An elegant lady is passionately playing the violin, with a full symphony orchestra behind her.",
@@ -1384,7 +1384,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
     import java.util.Map;
 
     public class VideoOutpainting {
-      static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+      static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
       static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
       private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -1439,7 +1439,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
       // 第 1 步：创建画面扩展任务
       public static String createTask() throws Exception {
         JSONObject body = new JSONObject()
-            .put("model", "wan2.1-vace-plus")
+            .put("model", "wanx2.1-vace-plus")
             .put("input", new JSONObject()
                 .put("function", "video_outpainting")
                 .put("prompt", "An elegant lady is passionately playing the violin, with a full symphony orchestra behind her.")
@@ -1518,14 +1518,6 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-gener
   - **视频重绘 / 视频延展 / 画面扩展**：
     - 输入视频分辨率为 720P 或更低时，输出分辨率与输入一致。
     - 输入视频分辨率高于 720P 时，输出等比缩放至 720P。
-
-## 计费与限流
-
-- 免费额度和定价详见[模型调用计费](/developer-guides/getting-started/pricing)。
-- 限流规则详见[限流](/developer-guides/administration/rate-limits)。
-- 计费说明：
-  - 输入免费。输出按成功生成的**视频秒数**计费。
-  - 模型调用失败或处理异常不收费，也不消耗[免费额度](/resources/free-quota)。
 
 ## API 参考
 

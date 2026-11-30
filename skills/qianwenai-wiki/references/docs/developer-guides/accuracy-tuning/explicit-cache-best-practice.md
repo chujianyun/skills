@@ -6,7 +6,7 @@
 
 > 显式缓存通过在请求中添加缓存标记，确保相同输入内容确定性命中缓存，从而显著降低成本和延迟。
 
-本文介绍显式缓存的使用方法和最佳实践。显式缓存通过在请求中添加缓存标记，确保相同输入内容确定性命中缓存，从而显著降低成本和延迟。
+本文介绍显式缓存的使用方法和最佳实践。
 
 ## 什么时候使用显式缓存
 
@@ -20,8 +20,6 @@
 
 以下 Agent 和 Coding 工具可通过 Anthropic 协议接入千问AI平台，原生支持显式缓存。只需按对应文档完成配置，工具在运行过程中会自动使用显式缓存优化上下文管理。
 
-以下示例以华北2（北京）端点为例，其他地域请替换为对应的地域端点。
-
 <Tabs>
   <Tab title="Claude Code">
     Claude Code 自 v2.x 起默认在请求中携带`cache_control`标记（system、env、最近 user message 三处），接入千问AI平台 Anthropic 兼容端点后无需额外配置。
@@ -31,7 +29,7 @@
     新建`~/.claude/settings.json`（Windows：`C:\Users\<用户名>\.claude\settings.json`），写入对应套餐的配置。或通过环境变量接入：
 
     ```bash
-    export ANTHROPIC_BASE_URL="https://dashscope.aliyuncs.com/apps/anthropic"
+    export ANTHROPIC_BASE_URL="https://maas.qianwenaiapi.com/apps/anthropic"
     export ANTHROPIC_AUTH_TOKEN="${DASHSCOPE_API_KEY}"
     export ANTHROPIC_MODEL="qwen3.8-max"
     claude
@@ -39,8 +37,8 @@
 
     确保接入端点为 Anthropic 协议：
 
-    - Token Plan 团队版：`https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic`
-    - 按量计费：`https://dashscope.aliyuncs.com/apps/anthropic`
+    - Token Plan 团队版：`https://token-plan.maas.qianwenaiapi.com/apps/anthropic`
+    - 按量计费：`https://maas.qianwenaiapi.com/apps/anthropic`
 
     详见 [Claude Code](/developer-guides/clients-and-developer-tools/claude-code)。
 
@@ -80,11 +78,11 @@
     {
       "$schema": "https://opencode.ai/config.json",
       "provider": {
-        "bailian": {
+        "qianwen": {
           "npm": "@ai-sdk/anthropic",
-          "name": "Alibaba Cloud Model Studio",
+          "name": "Qianwen AI Platform",
           "options": {
-            "baseURL": "https://dashscope.aliyuncs.com/apps/anthropic/v1",
+            "baseURL": "https://maas.qianwenaiapi.com/apps/anthropic/v1",
             "apiKey": "{env:DASHSCOPE_API_KEY}"
           },
           "models": {
@@ -101,12 +99,12 @@
 
     ```bash
     export DASHSCOPE_API_KEY=sk-xxxxx
-    opencode run -m "bailian/qwen3.8-max" "..."
+    opencode run -m "qianwen/qwen3.8-max" "..."
     ```
 
     其他套餐 base URL：
 
-    - Token Plan 团队版：`https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic/v1`
+    - Token Plan 团队版：`https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1`
 
     详见 [OpenCode](/developer-guides/clients-and-developer-tools/opencode)。
   </Tab>
@@ -126,8 +124,8 @@
 
     打开配置文件`~/.openclaw/openclaw.json`，将`"api"`设置为`"anthropic-messages"`，并设置 base URL：
 
-    - Token Plan 团队版：`https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic/v1`
-    - 按量计费：`https://dashscope.aliyuncs.com/apps/anthropic/v1`
+    - Token Plan 团队版：`https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1`
+    - 按量计费：`https://maas.qianwenaiapi.com/apps/anthropic/v1`
 
     详见 [OpenClaw](/developer-guides/clients-and-developer-tools/openclaw)。
 
@@ -150,8 +148,8 @@
   <Tab title="Hermes">
     通过`hermes config set`命令配置接入参数，设置 base URL：
 
-    - Token Plan 团队版：`https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic/v1`
-    - 按量计费：`https://dashscope.aliyuncs.com/apps/anthropic/v1`
+    - Token Plan 团队版：`https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1`
+    - 按量计费：`https://maas.qianwenaiapi.com/apps/anthropic/v1`
 
     详见 [Hermes Agent](/developer-guides/clients-and-developer-tools/hermes-agent)。
   </Tab>
@@ -178,7 +176,7 @@
     import os
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
     # 需要缓存的长文本（需超过 1024 Token）
     long_text_content = "<Your Long Text Here>" * 400
@@ -220,7 +218,7 @@
     import os
     client = anthropic.Anthropic(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/apps/anthropic",
+      base_url="https://maas.qianwenaiapi.com/apps/anthropic",
     )
     # 需要缓存的长文本（需超过 1024 Token）
     long_text_content = "<Your Long Text Here>" * 400
@@ -289,7 +287,7 @@ from openai import OpenAI
 import os
 client = OpenAI(
   api_key=os.getenv("DASHSCOPE_API_KEY"),
-  base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+  base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
 )
 # System Prompt（产品手册，需超过 1024 Token）
 product_manual = """你是智能家居产品"千问智家"的客服助手。以下是完整产品手册：
@@ -359,7 +357,7 @@ from openai import OpenAI
 import os
 client = OpenAI(
   api_key=os.getenv("DASHSCOPE_API_KEY"),
-  base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+  base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
 )
 # 第一层：系统人设（几乎不变）
 system_persona = """你是"千问电子"的高级客服 AI 助手。你需要：

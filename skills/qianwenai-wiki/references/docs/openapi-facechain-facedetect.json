@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "Beijing"
     }
   ],
@@ -139,7 +139,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/vision/facedetection/detect' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"facechain-facedetect\",\n  \"input\": {\n    \"images\": [\n      \"https://example.com/image1.png\",\n      \"https://example.com/image2.jpg\",\n      \"https://example.com/image3.png\"\n    ]\n  },\n  \"parameters\": {}\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/vision/facedetection/detect' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"facechain-facedetect\",\n  \"input\": {\n    \"images\": [\n      \"https://example.com/image1.png\",\n      \"https://example.com/image2.jpg\",\n      \"https://example.com/image3.png\"\n    ]\n  },\n  \"parameters\": {}\n}'"
           }
         ]
       }

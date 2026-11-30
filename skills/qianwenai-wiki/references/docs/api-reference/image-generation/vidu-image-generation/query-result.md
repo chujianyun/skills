@@ -39,7 +39,7 @@ info:
   description: Vidu 参考生图模型支持文生图、图片编辑、参考图生图等任务。API 采用异步调用模式，包含"创建任务"和"查询结果"两个步骤。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -130,7 +130,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -150,7 +150,10 @@ components:
           description: 模型名称。
           enum:
             - vidu/vidu-image_reference2image
+            - vidu/vidu-image-pro_reference2image
+            - vidu/vidu-image-lite_reference2image
             - vidu/viduq3-fast_reference2image
+            - vidu/viduq3.1-fast_reference2image
             - vidu/viduq2-pro_reference2image
             - vidu/viduq2-fast_reference2image
           example: vidu/vidu-image_reference2image
@@ -192,9 +195,39 @@ components:
       properties:
         size:
           type: string
-          description: 图片尺寸，格式为宽*高（如 2048*2048）。不传时默认 1024*1024。不同模型支持的尺寸列表请参见页面下方的可用尺寸列表。
+          description: |-
+            图片尺寸，格式为宽*高（如 2048*2048）。不传时默认 1024*1024。不同模型支持的尺寸列表请参见页面下方的可用尺寸列表。
+
+            使用 `vidu/viduq3.1-fast_reference2image` 时，size 须从可用尺寸列表中选择，不支持 `auto`，并与 `resolution` 二选一：两者都不传返回参数错误，同时传入时以 `resolution` 为准。
           default: 1024*1024
           example: 1024*1024
+        resolution:
+          type: string
+          description: 生成图像的分辨率档位，与 `size` 二选一；传入该参数时忽略 `size`。仅 `vidu/viduq3.1-fast_reference2image` 支持，不支持 `auto` 和 `512`。
+          enum:
+            - 1K
+            - 2K
+            - 4K
+        aspect_ratio:
+          type: string
+          description: 生成图像的画幅比例，仅在设置 `resolution` 时生效。仅 `vidu/viduq3.1-fast_reference2image` 支持；仅传 `aspect_ratio` 而不传 `resolution` 时，返回缺少 `resolution` 的参数错误。
+          enum:
+            - auto
+            - 1:1
+            - 2:3
+            - 3:2
+            - 3:4
+            - 4:3
+            - 4:5
+            - 5:4
+            - 9:16
+            - 16:9
+            - 21:9
+            - 1:4
+            - 4:1
+            - 1:8
+            - 8:1
+          default: auto
         n:
           type: integer
           description: 生成图片数量，当前仅支持 1。

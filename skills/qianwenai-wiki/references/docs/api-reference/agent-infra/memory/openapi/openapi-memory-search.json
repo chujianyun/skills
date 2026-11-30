@@ -1,0 +1,54 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 搜索记忆", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/memory_nodes/search": {
+      "post": {
+        "operationId": "searchMemory",
+        "summary": "搜索记忆",
+        "description": "基于语义检索返回与当前查询最相关的历史记忆。支持查询改写、结果重排和相似度过滤。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": { "type": "string", "description": "记忆实体 ID" },
+                  "query": { "type": "string", "description": "检索查询语句" },
+                  "max_results": { "type": "integer", "description": "最大返回数量（1~100）" },
+                  "rewrite": { "type": "boolean", "description": "是否改写查询" },
+                  "rerank": { "type": "boolean", "description": "是否对结果重排" },
+                  "similarity_threshold": { "type": "number", "description": "相似度阈值（0.0~1.0），建议 0.5~0.7" },
+                  "plan_version": { "type": "string", "enum": ["Pro", "Lite"], "description": "策略版本，不传默认 Pro" }
+                },
+                "required": ["user_id", "query"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": { "type": "string" },
+                    "memory_nodes": { "type": "array", "items": { "type": "object", "properties": { "memory_node_id": { "type": "string" }, "content": { "type": "string" } } } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

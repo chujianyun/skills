@@ -6,7 +6,7 @@
 
 > 在千问AI平台上创建和管理评测维度，支持 LLM 数值打分、LLM 分类判定和人工标注三种类型。
 
-评测维度定义了评测任务的打分标准。您可以在[评测维度](https://platform.qianwenai.com/home/model-production/evaluations/dimensions)控制台页面创建和管理维度。
+评测维度定义了评测任务的打分标准。您可以在[评测维度](https://platform.qianwenai.com/home/model-production/evaluations/dimensions)工作台页面创建和管理维度。
 
 ## 维度类型
 
@@ -79,14 +79,14 @@
 
 ## 裁判模型
 
-LLM 类型的维度支持以下裁判模型（实际以控制台显示为准）：
+LLM 类型的维度支持以下裁判模型（实际以工作台显示为准）：
 
 - Qwen3.7-Plus-2026-05-26
 - Qwen3.7-Max-2026-06-08
 - Qwen3.6-Flash-2026-04-16
 - kimi-k2.7-code
 - DeepSeek-V4-Pro
-- DeepSeek-V4-Flash
+- DeepSeek-V4-Flash-0731
 - glm-5.2
 - Themis-turbo
 

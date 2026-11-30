@@ -11,28 +11,27 @@
 ## 工作原理
 
 1. **提交任务**：上传包含多个请求的 JSONL 文件，创建批量推理任务。
-2. **异步处理**：系统在后台队列中处理任务。可通过控制台或API查询任务进度和状态。
+2. **异步处理**：系统在后台队列中处理任务。可通过工作台或API查询任务进度和状态。
 3. **下载结果**：任务完成后，系统生成结果文件（记录成功响应）和错误文件（记录失败详情，如有）。
 
 ## 支持的模型
 
 **文本生成模型**
 
-- 千问 Max：`qwen3.8-max`、`qwen3.7-max`、`qwen3-max`
+- 千问 Max：`qwen3.8-max`、`qwen3.7-max`
 - 千问 Plus：`qwen3.7-plus`、`qwen3.6-plus`、`qwen3.5-plus`、`qwen-plus`、`qwen-plus-latest`
-- 千问 Flash：`qwen3.7-flash`、`qwen3.6-flash`、`qwen3.5-flash`、`qwen-flash`
-- 千问 Long：`qwen-long`、`qwen-long-latest`
-- 第三方模型：`deepseek-r1`、`deepseek-v3.2`、`deepseek-v3`
+- 千问 Flash：`qwen3.8-flash`、`qwen3.7-flash`、`qwen3.6-flash`、`qwen3.5-flash`、`qwen-flash`
+- 千问 Long：`qwen-long`
 
 **多模态模型**
 
-- [图像与视频理解](/developer-guides/multimodal/vision)：`qwen3.8-max`、`qwen3.7-plus`、`qwen3.7-flash`、`qwen3.6-plus`、`qwen3.6-flash`、`qwen3.5-plus`、`qwen3.5-flash`、`qwen3-vl-plus`、`qwen3-vl-flash`
-- 文字提取：`qwen-vl-ocr`、`qwen-vl-ocr-latest`
-- 全模态：`qwen3.5-omni-plus`
+- [图像与视频理解](/developer-guides/multimodal/vision)：`qwen3.8-max`、`qwen3.8-flash`、`qwen3.7-plus`、`qwen3.7-flash`、`qwen3.6-plus`、`qwen3.6-flash`、`qwen3.5-plus`、`qwen3.5-flash`、`qwen3-vl-plus`
+- 文字提取：`qwen-vl-ocr`
+- 全模态：`qwen3.5-omni-plus`、`qwen3.5-omni-flash`
 
-**文本向量模型**
+**向量模型**
 
-`text-embedding-v1`、`text-embedding-v2`、`text-embedding-v3`、`text-embedding-v4`
+`text-embedding-v1`、`text-embedding-v2`、`text-embedding-v3`、`text-embedding-v4`、`qwen3.7-text-embedding`、`qwen3.7-text-embedding-flash`
 
 ## 输入文件格式
 
@@ -45,9 +44,11 @@
 
 所有请求的 `url` 必须设为 `/v1/chat/completions`。每个文件最多 **50,000** 条请求，总大小不超过 **500 MB**，单行不超过 **1 MB**。所有请求必须使用同一个模型，每个 `custom_id` 必须唯一且不超过 256 个字符。
 
-## 使用千问AI平台控制台
+多模态请求的 `body` 中通过 `image_url`、`video_url` 等字段引用的媒体文件，必须使用公网可访问的 URL。不支持本地文件路径（如 `file:///home/user/test.mp4`）和内网地址；使用此类地址创建的任务虽可提交成功，但不会被处理完成，请先将文件上传至公网可访问的存储再引用其 URL。
 
-打开千问AI平台控制台的[批量 API](https://platform.qianwenai.com/home/model-production/batch-api) 页面。
+## 使用工作台
+
+打开工作台的[批量 API](https://platform.qianwenai.com/home/model-production/batch-api) 页面。
 
 ### 创建批量推理任务
 
@@ -80,6 +81,10 @@
 
 ## 执行批量任务
 
+<Note>
+  批量推理仅支持 OpenAI 兼容格式的 API 调用。使用 OpenAI Python SDK 时，需将 `base_url` 设置为 `https://maas.qianwenaiapi.com/compatible-mode/v1`。DashScope Python SDK（`dashscope` 包）不提供批量推理接口，无法通过 `dashscope.BatchInference`、`dashscope.Batches` 等方式提交批量推理任务。
+</Note>
+
 ### 上传文件
 
 <CodeGroup>
@@ -87,7 +92,7 @@
   import os
   from pathlib import Path
   from openai import OpenAI
-  client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+  client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://maas.qianwenaiapi.com/compatible-mode/v1")
 
   file_object = client.files.create(
     file=Path("input.jsonl"),
@@ -99,7 +104,7 @@
   ```javascript Node.js
   import OpenAI from "openai";
   import fs from "fs";
-  const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1" });
+  const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1" });
 
   const fileObject = await client.files.create({
     file: fs.createReadStream("input.jsonl"),
@@ -109,7 +114,7 @@
   ```
 
   ```bash curl
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/files \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/files \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --form 'file=@"input.jsonl"' \
     --form 'purpose="batch"'
@@ -166,7 +171,7 @@
   ```
 
   ```bash curl
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/batches \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/batches \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -196,7 +201,7 @@
   ```
 
   ```bash curl
-  curl https://dashscope.aliyuncs.com/compatible-mode/v1/batches/batch_xxx \
+  curl https://maas.qianwenaiapi.com/compatible-mode/v1/batches/batch_xxx \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY"
   ```
 </CodeGroup>
@@ -230,7 +235,7 @@
   ```
 
   ```bash curl
-  curl https://dashscope.aliyuncs.com/compatible-mode/v1/files/file-batch_output-xxx/content \
+  curl https://maas.qianwenaiapi.com/compatible-mode/v1/files/file-batch_output-xxx/content \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" > result.jsonl
   ```
 </CodeGroup>
@@ -253,7 +258,7 @@
   ```
 
   ```bash curl
-  curl 'https://dashscope.aliyuncs.com/compatible-mode/v1/batches?limit=10&status=completed,failed' \
+  curl 'https://maas.qianwenaiapi.com/compatible-mode/v1/batches?limit=10&status=completed,failed' \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY"
   ```
 </CodeGroup>
@@ -268,7 +273,7 @@
   ```
 
   ```bash curl
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/batches/batch_xxx/cancel \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/batches/batch_xxx/cancel \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY"
   ```
 </CodeGroup>
@@ -324,8 +329,9 @@
 ## 注意事项
 
 - **5 折优惠**：输入和输出 token 按实时价格的 50% 计费，仅对成功请求收费。详见[计费说明](/developer-guides/getting-started/pricing)。
-- **上下文限制**：在 Batch 场景下，`qwen3.8-max`、`qwen3.7-max`、`qwen3.7-plus`、`qwen3.7-flash`、`qwen3.6-plus`、`qwen3.6-flash`、`qwen3.5-plus`、`qwen3.5-flash` 和 `qwen3.5-omni-plus` 单次请求的上下文 Token 数最大支持 256K。`qwen3.5-omni-plus` 不支持语音输出。
-- **思考 token**：`qwen3.8-max`、`qwen3.7-max`、`qwen3.7-plus` 及 `qwen3.6`、`qwen3.5` 系列模型默认开启思考功能，会产生额外 token 并按输出价格计费。建议使用混合思考模型时，显式设置 `enable_thinking` 参数（`true` 开启 / `false` 关闭）。在 JSONL 请求体中，`enable_thinking` 为 `body` 的顶层参数，须与 `model` 同级传入，不能放在 `extra_body` 中。详见[思考](/developer-guides/text-generation/thinking)。
+- **上下文限制**：在 Batch 场景下，`qwen3.8-max`、`qwen3.8-flash`、`qwen3.7-max`、`qwen3.7-plus`、`qwen3.7-flash`、`qwen3.6-plus`、`qwen3.6-flash`、`qwen3.5-plus`、`qwen3.5-flash`、`qwen3.5-omni-flash` 和 `qwen3.5-omni-plus` 单次请求的上下文 Token 数最大支持 256K。`qwen3.5-omni-plus`、`qwen3.5-omni-flash` 不支持语音输出。
+- **思考 token**：`qwen3.8-max`、`qwen3.8-flash`、`qwen3.7-max`、`qwen3.7-plus` 及 `qwen3.6`、`qwen3.5` 系列模型默认开启思考功能，会产生额外 token 并按输出价格计费。建议使用混合思考模型时，显式设置 `enable_thinking` 参数（`true` 开启 / `false` 关闭）。在 JSONL 请求体中，`enable_thinking` 为 `body` 的顶层参数，须与 `model` 同级传入，不能放在 `extra_body` 中。详见[思考](/developer-guides/text-generation/thinking)。
+- **思考内容**：批量推理结果文件不包含`reasoning_content`字段。即使设置`enable_thinking=true`，结果文件中`choices[0].message`也仅包含`content`和`role`字段。如需获取思考过程内容，请使用实时 API 调用（流式、非流式均可，设置`enable_thinking=true`即可），详情请参见[深度思考](/developer-guides/text-generation/thinking)。
 - **不可叠加**：批量折扣不与上下文缓存或其他折扣叠加。
 - **文件存储**：每个账号最多 10,000 个文件 / 100 GB。请及时删除旧文件释放空间。
 - **频率限制**：创建 1,000 次/分钟（最多 1,000 个并发），查询 1,000 次/分钟，列表 100 次/分钟，取消 1,000 次/分钟。

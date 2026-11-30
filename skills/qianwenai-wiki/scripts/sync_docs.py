@@ -129,7 +129,11 @@ def main() -> int:
     try:
         index_bytes = fetch(INDEX_URL, args.timeout, args.retries)
         index_text = index_bytes.decode("utf-8")
-        urls = sorted(set(LINK_RE.findall(index_text)))
+        urls = sorted(
+            url
+            for url in set(LINK_RE.findall(index_text))
+            if not url.endswith(("/llms.txt", "/llms-full.txt"))
+        )
         if not urls:
             raise RuntimeError("official index contained no document links")
         paths = [relative_path(url) for url in urls]

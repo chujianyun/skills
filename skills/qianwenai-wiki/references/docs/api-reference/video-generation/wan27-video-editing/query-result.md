@@ -28,7 +28,7 @@ info:
   description: 基于 Wan 2.7 模型，通过多模态输入（文本、图片、视频）对视频进行编辑。提交异步任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -107,7 +107,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

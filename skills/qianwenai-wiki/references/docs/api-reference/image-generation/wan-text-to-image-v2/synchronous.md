@@ -12,7 +12,7 @@
 
 该同步接口仅适用于 **wan2.6-t2i** 模型，可在单次请求中直接返回生成的图像，无需轮询。
 
-wan2.5 及更早版本，或需要异步处理时，请使用[异步提交](/api-reference/image-generation/wan-text-to-image-v2/create-task)接口。
+Wan 2.6 异步生成请使用[创建任务（Wan 2.6）](/api-reference/image-generation/wan-text-to-image-v2/create-task)；Wan 2.5 及以下模型请使用[创建任务（Wan 2.5 及以下）](/api-reference/image-generation/wan-text-to-image-v2/create-legacy-task)。
 
 ## SDK 版本要求
 
@@ -28,7 +28,7 @@ info:
   description: 使用 Wan 文生图模型系列，根据文本描述生成图像。支持多种艺术风格和写实摄影效果，满足多样化的创意需求。本 API 采用异步任务模式：先通过 POST 请求提交任务，再通过 GET 请求轮询结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 阿里云 DashScope
 security:
   - BearerAuth: []
@@ -61,7 +61,7 @@ paths:
         - lang: curl
           label: cURL - wan2.6-t2i (sync)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --data '{
@@ -91,33 +91,28 @@ paths:
           source: |-
             import os
             import dashscope
-            from dashscope.aigc.image_generation import ImageGeneration
-            from dashscope.api_entities.dashscope_response import Message
 
-            # wan2.6-t2i 需要 SDK 版本 1.25.7 或更高版本
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            # 需要 DashScope Python SDK 版本 >= 2.0.1
 
-            message = Message(
-              role="user",
-              content=[
-                {
-                  'text': 'A flower shop with exquisite windows, a beautiful wooden door, and flowers on display'
-                }
-              ]
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
             )
+
             print("----sync call, please wait a moment----")
-            rsp = ImageGeneration.call(
+            # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+            job = client.images.generate(
               model="wan2.6-t2i",
-              api_key=api_key,
-              messages=[message],
+              prompt="A flower shop with exquisite windows, a beautiful wooden door, and flowers on display",
               negative_prompt="",
               prompt_extend=True,
               watermark=False,
               n=1,
               size="1280*1280"
             )
-            print(rsp)
+            print(job)
+            print(job.image_urls)
         - lang: java
           label: Java - wan2.6-t2i (sync, DashScope SDK)
           source: |-
@@ -132,7 +127,7 @@ paths:
             public class Main {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // wan2.6-t2i 需要 SDK 版本 2.22.6 或更高版本
@@ -238,13 +233,14 @@ components:
       properties:
         model:
           type: string
-          description: 模型名称。支持以下模型：`wan2.5-t2i-preview`、`wan2.2-t2i-plus`、`wan2.2-t2i-flash`、`wan2.1-t2i-plus`、`wan2.1-t2i-turbo`。
+          description: 模型名称。支持以下模型：`wan2.5-t2i-preview`、`wan2.2-t2i-plus`、`wan2.2-t2i-flash`、`wanx2.1-t2i-plus`、`wanx2.1-t2i-turbo`、`wanx2.0-t2i-turbo`。
           enum:
             - wan2.5-t2i-preview
             - wan2.2-t2i-plus
             - wan2.2-t2i-flash
-            - wan2.1-t2i-plus
-            - wan2.1-t2i-turbo
+            - wanx2.1-t2i-plus
+            - wanx2.1-t2i-turbo
+            - wanx2.0-t2i-turbo
           example: wan2.5-t2i-preview
         input:
           type: object
@@ -254,7 +250,7 @@ components:
           properties:
             prompt:
               type: string
-              description: 正向提示词，描述期望的图像内容。支持中英文。各模型最大长度不同：wan2.5-t2i-preview（2,000 字符）、wan2.2、wan2.1 系列（500 字符）。
+              description: 正向提示词，描述期望的图像内容。支持中英文。各模型最大长度不同：wan2.5-t2i-preview（2,000 字符）、wan2.2、wan2.1 系列（500 字符）、wanx2.0-t2i-turbo（800 字符）。
               example: A flower shop with exquisite windows, a beautiful wooden door, and flowers on display
             negative_prompt:
               type: string
@@ -447,7 +443,7 @@ components:
                 - RUNNING
                 - SUCCEEDED
                 - FAILED
-                - CANCELLED
+                - CANCELED
             choices:
               type: array
               description: 输出内容（wan2.6-t2i 格式），当 task_status 为 SUCCEEDED 时返回。

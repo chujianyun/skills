@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com",
-      "description": "中国（北京）"
+      "url": "https://maas.qianwenaiapi.com",
+      "description": "千问AI平台 API 端点"
     }
   ],
   "security": [
@@ -67,22 +67,22 @@
           {
             "lang": "bash",
             "label": "非流式",
-            "source": "curl -X POST 'https://dashscope.aliyuncs.com/api/v1/services/audio/music/generation' \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"model\": \"fun-music-v1\",\n  \"input\": {\n    \"prompt\": \"夏日清新民谣，木吉他与口琴伴奏，轻快节奏，适合旅行Vlog背景音乐\",\n    \"gender\": \"female\"\n  }\n}'"
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/music/generation' \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H 'Content-Type: application/json' \\\n-d '{\n  \"model\": \"fun-music-v1\",\n  \"input\": {\n    \"prompt\": \"夏日清新民谣，木吉他与口琴伴奏，轻快节奏，适合旅行Vlog背景音乐\",\n    \"gender\": \"female\"\n  }\n}'"
           },
           {
             "lang": "bash",
             "label": "流式",
-            "source": "curl -X POST 'https://dashscope.aliyuncs.com/api/v1/services/audio/music/generation' \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H 'Content-Type: application/json' \\\n-H 'X-DashScope-SSE: enable' \\\n-d '{\n  \"model\": \"fun-music-v1\",\n  \"input\": {\n    \"prompt\": \"节奏感强的电子舞曲，合成器音效，充满能量，适合健身运动场景\",\n    \"gender\": \"male\"\n  }\n}'"
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/music/generation' \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H 'Content-Type: application/json' \\\n-H 'X-DashScope-SSE: enable' \\\n-d '{\n  \"model\": \"fun-music-v1\",\n  \"input\": {\n    \"prompt\": \"节奏感强的电子舞曲，合成器音效，充满能量，适合健身运动场景\",\n    \"gender\": \"male\"\n  }\n}'"
           },
           {
             "lang": "python",
             "label": "非流式",
-            "source": "import requests\nimport os\n\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\nurl = \"https://dashscope.aliyuncs.com/api/v1/services/audio/music/generation\"\n\nresponse = requests.post(url,\n  headers={\n    \"Authorization\": f\"Bearer {api_key}\",\n    \"Content-Type\": \"application/json\"\n  },\n  json={\n    \"model\": \"fun-music-v1\",\n    \"input\": {\n      \"prompt\": \"夏日清新民谣，木吉他与口琴伴奏，轻快节奏，适合旅行Vlog背景音乐\",\n      \"gender\": \"female\"\n    }\n  }\n)\n\nresult = response.json()\naudio_url = result[\"output\"][\"audio\"][\"url\"]\nprint(f\"音乐生成成功！下载地址：{audio_url}\")"
+            "source": "import requests\nimport os\n\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\nurl = \"https://maas.qianwenaiapi.com/api/v1/services/audio/music/generation\"\n\nresponse = requests.post(url,\n  headers={\n    \"Authorization\": f\"Bearer {api_key}\",\n    \"Content-Type\": \"application/json\"\n  },\n  json={\n    \"model\": \"fun-music-v1\",\n    \"input\": {\n      \"prompt\": \"夏日清新民谣，木吉他与口琴伴奏，轻快节奏，适合旅行Vlog背景音乐\",\n      \"gender\": \"female\"\n    }\n  }\n)\n\nresult = response.json()\naudio_url = result[\"output\"][\"audio\"][\"url\"]\nprint(f\"音乐生成成功！下载地址：{audio_url}\")"
           },
           {
             "lang": "python",
             "label": "流式",
-            "source": "import requests\nimport os\nimport json\nimport base64\n\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\nurl = \"https://dashscope.aliyuncs.com/api/v1/services/audio/music/generation\"\n\nresponse = requests.post(url,\n  headers={\n    \"Authorization\": f\"Bearer {api_key}\",\n    \"Content-Type\": \"application/json\",\n    \"X-DashScope-SSE\": \"enable\"\n  },\n  json={\n    \"model\": \"fun-music-v1\",\n    \"input\": {\n      \"prompt\": \"节奏感强的电子舞曲，合成器音效，充满能量，适合健身运动场景\",\n      \"gender\": \"male\"\n    }\n  },\n  stream=True\n)\n\noutput_file = \"output.mp3\"\nwith open(output_file, \"wb\") as f:\n  for line in response.iter_lines():\n    if not line:\n      continue\n    decoded = line.decode(\"utf-8\")\n    if decoded.startswith(\"data:\"):\n      data = json.loads(decoded[5:])\n      finish_reason = data.get(\"output\", {}).get(\"finish_reason\")\n      if finish_reason == \"null\":\n        audio_data = data[\"output\"][\"audio\"].get(\"data\", \"\")\n        if audio_data:\n          f.write(base64.b64decode(audio_data))\n      elif finish_reason == \"stop\":\n        print(f\"音乐生成完成！已保存到 {output_file}\")"
+            "source": "import requests\nimport os\nimport json\nimport base64\n\napi_key = os.getenv(\"DASHSCOPE_API_KEY\")\nurl = \"https://maas.qianwenaiapi.com/api/v1/services/audio/music/generation\"\n\nresponse = requests.post(url,\n  headers={\n    \"Authorization\": f\"Bearer {api_key}\",\n    \"Content-Type\": \"application/json\",\n    \"X-DashScope-SSE\": \"enable\"\n  },\n  json={\n    \"model\": \"fun-music-v1\",\n    \"input\": {\n      \"prompt\": \"节奏感强的电子舞曲，合成器音效，充满能量，适合健身运动场景\",\n      \"gender\": \"male\"\n    }\n  },\n  stream=True\n)\n\noutput_file = \"output.mp3\"\nwith open(output_file, \"wb\") as f:\n  for line in response.iter_lines():\n    if not line:\n      continue\n    decoded = line.decode(\"utf-8\")\n    if decoded.startswith(\"data:\"):\n      data = json.loads(decoded[5:])\n      finish_reason = data.get(\"output\", {}).get(\"finish_reason\")\n      if finish_reason == \"null\":\n        audio_data = data[\"output\"][\"audio\"].get(\"data\", \"\")\n        if audio_data:\n          f.write(base64.b64decode(audio_data))\n      elif finish_reason == \"stop\":\n        print(f\"音乐生成完成！已保存到 {output_file}\")"
           }
         ]
       }

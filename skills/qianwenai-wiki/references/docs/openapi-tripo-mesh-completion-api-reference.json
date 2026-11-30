@@ -1,0 +1,473 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Tripo-网格补全",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/services/aigc/video-generation/3d-generation": {
+      "post": {
+        "summary": "Tripo-网格补全",
+        "operationId": "tripo_mesh_completion_api_reference_post__api_v1_services_aigc_video_generation_3d_generation",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "必须设置为enable。缺少此请求头将报错：current user api does not support synchronous calls。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务创建成功。使用返回的task_id查询任务状态和结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "description": "任务输出信息。",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。查询有效期24小时。"
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：PENDING（排队中）、RUNNING（处理中）、SUCCEEDED（成功）、FAILED（失败）、CANCELED（取消）、UNKNOWN（不存在或已过期）。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ]
+                        }
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    }
+                  }
+                },
+                "example": {
+                  "output": {
+                    "task_status": "PENDING",
+                    "task_id": "0385dc79-5ff8-4d82-bcb6-xxxxxx"
+                  },
+                  "request_id": "4909100c-7b5a-9f92-bfe5-xxxxxx"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。根据错误信息检查参数、请求格式和接口要求。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidParameter",
+                  "message": "The parameter is invalid.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 无效或缺失，鉴权失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidApiKey",
+                  "message": "No API-key provided.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型名称。固定值：`Tripo/Tripo-MeshCompletion`。",
+                    "enum": [
+                      "Tripo/Tripo-MeshCompletion"
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "description": "输入信息。",
+                    "properties": {
+                      "original_model_task_id": {
+                        "type": "string",
+                        "description": "前序任务ID。仅支持[Tripo-网格分割](/api-reference/3d-generation/segmentation)任务，传入该任务创建时返回的`task_id`，系统会对该任务输出的分割部件进行补全。也可传入[Tripo-智能分割](/api-reference/3d-generation/smart-segmentation)结果中的`seg_task_id`。\n\n- 前序任务必须已执行成功。\n- 发起本次调用的账号须与前序任务的账号一致，引用其他账号创建的任务将返回400错误。"
+                      }
+                    },
+                    "required": [
+                      "original_model_task_id"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "description": "补全参数。`face_limit`参数不支持网格补全，传入会被忽略。",
+                    "properties": {
+                      "model_version": {
+                        "type": "string",
+                        "description": "补全算法版本。可选值：\n\n- `v1.0-20250506`：默认值，当前唯一版本。传入其他值返回400错误。",
+                        "enum": [
+                          "v1.0-20250506"
+                        ],
+                        "default": "v1.0-20250506"
+                      },
+                      "completion_mode": {
+                        "type": "string",
+                        "description": "补全方式，按不同积分计费。可选值：\n\n- `ai_completion`：默认值，AI扩散补全。生成真实几何以填充缺失区域。\n- `quick_cap`：快速封口。快速封闭开放边界，不使用AI生成。",
+                        "enum": [
+                          "ai_completion",
+                          "quick_cap"
+                        ],
+                        "default": "ai_completion"
+                      },
+                      "part_names": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "需要补全的部件名称列表。\n\n- 部件名取自前序网格分割任务结果模型（GLB）中的部件节点名，形如`tripo_part_0`、`tripo_part_1`；任务结果字段不单独返回部件名，且编号可能不连续，请读取 GLB 的节点名获取。\n- 仅当前序任务为[Tripo-网格分割](/api-reference/3d-generation/segmentation)任务（或[Tripo-智能分割](/api-reference/3d-generation/smart-segmentation)返回的`seg_task_id`）时有效。\n- 不传则处理全部部件。\n- 传入不存在的名称不报错、照常计费。"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "AI补全",
+                  "value": {
+                    "model": "Tripo/Tripo-MeshCompletion",
+                    "input": {
+                      "original_model_task_id": "ca51d54a-ffba-4ecc-8e42-xxxxxx"
+                    },
+                    "parameters": {
+                      "completion_mode": "ai_completion"
+                    }
+                  }
+                },
+                "example2": {
+                  "summary": "快速封口（指定部件）",
+                  "value": {
+                    "model": "Tripo/Tripo-MeshCompletion",
+                    "input": {
+                      "original_model_task_id": "ca51d54a-ffba-4ecc-8e42-xxxxxx"
+                    },
+                    "parameters": {
+                      "completion_mode": "quick_cap",
+                      "part_names": [
+                        "tripo_part_0",
+                        "tripo_part_1"
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "AI补全",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/3d-generation' \\\n    -H 'X-DashScope-Async: enable' \\\n    -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n    -H 'Content-Type: application/json' \\\n    -d '{\n    \"model\": \"Tripo/Tripo-MeshCompletion\",\n    \"input\": {\n        \"original_model_task_id\": \"ca51d54a-ffba-4ecc-8e42-xxxxxx\"\n    },\n    \"parameters\": {\n        \"completion_mode\": \"ai_completion\"\n    }\n}'"
+          },
+          {
+            "lang": "curl",
+            "label": "快速封口（指定部件）",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/3d-generation' \\\n    -H 'X-DashScope-Async: enable' \\\n    -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n    -H 'Content-Type: application/json' \\\n    -d '{\n    \"model\": \"Tripo/Tripo-MeshCompletion\",\n    \"input\": {\n        \"original_model_task_id\": \"ca51d54a-ffba-4ecc-8e42-xxxxxx\"\n    },\n    \"parameters\": {\n        \"completion_mode\": \"quick_cap\",\n        \"part_names\": [\"tripo_part_0\", \"tripo_part_1\"]\n    }\n}'"
+          }
+        ],
+        "description": "异步创建任务。保存返回的task_id，并通过查询接口获取结果。"
+      }
+    },
+    "/api/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "查询任务结果",
+        "operationId": "tripo_mesh_completion_api_reference_get__api_v1_tasks__task_id_",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "任务 ID，使用提交任务返回的 task_id。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务状态查询成功。HTTP 200 表示查询请求成功；任务是否执行成功请检查 output.task_status。FAILED 和 UNKNOWN 等状态也通过此响应返回。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "description": "任务输出信息。",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。查询有效期24小时。"
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：PENDING（排队中）、RUNNING（处理中）、SUCCEEDED（成功）、FAILED（失败）、CANCELED（取消）、UNKNOWN（不存在或已过期）。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "scheduled_time": {
+                          "type": "string",
+                          "description": "任务执行时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务完成时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "properties": {
+                              "model_url": {
+                                "type": "string",
+                                "description": "补全后3D模型的URL。"
+                              }
+                            }
+                          },
+                          "description": "补全结果列表。仅在 task_status 为 SUCCEEDED 时返回。各URL均为带签名的临时链接，有效期2小时，请及时下载。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                        }
+                      }
+                    },
+                    "usage": {
+                      "type": "object",
+                      "description": "输出信息统计。仅在任务成功时返回，任务失败时不返回。",
+                      "properties": {
+                        "3d_task_type": {
+                          "type": "string",
+                          "description": "任务类型。网格补全固定为`mesh-completion`。"
+                        },
+                        "credits_consumed": {
+                          "type": "integer",
+                          "description": "本次任务消耗的积分，等于`completion_mode`。"
+                        },
+                        "completion_mode": {
+                          "type": "integer",
+                          "description": "网格补全消耗的积分，按补全方式计算。"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "summary": "任务执行成功",
+                    "value": {
+                      "request_id": "80a794c8-71d6-9641-9302-xxxxxx",
+                      "output": {
+                        "task_id": "59b94364-77bc-4ccd-96de-xxxxxx",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2026-10-19 10:20:29.367",
+                        "scheduled_time": "2026-10-19 10:20:29.426",
+                        "end_time": "2026-10-19 10:22:00.775",
+                        "results": [
+                          {
+                            "model_url": "https://openapi.cdn.tripo3d.com/xxxx/tripo_mesh_compl_xxxx.glb?auth_key=xxxx"
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "3d_task_type": "mesh-completion",
+                        "completion_mode": 50,
+                        "credits_consumed": 50
+                      }
+                    }
+                  },
+                  "example2": {
+                    "summary": "任务执行失败",
+                    "value": {
+                      "request_id": "e5d70b02-ebd3-98ce-9fe8-xxxxxx",
+                      "output": {
+                        "task_id": "86ecf553-d340-4e21-af6e-xxxxxx",
+                        "task_status": "FAILED",
+                        "code": "InvalidParameter",
+                        "message": "The parameter is invalid xxxxxx"
+                      }
+                    }
+                  },
+                  "example3": {
+                    "summary": "任务查询过期",
+                    "value": {
+                      "request_id": "a4de7c32-7057-9f82-8581-xxxxxx",
+                      "output": {
+                        "task_id": "502a00b1-19d9-4839-a82f-xxxxxx",
+                        "task_status": "UNKNOWN"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。根据错误信息检查参数、请求格式和接口要求。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidParameter",
+                  "message": "The parameter is invalid.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 无效或缺失，鉴权失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidApiKey",
+                  "message": "No API-key provided.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "查询任务结果",
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+          }
+        ],
+        "description": "首次在提交任务10秒后查询，之后每15～30秒轮询。任务ID有效期24小时；过期后返回UNKNOWN。结果URL有效期2小时，请及时下载。查询接口默认RPS为20。"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

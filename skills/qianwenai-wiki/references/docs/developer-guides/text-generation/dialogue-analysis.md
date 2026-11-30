@@ -26,6 +26,8 @@
 
 更多信息请参见[模型列表](/developer-guides/getting-started/model-selection)。
 
+- 模型支持[隐式缓存](/developer-guides/run-and-scale/context-cache)，命中缓存的 Token 按照隐式缓存计量计费。
+
 ## 模型选型
 
 | 应用场景            | 推荐模型                         | 模型优势                              | 使用建议                           |
@@ -150,7 +152,7 @@
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
@@ -184,7 +186,7 @@
                 try {
                     OpenAIClient client = OpenAIOkHttpClient.builder()
                             .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                            .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                            .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
                             .build();
                     ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
                             .model("tongyi-xiaomi-analysis-flash")
@@ -282,7 +284,7 @@
         const openai = new OpenAI(
           {
             apiKey: process.env.DASHSCOPE_API_KEY,
-            baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
           }
         );
         const completion = await openai.chat.completions.create({
@@ -318,7 +320,7 @@
           apiKey := os.Getenv("DASHSCOPE_API_KEY")
           client := openai.NewClient(
             option.WithAPIKey(apiKey),
-            option.WithBaseURL("https://dashscope.aliyuncs.com/compatible-mode/v1"),
+            option.WithBaseURL("https://maas.qianwenaiapi.com/compatible-mode/v1"),
           )
 
           chatCompletion, err := client.Chat.Completions.New(
@@ -344,7 +346,7 @@
 
       <Tab title="cURL">
         ```bash
-        curl --location "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" \
+        curl --location "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -367,11 +369,14 @@
     <Tabs>
       <Tab title="Python">
         ```python
-        from http import HTTPStatus
         import dashscope
         import os
+        from dashscope import DashScopeError
 
-        dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+        client = dashscope.Client(
+          api_key=os.getenv('DASHSCOPE_API_KEY'),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         dialogue = """
         [1] 客服：您好，欢迎致电AB电商平台，请问有什么可以帮您？
@@ -444,27 +449,23 @@
         不满意#客户在催促处理进度时表现出明显不满和质问情绪，符合规则2，判定为不满意。
         """
 
-        response = dashscope.Generation.call(
-          api_key=os.getenv('DASHSCOPE_API_KEY'),
-          model="tongyi-xiaomi-analysis-flash",
-          messages=[
-            {
-              'role': 'user',
-              'content': analysis_prompt
-            }
-          ],
-          temperature=0.0,
-          top_k=1,
-          result_format="message"
-        )
-
-        if response.status_code == HTTPStatus.OK:
-          print(response.output.choices[0].message.content)
-        else:
-          print('Request id: %s, Status code: %s, error code: %s, error message: %s' % (
-            response.request_id, response.status_code,
-            response.code, response.message
-          ))
+        try:
+          response = client.chat.completions.create(
+            model="tongyi-xiaomi-analysis-flash",
+            messages=[
+              {
+                'role': 'user',
+                'content': analysis_prompt
+              }
+            ],
+            temperature=0.0,
+            top_k=1,
+          )
+          print(response.choices[0].message.content)
+        except DashScopeError as e:
+          print(f"HTTP返回码：{e.status_code}")
+          print(f"错误码：{e.code}")
+          print(f"错误信息：{e.message}")
         ```
       </Tab>
 
@@ -483,7 +484,7 @@
 
         public class Main {
             public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
 
                 Message userMsg = Message.builder()
                         .role(Role.USER.getValue())
@@ -586,7 +587,7 @@
 
       <Tab title="cURL">
         ```bash
-        curl --location "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl --location "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
         --header "Content-Type: application/json" \
         --data '{

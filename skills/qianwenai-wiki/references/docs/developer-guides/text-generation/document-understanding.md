@@ -4,7 +4,7 @@
 
 # 数据挖掘（Qwen-Doc）
 
-> 使用 Qwen-Doc-Turbo 模型从文档中提取结构化数据，支持信息抽取、内容审核、分类打标和摘要生成。
+> 使用 Qwen-Doc-Turbo 模型从文档中提取结构化数据，支持信息抽取、内容审核、分类打标和摘要生成，并支持基于文档内容生成 PPT。
 
 数据挖掘模型专门针对信息抽取、内容审核、分类打标和摘要生成任务进行设计。相比通用对话模型，该模型能够快速且精确地输出规范的结构化数据（如JSON格式），解决通用对话模型返回不规范回复结构或提取信息不够准确的问题。
 
@@ -73,7 +73,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation' \
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
   --header 'Content-Type: application/json' \
   --header 'Authorization: Bearer $DASHSCOPE_API_KEY' \
   --header 'X-DashScope-SSE: enable' \
@@ -150,7 +150,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   file_object = client.files.create(file=Path("示例产品手册A.docx"), purpose="file-extract")
@@ -171,7 +171,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
           // 创建客户端，使用环境变量中的API密钥
           OpenAIClient client = OpenAIOkHttpClient.builder()
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                  .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
                   .build();
           // 设置文件路径,请根据实际需求修改路径与文件名
           Path filePath = Paths.get("src/main/java/org/example/示例产品手册A.docx");
@@ -190,7 +190,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
   ```
 
   ```bash curl
-  curl --location --request POST 'https://dashscope.aliyuncs.com/compatible-mode/v1/files' \
+  curl --location --request POST 'https://maas.qianwenaiapi.com/compatible-mode/v1/files' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --form 'file=@"示例产品手册A.docx"' \
     --form 'purpose="file-extract"'
@@ -210,7 +210,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   try:
@@ -251,7 +251,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
           OpenAIClient client = OpenAIOkHttpClient.builder()
                   // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey("sk-xxx");
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                  .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
                   .build();
 
           ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
@@ -277,7 +277,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -305,7 +305,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     try:
@@ -375,7 +375,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
             // 创建客户端
             OpenAIClient client = OpenAIOkHttpClient.builder()
                     .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                    .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                    .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
                     .build();
 
             try {
@@ -486,7 +486,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   try:
@@ -525,7 +525,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
           OpenAIClient client = OpenAIOkHttpClient.builder()
                   // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey("sk-xxx");
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                  .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
                   .build();
 
           ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
@@ -550,7 +550,7 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -595,6 +595,529 @@ Qwen-Doc-Turbo 支持通过以下三种方式从文件中提取信息，具体�
   ]
   ```
 </Accordion>
+
+## 生成 PPT
+
+Qwen-Doc-Turbo支持基于文档内容生成PPT，提供以下两种模式：
+
+- **模板模式**（general，默认）：基于预设模板生成PPT，适用于结构化报告、新闻资讯等场景。不传`mode`参数时默认使用该模式。
+
+  仅支持通过system message传入文档内容。
+- **创意模式**（creative）：无需模板，自动设计排版并生成图版PPT（每页为图片），适用于需要丰富视觉效果的场景。
+
+  支持system message、doc\_url和file\_id三种输入方式，每次仅支持传入单个文档。
+
+<Note>
+  PPT生成功能仅在流式输出时有效，非流式调用会报错 `The parameter skill is only supported in stream mode`。
+</Note>
+
+<Tabs>
+  <Tab title="模板模式">
+    可选的PPT模板如下：
+
+    - `news_01`：新闻模板
+    - `summary_01`：总结模板
+    - `internet_01`：互联网模板
+    - `thesis_01`：论文模板
+
+    通过`skill`指定`type`为`ppt`和`template_id`。模板模式支持OpenAI兼容和DashScope两种SDK。
+
+    <Tabs>
+      <Tab title="OpenAI兼容">
+        <CodeGroup>
+          ```python Python
+          import os
+          from openai import OpenAI
+
+          client = OpenAI(
+            api_key=os.getenv("DASHSCOPE_API_KEY"),
+            base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+          )
+
+          completion = client.chat.completions.create(
+            model="qwen-doc-turbo",
+            messages=[
+              {"role": "system", "content": "you are a helpful assistant."},
+              {"role": "system", "content": "您的文档内容"},
+              {"role": "user", "content": "生成一个10到20页的ppt"}
+            ],
+            extra_body={"skill": [{"type": "ppt", "mode": "general", "template_id": "news_01"}]},
+            stream=True,
+            stream_options={"include_usage": True}
+          )
+
+          for chunk in completion:
+            if chunk.choices and chunk.choices[0].delta.content:
+              print(chunk.choices[0].delta.content, end='', flush=True)
+          ```
+
+          ```bash curl
+          curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
+          --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+          --header "Content-Type: application/json" \
+          --data '{
+              "model": "qwen-doc-turbo",
+              "messages": [
+                  {
+                      "role": "system",
+                      "content": "you are a helpful assistant."
+                  },
+                  {
+                      "role": "system",
+                      "content": "您的文档内容"
+                  },
+                  {
+                      "role": "user",
+                      "content": "生成一个10到20页的ppt"
+                  }
+              ],
+              "skill": [
+                  {
+                      "type": "ppt",
+                      "mode": "general",
+                      "template_id": "news_01"
+                  }
+              ],
+              "stream": true,
+              "stream_options": {
+                  "include_usage": true
+              }
+          }'
+          ```
+        </CodeGroup>
+      </Tab>
+
+      <Tab title="DashScope">
+        <CodeGroup>
+          ```python Python
+          import os
+          import dashscope
+
+          client = dashscope.Client(
+            api_key=os.getenv('DASHSCOPE_API_KEY'),
+            base_url='https://maas.qianwenaiapi.com/api/v1',
+          )
+
+          response = client.chat.completions.create(
+            model='qwen-doc-turbo',
+            messages=[
+              {"role": "system", "content": "you are a helpful assistant."},
+              {"role": "system", "content": "您的文档内容"},
+              {"role": "user", "content": "生成一个10到20页的ppt"}
+            ],
+            parameters={"skill": [{"type": "ppt", "mode": "general", "template_id": "news_01"}]},
+            stream=True
+          )
+          for chunk in response:
+            content = chunk.choices[0].delta.content
+            if content:
+              print(content, end='', flush=True)
+          ```
+
+          ```bash curl
+          curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
+          --header 'Content-Type: application/json' \
+          --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+          --header 'X-DashScope-SSE: enable' \
+          --data '{
+              "model": "qwen-doc-turbo",
+              "input": {
+                  "messages": [
+                      {
+                          "role": "system",
+                          "content": "you are a helpful assistant."
+                      },
+                      {
+                          "role": "system",
+                          "content": "您的文档内容"
+                      },
+                      {
+                          "role": "user",
+                          "content": "生成一个10到20页的ppt"
+                      }
+                  ]
+              },
+              "parameters": {
+                  "skill": [
+                      {
+                          "type": "ppt",
+                          "mode": "general",
+                          "template_id": "news_01"
+                      }
+                  ]
+              }
+          }'
+          ```
+        </CodeGroup>
+      </Tab>
+    </Tabs>
+
+    #### 输出说明
+
+    流式输出，分为以下三个阶段：
+
+    - **大纲生成**：模型根据文档内容生成PPT大纲，输出在`reasoning_content`字段中。
+    - **页面HTML生成**：模型逐页生成HTML格式的页面，每页为一个完整的HTML文档，输出在`reasoning_content`字段。
+    - **最终PPT文件**：生成完成后，PPT文件的下载链接输出在`content`字段中。
+  </Tab>
+
+  <Tab title="创意模式">
+    设置`mode`为`creative`。创意模式支持doc\_url、file\_id和纯文本三种输入方式，其中doc\_url仅支持DashScope SDK，file\_id和纯文本支持OpenAI兼容和DashScope两种SDK。
+
+    <Tabs>
+      <Tab title="doc_url">
+        > doc\_url方式仅支持DashScope SDK。
+
+        <CodeGroup>
+          ```python Python
+          import os
+          import dashscope
+
+          client = dashscope.Client(
+            api_key=os.getenv('DASHSCOPE_API_KEY'),
+            base_url='https://maas.qianwenaiapi.com/api/v1',
+          )
+
+          response = client.chat.completions.create(
+            model='qwen-doc-turbo',
+            messages=[
+              {"role": "system", "content": "you are a helpful assistant."},
+              {
+                "role": "user",
+                "content": [
+                  {"type": "text", "text": "生成一个ppt"},
+                  {"type": "doc_url", "doc_url": ["https://example.com/your-document.docx"]}
+                ]
+              }
+            ],
+            parameters={"skill": [{"type": "ppt", "mode": "creative"}]},
+            stream=True
+          )
+          for chunk in response:
+            content = chunk.choices[0].delta.content
+            if content:
+              print(content, end='', flush=True)
+          ```
+
+          ```bash curl
+          curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
+          --header 'Content-Type: application/json' \
+          --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+          --header 'X-DashScope-SSE: enable' \
+          --data '{
+              "model": "qwen-doc-turbo",
+              "input": {
+                  "messages": [
+                      {
+                          "role": "system",
+                          "content": "you are a helpful assistant."
+                      },
+                      {
+                          "role": "user",
+                          "content": [
+                              {
+                                  "type": "text",
+                                  "text": "生成一个ppt"
+                              },
+                              {
+                                  "type": "doc_url",
+                                  "doc_url": ["https://example.com/your-document.docx"]
+                              }
+                          ]
+                      }
+                  ]
+              },
+              "parameters": {
+                  "skill": [
+                      {
+                          "type": "ppt",
+                          "mode": "creative"
+                      }
+                  ]
+              }
+          }'
+          ```
+        </CodeGroup>
+      </Tab>
+
+      <Tab title="file_id">
+        <Tabs>
+          <Tab title="OpenAI兼容">
+            <CodeGroup>
+              ```python Python
+              import os
+              from openai import OpenAI
+
+              client = OpenAI(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+              )
+
+              completion = client.chat.completions.create(
+                model="qwen-doc-turbo",
+                messages=[
+                  {"role": "system", "content": "you are a helpful assistant."},
+                  {"role": "system", "content": "fileid://{FILE_ID}"},
+                  {"role": "user", "content": "生成一个ppt"}
+                ],
+                extra_body={"skill": [{"type": "ppt", "mode": "creative"}]},
+                stream=True,
+                stream_options={"include_usage": True}
+              )
+
+              for chunk in completion:
+                if chunk.choices and chunk.choices[0].delta.content:
+                  print(chunk.choices[0].delta.content, end='', flush=True)
+              ```
+
+              ```bash curl
+              curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
+              --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              --header "Content-Type: application/json" \
+              --data '{
+                  "model": "qwen-doc-turbo",
+                  "messages": [
+                      {
+                          "role": "system",
+                          "content": "you are a helpful assistant."
+                      },
+                      {
+                          "role": "system",
+                          "content": "fileid://{FILE_ID}"
+                      },
+                      {
+                          "role": "user",
+                          "content": "生成一个ppt"
+                      }
+                  ],
+                  "skill": [
+                      {
+                          "type": "ppt",
+                          "mode": "creative"
+                      }
+                  ],
+                  "stream": true,
+                  "stream_options": {
+                      "include_usage": true
+                  }
+              }'
+              ```
+            </CodeGroup>
+          </Tab>
+
+          <Tab title="DashScope">
+            <CodeGroup>
+              ```python Python
+              import os
+              import dashscope
+
+              client = dashscope.Client(
+                api_key=os.getenv('DASHSCOPE_API_KEY'),
+                base_url='https://maas.qianwenaiapi.com/api/v1',
+              )
+
+              response = client.chat.completions.create(
+                model='qwen-doc-turbo',
+                messages=[
+                  {"role": "system", "content": "you are a helpful assistant."},
+                  {"role": "system", "content": "fileid://{FILE_ID}"},
+                  {"role": "user", "content": "生成一个ppt"}
+                ],
+                parameters={"skill": [{"type": "ppt", "mode": "creative"}]},
+                stream=True
+              )
+              for chunk in response:
+                content = chunk.choices[0].delta.content
+                if content:
+                  print(content, end='', flush=True)
+              ```
+
+              ```bash curl
+              curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
+              --header 'Content-Type: application/json' \
+              --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              --header 'X-DashScope-SSE: enable' \
+              --data '{
+                  "model": "qwen-doc-turbo",
+                  "input": {
+                      "messages": [
+                          {
+                              "role": "system",
+                              "content": "you are a helpful assistant."
+                          },
+                          {
+                              "role": "system",
+                              "content": "fileid://{FILE_ID}"
+                          },
+                          {
+                              "role": "user",
+                              "content": "生成一个ppt"
+                          }
+                      ]
+                  },
+                  "parameters": {
+                      "skill": [
+                          {
+                              "type": "ppt",
+                              "mode": "creative"
+                          }
+                      ]
+                  }
+              }'
+              ```
+            </CodeGroup>
+          </Tab>
+        </Tabs>
+      </Tab>
+
+      <Tab title="纯文本">
+        <Tabs>
+          <Tab title="OpenAI兼容">
+            <CodeGroup>
+              ```python Python
+              import os
+              from openai import OpenAI
+
+              client = OpenAI(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+              )
+
+              completion = client.chat.completions.create(
+                model="qwen-doc-turbo",
+                messages=[
+                  {"role": "system", "content": "you are a helpful assistant."},
+                  {"role": "system", "content": "您的文档内容"},
+                  {"role": "user", "content": "生成一个ppt"}
+                ],
+                extra_body={"skill": [{"type": "ppt", "mode": "creative"}]},
+                stream=True,
+                stream_options={"include_usage": True}
+              )
+
+              for chunk in completion:
+                if chunk.choices and chunk.choices[0].delta.content:
+                  print(chunk.choices[0].delta.content, end='', flush=True)
+              ```
+
+              ```bash curl
+              curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
+              --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              --header "Content-Type: application/json" \
+              --data '{
+                  "model": "qwen-doc-turbo",
+                  "messages": [
+                      {
+                          "role": "system",
+                          "content": "you are a helpful assistant."
+                      },
+                      {
+                          "role": "system",
+                          "content": "您的文档内容"
+                      },
+                      {
+                          "role": "user",
+                          "content": "生成一个ppt"
+                      }
+                  ],
+                  "skill": [
+                      {
+                          "type": "ppt",
+                          "mode": "creative"
+                      }
+                  ],
+                  "stream": true,
+                  "stream_options": {
+                      "include_usage": true
+                  }
+              }'
+              ```
+            </CodeGroup>
+          </Tab>
+
+          <Tab title="DashScope">
+            <CodeGroup>
+              ```python Python
+              import os
+              import dashscope
+
+              client = dashscope.Client(
+                api_key=os.getenv('DASHSCOPE_API_KEY'),
+                base_url='https://maas.qianwenaiapi.com/api/v1',
+              )
+
+              response = client.chat.completions.create(
+                model='qwen-doc-turbo',
+                messages=[
+                  {"role": "system", "content": "you are a helpful assistant."},
+                  {"role": "system", "content": "您的文档内容"},
+                  {"role": "user", "content": "生成一个ppt"}
+                ],
+                parameters={"skill": [{"type": "ppt", "mode": "creative"}]},
+                stream=True
+              )
+              for chunk in response:
+                content = chunk.choices[0].delta.content
+                if content:
+                  print(content, end='', flush=True)
+              ```
+
+              ```bash curl
+              curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
+              --header 'Content-Type: application/json' \
+              --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              --header 'X-DashScope-SSE: enable' \
+              --data '{
+                  "model": "qwen-doc-turbo",
+                  "input": {
+                      "messages": [
+                          {
+                              "role": "system",
+                              "content": "you are a helpful assistant."
+                          },
+                          {
+                              "role": "system",
+                              "content": "您的文档内容"
+                          },
+                          {
+                              "role": "user",
+                              "content": "生成一个ppt"
+                          }
+                      ]
+                  },
+                  "parameters": {
+                      "skill": [
+                          {
+                              "type": "ppt",
+                              "mode": "creative"
+                          }
+                      ]
+                  }
+              }'
+              ```
+            </CodeGroup>
+          </Tab>
+        </Tabs>
+      </Tab>
+    </Tabs>
+
+    #### 输出说明
+
+    流式输出，分为以下三个阶段：
+
+    - **大纲生成**：模型根据文档内容生成PPT大纲，输出在`reasoning_content`字段中。
+    - **页面图片生成**：模型逐页生成PPT图片，每页图片的URL输出在`reasoning_content`字段中，格式为`<page-N>图片URL</page-N>`。
+    - **最终PPT文件**：生成完成后，PPT文件的下载链接输出在`content`字段中。
+  </Tab>
+</Tabs>
+
+### PPT 生成计费
+
+PPT 生成功能按以下方式计量 Token：
+
+- **input\_tokens**：用户输入 Token 数 + 大纲生成的输入 Token 数。
+- **output\_tokens**：大纲生成的输出 Token 数。
+- **total\_tokens**：input\_tokens + output\_tokens。
 
 ## 常见问题
 

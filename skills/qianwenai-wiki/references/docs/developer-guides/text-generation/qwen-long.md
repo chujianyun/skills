@@ -42,7 +42,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   file_object = client.files.create(file=Path("千问AI平台手机系列产品介绍.docx"), purpose="file-extract")
@@ -62,7 +62,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
       OpenAIClient client = OpenAIOkHttpClient.builder()
           // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey("sk-xxx")
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
       // 设置文件路径,请根据实际需求修改路径与文件名
       Path filePath = Paths.get("src/main/java/org/example/千问AI平台手机系列产品介绍.docx");
@@ -80,7 +80,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location --request POST 'https://dashscope.aliyuncs.com/compatible-mode/v1/files' \
+  curl --location --request POST 'https://maas.qianwenaiapi.com/compatible-mode/v1/files' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --form 'file=@"千问AI平台手机系列产品介绍.docx"' \
     --form 'purpose="file-extract"'
@@ -104,7 +104,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   try:
     # 请将 FILE_ID 替换为您实际对话场景所使用的 fileid
@@ -150,7 +150,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
       OpenAIClient client = OpenAIOkHttpClient.builder()
           // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey("sk-xxx")
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
 
       ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
@@ -184,7 +184,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -215,7 +215,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   try:
     # 请将 FILE_ID1 和 FILE_ID2 替换为您实际对话场景所使用的 fileid。
@@ -258,7 +258,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
     public static void main(String[] args) {
       OpenAIClient client = OpenAIOkHttpClient.builder()
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
 
       ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
@@ -290,7 +290,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -317,7 +317,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   # 初始化messages列表
   # 请将 FILE_ID1 替换为您实际对话场景所使用的 fileid。
@@ -385,7 +385,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
     public static void main(String[] args) {
       OpenAIClient client = OpenAIOkHttpClient.builder()
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
       // 初始化messages列表
       List<ChatCompletionMessageParam> messages = new ArrayList<>();
@@ -471,7 +471,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -511,7 +511,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   completion = client.chat.completions.create(
     model="qwen-long",
@@ -543,7 +543,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
     public static void main(String[] args) {
       OpenAIClient client = OpenAIOkHttpClient.builder()
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
 
       ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
@@ -573,7 +573,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -602,7 +602,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   completion = client.chat.completions.create(
     model="qwen-long",
@@ -634,7 +634,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
     public static void main(String[] args) {
       OpenAIClient client = OpenAIOkHttpClient.builder()
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
 
       ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
@@ -665,7 +665,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -695,7 +695,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   # 初始化messages列表
   messages = [
@@ -762,7 +762,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
     public static void main(String[] args) {
       OpenAIClient client = OpenAIOkHttpClient.builder()
           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-          .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+          .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
           .build();
       // 初始化messages列表
       List<ChatCompletionMessageParam> messages = new ArrayList<>();
@@ -847,7 +847,7 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+  curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header "Content-Type: application/json" \
   --data '{
@@ -877,17 +877,13 @@ Qwen-Long 处理长文档分为以下两个步骤：文件上传与 API 调用�
 
    所有通过OpenAI文件兼容接口上传的文件均将被保存在当前账号下的千问AI平台存储空间且不会产生任何费用，关于所上传文件的信息查询与管理请参考[OpenAI文件接口](/api-reference/platform-api/file#接口列表)。
 
-3. **`qwen-long-2025-01-25` 是什么？**
-
-   这是一个版本快照标识。它代表模型在某个时间点的功能和性能冻结版本，提供比 latest 版更高的稳定性。它不代表到期日。
-
-4. **如何确定文件已经解析完成？**
+3. **如何确定文件已经解析完成？**
 
    推荐通过**查询文件状态**来确认解析进度，无需反复试调用：调用查询文件信息（retrieve）接口获取文件对象，查看其 `status` 字段——`processing` 表示仍在解析中，`processed` 表示解析完成、可以引用调用，`error` 表示解析失败；当 `status` 为 `processed` 后即可正常调用。查询文件信息接口的详细说明请参考 [OpenAI 文件接口](/api-reference/platform-api/file)。此外，也可以直接尝试使用该 `file-id` 与模型进行对话：若文件尚未解析完成，系统将返回错误码 400，并提示 "`File parsing in progress, please try again later.`"；若模型调用成功并返回了回复内容，则表示文件已解析完成。
 
-5. **如何确保模型输出标准格式的 JSON 字符串？**
+4. **如何确保模型输出标准格式的 JSON 字符串？**
 
-   `qwen-long`及其所有快照版本均支持[结构化输出](/developer-guides/text-generation/structured-output)功能。可以通过指定一个JSON Schema，使模型按照定义的结构以合法的JSON格式返回。
+   `qwen-long`仅支持 JSON Object 模式，不支持 JSON Schema 模式。参数设置与调用方法请参见[结构化输出](/developer-guides/text-generation/structured-output)。
 
 ## API参考
 

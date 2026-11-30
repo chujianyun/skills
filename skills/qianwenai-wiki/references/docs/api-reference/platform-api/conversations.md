@@ -12,9 +12,9 @@ Conversations API 自动管理跨设备、跨会话的多轮对话上下文。�
 
 ## 服务端点
 
-SDK 的 `base_url`：`https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1`
+SDK 的 `base_url`：`https://maas.qianwenaiapi.com/compatible-mode/v1`
 
-HTTP 基础端点：`https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations`
+HTTP 基础端点：`https://maas.qianwenaiapi.com/compatible-mode/v1/conversations`
 
 ## 接口列表
 

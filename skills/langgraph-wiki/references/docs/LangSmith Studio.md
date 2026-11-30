@@ -23,10 +23,11 @@ Key features of Studio:
 * Manage [long term memory](https://docs.langchain.com/oss/python/concepts/memory.md)
 * Debug agent state via [time travel](Capabilities/Use%20time-travel.md)
 * 1 Click deploy to LangSmith Cloud.
+* [Build a no-code agent](https://docs.langchain.com/langsmith/build-an-agent.md) by describing it
 
 ```mermaid actions={false}
 flowchart
-    subgraph LangSmith Deployment
+    subgraph LangSmith Agent Server
         A[LangGraph CLI] -->|creates| B(Agent Server deployment)
         B <--> D[Studio]
         B <--> E[SDKs]
@@ -49,6 +50,10 @@ Graph mode exposes the full feature-set and is useful when you would like as man
 ### Chat mode
 
 Chat mode is a simpler UI for iterating on and testing chat-specific agents. It is useful for business users and those who want to test overall agent behavior. Chat mode is only supported for graph's whose state includes or extends [`MessagesState`](Build%20with%20the%20Graph%20API/Define%20and%20update%20state.md#messagesstate).
+
+## Build a no-code agent
+
+Studio also builds no-code agents. Describe the agent you want, and [LangSmith Chat](https://docs.langchain.com/langsmith/chat.md) drafts its name, description, and instructions, then suggests its connections, channels, and schedules. Review and save the configuration, then chat with the agent and watch its traces in the same view. For more information, see [Build an agent with LangSmith Studio](https://docs.langchain.com/langsmith/build-an-agent.md).
 
 ## Deploy from Studio
 

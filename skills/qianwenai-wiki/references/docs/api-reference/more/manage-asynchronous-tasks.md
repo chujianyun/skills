@@ -29,7 +29,7 @@
 ### 请求端点
 
 ```bash
-GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}
+GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}
 ```
 
 ### 请求参数
@@ -58,7 +58,7 @@ GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}
 ### 请求示例
 
 ```bash
-curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/73205176-xxxx-xxxx-xxxx-16bd5d902219' \
+curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/73205176-xxxx-xxxx-xxxx-16bd5d902219' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -119,7 +119,7 @@ curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/73205176-xxxx-xxxx-xxxx
 ### 请求端点
 
 ```bash
-GET https://dashscope.aliyuncs.com/api/v1/tasks/
+GET https://maas.qianwenaiapi.com/api/v1/tasks/
 ```
 
 ### 请求参数
@@ -163,7 +163,7 @@ GET https://dashscope.aliyuncs.com/api/v1/tasks/
 ### 请求示例
 
 ```bash
-curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/?start_time=xxx&end_time=xxx&status=xxx' \
+curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/?start_time=xxx&end_time=xxx&status=xxx' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -221,7 +221,7 @@ curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/?start_time=xxx&end_tim
 ### 请求端点
 
 ```bash
-POST https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}/cancel
+POST https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}/cancel
 ```
 
 ### 请求参数
@@ -242,7 +242,7 @@ POST https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}/cancel
 ### 请求示例
 
 ```bash
-curl -X POST 'https://dashscope.aliyuncs.com/api/v1/tasks/73205176-xxxx-xxxx-xxxx-16bd5d902219/cancel' \
+curl -X POST 'https://maas.qianwenaiapi.com/api/v1/tasks/73205176-xxxx-xxxx-xxxx-16bd5d902219/cancel' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -259,3 +259,8 @@ curl -X POST 'https://dashscope.aliyuncs.com/api/v1/tasks/73205176-xxxx-xxxx-xxx
 | HTTP 状态码 | 错误码（code）            | 错误信息（message）                                                               | 说明                                                     |
 | -------- | -------------------- | --------------------------------------------------------------------------- | ------------------------------------------------------ |
 | 400      | UnsupportedOperation | Failed to cancel the task, please confirm if the task is in PENDING status. | 取消任务失败，请确认任务状态为 PENDING。仅 PENDING 状态的任务可取消，其他状态任务无法取消。 |
+
+## 其他接口
+
+- [批量查询异步任务状态](/api-reference/more/manage-asynchronous-tasks/list-tasks)
+- [取消异步任务](/api-reference/more/manage-asynchronous-tasks/cancel-task)

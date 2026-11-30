@@ -1,0 +1,879 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "声音复刻HTTP API参考",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/services/audio/tts/customization": {
+      "post": {
+        "summary": "声音复刻HTTP API参考",
+        "operationId": "voice_clone_design_http_api_post__api_v1_services_audio_tts_customization",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "voice_id": {
+                          "type": "string",
+                          "description": "音色 ID，可用于语音合成接口的 `voice` 参数。"
+                        },
+                        "base_resp": {
+                          "type": "object",
+                          "properties": {
+                            "status_code": {
+                              "type": "integer",
+                              "description": "状态码\n\n- 0: 请求结果正常\n- 1000：未知错误\n- 1001：超时\n- 1002：触发限流\n- 1004：鉴权失败\n- 1013：服务内部错误\n- 2013：输入格式信息不正常\n- 2038：无复刻权限，请检查账号认证状态\n\n状态码 \n- 0: 请求结果正常\n- 1000：未知错误\n- 1001：超时\n- 1002：触发限流\n- 1004：鉴权失败\n- 1013：服务内部错误\n- 2013：输入格式信息不正常\n- 2038：无复刻权限，请检查账号认证状态"
+                            },
+                            "status_msg": {
+                              "type": "string",
+                              "description": "状态详情"
+                            }
+                          }
+                        },
+                        "demo_audio": {
+                          "type": "string",
+                          "description": "链接形式的试听音频。"
+                        },
+                        "input_sensitive": {
+                          "type": "boolean",
+                          "description": "输入音频是否命中风控。"
+                        },
+                        "input_sensitive_type": {
+                          "type": "integer",
+                          "description": "输入音频命中风控的类型，取值为以下其一：\n\n- 0：正常\n- 1：严重违规\n- 2：色情\n- 3：广告\n- 4：违禁\n- 5：谩骂\n- 6：暴恐\n- 7：其他\n\n输入音频命中风控的类型，取值为以下其一： \n- 0：正常\n- 1：严重违规\n- 2：色情\n- 3：广告\n- 4：违禁\n- 5：谩骂\n- 6：暴恐\n- 7：其他"
+                        },
+                        "voice_list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "voice_id": {
+                                "type": "string",
+                                "description": "音色 ID，可用于语音合成接口的 `voice` 参数。"
+                              },
+                              "target_model": {
+                                "type": "string",
+                                "description": "驱动音色的目标模型（语音合成或实时语音对话）。"
+                              },
+                              "gmt_create": {
+                                "type": "string",
+                                "description": "创建时间。"
+                              },
+                              "gmt_modified": {
+                                "type": "string",
+                                "description": "修改时间。"
+                              },
+                              "status": {
+                                "type": "string",
+                                "description": "音色状态，取值参见\"音色状态说明\"。"
+                              }
+                            }
+                          },
+                          "description": "查询到的音色列表。"
+                        },
+                        "gmt_create": {
+                          "type": "string",
+                          "description": "创建时间。"
+                        },
+                        "resource_link": {
+                          "type": "string",
+                          "description": "音频文件的URL地址。"
+                        },
+                        "target_model": {
+                          "type": "string",
+                          "description": "驱动音色的语音合成模型。"
+                        },
+                        "gmt_modified": {
+                          "type": "string",
+                          "description": "修改时间。"
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "音色状态，取值参见\"音色状态说明\"。"
+                        }
+                      },
+                      "description": "模型返回的数据。\n\n模型返回的数据，更新操作返回空对象。\n\n模型返回的数据，为空对象。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer",
+                          "description": "创建的音色数量，固定为1。\n\n固定为 1。"
+                        },
+                        "characters": {
+                          "type": "integer",
+                          "description": "输入文本的字符数。"
+                        }
+                      },
+                      "description": "本次请求用量信息。\n\n本次请求的字符用量。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "output": {
+                        "voice_id": "qwen-audio-3.0-tts-flash-myvoice-xxxxxx"
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example2": {
+                    "value": {
+                      "output": {
+                        "base_resp": {
+                          "status_code": 0,
+                          "status_msg": "success"
+                        },
+                        "demo_audio": "https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio%2Feffect%2F05fdf023562aea84632d2a8c01c2366f_1773059375796_1311.mp3?Expires=1773232175&OSSAccessKeyId=YOUR_ACCESS_KEY_ID&Signature=YOUR_SIGNATURE",
+                        "input_sensitive": false,
+                        "input_sensitive_type": 0
+                      },
+                      "usage": {
+                        "characters": 18
+                      },
+                      "request_id": "b1160386-ebf1-913f-9275-ef176c5e1c91"
+                    }
+                  },
+                  "example3": {
+                    "value": {
+                      "output": {
+                        "voice_list": [
+                          {
+                            "voice_id": "qwen-audio-3.0-tts-flash-myvoice-xxxxxx",
+                            "target_model": "qwen-audio-3.0-tts-flash",
+                            "gmt_create": "2024-12-11 13:38:02",
+                            "gmt_modified": "2024-12-11 13:38:02",
+                            "status": "OK"
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example4": {
+                    "value": {
+                      "output": {
+                        "gmt_create": "2024-12-11 13:38:02",
+                        "resource_link": "https://yourAudioFileUrl",
+                        "target_model": "qwen-audio-3.1-tts-plus",
+                        "gmt_modified": "2024-12-11 13:38:02",
+                        "status": "OK"
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example5": {
+                    "value": {
+                      "output": {},
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example6": {
+                    "value": {
+                      "output": {
+                        "gmt_create": "2024-12-11 13:38:02",
+                        "resource_link": "https://yourAudioFileUrl",
+                        "target_model": "qwen-audio-3.0-tts-flash",
+                        "gmt_modified": "2024-12-11 13:38:02",
+                        "status": "OK"
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n固定为 `voice-enrollment`。\n\n**（必选）** 固定为 `voice-enrollment`。",
+                        "enum": [
+                          "voice-enrollment"
+                        ]
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n固定为 `create_voice`。\n\n**（必选）** 固定为 `create_voice`。",
+                            "enum": [
+                              "create_voice"
+                            ]
+                          },
+                          "target_model": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n驱动音色的目标模型。必须与后续使用该音色的模型一致，否则调用失败。\n\n**（必选）** 驱动音色的目标模型。必须与后续使用该音色的模型一致，否则调用失败。"
+                          },
+                          "prefix": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n音色名称前缀，仅允许数字和英文字母，不超过10个字符。生成的音色名格式：`{target_model}-{prefix}-{唯一标识}`。\n\n**（必选）** 音色名称前缀，仅允许数字和英文字母，不超过10个字符。生成的音色名格式：`{target_model}-{prefix}-{唯一标识}`。\n\n**（必选）**\n\n\n\n\n音色名称前缀，仅允许数字和英文字母，不超过10个字符。生成的音色名格式：`{target_model}-{prefix}-{唯一标识}`。"
+                          },
+                          "audio": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n用于复刻音色的参考音频，支持公网可访问的 URL 或 Base64 Data URI，例如 `data:audio/wav;base64,...`。\n\n\n\n\n兼容旧参数 `url`；使用 `url` 时可不传 `audio`。`url` 将逐步废弃，建议改用 `audio`。\n\n**（必选）** 用于复刻音色的参考音频，支持公网可访问的 URL 或 Base64 Data URI，例如 `data:audio/wav;base64,...`。 **说明：** 兼容旧参数 `url`；使用 `url` 时可不传 `audio`。`url` 将逐步废弃，建议改用 `audio`。"
+                          },
+                          "language_hints": {
+                            "type": "array",
+                            "items": {
+                              "type": "string"
+                            },
+                            "description": "（可选）\n\n\n辅助模型识别样本音频的语种，从而更准确地提取音色特征，提升复刻效果。若设置的语种与实际音频语种不符（例如为中文音频设置 `en`），系统将忽略该设置并自动检测语种。\n\n此参数为数组，长度必须为 1。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-plus、cosyvoice-v3-flash。\n\n（可选） 辅助模型识别样本音频的语种，从而更准确地提取音色特征，提升复刻效果。若设置的语种与实际音频语种不符（例如为中文音频设置 `en`），系统将忽略该设置并自动检测语种。 此参数为数组，长度必须为 1。 **说明：** 适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-plus、cosyvoice-v3-flash。 \n- qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash： \n- zh：中文\n- en：英语\n- fr：法语\n- de：德语\n- ja：日语\n- ko：韩语\n- ru：俄语\n- pt：葡萄牙语\n- th：泰语\n- id：印尼语\n- vi：越南语\n- it：意大利语\n- es：西班牙语\n- ms：马来西亚语\n- fil：菲律宾语\n- ar：阿拉伯语\n- cosyvoice-v3-plus： \n- zh：中文\n- en：英文\n- fr：法语\n- de：德语\n- ja：日语\n- ko：韩语\n- ru：俄语\n- cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash： \n- zh：中文\n- en：英文\n- fr：法语\n- de：德语\n- ja：日语\n- ko：韩语\n- ru：俄语\n- pt：葡萄牙语\n- th：泰语\n- id：印尼语\n- vi：越南语 默认值：[\"zh\"]。\n\n（可选）\n\n\n辅助模型识别样本音频的语种，从而更准确地提取音色特征，提升复刻效果。若设置的语种与实际音频语种不符（例如为中文音频设置 `en`），系统将忽略该设置并自动检测语种。\n\n此参数为数组，长度必须为 1。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-plus、cosyvoice-v3-flash。"
+                          },
+                          "enable_volume_normalization": {
+                            "type": "string",
+                            "description": "（可选）\n\n\n是否对用于声音复刻的样本音频进行音量归一化。取值：\n\n- `\"true\"`：开启音量归一化。\n- `\"false\"`：关闭音量归一化。\n\n开启后，使用所创建音色合成的音频，其音量可能与关闭该参数时创建的音色不同。\n\n默认值：`\"false\"`。\n\n（可选） 是否对用于声音复刻的样本音频进行音量归一化。取值： \n- `\"true\"`：开启音量归一化。\n- `\"false\"`：关闭音量归一化。 开启后，使用所创建音色合成的音频，其音量可能与关闭该参数时创建的音色不同。 默认值：`\"false\"`。\n\n（可选）\n\n\n\n\n是否对用于声音复刻的样本音频进行音量归一化。取值：\n\n- `\"true\"`：开启音量归一化。\n- `\"false\"`：关闭音量归一化。\n\n开启后，使用所创建音色合成的音频，其音量可能与关闭该参数时创建的音色不同。\n\n默认值：`\"false\"`。"
+                          },
+                          "max_prompt_audio_length": {
+                            "type": "number",
+                            "description": "（可选）\n\n\n音频预处理后用于声音复刻的参考音频最大时长（秒）。取值范围：[3.0, 30.0]。\n\n默认值：10.0。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。\n\n（可选） 音频预处理后用于声音复刻的参考音频最大时长（秒）。取值范围：[3.0, 30.0]。 默认值：10.0。 **说明：** 适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。\n\n（可选）\n\n\n音频预处理后用于声音复刻的参考音频最大时长（秒）。取值范围：[3.0, 30.0]。\n\n默认值：10.0。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。"
+                          },
+                          "enable_preprocess": {
+                            "type": "boolean",
+                            "description": "（可选）\n\n\n是否开启音频预处理（降噪、音频增强、音量规整）。有背景噪音时建议开启；安静环境建议关闭以最大程度还原音色。\n\n默认值：false。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。\n\n（可选） 是否开启音频预处理（降噪、音频增强、音量规整）。有背景噪音时建议开启；安静环境建议关闭以最大程度还原音色。 默认值：false。 **说明：** 适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。\n\n（可选）\n\n\n是否开启音频预处理（降噪、音频增强、音量规整）。有背景噪音时建议开启；安静环境建议关闭以最大程度还原音色。\n\n默认值：false。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。"
+                          }
+                        },
+                        "description": "**（必选）**\n\n\n输入参数对象。\n\n**（必选）** 输入参数对象。",
+                        "required": [
+                          "action",
+                          "target_model",
+                          "audio",
+                          "prefix"
+                        ]
+                      }
+                    },
+                    "title": "create_voice",
+                    "required": [
+                      "model",
+                      "input"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n固定为 `voice-enrollment`。\n\n**（必选）** 固定为 `voice-enrollment`。",
+                        "enum": [
+                          "voice-enrollment"
+                        ]
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n固定为 `list_voice`。\n\n**（必选）** 固定为 `list_voice`。",
+                            "enum": [
+                              "list_voice"
+                            ]
+                          },
+                          "prefix": {
+                            "type": "string",
+                            "description": "（可选）\n\n\n按前缀筛选音色。\n\n（可选） 按前缀筛选音色。\n\n（可选）\n\n\n\n\n按前缀筛选音色。"
+                          },
+                          "page_size": {
+                            "type": "integer",
+                            "description": "（可选）\n\n\n每页包含数据条数。\n\n（可选） 每页包含数据条数。"
+                          },
+                          "page_index": {
+                            "type": "integer",
+                            "description": "（可选）\n\n\n页码索引。\n\n（可选） 页码索引。"
+                          }
+                        },
+                        "description": "**（必选）**\n\n\n输入参数对象。\n\n**（必选）** 输入参数对象。",
+                        "required": [
+                          "action"
+                        ]
+                      }
+                    },
+                    "title": "list_voice",
+                    "required": [
+                      "model",
+                      "input"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n固定为 `voice-enrollment`。\n\n**（必选）** 固定为 `voice-enrollment`。",
+                        "enum": [
+                          "voice-enrollment"
+                        ]
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n固定为`query_voice`。\n\n**（必选）** 固定为`query_voice`。",
+                            "enum": [
+                              "query_voice"
+                            ]
+                          },
+                          "voice_id": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n要查询的音色ID。\n\n**（必选）** 要查询的音色ID。"
+                          }
+                        },
+                        "description": "**（必选）**\n\n\n输入参数对象。\n\n**（必选）** 输入参数对象。",
+                        "required": [
+                          "action",
+                          "voice_id"
+                        ]
+                      }
+                    },
+                    "title": "query_voice",
+                    "required": [
+                      "model",
+                      "input"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n固定为 `voice-enrollment`。\n\n**（必选）** 固定为 `voice-enrollment`。",
+                        "enum": [
+                          "voice-enrollment"
+                        ]
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n固定为`update_voice`。\n\n**（必选）** 固定为`update_voice`。",
+                            "enum": [
+                              "update_voice"
+                            ]
+                          },
+                          "voice_id": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n要更新的音色ID。\n\n**（必选）** 要更新的音色ID。"
+                          },
+                          "audio": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n新的参考音频，支持公网可访问的 URL 或 Base64 Data URI，例如 `data:audio/wav;base64,...`。\n\n\n\n\n兼容旧参数 `url`；使用 `url` 时可不传 `audio`。`url` 将逐步废弃，建议改用 `audio`。\n\n**（必选）** 新的参考音频，支持公网可访问的 URL 或 Base64 Data URI，例如 `data:audio/wav;base64,...`。 **说明：** 兼容旧参数 `url`；使用 `url` 时可不传 `audio`。`url` 将逐步废弃，建议改用 `audio`。"
+                          }
+                        },
+                        "description": "**（必选）**\n\n\n输入参数对象。\n\n**（必选）** 输入参数对象。",
+                        "required": [
+                          "action",
+                          "voice_id",
+                          "audio"
+                        ]
+                      }
+                    },
+                    "title": "update_voice",
+                    "required": [
+                      "model",
+                      "input"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n固定为 `voice-enrollment`。\n\n**（必选）** 固定为 `voice-enrollment`。",
+                        "enum": [
+                          "voice-enrollment"
+                        ]
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "action": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n固定为 `delete_voice`。\n\n**（必选）** 固定为 `delete_voice`。",
+                            "enum": [
+                              "delete_voice"
+                            ]
+                          },
+                          "voice_id": {
+                            "type": "string",
+                            "description": "**（必选）**\n\n\n要删除的音色ID。\n\n**（必选）** 要删除的音色ID。\n\n**（必选）**\n\n\n\n\n要删除的音色ID。"
+                          }
+                        },
+                        "description": "**（必选）**\n\n\n输入参数对象。\n\n**（必选）** 输入参数对象。",
+                        "required": [
+                          "action",
+                          "voice_id"
+                        ]
+                      }
+                    },
+                    "title": "delete_voice",
+                    "required": [
+                      "model",
+                      "input"
+                    ]
+                  }
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "Qwen-Audio-TTS/Qwen-Audio-Realtime/CosyVoice / 请求体 / 点击查看各模型支持的语言",
+                  "value": {
+                    "model": "voice-enrollment",
+                    "input": {
+                      "action": "create_voice",
+                      "target_model": "qwen-audio-3.1-tts-plus",
+                      "prefix": "myvoice",
+                      "audio": "https://your-audio-url.wav",
+                      "language_hints": [
+                        "zh"
+                      ],
+                      "enable_volume_normalization": "false"
+                    }
+                  }
+                },
+                "example2": {
+                  "summary": "查询音色列表 / 请求体 / 属性",
+                  "value": {
+                    "model": "voice-enrollment",
+                    "input": {
+                      "action": "list_voice",
+                      "prefix": "myvoice",
+                      "page_size": 10,
+                      "page_index": 0
+                    }
+                  }
+                },
+                "example3": {
+                  "summary": "查询音色详情 / 请求体 / 属性",
+                  "value": {
+                    "model": "voice-enrollment",
+                    "input": {
+                      "action": "query_voice",
+                      "voice_id": "yourVoiceId"
+                    }
+                  }
+                },
+                "example4": {
+                  "summary": "更新音色 / 请求体 / 属性",
+                  "value": {
+                    "model": "voice-enrollment",
+                    "input": {
+                      "action": "update_voice",
+                      "voice_id": "yourVoiceId",
+                      "audio": "https://new-audio-url.wav"
+                    }
+                  }
+                },
+                "example5": {
+                  "summary": "删除音色 / 请求体 / 属性",
+                  "value": {
+                    "model": "voice-enrollment",
+                    "input": {
+                      "action": "delete_voice",
+                      "voice_id": "yourVoiceId"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "Qwen-Audio-TTS/Qwen-Audio-Realtime/CosyVoice",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/audio/tts/customization \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n    \"model\": \"voice-enrollment\",\n    \"input\": {\n        \"action\": \"create_voice\",\n        \"target_model\": \"qwen-audio-3.1-tts-plus\",\n        \"prefix\": \"myvoice\",\n        \"audio\": \"https://your-audio-url.wav\",\n        \"language_hints\": [\"zh\"],\n        \"enable_volume_normalization\": \"false\"\n    }\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "查询音色列表",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/audio/tts/customization \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n    \"model\": \"voice-enrollment\",\n    \"input\": {\n        \"action\": \"list_voice\",\n        \"prefix\": \"myvoice\",\n        \"page_size\": 10,\n        \"page_index\": 0\n    }\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "查询音色详情",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/audio/tts/customization \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n    \"model\": \"voice-enrollment\",\n    \"input\": {\n        \"action\": \"query_voice\",\n        \"voice_id\": \"yourVoiceId\"\n    }\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "更新音色",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/audio/tts/customization \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n    \"model\": \"voice-enrollment\",\n    \"input\": {\n        \"action\": \"update_voice\",\n        \"voice_id\": \"yourVoiceId\",\n        \"audio\": \"https://new-audio-url.wav\"\n    }\n}'"
+          },
+          {
+            "lang": "bash",
+            "label": "删除音色",
+            "source": "curl -X POST https://maas.qianwenaiapi.com/api/v1/services/audio/tts/customization \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n    \"model\": \"voice-enrollment\",\n    \"input\": {\n        \"action\": \"delete_voice\",\n        \"voice_id\": \"yourVoiceId\"\n    }\n}'"
+          }
+        ],
+        "description": "\n### 创建音色\n\n**`input.language_hints`**\n\n（可选） 辅助模型识别样本音频的语种，从而更准确地提取音色特征，提升复刻效果。若设置的语种与实际音频语种不符（例如为中文音频设置 `en`），系统将忽略该设置并自动检测语种。 此参数为数组，长度必须为 1。 **说明：** 适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-plus、cosyvoice-v3-flash。 \n- qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash： \n- zh：中文\n- en：英语\n- fr：法语\n- de：德语\n- ja：日语\n- ko：韩语\n- ru：俄语\n- pt：葡萄牙语\n- th：泰语\n- id：印尼语\n- vi：越南语\n- it：意大利语\n- es：西班牙语\n- ms：马来西亚语\n- fil：菲律宾语\n- ar：阿拉伯语\n- cosyvoice-v3-plus： \n- zh：中文\n- en：英文\n- fr：法语\n- de：德语\n- ja：日语\n- ko：韩语\n- ru：俄语\n- cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash： \n- zh：中文\n- en：英文\n- fr：法语\n- de：德语\n- ja：日语\n- ko：韩语\n- ru：俄语\n- pt：葡萄牙语\n- th：泰语\n- id：印尼语\n- vi：越南语 默认值：[\"zh\"]。\n\n**`input.text`**\n\n**（必选）** 复刻声音期望试听的内容。限制 1000 字符以内。 **说明：** 试听将根据字符数正常收取语音合成费用，收费标准参见[MiniMax模型价格](/developer-guides/getting-started/pricing)。 \n- 语气词标签：仅当模型选择 `speech-2.8-hd` 或 `speech-2.8-turbo` 时，支持在文本中插入语气词标签。支持的语气词：`(laughs)`（笑声）、`(chuckle)`（轻笑）、`(coughs)`（咳嗽）、`(clear-throat)`（清嗓子）、`(groans)`（呻吟）、`(breath)`（正常换气）、`(pant)`（喘气）、`(inhale)`（吸气）、`(exhale)`（呼气）、`(gasps)`（倒吸气）、`(sniffs)`（吸鼻子）、`(sighs)`（叹气）、`(snorts)`（喷鼻息）、`(burps)`（打嗝）、`(lip-smacking)`（咂嘴）、`(humming)`（哼唱）、`(hissing)`（嘶嘶声）、`(emm)`（嗯）、`(whistles)`（口哨）、`(sneezes)`（喷嚏）、`(crying)`（抽泣）、`(applause)`（鼓掌）\n\n**`input.voice_id`**\n\n**（必选）** 克隆音色的 voice_id，正确示例：\"MiniMax001\"。用户进行自定义 voice_id 时需注意： \n- 自定义的 voice_id 长度范围[8,256]\n- 首字符必须为英文字母\n- 允许数字、字母、-、_\n- 末位字符不可为 -、_\n- voice_id 不可与已有 id 重复，否则会报错 **说明：** 该参数全局唯一，建议使用时间戳等个性化信息命名。\n\n**`input.language_hints`**\n\n（可选）\n\n\n辅助模型识别样本音频的语种，从而更准确地提取音色特征，提升复刻效果。若设置的语种与实际音频语种不符（例如为中文音频设置 `en`），系统将忽略该设置并自动检测语种。\n\n此参数为数组，长度必须为 1。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-plus、cosyvoice-v3-flash。\n\n**`input.max_prompt_audio_length`**\n\n（可选）\n\n\n音频预处理后用于声音复刻的参考音频最大时长（秒）。取值范围：[3.0, 30.0]。\n\n默认值：10.0。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。\n\n**`input.enable_preprocess`**\n\n（可选）\n\n\n是否开启音频预处理（降噪、音频增强、音量规整）。有背景噪音时建议开启；安静环境建议关闭以最大程度还原音色。\n\n默认值：false。\n\n\n\n\n适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。"
+      }
+    },
+    "/api/v1/services/aigc/multimodal-generation/generation": {
+      "post": {
+        "summary": "MiniMax 声音复刻",
+        "operationId": "voice_clone_design_http_api_post__api_v1_services_aigc_multimodal_generation_generation",
+        "parameters": [],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "voice_id": {
+                          "type": "string",
+                          "description": "音色 ID，可用于语音合成接口的 `voice` 参数。"
+                        },
+                        "base_resp": {
+                          "type": "object",
+                          "properties": {
+                            "status_code": {
+                              "type": "integer",
+                              "description": "状态码\n\n- 0: 请求结果正常\n- 1000：未知错误\n- 1001：超时\n- 1002：触发限流\n- 1004：鉴权失败\n- 1013：服务内部错误\n- 2013：输入格式信息不正常\n- 2038：无复刻权限，请检查账号认证状态\n\n状态码 \n- 0: 请求结果正常\n- 1000：未知错误\n- 1001：超时\n- 1002：触发限流\n- 1004：鉴权失败\n- 1013：服务内部错误\n- 2013：输入格式信息不正常\n- 2038：无复刻权限，请检查账号认证状态"
+                            },
+                            "status_msg": {
+                              "type": "string",
+                              "description": "状态详情"
+                            }
+                          }
+                        },
+                        "demo_audio": {
+                          "type": "string",
+                          "description": "链接形式的试听音频。"
+                        },
+                        "input_sensitive": {
+                          "type": "boolean",
+                          "description": "输入音频是否命中风控。"
+                        },
+                        "input_sensitive_type": {
+                          "type": "integer",
+                          "description": "输入音频命中风控的类型，取值为以下其一：\n\n- 0：正常\n- 1：严重违规\n- 2：色情\n- 3：广告\n- 4：违禁\n- 5：谩骂\n- 6：暴恐\n- 7：其他\n\n输入音频命中风控的类型，取值为以下其一： \n- 0：正常\n- 1：严重违规\n- 2：色情\n- 3：广告\n- 4：违禁\n- 5：谩骂\n- 6：暴恐\n- 7：其他"
+                        },
+                        "voice_list": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "voice_id": {
+                                "type": "string",
+                                "description": "音色 ID，可用于语音合成接口的 `voice` 参数。"
+                              },
+                              "target_model": {
+                                "type": "string",
+                                "description": "驱动音色的目标模型（语音合成或实时语音对话）。"
+                              },
+                              "gmt_create": {
+                                "type": "string",
+                                "description": "创建时间。"
+                              },
+                              "gmt_modified": {
+                                "type": "string",
+                                "description": "修改时间。"
+                              },
+                              "status": {
+                                "type": "string",
+                                "description": "音色状态，取值参见\"音色状态说明\"。"
+                              }
+                            }
+                          },
+                          "description": "查询到的音色列表。"
+                        },
+                        "gmt_create": {
+                          "type": "string",
+                          "description": "创建时间。"
+                        },
+                        "resource_link": {
+                          "type": "string",
+                          "description": "音频文件的URL地址。"
+                        },
+                        "target_model": {
+                          "type": "string",
+                          "description": "驱动音色的语音合成模型。"
+                        },
+                        "gmt_modified": {
+                          "type": "string",
+                          "description": "修改时间。"
+                        },
+                        "status": {
+                          "type": "string",
+                          "description": "音色状态，取值参见\"音色状态说明\"。"
+                        }
+                      },
+                      "description": "模型返回的数据。\n\n模型返回的数据，更新操作返回空对象。\n\n模型返回的数据，为空对象。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "count": {
+                          "type": "integer",
+                          "description": "创建的音色数量，固定为1。\n\n固定为 1。"
+                        },
+                        "characters": {
+                          "type": "integer",
+                          "description": "输入文本的字符数。"
+                        }
+                      },
+                      "description": "本次请求用量信息。\n\n本次请求的字符用量。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "output": {
+                        "voice_id": "qwen-audio-3.0-tts-flash-myvoice-xxxxxx"
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example2": {
+                    "value": {
+                      "output": {
+                        "base_resp": {
+                          "status_code": 0,
+                          "status_msg": "success"
+                        },
+                        "demo_audio": "https://minimax-algeng-chat-tts.oss-cn-wulanchabu.aliyuncs.com/audio%2Feffect%2F05fdf023562aea84632d2a8c01c2366f_1773059375796_1311.mp3?Expires=1773232175&OSSAccessKeyId=YOUR_ACCESS_KEY_ID&Signature=YOUR_SIGNATURE",
+                        "input_sensitive": false,
+                        "input_sensitive_type": 0
+                      },
+                      "usage": {
+                        "characters": 18
+                      },
+                      "request_id": "b1160386-ebf1-913f-9275-ef176c5e1c91"
+                    }
+                  },
+                  "example3": {
+                    "value": {
+                      "output": {
+                        "voice_list": [
+                          {
+                            "voice_id": "qwen-audio-3.0-tts-flash-myvoice-xxxxxx",
+                            "target_model": "qwen-audio-3.0-tts-flash",
+                            "gmt_create": "2024-12-11 13:38:02",
+                            "gmt_modified": "2024-12-11 13:38:02",
+                            "status": "OK"
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example4": {
+                    "value": {
+                      "output": {
+                        "gmt_create": "2024-12-11 13:38:02",
+                        "resource_link": "https://yourAudioFileUrl",
+                        "target_model": "qwen-audio-3.1-tts-plus",
+                        "gmt_modified": "2024-12-11 13:38:02",
+                        "status": "OK"
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example5": {
+                    "value": {
+                      "output": {},
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  },
+                  "example6": {
+                    "value": {
+                      "output": {
+                        "gmt_create": "2024-12-11 13:38:02",
+                        "resource_link": "https://yourAudioFileUrl",
+                        "target_model": "qwen-audio-3.0-tts-flash",
+                        "gmt_modified": "2024-12-11 13:38:02",
+                        "status": "OK"
+                      },
+                      "usage": {
+                        "count": 1
+                      },
+                      "request_id": "xxxx-xxxx-xxxx"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "action": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n需要进行的操作，支持设置为：`voice_clone`（声音克隆）\n\n**（必选）** 需要进行的操作，支持设置为：`voice_clone`（声音克隆）",
+                        "enum": [
+                          "voice_clone"
+                        ]
+                      },
+                      "voice_id": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n克隆音色的 voice_id，正确示例：\"MiniMax001\"。用户进行自定义 voice_id 时需注意：\n\n- 自定义的 voice_id 长度范围[8,256]\n- 首字符必须为英文字母\n- 允许数字、字母、-、_\n- 末位字符不可为 -、_\n- voice_id 不可与已有 id 重复，否则会报错\n\n\n\n\n该参数全局唯一，建议使用时间戳等个性化信息命名。\n\n**（必选）** 克隆音色的 voice_id，正确示例：\"MiniMax001\"。用户进行自定义 voice_id 时需注意： \n- 自定义的 voice_id 长度范围[8,256]\n- 首字符必须为英文字母\n- 允许数字、字母、-、_\n- 末位字符不可为 -、_\n- voice_id 不可与已有 id 重复，否则会报错 **说明：** 该参数全局唯一，建议使用时间戳等个性化信息命名。"
+                      },
+                      "audio_url": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n需要复刻的音频文件 URL，音频需符合以下规范：\n\n- 音频格式需为：mp3、m4a、wav 格式\n- 音频的时长最少应不低于 10 秒，最长应不超过 5 分钟\n- 音频文件大小需不超过 20 MB\n\n**（必选）** 需要复刻的音频文件 URL，音频需符合以下规范： \n- 音频格式需为：mp3、m4a、wav 格式\n- 音频的时长最少应不低于 10 秒，最长应不超过 5 分钟\n- 音频文件大小需不超过 20 MB"
+                      },
+                      "text": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n复刻声音期望试听的内容。限制 1000 字符以内。\n\n\n\n\n试听将根据字符数正常收取语音合成费用，收费标准参见[MiniMax模型价格](/developer-guides/getting-started/pricing)。\n\n\n\n\n- 语气词标签：仅当模型选择 `speech-2.8-hd` 或 `speech-2.8-turbo` 时，支持在文本中插入语气词标签。支持的语气词：`(laughs)`（笑声）、`(chuckle)`（轻笑）、`(coughs)`（咳嗽）、`(clear-throat)`（清嗓子）、`(groans)`（呻吟）、`(breath)`（正常换气）、`(pant)`（喘气）、`(inhale)`（吸气）、`(exhale)`（呼气）、`(gasps)`（倒吸气）、`(sniffs)`（吸鼻子）、`(sighs)`（叹气）、`(snorts)`（喷鼻息）、`(burps)`（打嗝）、`(lip-smacking)`（咂嘴）、`(humming)`（哼唱）、`(hissing)`（嘶嘶声）、`(emm)`（嗯）、`(whistles)`（口哨）、`(sneezes)`（喷嚏）、`(crying)`（抽泣）、`(applause)`（鼓掌）\n\n**（必选）** 复刻声音期望试听的内容。限制 1000 字符以内。 **说明：** 试听将根据字符数正常收取语音合成费用，收费标准参见[MiniMax模型价格](/developer-guides/getting-started/pricing)。 \n- 语气词标签：仅当模型选择 `speech-2.8-hd` 或 `speech-2.8-turbo` 时，支持在文本中插入语气词标签。支持的语气词：`(laughs)`（笑声）、`(chuckle)`（轻笑）、`(coughs)`（咳嗽）、`(clear-throat)`（清嗓子）、`(groans)`（呻吟）、`(breath)`（正常换气）、`(pant)`（喘气）、`(inhale)`（吸气）、`(exhale)`（呼气）、`(gasps)`（倒吸气）、`(sniffs)`（吸鼻子）、`(sighs)`（叹气）、`(snorts)`（喷鼻息）、`(burps)`（打嗝）、`(lip-smacking)`（咂嘴）、`(humming)`（哼唱）、`(hissing)`（嘶嘶声）、`(emm)`（嗯）、`(whistles)`（口哨）、`(sneezes)`（喷嚏）、`(crying)`（抽泣）、`(applause)`（鼓掌）"
+                      },
+                      "clone_prompt": {
+                        "type": "object",
+                        "description": "**（可选）**\n\n\n音色复刻示例音频，提供本参数将有助于增强语音合成的音色相似度和稳定性。若使用本参数，需准备一小段示例音频。\n\n**（可选）** 音色复刻示例音频，提供本参数将有助于增强语音合成的音色相似度和稳定性。若使用本参数，需准备一小段示例音频。",
+                        "properties": {
+                          "prompt_audio": {
+                            "type": "string",
+                            "description": "**（可选）**\n\n\n示例音频文件 URL，音频需符合以下规范：\n\n- 音频格式需为：mp3、m4a、wav 格式\n- 音频时长小于 8 秒\n- 音频文件大小需不超过 20 MB\n\n**（可选）** 示例音频文件 URL，音频需符合以下规范： \n- 音频格式需为：mp3、m4a、wav 格式\n- 音频时长小于 8 秒\n- 音频文件大小需不超过 20 MB"
+                          },
+                          "prompt_text": {
+                            "type": "string",
+                            "description": "**（可选）**\n\n\n示例音频的对应文本，需确保和音频内容一致，句末需有标点符号做结尾。\n\n**（可选）** 示例音频的对应文本，需确保和音频内容一致，句末需有标点符号做结尾。"
+                          }
+                        }
+                      },
+                      "need_noise_reduction": {
+                        "type": "boolean",
+                        "description": "**（可选）**默认值：false\n\n\n音频复刻参数，表示是否开启降噪，默认值为 false。\n\n**（可选）**默认值：false 音频复刻参数，表示是否开启降噪，默认值为 false。"
+                      },
+                      "need_volume_normalization": {
+                        "type": "boolean",
+                        "description": "**（可选）**默认值：false\n\n\n是否开启音量归一化。\n\n**（可选）**默认值：false 是否开启音量归一化。"
+                      },
+                      "aigc_watermark": {
+                        "type": "boolean",
+                        "description": "**（可选）**默认值：false\n\n\n是否在合成试听音频的末尾添加音频节奏标识。\n\n**（可选）**默认值：false 是否在合成试听音频的末尾添加音频节奏标识。"
+                      }
+                    },
+                    "description": "**（必选）**",
+                    "required": [
+                      "action",
+                      "audio_url",
+                      "text",
+                      "voice_id"
+                    ]
+                  },
+                  "model": {
+                    "type": "string",
+                    "description": "**（必选）**\n\n\n指定合成试听音频使用的语音模型。\n\n支持的模型：\n\n- MiniMax/speech-2.8-hd\n- MiniMax/speech-02-hd\n- MiniMax/speech-2.8-turbo\n- MiniMax/speech-02-turbo\n\n**（必选）** 指定合成试听音频使用的语音模型。 支持的模型： \n- MiniMax/speech-2.8-hd\n- MiniMax/speech-02-hd\n- MiniMax/speech-2.8-turbo\n- MiniMax/speech-02-turbo"
+                  }
+                },
+                "title": "voice_clone",
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "MiniMax / 请求体 / 可用选项",
+                  "value": {
+                    "input": {
+                      "action": "voice_clone",
+                      "voice_id": "bailian-test-voice-22",
+                      "audio_url": "https://dashscope.oss-cn-beijing.aliyuncs.com/samples/audio/cosyvoice/cosyvoice-zeroshot-sample.wav",
+                      "text": "今天天气怎么样？"
+                    },
+                    "model": "MiniMax/speech-2.8-turbo"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "可用选项",
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json; charset=utf-8' \\\n  -d '{\n    \"input\": {\n      \"action\": \"voice_clone\",\n      \"voice_id\": \"bailian-test-voice-22\",\n      \"audio_url\": \"https://dashscope.oss-cn-beijing.aliyuncs.com/samples/audio/cosyvoice/cosyvoice-zeroshot-sample.wav\",\n      \"text\": \"今天天气怎么样？\"\n    },\n    \"model\": \"MiniMax/speech-2.8-turbo\"\n  }'"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

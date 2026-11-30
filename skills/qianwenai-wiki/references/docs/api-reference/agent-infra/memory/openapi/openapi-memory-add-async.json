@@ -1,0 +1,193 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "记忆库 API — 异步添加记忆",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  },
+  "paths": {
+    "/add-async": {
+      "post": {
+        "operationId": "addMemoryAsync",
+        "summary": "异步添加记忆",
+        "description": "异步将用户对话存储为记忆。接口立即返回事件 ID，记忆提取在后台执行，通过 GetEvent 查询执行状态与结果。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": {
+                    "type": "string",
+                    "description": "记忆实体 ID，最大 64 字符"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "description": "对话消息列表，最多 50 条。与 custom_content 互斥",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "role": {
+                          "type": "string",
+                          "enum": [
+                            "user",
+                            "assistant",
+                            "tool"
+                          ]
+                        },
+                        "content": {
+                          "description": "文本字符串，或标准 OpenAI 格式的多模态数组"
+                        },
+                        "tool_calls": {
+                          "type": "array",
+                          "description": "assistant 消息的工具调用，标准 OpenAI tool_call 项",
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "tool_call_id": {
+                          "type": "string",
+                          "description": "role 为 tool 时对应的 tool_call ID"
+                        }
+                      }
+                    }
+                  },
+                  "custom_content": {
+                    "type": "string",
+                    "description": "自定义内容，最大 512 字符。与 messages 互斥，只能绑定到一个 project_id"
+                  },
+                  "profile_schema": {
+                    "type": "string",
+                    "description": "画像模板 ID。不传则不提取用户画像"
+                  },
+                  "memory_library_id": {
+                    "type": "string",
+                    "description": "记忆库 ID，不传则使用默认记忆库"
+                  },
+                  "project_id": {
+                    "type": "string",
+                    "description": "自定义项目 ID，与 project_ids 互斥"
+                  },
+                  "project_ids": {
+                    "type": "array",
+                    "description": "多个自定义项目 ID，与 project_id 互斥",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "skill_name": {
+                    "type": "string",
+                    "description": "skill 内容名称。project 为 skill 且传入 custom_content 时必传"
+                  },
+                  "skill_description": {
+                    "type": "string",
+                    "description": "skill 内容描述。project 为 skill 且传入 custom_content 时必传"
+                  },
+                  "skill_tags": {
+                    "type": "array",
+                    "description": "skill 内容标签。project 为 skill 且传入 custom_content 时必传",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "meta_data": {
+                    "type": "object",
+                    "description": "用户自定义信息"
+                  }
+                },
+                "required": [
+                  "user_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string"
+                    },
+                    "event_id": {
+                      "type": "string",
+                      "description": "执行任务事件 ID"
+                    },
+                    "events": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "event_id": {
+                            "type": "string"
+                          },
+                          "event_type": {
+                            "type": "string"
+                          },
+                          "resource_type": {
+                            "type": "string",
+                            "enum": [
+                              "observation",
+                              "skill",
+                              "profile"
+                            ]
+                          },
+                          "resource_id": {
+                            "type": "string"
+                          },
+                          "memory_library_id": {
+                            "type": "string"
+                          },
+                          "user_id": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "PENDING",
+                              "SUCCEEDED",
+                              "FAILED",
+                              "UNRECORDED"
+                            ]
+                          },
+                          "created_at": {
+                            "type": "integer"
+                          },
+                          "updated_at": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

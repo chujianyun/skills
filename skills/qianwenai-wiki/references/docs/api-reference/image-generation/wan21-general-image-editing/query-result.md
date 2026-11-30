@@ -31,7 +31,7 @@ info:
   description: Wan 2.1 通用图像编辑 API。支持 10 种编辑功能：整图风格化、局部风格化、指令编辑、蒙版编辑、去水印、扩图、超分辨率、上色、涂鸦成图、卡通特征控制。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -109,7 +109,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

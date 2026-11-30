@@ -49,7 +49,7 @@ info:
   description: 人像风格重绘模型支持将人物照片转换为多种预设或自定义的艺术风格。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API 端点
 security:
   - BearerAuth: []
@@ -128,7 +128,7 @@ paths:
           label: 查询任务结果
           source: |-
             # 将 {task_id} 替换为上一步接口返回的 task_id 的值
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

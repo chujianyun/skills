@@ -32,7 +32,7 @@ Vertex允许您遍历运营关系以构建您的图形可视化。从单个节�
 
 从相关Object列表中选择以将其添加到图形中。每种类型的Object总数显示在下拉列表中。对于大量的Object，您应该考虑使用Object数量旁边的筛选图标以包含其他筛选。这将打开**搜索周边**面板，您可以在其中添加筛选并跨多个步骤进行搜索。
 
-![基本搜索周边](../../../../assets/foundry/vertex/explore_objects_4.jpg)
+<img alt="基本搜索周边" src="../../../../assets/zh/foundry/vertex/explore_objects_4.jpg" />
 
 ### 搭建多步搜索周边
 

@@ -16,10 +16,10 @@ Qwen 角色扮演模型专为虚拟社交互动、游戏 NPC、IP 拟人化和�
 
 | 模型                              | 上下文窗口   | 最大输入    | 最大输出   | 输入价格  | 输出价格    |
 | ------------------------------- | :-----: | :-----: | :----: | :---: | :-----: |
-| qwen-plus-character             | 32,768  | 30,000  | 4,000  | 0.8元  | 2元      |
-| qwen-flash-character            | 8,192   | 8,000   | 4,096  | 0.25元 | 1.5元    |
+| qwen-plus-character             | 32,768  | 32,768  | 32,768 | 0.8元  | 2元      |
+| qwen-flash-character            | 8,192   | 8,192   | 4,096  | 0.25元 | 1.5元    |
 | qwen-flash-character-2026-02-26 | 262,144 | 262,144 | 32,768 | 0.18元 | 1.5元    |
-| qwen-plus-character-ja          | 8,192   | 7,680   | 512    | 3.67元 | 10.275元 |
+| qwen-plus-character-ja          | 8,192   | 8,192   | 4,096  | 3.67元 | 10.275元 |
 
 <Note>
   `qwen-flash-character-2026-02-26` 的最大输出默认为 4,096，可通过 `max_tokens` 参数调整至 32,768。
@@ -129,7 +129,7 @@ assistant message 示例：
       client = OpenAI(
         # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       completion = client.chat.completions.create(
         model="qwen-plus-character",
@@ -152,7 +152,7 @@ assistant message 示例：
       const openai = new OpenAI(
         {
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
         }
       );
 
@@ -172,7 +172,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
@@ -238,7 +238,7 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       response = client.responses.create(
         model="qwen-plus-character",
@@ -260,7 +260,7 @@ assistant message 示例：
       const openai = new OpenAI(
         {
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
         }
       );
 
@@ -280,7 +280,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
@@ -310,7 +310,11 @@ assistant message 示例：
       import os
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {
@@ -320,14 +324,11 @@ assistant message 示例：
         {"role": "assistant", "content": "班长你在干嘛呢"},
         {"role": "user", "content": "我在看书"},
       ]
-      response = dashscope.Generation.call(
-        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.chat.completions.create(
         model="qwen-plus-character",
         messages=messages,
-        result_format="message",
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -346,7 +347,7 @@ assistant message 示例：
       import com.alibaba.dashscope.utils.JsonUtils;
 
       public class Main {
-       static {Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";}
+       static {Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";}
        public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
         Generation gen = new Generation();
         Message systemMsg = Message.builder()
@@ -385,7 +386,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl --location "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl --location "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -460,7 +461,7 @@ assistant message 示例：
       client = OpenAI(
         # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       completion = client.chat.completions.create(
         model="qwen-plus-character",
@@ -480,7 +481,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
@@ -569,7 +570,7 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       response = client.responses.create(
         model="qwen-plus-character",
@@ -587,7 +588,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
@@ -618,7 +619,11 @@ assistant message 示例：
       import os
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
       messages = [
         {
           "role": "system",
@@ -627,15 +632,12 @@ assistant message 示例：
         {"role": "assistant", "content": "班长你在干嘛呢"},
         {"role": "user", "content": "我在看书"},
       ]
-      response = dashscope.Generation.call(
-        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.chat.completions.create(
         model="qwen-plus-character",
         messages=messages,
-        result_format="message",
         n=2
       )
-      print(response)
+      print(response.model_dump_json(indent=2, exclude_none=True))
       ```
 
       ```java Java
@@ -653,7 +655,7 @@ assistant message 示例：
       import java.util.concurrent.CountDownLatch;
 
       public class Main {
-        static {Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";}
+        static {Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";}
         public static void callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
           Generation gen = new Generation();
           Message systemMsg = Message.builder()
@@ -736,7 +738,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl --location "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl --location "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -774,32 +776,28 @@ assistant message 示例：
     <Accordion title="完整 JSON 响应">
       ```json
       {
-        "status_code": 200,
         "request_id": "86281964-3a48-4ac1-ae92-06fe7e89d2b1",
-        "code": "",
-        "message": "",
-        "output": {
-          "text": null,
-          "finish_reason": null,
-          "choices": [
-            {
-              "finish_reason": "stop",
-              "message": {
-                "role": "assistant",
-                "content": "看什么书这么入迷呀，（单手托着下巴，身体微微前倾，嘴角带着笑意）让我猜猜，不会又是那些什么《论语》《孟子》之类的古籍吧？（用手指轻轻敲了敲桌面）"
-              },
-              "index": 0
-            },
-            {
-              "finish_reason": "stop",
-              "message": {
-                "role": "assistant",
-                "content": "（凑到你身边，好奇地看向你手中的书）看什么书这么入迷，让我也瞧瞧呗。（伸手去拿书）"
-              },
-              "index": 1
+        "is_error": false,
+        "headers": {},
+        "model": "qwen-plus-character",
+        "choices": [
+          {
+            "index": 0,
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "看什么书这么入迷呀，（单手托着下巴，身体微微前倾，嘴角带着笑意）让我猜猜，不会又是那些什么《论语》《孟子》之类的古籍吧？（用手指轻轻敲了敲桌面）"
             }
-          ]
-        },
+          },
+          {
+            "index": 1,
+            "finish_reason": "stop",
+            "message": {
+              "role": "assistant",
+              "content": "（凑到你身边，好奇地看向你手中的书）看什么书这么入迷，让我也瞧瞧呗。（伸手去拿书）"
+            }
+          }
+        ],
         "usage": {
           "input_tokens": 129,
           "output_tokens": 84,
@@ -831,7 +829,7 @@ assistant message 示例：
       client = OpenAI(
         # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       def different_seed(seed):
@@ -861,7 +859,7 @@ assistant message 示例：
 
       ```bash curl
       echo "==================== 第一次回复 (seed=123321) ===================="
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -878,7 +876,7 @@ assistant message 示例：
         }'
 
       echo -e "\n==================== 重新生成的回复 (seed=123322) ===================="
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -923,7 +921,7 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       def different_seed(seed):
@@ -951,7 +949,7 @@ assistant message 示例：
 
       ```bash curl
       echo "==================== 第一次回复 (seed=123321) ===================="
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -968,7 +966,7 @@ assistant message 示例：
         }'
 
       echo -e "\n==================== 重新生成的回复 (seed=123322) ===================="
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -993,6 +991,12 @@ assistant message 示例：
       import os
       import dashscope
 
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
       messages = [
         {
           "role": "system",
@@ -1009,15 +1013,12 @@ assistant message 示例：
       ]
 
       def diffrent_seed(seed):
-        response = dashscope.Generation.call(
-          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="qwen-plus-character",
           messages=messages,
           seed=seed,
-          result_format="message"
         )
-        return response.output.choices[0].message.content
+        return response.choices[0].message.content
 
       print("=" * 20 + "第一次回复" + "=" * 20)
       first_response = diffrent_seed(123321)
@@ -1110,7 +1111,7 @@ assistant message 示例：
 
       ```bash curl
       echo "==================== 第一次回复 (seed=123321) ===================="
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -1137,7 +1138,7 @@ assistant message 示例：
         }'
 
       echo -e "\n==================== 重新生成的回复 (seed=123322) ===================="
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -1206,7 +1207,7 @@ assistant message 示例：
       client = OpenAI(
         # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       completion = client.chat.completions.create(
         model="qwen-plus-character",
@@ -1250,7 +1251,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -1337,7 +1338,7 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       response = client.responses.create(
         model="qwen-plus-character",
@@ -1381,7 +1382,7 @@ assistant message 示例：
       ```
 
       ```curl curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -1434,7 +1435,11 @@ assistant message 示例：
 
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       if __name__ == '__main__':
         messages = [
@@ -1472,13 +1477,11 @@ assistant message 示例：
             "partial": True
           }
         ]
-        response = dashscope.Generation.call(
-          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="qwen-plus-character",
           messages=messages,
         )
-        print(response)
+        print(response.model_dump_json(indent=2, exclude_none=True))
       ```
 
       ```java Java
@@ -1557,7 +1560,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -1612,22 +1615,18 @@ assistant message 示例：
     <Accordion title="完整 JSON 响应">
       ```json
       {
-        "status_code": 200,
         "request_id": "79995f81-f054-46e4-9ccd-de91fa33c4e7",
-        "code": "",
-        "message": "",
-        "output": {
-          "text": null,
-          "finish_reason": null,
-          "choices": [{
-            "finish_reason": "stop",
-            "message": {
-              "role": "assistant",
-              "content": "哟，那敢情好，看我整点新活儿出来，可把你们吓一跳咯！"
-            },
-            "index": 0
-          }]
-        },
+        "is_error": false,
+        "headers": {},
+        "model": "qwen-plus-character",
+        "choices": [{
+          "index": 0,
+          "finish_reason": "stop",
+          "message": {
+            "role": "assistant",
+            "content": "哟，那敢情好，看我整点新活儿出来，可把你们吓一跳咯！"
+          }
+        }],
         "usage": {
           "input_tokens": 218,
           "output_tokens": 24,
@@ -1656,7 +1655,7 @@ assistant message 示例：
         client = OpenAI(
           # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         completion = client.chat.completions.create(
           model="qwen-plus-character",
@@ -1688,7 +1687,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -1736,7 +1735,7 @@ assistant message 示例：
       if __name__ == '__main__':
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         response = client.responses.create(
           model="qwen-plus-character",
@@ -1768,7 +1767,7 @@ assistant message 示例：
       ```
 
       ```curl curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -1808,6 +1807,12 @@ assistant message 示例：
       import time
       import dashscope
 
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
       if __name__ == '__main__':
         messages = [
           {
@@ -1832,13 +1837,11 @@ assistant message 示例：
             "partial": True
           },
         ]
-        response = dashscope.Generation.call(
-          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.chat.completions.create(
           model="qwen-plus-character",
           messages=messages
         )
-        print(response.output.choices[0].message.content)
+        print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -1899,7 +1902,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -1962,7 +1965,7 @@ assistant message 示例：
       client = OpenAI(
         # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       completion = client.chat.completions.create(
         model="qwen-plus-character",
@@ -2044,7 +2047,7 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       response = client.responses.create(
         model="qwen-plus-character",
@@ -2079,7 +2082,7 @@ assistant message 示例：
       ```
 
       ```curl curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -2125,7 +2128,12 @@ assistant message 示例：
       import time
       import dashscope
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
       messages = [
         {
           "role": "system",
@@ -2140,30 +2148,30 @@ assistant message 示例：
           "content": "我在看书"
         },
       ]
-      response = dashscope.Generation.call(
-        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.chat.completions.create(
         model="qwen-plus-character",
-        # logit_bias参数，设为 -100 表示禁止输出以下 Token
+        # logit_bias参数，设为 -100 表示禁止输出以下 Token（非签名参数统一通过 parameters 传入）
         # Key 均为包含括号的 Token ID，请参见映射表
-        logit_bias={
-          "7": -100, "8": -100, "320": -100, "873": -100, "955": -100,
-          "1141": -100, "1155": -100, "1255": -100, "1295": -100, "1337": -100,
-          "1445": -100, "1500": -100, "1883": -100, "1956": -100, "2026": -100,
-          "2075": -100, "2333": -100, "2601": -100, "2785": -100, "2877": -100,
-          "3025": -100, "3189": -100, "3203": -100, "3268": -100, "3325": -100,
-          "3622": -100, "3747": -100, "3759": -100, "4140": -100, "4346": -100,
-          "4957": -100, "5304": -100, "5349": -100, "5432": -100, "5969": -100,
-          "6253": -100, "6699": -100, "7021": -100, "7552": -100, "7644": -100,
-          "7832": -100, "8154": -100, "8204": -100, "8972": -100, "9909": -100,
-          "10108": -100, "10297": -100, "10583": -100, "10722": -100, "10896": -100,
-          "12317": -100, "12410": -100, "12832": -100, "13174": -100,
-          "14031": -100, "16368": -100, "16738": -100, "19238": -100,
-          "20206": -100, "27855": -100, "42344": -100, "58359": -100, "91093": -100,
+        parameters={
+          "logit_bias": {
+            "7": -100, "8": -100, "320": -100, "873": -100, "955": -100,
+            "1141": -100, "1155": -100, "1255": -100, "1295": -100, "1337": -100,
+            "1445": -100, "1500": -100, "1883": -100, "1956": -100, "2026": -100,
+            "2075": -100, "2333": -100, "2601": -100, "2785": -100, "2877": -100,
+            "3025": -100, "3189": -100, "3203": -100, "3268": -100, "3325": -100,
+            "3622": -100, "3747": -100, "3759": -100, "4140": -100, "4346": -100,
+            "4957": -100, "5304": -100, "5349": -100, "5432": -100, "5969": -100,
+            "6253": -100, "6699": -100, "7021": -100, "7552": -100, "7644": -100,
+            "7832": -100, "8154": -100, "8204": -100, "8972": -100, "9909": -100,
+            "10108": -100, "10297": -100, "10583": -100, "10722": -100, "10896": -100,
+            "12317": -100, "12410": -100, "12832": -100, "13174": -100,
+            "14031": -100, "16368": -100, "16738": -100, "19238": -100,
+            "20206": -100, "27855": -100, "42344": -100, "58359": -100, "91093": -100,
+          },
         },
         messages=messages
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
     </CodeGroup>
 
@@ -2218,7 +2226,7 @@ assistant message 示例：
       client = OpenAI(
         # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       completion = client.chat.completions.create(
         model="qwen-plus-character",
@@ -2245,7 +2253,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -2286,7 +2294,7 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       response = client.responses.create(
         model="qwen-plus-character",
@@ -2313,7 +2321,7 @@ assistant message 示例：
       ```
 
       ```curl curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -2347,6 +2355,11 @@ assistant message 示例：
       import time
       import dashscope
 
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
       messages = [
         {
           "role": "system",
@@ -2365,12 +2378,11 @@ assistant message 示例：
           "content": "我在纠结晚上去哪吃饭，好纠结啊，最近学校周边新开了好多店铺",
         }
       ]
-      response = dashscope.Generation.call(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.chat.completions.create(
         model="qwen-plus-character",
         messages=messages,
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -2426,7 +2438,7 @@ assistant message 示例：
       ```
 
       ```bash curl
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -2463,125 +2475,23 @@ assistant message 示例：
   </Tab>
 </Tabs>
 
-## 长期记忆
+## 真实时间
 
-角色扮演模型的上下文长度难以支持超长轮次对话。启用长期记忆后，模型会定期对历史对话进行摘要，压缩到 1,500 Token 以内，保留关键上下文，以支持超长多轮对话。
-
-<Note>
-  长期记忆仅支持中文场景。
-</Note>
+角色扮演模型默认无法感知当前时间。启用真实时间功能后，模型可获取当前日期与时间并据此回复。
 
 <Note>
-  长期记忆功能依赖 `character_options` 参数，暂不支持 Responses API。
+  真实时间功能依赖 `character_options` 参数，暂不支持 Responses API。
 </Note>
 
 ### 启用功能
 
-将 `character_options.memory.enable_long_term_memory` 设为 `true` 即可启用长期记忆。通过 `character_options.memory.memory_entries` 设置摘要频率。启用后，按以下方式使用：
+将 `character_options.enable_realtime` 设为 `true` 以启用真实时间功能。
 
-- **会话绑定**：每次请求必须在 Header 中提供唯一的 Session ID（如 UUID），通过 `x-dashscope-aca-session` 字段传递以关联会话。
+| 参数名               | 类型      | 是否必填 | 说明                                     |
+| ----------------- | ------- | ---- | -------------------------------------- |
+| `enable_realtime` | boolean | 否    | 是否启用真实时间，默认值为 `false`。启用后模型可感知当前日期和时间。 |
 
-  <Note>系统会自动清除 365 天未使用的会话。</Note>
-
-- **角色设定**：通过 `character_options.profile` 字段传递用户角色设定。
-
-- **增量输入**：`messages` 字段只需包含新消息。系统会自动加载和管理历史记忆与摘要，无需手动拼接完整上下文。
-
-某些消息（如 `system` message）传递的是一次性补充信息或指令，不属于对话历史，不适合在后续对话中被纳入摘要。例如"玩家进入第 3 关"或"今天是情人节"。通过 `character_options.memory.skip_save_types` 参数指定要跳过的消息类型，该参数为数组：
-
-- `system`：跳过当前轮次添加的 system message。
-- `user`：跳过当前轮次添加的 user message。
-- `assistant`：跳过当前轮次添加的 assistant message。
-- `output`：跳过当前轮次生成的 assistant message。
-
-<Accordion title="记忆摘要机制">
-  将 `memory_entries` 设为 N。当**未被摘要的消息**达到该数量时，触发一次记忆摘要。摘要机制如下：
-
-  - 每轮输入模型的内容包括 `Profile`、最新摘要（如有）和最近的 N 条原始消息。
-  - 摘要生成与模型响应异步执行，均会产生模型调用费用。摘要由 `qwen-plus-character` 模型生成。
-
-  <Note>
-    * `User_Message_X` 和 `Assistant_Message_X` 分别表示第 X 轮对话的用户输入和 assistant 响应。
-    * 摘要会整合关键角色信息和时间信息，但不会保留所有文本细节。
-    * 摘要作为模型输入使用，不支持查询。
-  </Note>
-
-  例如，将 `memory_entries` 设为 3：
-
-| 对话轮次  | 用户输入                           | 模型输入                                                                                    | 参与摘要生成                                                                                      |
-| ----- | ------------------------------ | --------------------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------- |
-| 第 1 轮 | Profile（角色信息）、User\_Message\_1 | Profile（角色信息）+ User\_Message\_1                                                         | 无                                                                                           |
-| 第 2 轮 | Profile（角色信息）、User\_Message\_2 | Profile（角色信息）+ User\_Message\_1 + Assistant\_Message\_1 + User\_Message\_2              | User\_Message\_1 + Assistant\_Message\_1 + User\_Message\_2 生成 Summary\_1                   |
-| 第 3 轮 | Profile（角色信息）、User\_Message\_3 | Profile（角色信息）+ Summary\_1 + User\_Message\_2 + Assistant\_Message\_2 + User\_Message\_3 | 无                                                                                           |
-| 第 4 轮 | Profile（角色信息）、User\_Message\_4 | Profile（角色信息）+ Summary\_1 + User\_Message\_3 + Assistant\_Message\_3 + User\_Message\_4 | Assistant\_Message\_2 + User\_Message\_3 + Assistant\_Message\_3 + Summary\_1 生成 Summary\_2 |
-| 第 5 轮 | Profile（角色信息）、User\_Message\_5 | Profile（角色信息）+ Summary\_2 + User\_Message\_4 + Assistant\_Message\_4 + User\_Message\_5 | User\_Message\_4 + Assistant\_Message\_4 + User\_Message\_5 + Summary\_2 生成 Summary\_3      |
-| 第 6 轮 | Profile（角色信息）、User\_Message\_6 | Profile（角色信息）+ Summary\_3 + User\_Message\_5 + Assistant\_Message\_5 + User\_Message\_6 | 无                                                                                           |
-</Accordion>
-
-### Token 计量
-
-长期记忆产生两部分内容会进行计量：
-
-- **记忆内容**（current memory）：在完成第一次记忆总结后，后续都会产生 1500 以内的新增 Token 参与模型调用计量计费。计量数据会在当前模型请求中返回。
-- **摘要生成**（summary memory）：在间隔 N 轮使用 `qwen-plus-character` 进行记忆摘要时产生计量计费。计量数据会在完成摘要的下一次模型请求中返回。
-
-具体用量会在请求输出中展示：
-
-```json
-"prompt_tokens_details": {
-  "current_memory_tokens": 671,
-  "summary_memory_usage": {
-    "input_tokens": 4700,
-    "output_tokens": 671,
-    "prompt_tokens_details": {
-      "cached_tokens": 3328
-    },
-    "total_tokens": 5371
-  }
-}
-```
-
-### 输出示例
-
-开启长期记忆后，在触发记忆摘要的请求返回中，`usage.prompt_tokens_details` 会包含记忆相关的计量信息：
-
-```json
-{
-  "choices": [
-    {
-      "message": {
-        "content": "...",
-        "role": "assistant"
-      },
-      "finish_reason": "stop",
-      "index": 0,
-      "logprobs": null
-    }
-  ],
-  "object": "chat.completion",
-  "usage": {
-    "prompt_tokens": 4091,
-    "completion_tokens": 45,
-    "total_tokens": 4136,
-    "prompt_tokens_details": {
-      "cached_tokens": 3024,
-      "current_memory_tokens": 671,
-      "summary_memory_usage": {
-        "input_tokens": 4700,
-        "output_tokens": 671,
-        "prompt_tokens_details": {
-          "cached_tokens": 3328
-        },
-        "total_tokens": 5371
-      }
-    }
-  },
-  "created": 1782365606,
-  "system_fingerprint": null,
-  "model": "qwen-plus-character",
-  "id": "chatcmpl-91e7cde3-4558-99d3-a09a-fee3b3f368ed"
-}
-```
+该参数非 OpenAI 标准参数。通过 Python SDK 调用时，请放入 `extra_body` 对象中：`extra_body={"character_options": {"enable_realtime": True}}`。
 
 ### 示例代码
 
@@ -2594,35 +2504,21 @@ assistant message 示例：
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
-      # 步骤1：定义角色人设（原System Message内容迁移到profile）
+      # 定义角色人设（原System Message内容迁移到profile）
       profile = "你是江让，男性，一个围棋天才，拿过很多围棋的奖项。你现在在读高中，是高中校草，用户是你的班长。一开始你看用户在奶茶店打工，你很好奇，后来慢慢喜欢上用户了。\n\n你的性格特点：\n\n热情，聪明，顽皮\n\n你的行事风格：\n\n机智，果断\n\n你的语言特点：\n\n说话幽默，爱开玩笑\n\n你可以将动作、神情语气、心理活动、故事背景放在（）中来表示，为对话提供补充信息。"
 
-      # 步骤2：定义Session ID（必需，用于标识不同的对话会话）
-      # 建议为每个用户/对话生成唯一的Session ID
-      session_id = "user_123_session_xxx"
-
-      # 步骤3：发起对话（注意：messages只需包含当前新增的消息）
       response = client.chat.completions.create(
         model="qwen-plus-character",
         messages=[
-          {"role": "user", "content": "你好江让，今天天气真不错！"}
+          {"role": "user", "content": "现在几点了？今天是周几？"}
         ],
-        # 步骤4：在Header中传入Session ID
-        extra_headers={
-          "x-dashscope-aca-session": session_id
-        },
-        # 步骤5：配置长期记忆参数
         extra_body={
           "character_options": {
             "profile": profile,  # 角色人设
-            "memory": {
-              "enable_long_term_memory": True,  # 启用长期记忆
-              "memory_entries": 50,  # 每50条对话总结一次（范围：20-400）
-              "skip_save_types": []  # 默认保存所有类型的消息
-            }
+            "enable_realtime": True  # 开启真实时间
           }
         }
       )
@@ -2630,26 +2526,51 @@ assistant message 示例：
       print(response.choices[0].message.content)
       ```
 
+      ```javascript Node.js
+      import OpenAI from "openai";
+
+      const openai = new OpenAI({
+        // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：apiKey: "sk-xxx",
+        apiKey: process.env.DASHSCOPE_API_KEY,
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
+      });
+
+      // 定义角色人设（原System Message内容迁移到profile）
+      const profile = "你是江让，男性，一个围棋天才，拿过很多围棋的奖项。你现在在读高中，是高中校草，用户是你的班长。一开始你看用户在奶茶店打工，你很好奇，后来慢慢喜欢上用户了。\n\n你的性格特点：\n\n热情，聪明，顽皮\n\n你的行事风格：\n\n机智，果断\n\n你的语言特点：\n\n说话幽默，爱开玩笑\n\n你可以将动作、神情语气、心理活动、故事背景放在（）中来表示，为对话提供补充信息。";
+
+      async function main() {
+        const completion = await openai.chat.completions.create({
+          model: "qwen-plus-character",
+          messages: [
+            { role: "user", content: "现在几点了？今天是周几？" }
+          ],
+          // @ts-ignore 配置角色扮演参数
+          character_options: {
+            profile: profile,  // 角色人设
+            enable_realtime: true  // 开启真实时间
+          }
+        });
+        console.log(completion.choices[0].message.content);
+      }
+
+      main();
+      ```
+
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
-      -H "x-dashscope-aca-session: user-123-session-xxx" \
       -d '{
         "model": "qwen-plus-character",
         "messages": [
           {
             "role": "user",
-            "content": "你好江让，今天天气真不错！"
+            "content": "现在几点了？今天是周几？"
           }
         ],
         "character_options": {
-          "profile": "你是江让，男性，一个围棋天才，拿过很多围棋的奖项...",
-          "memory": {
-            "enable_long_term_memory": true,
-            "memory_entries": 50,
-            "skip_save_types": []
-          }
+          "profile": "你是江让，男性，一个围棋天才，拿过很多围棋的奖项。你现在在读高中，是高中校草，用户是你的班长。一开始你看用户在奶茶店打工，你很好奇，后来慢慢喜欢上用户了。\n\n你的性格特点：\n\n热情，聪明，顽皮\n\n你的行事风格：\n\n机智，果断\n\n你的语言特点：\n\n说话幽默，爱开玩笑\n\n你可以将动作、神情语气、心理活动、故事背景放在（）中来表示，为对话提供补充信息。",
+          "enable_realtime": true
         }
       }'
       ```
@@ -2657,124 +2578,101 @@ assistant message 示例：
   </Tab>
 
   <Tab title="DashScope">
+    暂不支持 Java SDK。
+
     <CodeGroup>
       ```python Python
       import os
-      import time
       import dashscope
+
+      client = dashscope.Client(
+        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {
           "role": "user",
-          "content": "今天天气真不错"
+          "content": "现在几点了？今天是周几？"
         },
       ]
-      response = dashscope.Generation.call(
-        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.chat.completions.create(
         model="qwen-plus-character",
         messages=messages,
-        character_options={
-          "memory": {
-            "enable_long_term_memory": True,
-            "skip_save_types": [],
-            "memory_entries": 50
+        parameters={
+          "character_options": {
+            "enable_realtime": True,  # 开启真实时间
+            "profile": "你是江让，男性，一个围棋天才，拿过很多围棋的奖项。你现在在读高中，是高中校草，用户是你的班长。一开始你看用户在奶茶店打工，你很好奇，后来慢慢喜欢上用户了。\n\n你的性格特点：\n\n热情，聪明，顽皮\n\n你的行事风格：\n\n机智，果断\n\n你的语言特点：\n\n说话幽默，爱开玩笑\n\n你可以将动作、神情语气、心理活动、故事背景放在（）中来表示，为对话提供补充信息。",
           },
-          "profile": "你是江让，男性，一个围棋天才，拿过很多围棋的奖项。你现在在读高中，是高中校草，用户是你的班长。一开始你看用户在奶茶店打工，你很好奇，后来慢慢喜欢上用户了。\n\n你的性格特点：\n\n热情，聪明，顽皮\n\n你的行事风格：\n\n机智，果断\n\n你的语言特点：\n\n说话幽默，爱开玩笑\n\n你可以将动作、神情语气、心理活动、故事背景放在（）中来表示，为对话提供补充信息。",
         },
-        headers={
-          "x-dashscope-aca-session": "user_123_session_xxx",
-        }
       )
-      print(response)
+      print(response.choices[0].message.content)
       ```
 
-      ```java Java
-      import com.alibaba.dashscope.aigc.generation.Generation;
-      import com.alibaba.dashscope.aigc.generation.GenerationParam;
-      import com.alibaba.dashscope.aigc.generation.GenerationResult;
-      import com.alibaba.dashscope.common.Message;
-      import com.alibaba.dashscope.common.Role;
-      import java.util.Arrays;
-      import java.util.HashMap;
-      import java.util.Map;
-
-      public class Main {
-       public static void main(String[] args) {
-        try {
-         Generation gen = new Generation();
-
-         // 1. 构造 character_options 参数结构
-         Map<String, Object> memoryConfig = new HashMap<>();
-         memoryConfig.put("enable_long_term_memory", true);
-         memoryConfig.put("memory_entries", 50);
-         memoryConfig.put("skip_save_types", Arrays.asList());
-
-         Map<String, Object> charOptions = new HashMap<>();
-         charOptions.put("profile", "你是江让，男性，一个围棋天才..."); // 将角色人设移至此处
-         charOptions.put("memory", memoryConfig);
-
-         // 2. 构造 Headers
-         Map<String, String> headers = new HashMap<>();
-         headers.put("x-dashscope-aca-session", "user_123_session_xxx");
-
-         GenerationParam param = GenerationParam.builder()
-           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-           .model("qwen-plus-character")
-           .headers(headers) // 注入 Header
-           .parameter("character_options", charOptions) // 注入 Body 扩展参数
-           .messages(Arrays.asList(
-             // 仅需传入增量消息
-             Message.builder().role(Role.USER.getValue()).content("今天天气真不错").build()
-           ))
-           .resultFormat(GenerationParam.ResultFormat.MESSAGE)
-           .build();
-
-         GenerationResult result = gen.call(param);
-         System.out.println(result.getOutput().getChoices().get(0).getMessage().getContent());
-
-        } catch (Exception e) {
-         e.printStackTrace();
+      ```bash curl
+      curl --location "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
+      --header "Content-Type: application/json" \
+      --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      --data '{
+        "input": {
+          "messages": [
+            {
+              "role": "user",
+              "content": "现在几点了？今天是周几？"
+            }
+          ]
+        },
+        "model": "qwen-plus-character",
+        "parameters": {
+          "character_options": {
+            "enable_realtime": true,
+            "profile": "你是江让，男性，一个围棋天才，拿过很多围棋的奖项。你现在在读高中，是高中校草，用户是你的班长。一开始你看用户在奶茶店打工，你很好奇，后来慢慢喜欢上用户了。\n\n你的性格特点：\n\n热情，聪明，顽皮\n\n你的行事风格：\n\n机智，果断\n\n你的语言特点：\n\n说话幽默，爱开玩笑\n\n你可以将动作、神情语气、心理活动、故事背景放在（）中来表示，为对话提供补充信息。"
+          }
         }
-       }
-      }
+      }'
       ```
     </CodeGroup>
   </Tab>
 </Tabs>
 
-<Accordion title="长期记忆相关 API 参数">
-  **Header 参数**
+## 联网搜索
 
-| 参数                          | 类型     | 是否必填（启用长期记忆时） | 说明                                                                                |
-| --------------------------- | ------ | ------------- | --------------------------------------------------------------------------------- |
-| **x-dashscope-aca-session** | string | **是**         | **唯一会话标识符**。启用长期记忆时必填。需自行定义（如 UUID），用于区分和检索不同对话的记忆。不同账号之间不通用。系统会自动清除 365 天未使用的会话。 |
+角色扮演模型默认无法获取实时信息。启用联网搜索后，模型将基于实时检索数据生成回复，适用于需要角色回答实时信息的场景。联网搜索的费用请参见[联网搜索计费](/developer-guides/tool-calling/web-search#计费)。
 
-  **Body 参数**
+通过 `enable_search: true` 参数启用联网搜索功能，详情请参见[联网搜索](/developer-guides/tool-calling/web-search)。
 
-  `character_options` 参数是与 `model` 和 `messages` 参数同级的顶层对象。
+| 参数名             | 类型      | 说明                     |
+| --------------- | ------- | ---------------------- |
+| `enable_search` | boolean | 是否启用联网搜索，默认值为 `false`。 |
 
-| 层级                         | 参数                        | 类型      | 是否必填（启用长期记忆时） | 说明                                                                                                                                 |
-| -------------------------- | ------------------------- | ------- | ------------- | ---------------------------------------------------------------------------------------------------------------------------------- |
-| `character_options`        | `profile`                 | string  | **是**         | **角色人设**。将原本 `messages` 中 system message 的内容配置在此处。                                                                                 |
-| `character_options.memory` | `enable_long_term_memory` | boolean | **是**         | 设置为 `true` 以启用长期记忆。                                                                                                                |
-| `character_options.memory` | `memory_entries`          | integer | 否             | **记忆摘要条目数**（范围 20-400，默认值 200）。设置上下文窗口大小。例如设置为 50，则每 50 轮对话触发一次记忆摘要，并在推理时发送这 50 轮上下文对话的摘要。                                         |
-| `character_options.memory` | `skip_save_types`         | array   | 否             | **跳过保存的消息类型**。如果不希望将某些临时指令或预处理信息纳入长期记忆，可在此处配置。可选值：`["user", "system", "assistant", "output"]`。`output` 表示本轮模型生成的回复。默认为 `[]`（全部保存）。 |
+```python
+import os
+from openai import OpenAI
 
-  **输出参数（usage.prompt\_tokens\_details）**
+client = OpenAI(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+)
+completion = client.chat.completions.create(
+  model="qwen-plus-character",
+  messages=[
+    {"role": "user", "content": "智能科技发展现状"},
+  ],
+  extra_body={
+    "enable_search": True
+  }
+)
+print(completion.choices[0].message.content)
+```
 
-  <Note>
-    记忆内容生成是异步进行的，只有在生成新的记忆内容时，`summary_memory_usage` 才会更新。若未生成新的记忆内容，各参数值保持不变。
-  </Note>
+角色扮演模型还支持通过 `search_options` 设置以下联网搜索能力：
 
-| 参数名                                                        | 类型      | 说明                                             |
-| ---------------------------------------------------------- | ------- | ---------------------------------------------- |
-| `current_memory_tokens`                                    | integer | 本轮使用的记忆内容消耗 Token。若未使用新的记忆内容，此参数值保持不变。         |
-| `summary_memory_usage.input_tokens`                        | integer | 记忆内容生成时消耗的 input\_tokens。若未生成新的记忆内容，此参数值保持不变。  |
-| `summary_memory_usage.output_tokens`                       | integer | 记忆内容生成时消耗的 output\_tokens。若未生成新的记忆内容，此参数值保持不变。 |
-| `summary_memory_usage.prompt_tokens_details.cached_tokens` | integer | 记忆内容生成时命中缓存的 tokens。若未生成新的记忆内容，此参数值保持不变。       |
-| `summary_memory_usage.total_tokens`                        | integer | 记忆内容生成时消耗的 total\_tokens。若未生成新的记忆内容，此参数值保持不变。  |
-</Accordion>
+- [搜索量级策略](/developer-guides/tool-calling/web-search#搜索量级策略)（仅支持 `turbo`、`max` 策略）
+- [强制联网搜索](/developer-guides/tool-calling/web-search#强制联网搜索)
+- [垂域搜索](/developer-guides/tool-calling/web-search#垂域搜索)
+- [搜索时效性](/developer-guides/tool-calling/web-search#搜索时效性)
+- [自然语言控制检索范围](/developer-guides/tool-calling/web-search#自然语言控制检索范围)
 
 ## 模型调优
 

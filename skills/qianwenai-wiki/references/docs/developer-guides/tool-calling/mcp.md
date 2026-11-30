@@ -6,7 +6,7 @@
 
 > 在对话中使用外部工具
 
-模型上下文协议（Model Context Protocol, MCP）可帮助大模型使用外部工具与数据，相比 Function Calling，MCP 更灵活且易于使用。本文介绍通过 Responses API 接入 MCP 的方法。
+模型上下文协议（Model Context Protocol, MCP）可帮助大模型使用外部工具与数据。本文介绍通过 Responses API 接入 MCP 的方法。
 
 使用 Responses API，在 `tools` 参数中配置 MCP Server 信息。
 
@@ -33,7 +33,7 @@
     client = OpenAI(
       # 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：api_key="sk-xxx"（不建议）,
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
     )
 
     # MCP 工具配置
@@ -48,7 +48,7 @@
     }
 
     response = client.responses.create(
-      model="qwen3.7-plus",
+      model="qwen3.8-max",
       input="https://news.aibase.com/zh/news，今天有什么 AI 新闻？",
       tools=[mcp_tool]
     )
@@ -67,7 +67,7 @@
     const openai = new OpenAI({
       // 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：apiKey: "sk-xxx",
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     });
 
     async function main() {
@@ -83,7 +83,7 @@
       };
 
       const response = await openai.responses.create({
-        model: "qwen3.7-plus",
+        model: "qwen3.8-max",
         input: "https://news.aibase.com/zh/news，今天有什么 AI 新闻？",
         tools: [mcpTool]
       });
@@ -97,15 +97,68 @@
     ```
   </Tab>
 
+  <Tab title="Java">
+    ```java expandable
+    // 千问AI平台 MCP 工具要求 server_protocol 字段，OpenAI 官方 Java SDK 的 Tool.Mcp 暂未提供该字段，
+    // 可通过 putAdditionalProperty 补齐。兼容 JDK 8+ / Spring Boot 2.x。
+    // Maven 依赖：com.openai:openai-java:4.67.0（或更新版本）
+    import com.openai.client.OpenAIClient;
+    import com.openai.client.okhttp.OpenAIOkHttpClient;
+    import com.openai.core.JsonValue;
+    import com.openai.models.responses.*;
+
+    public class McpResponsesDemo {
+        public static void main(String[] args) {
+            // 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：apiKey = "sk-xxx"（不建议）
+            String apiKey = System.getenv("DASHSCOPE_API_KEY");
+            OpenAIClient client = OpenAIOkHttpClient.builder()
+                    .apiKey(apiKey)
+                    .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
+                    .build();
+
+            // 将 server_url 替换为从魔搭等平台获取的 SSE Endpoint
+            // 如需鉴权，将平台提供的 token 添加到 headers 中
+            Tool mcpTool = Tool.ofMcp(Tool.Mcp.builder()
+                    .serverLabel("fetch")
+                    .serverDescription("Fetch MCP Server，提供网页抓取能力，可抓取指定 URL 的内容并以文本形式返回。")
+                    .serverUrl("https://mcp.api-inference.modelscope.net/xxx/sse")
+                    .putAdditionalProperty("server_protocol", JsonValue.from("sse"))
+                    .build());
+
+            ResponseCreateParams params = ResponseCreateParams.builder()
+                    .model("qwen3.8-max")
+                    .input("https://news.aibase.com/zh/news，今天有什么 AI 新闻？")
+                    .addTool(mcpTool)
+                    .build();
+
+            // 调用 Responses API
+            Response response = client.responses().create(params);
+
+            System.out.println("[模型回复]");
+            response.output().stream()
+                    .flatMap(item -> item.message().stream())
+                    .flatMap(message -> message.content().stream())
+                    .flatMap(content -> content.outputText().stream())
+                    .forEach(text -> System.out.println(text.text()));
+
+            response.usage().ifPresent(u ->
+                    System.out.println("\n[Token 用量] 输入: " + u.inputTokens()
+                            + ", 输出: " + u.outputTokens()
+                            + ", 合计: " + u.totalTokens()));
+        }
+    }
+    ```
+  </Tab>
+
   <Tab title="curl">
     ```bash
     # 将 server_url 替换为从魔搭等平台获取的 SSE Endpoint
     # 如需鉴权，将平台提供的 token 添加到 headers 中
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "qwen3.7-plus",
+      "model": "qwen3.8-max",
       "input": "https://news.aibase.com/zh/news，今天有什么 AI 新闻？",
       "tools": [
         {
@@ -134,7 +187,7 @@ MCP 工具调用可能涉及多次外部服务交互，建议启用流式输出�
     client = OpenAI(
       # 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：api_key="sk-xxx"（不建议）,
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
     )
 
     # 将 server_url 替换为从魔搭等平台获取的 SSE Endpoint
@@ -148,7 +201,7 @@ MCP 工具调用可能涉及多次外部服务交互，建议启用流式输出�
     }
 
     stream = client.responses.create(
-      model="qwen3.7-plus",
+      model="qwen3.8-max",
       input="https://news.aibase.com/zh/news，今天有什么 AI 新闻？",
       tools=[mcp_tool],
       stream=True
@@ -176,7 +229,7 @@ MCP 工具调用可能涉及多次外部服务交互，建议启用流式输出�
     const openai = new OpenAI({
       // 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：apiKey: "sk-xxx",
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     });
 
     async function main() {
@@ -191,7 +244,7 @@ MCP 工具调用可能涉及多次外部服务交互，建议启用流式输出�
       };
 
       const stream = await openai.responses.create({
-        model: "qwen3.7-plus",
+        model: "qwen3.8-max",
         input: "https://news.aibase.com/zh/news，今天有什么 AI 新闻？",
         tools: [mcpTool],
         stream: true
@@ -218,15 +271,74 @@ MCP 工具调用可能涉及多次外部服务交互，建议启用流式输出�
     ```
   </Tab>
 
+  <Tab title="Java">
+    ```java expandable
+    // 千问AI平台 MCP 工具要求 server_protocol 字段，OpenAI 官方 Java SDK 的 Tool.Mcp 暂未提供该字段，
+    // 可通过 putAdditionalProperty 补齐。兼容 JDK 8+ / Spring Boot 2.x。
+    // Maven 依赖：com.openai:openai-java:4.67.0（或更新版本）
+    import com.openai.client.OpenAIClient;
+    import com.openai.client.okhttp.OpenAIOkHttpClient;
+    import com.openai.core.JsonValue;
+    import com.openai.core.http.StreamResponse;
+    import com.openai.models.responses.*;
+
+    public class McpResponsesStreamDemo {
+        public static void main(String[] args) {
+            // 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：apiKey = "sk-xxx"（不建议）
+            String apiKey = System.getenv("DASHSCOPE_API_KEY");
+            OpenAIClient client = OpenAIOkHttpClient.builder()
+                    .apiKey(apiKey)
+                    .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
+                    .build();
+
+            // 将 server_url 替换为从魔搭等平台获取的 SSE Endpoint
+            // 如需鉴权，将平台提供的 token 添加到 headers 中
+            Tool mcpTool = Tool.ofMcp(Tool.Mcp.builder()
+                    .serverLabel("fetch")
+                    .serverDescription("Fetch MCP Server，提供网页抓取能力，可抓取指定 URL 的内容并以文本形式返回。")
+                    .serverUrl("https://mcp.api-inference.modelscope.net/xxx/sse")
+                    .putAdditionalProperty("server_protocol", JsonValue.from("sse"))
+                    .build());
+
+            ResponseCreateParams params = ResponseCreateParams.builder()
+                    .model("qwen3.8-max")
+                    .input("https://news.aibase.com/zh/news，今天有什么 AI 新闻？")
+                    .addTool(mcpTool)
+                    .build();
+
+            // 调用 Responses API（流式输出）
+            System.out.println("[模型回复]");
+            try (StreamResponse<ResponseStreamEvent> stream = client.responses().createStreaming(params)) {
+                stream.stream().forEach(event -> {
+                    // 流式文本输出
+                    event.outputTextDelta().ifPresent(delta -> {
+                        System.out.print(delta.delta());
+                        System.out.flush();
+                    });
+                    // 响应完成，输出用量
+                    if (event.isCompleted()) {
+                        event.completed().ifPresent(completed ->
+                                completed.response().usage().ifPresent(u ->
+                                        System.out.println("\n\n[Token 用量] 输入: " + u.inputTokens()
+                                                + ", 输出: " + u.outputTokens()
+                                                + ", 合计: " + u.totalTokens())));
+                    }
+                });
+            }
+        }
+    }
+    ```
+  </Tab>
+
   <Tab title="curl">
     ```bash
     # 将 server_url 替换为从魔搭等平台获取的 SSE Endpoint
     # 如需鉴权，将平台提供的 token 添加到 headers 中
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "qwen3.7-plus",
+      "model": "qwen3.8-max",
       "input": "https://news.aibase.com/zh/news，今天有什么 AI 新闻？",
       "tools": [
         {
@@ -270,9 +382,10 @@ MCP 工具调用可能涉及多次外部服务交互，建议启用流式输出�
 
 MCP 仅通过 Responses API 提供。以下模型支持 MCP 工具调用：
 
-- 千问Max：qwen3.8-max、Qwen3.7-Max 系列
+- 千问Max：`qwen4-max`、Qwen3.8-Max 系列、Qwen3.7-Max 系列
 - 千问Plus：Qwen3.7-Plus 系列、Qwen3.6-Plus 系列、Qwen3.5-Plus 系列
-- 千问Flash：Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
+- 千问Flash：qwen3.8-flash、Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
+- Qwen3.8 开源系列
 - Qwen3.6 开源系列（qwen3.6-27b 除外）
 - Qwen3.5 开源系列
 

@@ -30,13 +30,29 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
 
 ## 支持的模型
 
+- `qwen4-max`
+
 - **Qwen-Max 系列**
+
 - **Qwen-Plus 系列**（非思考模式）
+
 - **Qwen-Flash 系列**（非思考模式）
+
 - **Qwen-Coder 系列**
-- **Qwen-VL 系列** — qwen-vl-max 和 qwen-vl-plus 支持思考模式；qwen3-vl-plus 和 qwen3-vl-flash 仅支持非思考模式
-- **Qwen-Turbo 系列**（非思考模式）
-- **Qwen 开源系列** — Qwen3.5 MoE/dense 模型支持思考模式；Qwen3.5-35B-A3B、Qwen3 和 Qwen3-VL 开源模型仅支持非思考模式
+
+- **Qwen-Math 系列** — Qwen-Math 系列、Qwen2.5-Math 系列
+
+- **DeepSeek 系列**（硅基流动部署）— siliconflow/deepseek-v3.1-terminus（非思考模式）、siliconflow/deepseek-v3-0324
+
+- **DeepSeek 系列**（快手万擎部署）— vanchin/deepseek-v3.2-think
+
+- **Ling 系列**（蚂蚁数科部署）— antdigital/Ling-3.1-flash
+
+- **Qwen-VL 系列** — qwen3-vl-plus 和 qwen3.6-flash 仅支持非思考模式
+
+- **Kimi 系列**（月之暗面部署）— kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed、kimi/kimi-k3、kimi/kimi-k2.6、kimi/kimi-k2.5
+
+- **Qwen 开源系列** — Qwen3.6 和 Qwen3.5 MoE/dense 模型支持思考模式；Qwen3.6-35B-A3B、Qwen3.5-35B-A3B、Qwen3 和 Qwen3-VL 开源模型仅支持非思考模式
 
 模型 ID 和快照版本请参见[文本生成模型](/developer-guides/getting-started/text-generation-models)。
 
@@ -56,7 +72,7 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
 
 ### 示例代码
 
-以下示例使用 `qwen3-coder-plus` 补全一个 Python 函数。
+以下示例使用 `qwen3.8-max` 补全一个 Python 函数。
 
 <Tabs>
   <Tab title="OpenAI 兼容">
@@ -68,7 +84,7 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
       # 1. 初始化客户端
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       # 2. 定义待补全的代码前缀
       prefix = """def calculate_fibonacci(n):
@@ -80,7 +96,7 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
       # 3. 发送 Partial Mode 请求
       # 注意：messages 数组的最后一条消息必须将 role 设为 "assistant"，并包含 "partial": True
       completion = client.chat.completions.create(
-        model="qwen3-coder-plus",
+        model="qwen3.8-max",
         messages=[
           {"role": "user", "content": "Complete this Fibonacci function. Do not add anything else."},
           {"role": "assistant", "content": prefix, "partial": True},
@@ -99,7 +115,7 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       // 定义待补全的代码前缀
@@ -110,7 +126,7 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
       `;
 
       const completion = await openai.chat.completions.create({
-        model: "qwen3-coder-plus",  // 使用代码模型
+        model: "qwen3.8-max",  // 使用代码模型
         messages: [
           { role: "user", content: "Complete this Fibonacci function. Do not add anything else." },
           { role: "assistant", content: prefix, partial: true }
@@ -125,11 +141,11 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3-coder-plus",
+        "model": "qwen3.8-max",
         "messages": [
           {
             "role": "user",
@@ -185,7 +201,7 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
         },
         "created": 1756800231,
         "system_fingerprint": null,
-        "model": "qwen3-coder-plus",
+        "model": "qwen3.8-max",
         "id": "chatcmpl-d103b1cf-4bda-942f-92d6-d7ecabfeeccb"
       }
       ```
@@ -198,7 +214,10 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       # 定义待补全的代码前缀
       prefix = """def calculate_fibonacci(n):
@@ -219,26 +238,24 @@ Partial Mode 从给定的前缀继续生成内容，确保模型输出与前缀�
         }
       ]
 
-      response = dashscope.Generation.call(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
-        model='qwen3-coder-plus',  # 使用代码模型
+      response = client.chat.completions.create(
+        model='qwen3.8-max',  # 使用代码模型
         messages=messages,
-        result_format='message',
       )
 
       # 手动拼接前缀和模型生成的内容
-      generated_code = response.output.choices[0].message.content
+      generated_code = response.choices[0].message.content
       complete_code = prefix + generated_code
 
       print(complete_code)
       ```
 
       ```bash curl
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3-coder-plus",
+        "model": "qwen3.8-max",
         "input":{
           "messages":[
             {
@@ -317,7 +334,7 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
 
       completion = client.chat.completions.create(
@@ -350,7 +367,7 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function main() {
@@ -386,7 +403,7 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
       ```
 
       ```bash curl
-      curl -X POST 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+      curl -X POST 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
@@ -463,7 +480,10 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {
@@ -478,17 +498,16 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
         {"role": "assistant", "content": "Today I discovered a hidden-gem café", "partial": True},
       ]
 
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = client.multimodal.chat.create(
         model="qwen3-vl-plus",
         messages=messages
       )
 
-      print(response.output.choices[0].message.content[0]["text"])
+      print(response.choices[0].message.content)
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
@@ -569,12 +588,12 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       def chat_completion(messages,max_tokens=None):
         response = client.chat.completions.create(
-          model="qwen3.7-plus",
+          model="qwen-plus",
           messages=messages,
           max_tokens=max_tokens
         )
@@ -602,12 +621,12 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function chatCompletion(messages, maxTokens = null) {
         const completion = await openai.chat.completions.create({
-          model: "qwen3.7-plus",
+          model: "qwen-plus",
           messages: messages,
           max_tokens: maxTokens
         });
@@ -666,23 +685,24 @@ Qwen-VL 模型支持在包含图片或视频的请求中使用 Partial Mode。�
     ```python
     import os
     import dashscope
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
 
-    # qwen3.7-plus 和 qwen3.5-plus 使用 MultiModalConversation。
-    # 纯文本模型（如 qwen-plus 和 qwen3-max）请改用 dashscope.Generation.call。
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
     def chat_completion(messages, max_tokens=None):
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
-        model='qwen3.7-plus',
+      response = client.chat.completions.create(
+        model='qwen-plus',
         messages=messages,
         max_tokens=max_tokens,
       )
 
-      print(f"### 停止生成的原因: {response.output.choices[0].finish_reason}")
-      return response.output.choices[0].message.content[0]["text"]
+      print(f"### 停止生成的原因: {response.choices[0].finish_reason}")
+      return response.choices[0].message.content
 
     # 示例用法
-    messages = [{"role": "user", "content": [{"text": "Write a short sci-fi story"}]}]
+    messages = [{"role": "user", "content": "Write a short sci-fi story"}]
 
     # 第一次调用，将 max_tokens 设为 40
     first_content = chat_completion(messages, max_tokens=40)

@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -46,15 +46,6 @@
                 "enable"
               ]
             }
-          },
-          {
-            "name": "X-DashScope-Callback-URL",
-            "in": "header",
-            "required": false,
-            "description": "任务完成后的回调通知地址。",
-            "schema": {
-              "type": "string"
-            }
           }
         ],
         "requestBody": {
@@ -92,13 +83,18 @@
         "x-codeSamples": [
           {
             "lang": "curl",
+            "label": "指定分辨率（viduq3.1-fast）",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"vidu/viduq3.1-fast_reference2image\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\n                        \"text\": \"把背景改成海边日落\"\n                    },\n                    {\n                        \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n                    }\n                ]\n            }\n        ]\n    },\n    \"parameters\": {\n        \"resolution\": \"1K\",\n        \"aspect_ratio\": \"16:9\",\n        \"n\": 1\n    }\n}'"
+          },
+          {
+            "lang": "curl",
             "label": "文生图",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"vidu/vidu-image_reference2image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"一间有着精致窗户的花店,漂亮的木质门,摆放着花朵\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"size\": \"1024*1024\",\n    \"n\": 1,\n    \"watermark\": false\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"vidu/vidu-image_reference2image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"一间有着精致窗户的花店,漂亮的木质门,摆放着花朵\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"size\": \"1024*1024\",\n    \"n\": 1,\n    \"watermark\": false\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "参考图生图",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"vidu/vidu-image_reference2image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"参考图片的风格，生成一只坐着的橘黄色的猫\"\n          },\n          {\n            \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"size\": \"2048*2048\",\n    \"n\": 1,\n    \"watermark\": false\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"vidu/vidu-image_reference2image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"参考图片的风格，生成一只坐着的橘黄色的猫\"\n          },\n          {\n            \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"size\": \"2048*2048\",\n    \"n\": 1,\n    \"watermark\": false\n  }\n}'"
           }
         ]
       }
@@ -226,7 +222,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -253,7 +249,10 @@
             "description": "模型名称。",
             "enum": [
               "vidu/vidu-image_reference2image",
+              "vidu/vidu-image-pro_reference2image",
+              "vidu/vidu-image-lite_reference2image",
               "vidu/viduq3-fast_reference2image",
+              "vidu/viduq3.1-fast_reference2image",
               "vidu/viduq2-pro_reference2image",
               "vidu/viduq2-fast_reference2image"
             ],
@@ -312,9 +311,40 @@
         "properties": {
           "size": {
             "type": "string",
-            "description": "图片尺寸，格式为宽*高（如 2048*2048）。不传时默认 1024*1024。不同模型支持的尺寸列表请参见页面下方的可用尺寸列表。",
+            "description": "图片尺寸，格式为宽*高（如 2048*2048）。不传时默认 1024*1024。不同模型支持的尺寸列表请参见页面下方的可用尺寸列表。\n\n使用 `vidu/viduq3.1-fast_reference2image` 时，size 须从可用尺寸列表中选择，不支持 `auto`，并与 `resolution` 二选一：两者都不传返回参数错误，同时传入时以 `resolution` 为准。",
             "default": "1024*1024",
             "example": "1024*1024"
+          },
+          "resolution": {
+            "type": "string",
+            "description": "生成图像的分辨率档位，与 `size` 二选一；传入该参数时忽略 `size`。仅 `vidu/viduq3.1-fast_reference2image` 支持，不支持 `auto` 和 `512`。",
+            "enum": [
+              "1K",
+              "2K",
+              "4K"
+            ]
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "生成图像的画幅比例，仅在设置 `resolution` 时生效。仅 `vidu/viduq3.1-fast_reference2image` 支持；仅传 `aspect_ratio` 而不传 `resolution` 时，返回缺少 `resolution` 的参数错误。",
+            "enum": [
+              "auto",
+              "1:1",
+              "2:3",
+              "3:2",
+              "3:4",
+              "4:3",
+              "4:5",
+              "5:4",
+              "9:16",
+              "16:9",
+              "21:9",
+              "1:4",
+              "4:1",
+              "1:8",
+              "8:1"
+            ],
+            "default": "auto"
           },
           "n": {
             "type": "integer",

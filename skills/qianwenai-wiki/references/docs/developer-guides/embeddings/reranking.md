@@ -29,7 +29,7 @@
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-api/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-api/v1",
       )
 
       results = client.post(
@@ -55,7 +55,7 @@
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-api/v1",
+        baseURL: "https://maas.qianwenaiapi.com/compatible-api/v1",
       });
 
       async function rerank() {
@@ -80,7 +80,7 @@
 
       ```bash curl
       curl --request POST \
-        --url https://dashscope.aliyuncs.com/compatible-api/v1/reranks \
+        --url https://maas.qianwenaiapi.com/compatible-api/v1/reranks \
         --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
         --header "Content-Type: application/json" \
         --data '{
@@ -100,12 +100,15 @@
   <Tab title="DashScope">
     <CodeGroup>
       ```python Python
+      import os
       import dashscope
-      from http import HTTPStatus
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
-      resp = dashscope.TextReRank.call(
+      resp = client.rerank.create(
         model="qwen3-rerank",
         query="什么是重排序模型",
         documents=[
@@ -117,13 +120,12 @@
         return_documents=True
       )
 
-      if resp.status_code == HTTPStatus.OK:
-        print(resp)
+      print(resp)
       ```
 
       ```bash curl
       curl --request POST \
-        --url https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank \
+        --url https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank \
         --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
         --header "Content-Type: application/json" \
         --data '{
@@ -146,6 +148,64 @@
   </Tab>
 </Tabs>
 
+### 多模态重排序（qwen3-vl-rerank）
+
+`qwen3-vl-rerank` 支持文本、图片和视频的混合排序。查询可以是文本或图片，文档可以包含文本、图片和视频。
+
+<Note>
+  多模态重排序需要使用 DashScope SDK 或 API，不支持 OpenAI 兼容接口。
+</Note>
+
+<CodeGroup>
+  ```python Python
+  import os
+  import dashscope
+  import json
+
+  client = dashscope.Client(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
+
+  resp = client.rerank.create(
+    model="qwen3-vl-rerank",
+    query={"text": "什么是文本排序模型"},
+    documents=[
+      {"text": "文本排序模型广泛用于搜索引擎和推荐系统中"},
+      {"image": "https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg"},
+      {"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4"}
+    ],
+    top_n=2,
+    return_documents=True
+  )
+
+  print(json.dumps(resp.model_dump(), ensure_ascii=False, indent=4))
+  ```
+
+  ```bash curl
+  curl --request POST \
+    --url https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank \
+    --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+    --header "Content-Type: application/json" \
+    --data '{
+      "model": "qwen3-vl-rerank",
+      "input": {
+        "query": {"text": "什么是文本排序模型"},
+        "documents": [
+          {"text": "文本排序模型广泛用于搜索引擎和推荐系统中"},
+          {"image": "https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg"},
+          {"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4"}
+        ]
+      },
+      "parameters": {
+        "return_documents": true,
+        "top_n": 2,
+        "fps": 1.0
+      }
+  }'
+  ```
+</CodeGroup>
+
 ## 核心功能
 
 ### 使用指令优化排序（instruct）
@@ -164,7 +224,7 @@
   <Tab title="OpenAI 兼容">
     ```bash curl
     curl --request POST \
-      --url https://dashscope.aliyuncs.com/compatible-api/v1/reranks \
+      --url https://maas.qianwenaiapi.com/compatible-api/v1/reranks \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -182,12 +242,15 @@
 
   <Tab title="DashScope">
     ```python Python
+    import os
     import dashscope
-    from http import HTTPStatus
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
-    resp = dashscope.TextReRank.call(
+    resp = client.rerank.create(
       model="qwen3-rerank",
       query="How to change my password?",
       documents=[
@@ -198,8 +261,7 @@
       instruct="Retrieve semantically similar text."
     )
 
-    if resp.status_code == HTTPStatus.OK:
-      print(resp)
+    print(resp)
     ```
   </Tab>
 </Tabs>
@@ -214,14 +276,17 @@
   gte-rerank 模型将于 2026 年 05 月 30 日下线，推荐使用 qwen3-rerank 模型替代。详情请参见[官网公告](https://www.aliyun.com/notice/118217)。
 </Note>
 
-| 模型           | 最大文档数 | 单文档最大 Token 数 | 单请求最大 Token 数 | 支持语言                                         | 适用场景          |
-| ------------ | ----- | ------------- | ------------- | -------------------------------------------- | ------------- |
-| qwen3-rerank | 500   | 4,000         | 120,000       | 100+ 种语言：中文、英文、西班牙文、法文、葡萄牙文、印尼文、日文、韩文、德文、俄文等 | 语义文本搜索、RAG 应用 |
+| 模型                  | 最大文档数             | 单文档最大 Token 数 | 单请求最大 Token 数 | 支持语言                                         | 适用场景                 |
+| ------------------- | ----------------- | ------------- | ------------- | -------------------------------------------- | -------------------- |
+| qwen3.7-text-rerank | 500               | 30,000        | 120,000（建议）   | 201 种主流语种与方言：中文、英文、西班牙语、法语等                  | 语义文本搜索、RAG 应用        |
+| qwen3-vl-rerank     | 文本：100；图片：40；视频：4 | 8,000         | 120,000       | 中文、英文、日语、韩语等 33 种语言                          | 多模态搜索结果重排序（文本、图片、视频） |
+| qwen3-rerank        | 500               | 4,000         | 120,000       | 100+ 种语言：中文、英文、西班牙文、法文、葡萄牙文、印尼文、日文、韩文、德文、俄文等 | 语义文本搜索、RAG 应用        |
+| gte-rerank-v2       | 500               | 4,000         | 30,000        | 50+ 种语言：中文、英文、日语、韩语、泰语等                      | 语义文本搜索、RAG 应用        |
 
 **关键概念**：
 
-- **单文档最大 Token 数**：每条查询或文档的最大 Token 数。超出部分会被截断，排序结果仅基于截断后的内容计算，可能影响排序精度。
-- **最大文档数**：单次请求允许的最大文档数量。
+- **单文档最大 Token 数**：每条查询或文档的最大 Token 数。单条查询或文档的输入超过该限制时，API 会返回 HTTP 400 错误，不会截断输入内容。
+- **最大文档数**：单次请求允许的最大文档数量。对于 qwen3-vl-rerank 模型，该限制会根据文档类型（文本、图片、视频、混合模态）的不同而有所差异。
 - **单请求最大 Token 数**：计算方式为 `查询 Token 数 x 文档数量 + 所有文档 Token 总数`，不得超过单请求限制。
 
 ## API 参考

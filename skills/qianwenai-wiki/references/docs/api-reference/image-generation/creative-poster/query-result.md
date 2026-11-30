@@ -57,7 +57,7 @@ info:
   version: 1.0.0
   description: 创意海报生成 API
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope
 security:
   - BearerAuth: []
@@ -133,7 +133,7 @@ paths:
         - lang: curl
           label: 查询任务结果
           source: |-
-            curl --location --request GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

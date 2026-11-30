@@ -16,7 +16,7 @@
 
 ## 注意事项
 
-- **URL 有效期**：`video_url` 在 **24 小时**后过期，请及时下载。
+- **视频 URL**：`video_url` 暂无过期时间，但不建议将其作为长期存储，请及时下载。
 - **状态流转**：`PENDING` → `RUNNING` → `SUCCEEDED` 或 `FAILED`。`CANCELED` 表示任务已取消。`UNKNOWN` 表示任务不存在或已过期（超过 24 小时）。
 
 ## OpenAPI
@@ -28,7 +28,7 @@ info:
   description: 爱诗 PixVerse 视频动作模仿模型支持输入人物图片和动作参考视频，将视频中的动作迁移到目标角色上，生成角色复现相同动作的新视频。适用于动作模仿、编舞复刻、角色动画生成等场景。API 采用异步调用方式：先 POST 创建任务获取 task_id，再 GET 轮询查询任务状态与结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -99,7 +99,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为创建任务接口返回的 task_id
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

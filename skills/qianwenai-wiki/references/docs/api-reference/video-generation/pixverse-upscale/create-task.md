@@ -8,6 +8,65 @@
 
 传入视频文件，输出固定 4K（3840×2160）分辨率的超分辨率视频。
 
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    media = [{'type': 'video_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250919/wqefue/mix_input_video.mp4'}]
+
+    def sample_async_call():
+      # 异步提交视频生成任务
+      try:
+        job = client.videos.jobs.create(model='pixverse/pixverse-upscale',
+                        media=media,
+                        seed=12345,
+                        watermark=True)
+        print(job)
+        print("task_id: %s" % job.task_id)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+        return
+
+      # 查询任务状态
+      try:
+        snapshot = client.videos.jobs.fetch(job.task_id)
+        print(snapshot.status)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+      # 等待任务完成
+      try:
+        done = client.videos.jobs.wait(job)
+        print(done)
+        print(done.video_url)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+      sample_async_call()
+    ```
+  </Tab>
+</Tabs>
+
 ## OpenAPI
 
 ````yaml post /services/aigc/video-generation/video-synthesis
@@ -17,7 +76,7 @@ info:
   description: 爱诗 PixVerse 视频超清模型支持将输入视频进行超分辨率处理，固定输出 4K（3840×2160）分辨率视频。API 采用异步调用方式：先 POST 创建任务获取 task_id，再 GET 轮询查询任务状态与结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -59,7 +118,7 @@ paths:
         - lang: curl
           label: cURL - 视频超清
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \

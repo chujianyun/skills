@@ -32,7 +32,7 @@ info:
   description: 图像局部重绘 API。根据用户输入的原始图片、掩码图和 prompt 提示词，在涂抹区域生成与文字描述相对应的内容，而涂抹区域外的部分则基本保持不变。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API 端点
 security:
   - BearerAuth: []
@@ -125,7 +125,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为创建任务接口返回的实际 task_id
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

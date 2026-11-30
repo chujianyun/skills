@@ -165,7 +165,7 @@ GUI-Plus 可基于屏幕截图和自然语言指令来解析用户意图，并�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   completion = client.chat.completions.create(
@@ -208,7 +208,7 @@ GUI-Plus 可基于屏幕截图和自然语言指令来解析用户意图，并�
 
   const client = new OpenAI({
     apiKey: process.env.DASHSCOPE_API_KEY,
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
   });
 
   const messages = [
@@ -240,7 +240,7 @@ GUI-Plus 可基于屏幕截图和自然语言指令来解析用户意图，并�
   ```
 
   ```bash OpenAI curl
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -311,6 +311,11 @@ GUI-Plus 可基于屏幕截图和自然语言指令来解析用户意图，并�
   import os
   import dashscope
 
+  client = dashscope.Client(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
+
   system_prompt = """# Tools
 
   You may call one or more functions to assist with the user query.
@@ -349,14 +354,13 @@ GUI-Plus 可基于屏幕截图和自然语言指令来解析用户意图，并�
         {"text": "帮我打开浏览器。"}]
     }]
 
-  response = dashscope.MultiModalConversation.call(
-    api_key=os.getenv('DASHSCOPE_API_KEY'),
+  response = client.multimodal.chat.create(
     model='gui-plus-2026-02-26',
     messages=messages,
-    vl_high_resolution_images=True
+    parameters={"vl_high_resolution_images": True}
   )
 
-  print(response.output.choices[0].message.content[0]["text"])
+  print(response.output_text)
 
   ```
 
@@ -423,7 +427,7 @@ GUI-Plus 可基于屏幕截图和自然语言指令来解析用户意图，并�
   ```
 
   ```bash DashScope curl
-  curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+  curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -933,8 +937,10 @@ def run_gui_automation(instruction, max_step=30):
     max_step: 最大执行步骤数
   """
   # 配置 API
-  dashscope.api_key = os.getenv("DASHSCOPE_API_KEY")
-  dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+  client = dashscope.Client(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
   model_name = 'gui-plus-2026-02-26'
 
   # 初始化工具
@@ -966,14 +972,14 @@ def run_gui_automation(instruction, max_step=30):
     messages = get_messages(screen_shot, instruction, history, model_name)
 
     # 3. 调用模型
-    response = dashscope.MultiModalConversation.call(
+    response = client.multimodal.chat.create(
       model=model_name,
       messages=messages,
-      vl_high_resolution_images=True,
+      parameters={"vl_high_resolution_images": True},
       stream=False
     )
 
-    output_text = response.output.choices[0].message.content[0]['text']
+    output_text = response.output_text
     print(f"[模型输出]\n{output_text}\n")
 
     # 4. 解析操作
@@ -1341,8 +1347,10 @@ if __name__ == '__main__':
   # ===================== 步骤5：完整自动化流程 =====================
 
   def run_gui_automation(instruction, max_step=30):
-    dashscope.api_key = os.getenv("DASHSCOPE_API_KEY")
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
     model_name = 'gui-plus-2026-02-26'
 
     computer_tools = ComputerTools()
@@ -1368,14 +1376,14 @@ if __name__ == '__main__':
 
       messages = get_messages(screen_shot, instruction, history, system_prompt)
 
-      response = dashscope.MultiModalConversation.call(
+      response = client.multimodal.chat.create(
         model=model_name,
         messages=messages,
-        vl_high_resolution_images=True,
+        parameters={"vl_high_resolution_images": True},
         stream=False
       )
 
-      output_text = response.output.choices[0].message.content[0]['text']
+      output_text = response.output_text
       print(f"[模型输出]\n{output_text}\n")
 
       action_list = extract_tool_calls(output_text)

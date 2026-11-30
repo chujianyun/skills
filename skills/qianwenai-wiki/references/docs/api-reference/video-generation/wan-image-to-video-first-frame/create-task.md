@@ -17,7 +17,7 @@ info:
   description: 使用 Wan 图像转视频模型，根据首帧图像和文字描述生成视频。支持音频同步、多镜头叙事以及多种分辨率规格。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -61,15 +61,15 @@ paths:
           source: |-
             import base64
             import os
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import mimetypes
             import dashscope
-
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
 
             # 如果未配置环境变量，请将下一行替换为您的 API Key：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # --- 辅助函数：用于 Base64 编码 ---
             # 格式：data:{MIME_type};base64,{base64_data}
@@ -111,23 +111,27 @@ paths:
             def sample_call_i2v():
               # 同步调用，直接返回结果
               print('请稍候...')
-              rsp = VideoSynthesis.call(api_key=api_key,
-                                          model='wan2.6-i2v-flash',
-                                          prompt='A scene of urban fantasy art. A dynamic graffiti art character. A boy made of spray paint comes to life from a concrete wall. He raps an English song at high speed while striking a classic, energetic rapper pose. The scene is set under an urban railway bridge at night. The lighting comes from a single street lamp, creating a cinematic atmosphere full of high energy and amazing detail. The audio of the video consists entirely of his rap, with no other dialogue or noise.',
-                                          img_url=img_url,
-                                          audio_url=audio_url,
-                                          resolution="720P",
-                                          duration=10,
-                                          prompt_extend=True,
-                                          watermark=False,
-                                          negative_prompt="",
-                                          seed=12345)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print("video_url:", rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              try:
+                # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+                # audio_url / negative_prompt 为 input 段字段，不在具名签名内，经 extra_input 透传
+                job = client.videos.generate(
+                  model='wan2.6-i2v-flash',
+                  prompt='A scene of urban fantasy art. A dynamic graffiti art character. A boy made of spray paint comes to life from a concrete wall. He raps an English song at high speed while striking a classic, energetic rapper pose. The scene is set under an urban railway bridge at night. The lighting comes from a single street lamp, creating a cinematic atmosphere full of high energy and amazing detail. The audio of the video consists entirely of his rap, with no other dialogue or noise.',
+                  image_url=img_url,
+                  extra_input={'audio_url': audio_url,
+                               'negative_prompt': ""},
+                  resolution="720P",
+                  duration=10,
+                  prompt_extend=True,
+                  watermark=False,
+                  seed=12345)
+                print(job)
+                print("video_url:", job.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_call_i2v()
@@ -135,14 +139,14 @@ paths:
           label: Python（异步调用）
           source: |-
             import os
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
-
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
 
             # 如果未配置环境变量，请将下一行替换为您的 API Key：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # 使用可公开访问的图片 URL
             img_url = "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250925/wpimhv/rap.png"
@@ -152,40 +156,48 @@ paths:
 
             def sample_async_call_i2v():
               # 异步调用，返回 task_id
-              rsp = VideoSynthesis.async_call(api_key=api_key,
-                              model='wan2.6-i2v-flash',
-                              prompt='A scene of urban fantasy art. A dynamic graffiti art character. A boy made of spray paint comes to life from a concrete wall. He raps an English song at high speed while striking a classic, energetic rapper pose. The scene is set under an urban railway bridge at night. The lighting comes from a single street lamp, creating a cinematic atmosphere full of high energy and amazing detail. The audio of the video consists entirely of his rap, with no other dialogue or noise.',
-                              img_url=img_url,
-                              audio_url=audio_url,
-                              resolution="720P",
-                              duration=10,
-                              prompt_extend=True,
-                              watermark=False,
-                              negative_prompt="",
-                              seed=12345)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print("task_id: %s" % rsp.output.task_id)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              try:
+                # audio_url / negative_prompt 为 input 段字段，不在具名签名内，经 extra_input 透传
+                job = client.videos.jobs.create(
+                  model='wan2.6-i2v-flash',
+                  prompt='A scene of urban fantasy art. A dynamic graffiti art character. A boy made of spray paint comes to life from a concrete wall. He raps an English song at high speed while striking a classic, energetic rapper pose. The scene is set under an urban railway bridge at night. The lighting comes from a single street lamp, creating a cinematic atmosphere full of high energy and amazing detail. The audio of the video consists entirely of his rap, with no other dialogue or noise.',
+                  image_url=img_url,
+                  extra_input={'audio_url': audio_url,
+                               'negative_prompt': ""},
+                  resolution="720P",
+                  duration=10,
+                  prompt_extend=True,
+                  watermark=False,
+                  seed=12345)
+                print(job)
+                print("task_id: %s" % job.task_id)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
+                return
 
               # 获取异步任务信息
-              status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
-              if status.status_code == HTTPStatus.OK:
-                print(status.output.task_status)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (status.status_code, status.code, status.message))
+              try:
+                snapshot = client.videos.jobs.fetch(job.task_id)
+                print(snapshot.status)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
               # 等待异步任务完成
-              rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              try:
+                done = client.videos.jobs.wait(job)
+                print(done)
+                print(done.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_async_call_i2v()
@@ -214,7 +226,7 @@ paths:
             public class Image2Video {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // 如果未配置环境变量，请将下一行替换为您的 API Key：apiKey="sk-xxx"
@@ -329,7 +341,7 @@ paths:
             public class Image2Video {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // 如果未配置环境变量，请将下一行替换为您的 API Key：api_key="sk-xxx"
@@ -400,7 +412,7 @@ paths:
         - lang: curl
           label: cURL - 多镜头叙事
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -421,7 +433,7 @@ paths:
         - lang: curl
           label: cURL - 自动配音
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -440,7 +452,7 @@ paths:
         - lang: curl
           label: cURL - 提供音频文件
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -460,7 +472,7 @@ paths:
         - lang: curl
           label: cURL - 无声视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -478,7 +490,7 @@ paths:
         - lang: curl
           label: cURL - 使用负向提示词
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -516,8 +528,8 @@ components:
             - wan2.5-i2v-preview
             - wan2.2-i2v-flash
             - wan2.2-i2v-plus
-            - wan2.1-i2v-turbo
-            - wan2.1-i2v-plus
+            - wanx2.1-i2v-turbo
+            - wanx2.1-i2v-plus
           example: wan2.6-i2v-flash
         input:
           type: object
@@ -546,8 +558,8 @@ components:
 
                 **图像约束：**
                 - 格式：JPEG、JPG、PNG（不支持透明通道）、BMP、WEBP。
-                - 分辨率：宽高均需在 360 至 2,000 像素之间。
-                - 文件大小：不超过 10 MB。
+                - 分辨率：宽高均需在 240 至 8,000 像素之间。
+                - 文件大小：wan2.6 和 wan2.5 系列模型不超过 20 MB；wan2.2 和 wan2.1 系列模型不超过 10 MB。
 
                 **支持的输入格式：**
                 1. 公开 URL（支持 HTTP/HTTPS）。
@@ -581,8 +593,8 @@ components:
             - wan2.5-i2v-preview：480P、720P、1080P（默认：1080P）
             - wan2.2-i2v-flash：480P、720P、1080P（默认：720P）
             - wan2.2-i2v-plus：480P、1080P（默认：1080P）
-            - wan2.1-i2v-turbo：480P、720P（默认：720P）
-            - wan2.1-i2v-plus：720P（固定）
+            - wanx2.1-i2v-turbo：480P、720P（默认：720P）
+            - wanx2.1-i2v-plus：720P（固定）
           enum:
             - 480P
             - 720P
@@ -599,8 +611,8 @@ components:
             - wan2.5-i2v-preview：5、10（默认：5）
             - wan2.2-i2v-flash：固定为 5（不可配置）
             - wan2.2-i2v-plus：固定为 5（不可配置）
-            - wan2.1-i2v-turbo：3、4、5（默认：5）
-            - wan2.1-i2v-plus：固定为 5（不可配置）
+            - wanx2.1-i2v-turbo：3、4、5（默认：5）
+            - wanx2.1-i2v-plus：固定为 5（不可配置）
           example: 5
         prompt_extend:
           type: boolean
@@ -620,6 +632,10 @@ components:
           description: 是否生成有声视频。仅 wan2.6-i2v-flash 支持。优先级：`audio` > `audio_url`。若 `audio=false`，即使提供了 `audio_url`，输出视频也为无声。音频设置会影响定价。
           default: true
           example: true
+        template:
+          type: string
+          description: 视频特效模板的名称。若未填写，表示不使用任何视频特效。不同模型支持不同的特效模板，调用前请查阅万相-图生视频-视频特效列表，以免调用失败。当使用视频特效参数（即 template 不为空）时，prompt 参数无效，无需填写。
+          example: flying
         watermark:
           type: boolean
           description: 是否在视频右下角添加 "AI 生成" 水印。

@@ -6,13 +6,9 @@
 
 > 通过API调用 GLM 系列模型进行对话。
 
-<Warning>
-  glm-4.6、glm-4.7 将于**2026年10月10日**下架。推荐转用：qwen3.7-plus、qwen3.8-max、qwen3.7-max、qwen3.7-flash。
-</Warning>
-
 ## 快速开始
 
-glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M，支持通过`enable_thinking`参数设置思考与非思考模式。运行以下代码快速调用思考模式的 glm-5.2 模型。
+glm-5.3、glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列模型，上下文长度 1M。glm-5.2 与 glm-5.2-fast-preview 支持通过`enable_thinking`参数设置思考与非思考模式；glm-5.3 仅支持思考模式，不支持关闭思考。运行以下代码快速调用思考模式的 glm-5.2 模型。
 
 需要已获取API Key并完成环境配置。如果通过SDK调用，需要安装 OpenAI 或 DashScope SDK。
 
@@ -34,7 +30,7 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
         client = OpenAI(
           # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         messages = [{"role": "user", "content": "你是谁"}]
@@ -123,7 +119,7 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
         const openai = new OpenAI({
           // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         let reasoningContent = ''; // 完整思考过程
@@ -213,7 +209,7 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -242,20 +238,22 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
 
         ```python
         import os
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 初始化请求参数
         messages = [{"role": "user", "content": "你是谁？"}]
 
-        completion = Generation.call(
-          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        completion = client.chat.completions.create(
           model="glm-5.2",
           messages=messages,
-          result_format="message",  # 设置结果格式为 message
           enable_thinking=True,     # 开启思考模式
           stream=True,              # 开启流式输出
-          incremental_output=True,  # 开启增量输出
         )
 
         reasoning_content = ""  # 完整思考过程
@@ -265,9 +263,9 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
         print("\n" + "=" * 20 + "思考过程" + "=" * 20 + "\n")
 
         for chunk in completion:
-          message = chunk.output.choices[0].message
+          message = chunk.choices[0].delta
           # 只收集思考内容
-          if "reasoning_content" in message:
+          if message.reasoning_content:
             if not is_answering:
               print(message.reasoning_content, end="", flush=True)
             reasoning_content += message.reasoning_content
@@ -413,7 +411,7 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
         ### 示例代码
 
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "X-DashScope-SSE: enable" \
@@ -449,7 +447,7 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
 
         client = anthropic.Anthropic(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/apps/anthropic",
+          base_url="https://maas.qianwenaiapi.com/apps/anthropic",
         )
 
         message = client.messages.create(
@@ -474,7 +472,7 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/apps/anthropic/v1/messages \
+        curl -X POST https://maas.qianwenaiapi.com/apps/anthropic/v1/messages \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "anthropic-version: 2023-06-01" \
@@ -494,9 +492,50 @@ glm-5.2 和 glm-5.2-fast-preview 是 GLM 系列最新模型，上下文长度 1M
   </Tab>
 </Tabs>
 
+## 逐块返回 Token 用量（chunk\_include\_usage）
+
+`glm-5.3` 通过 OpenAI Chat Completions 流式调用时，支持 `stream_options.chunk_include_usage` 参数（boolean，可选，默认值为 `false`），仅在 `stream` 为 `true` 时生效。Responses API 不支持该参数。
+
+- `true`：每个数据块均包含 `usage`，表示截至当前数据块的累计 Token 用量，而不是当前块新增的用量。无需同时设置 `stream_options.include_usage`。
+- `false` 或不传：不逐块返回用量。需要在最后一个数据块中获取总用量时，设置 `stream_options.include_usage=true`。
+
+流式末尾仍会返回一个 `choices` 为空的用量块，其中的 `usage` 与结束内容块中的最终累计值相同。
+
+千问AI平台兼容模式接口（`https://maas.qianwenaiapi.com/compatible-mode/v1`）支持该参数。
+
+以下请求使用兼容模式接口，请提前配置 API Key 环境变量。
+
+```bash title="请求示例"
+curl -X POST "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions" \
+  -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{
+    "model": "glm-5.3",
+    "messages": [{"role": "user", "content": "只回答：好"}],
+    "stream": true,
+    "stream_options": {
+      "chunk_include_usage": true
+    }
+  }'
+```
+
+以下响应省略了中间重复的数据块。首块的 `total_tokens` 为 17，结束块及最终用量块的 `total_tokens` 累计为 70。
+
+```text title="响应示例"
+data: {"model":"glm-5.3","id":"chatcmpl-xxx","created":1794824000,"object":"chat.completion.chunk","usage":{"prompt_tokens":16,"total_tokens":17,"completion_tokens":1,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":1}},"choices":[{"logprobs":null,"index":0,"delta":{"reasoning_content":"","content":"","role":"assistant"},"finish_reason":null}]}
+
+...（省略中间数据块）...
+
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1794824000,"model":"glm-5.3","choices":[{"index":0,"delta":{"content":"","reasoning_content":""},"finish_reason":"stop","logprobs":null}],"usage":{"prompt_tokens":16,"total_tokens":70,"completion_tokens":54,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":52}}}
+
+data: {"id":"chatcmpl-xxx","object":"chat.completion.chunk","created":1794824000,"model":"glm-5.3","choices":[],"usage":{"prompt_tokens":16,"total_tokens":70,"completion_tokens":54,"prompt_tokens_details":{"cached_tokens":0},"completion_tokens_details":{"reasoning_tokens":52}}}
+
+data: [DONE]
+```
+
 ## 流式工具调用
 
-glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool_stream`参数（boolean，默认`false`），仅在`stream`为`true`时生效。开启后，Function Calling 返回的 tool\_call 参数（arguments）会以流式增量方式逐步返回，而非等待完整生成后一次性返回。
+glm-5.3、glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5 支持`tool_stream`参数（boolean）。glm-5.3 的默认值为`true`，其余模型的默认值为`false`；该参数仅在`stream`为`true`时生效。开启后，Function Calling 返回的 tool\_call 参数（arguments）会以流式增量方式逐步返回，而非等待完整生成后一次性返回。
 
 `stream`与`tool_stream`的组合行为如下：
 
@@ -518,7 +557,7 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         tools = [
@@ -575,7 +614,7 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         const tools = [
@@ -645,7 +684,7 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -688,7 +727,12 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
 
         ```python
         import os
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         tools = [
           {
@@ -709,26 +753,22 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
 
         messages = [{"role": "user", "content": "北京天气怎么样"}]
 
-        completion = Generation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        completion = client.chat.completions.create(
           model="glm-5.2",
           messages=messages,
           tools=tools,
-          result_format="message",
           stream=True,
-          tool_stream=True,
-          incremental_output=True,
+          parameters={"tool_stream": True},
         )
 
         for chunk in completion:
-          msg = chunk.output.choices[0].message
+          msg = chunk.choices[0].delta
           if msg.content:
             print(f"[content] {msg.content}")
-          if "tool_calls" in msg and msg.tool_calls:
+          if msg.tool_calls:
             for tc in msg.tool_calls:
-              fn = tc.get("function", {})
-              print(f"[tool_call] id={tc.get('id','')}, name={fn.get('name','')}, args={fn.get('arguments','')}")
-          finish = chunk.output.choices[0].get("finish_reason", "")
+              print(f"[tool_call] id={tc.id or ''}, name={tc.function.name}, args={tc.function.arguments}")
+          finish = chunk.choices[0].finish_reason
           if finish and finish != "null":
             print(f"[finish_reason] {finish}")
         ```
@@ -738,7 +778,7 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
         ### 示例代码
 
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "X-DashScope-SSE: enable" \
@@ -782,17 +822,18 @@ glm-5.2、glm-5.2-fast-preview、glm-5.1、glm-5、glm-4.7、glm-4.6 支持`tool
 
 ## reasoning\_effort
 
-glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会先输出思考过程（`reasoning_content`），再给出最终回答。通过 `reasoning_effort` 参数可以调整推理强度，取值越高思考越充分。**不同模型支持的可选取值不同**，传入不支持的取值会返回 `invalid_parameter_error` 错误，请按下表选择。
+glm-5.3、glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会先输出思考过程（`reasoning_content`），再给出最终回答。通过 `reasoning_effort` 参数可以调整推理强度，取值越高思考越充分。**不同模型支持的可选取值不同**，传入不支持的取值会返回 `invalid_parameter_error` 错误，请按下表选择。
 
 | 模型                   | reasoning\_effort 可选取值                                                                 |
 | -------------------- | -------------------------------------------------------------------------------------- |
+| glm-5.3              | `low`、`high`、`max`（最高）                                                                 |
 | glm-5.2              | `none`（不进行推理，`reasoning_tokens`=`0`）、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`（最高） |
 | glm-5.2-fast-preview | `none`（不进行推理，`reasoning_tokens`=`0`）、`minimal`、`low`、`medium`、`high`、`xhigh`、`max`（最高） |
 | glm-5.1              | `none`、`minimal`、`low`、`medium`、`high`、`xhigh`（最高，不支持 max）                             |
 | glm-5                | `none`、`minimal`、`low`、`medium`、`high`、`xhigh`（最高，不支持 max）                             |
 
 <Note>
-  如需关闭思考，可在 OpenAI 兼容与 DashScope 方式中传入 `enable_thinking`=`false`，该参数优先级高于 `reasoning_effort`。
+  如需关闭思考，可在 OpenAI 兼容与 DashScope 方式中传入 `enable_thinking`=`false`，该参数优先级高于 `reasoning_effort`。glm-5.3 不支持关闭思考，传入 `enable_thinking`=`false` 不会生效。
 </Note>
 
 <Note>
@@ -808,7 +849,7 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
         import os
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         completion = client.chat.completions.create(
           model="glm-5.2",
@@ -824,7 +865,7 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
         import OpenAI from "openai";
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
         });
         const completion = await openai.chat.completions.create({
           model: "glm-5.2",
@@ -837,7 +878,7 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -853,15 +894,20 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
   <Tab title="DashScope">
     ```python
     import os
-    from dashscope import Generation
-    response = Generation.call(
+    import dashscope
+
+    client = dashscope.Client(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    response = client.chat.completions.create(
       model="glm-5.2",
       messages=[{"role": "user", "content": "9.9和9.11哪个大"}],
-      reasoning_effort="high",
-      result_format="message",
+      # reasoning_effort 非 SDK 签名参数，统一通过 parameters 传入
+      parameters={"reasoning_effort": "high"},
     )
-    print(response.output.choices[0].message.content)
+    print(response.choices[0].message.content)
     ```
   </Tab>
 </Tabs>
@@ -872,6 +918,8 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
 
 - `true`：忽略历史轮次的 `reasoning_content`，仅使用可见文本、工具调用与结果等非推理内容作为上下文输入，可降低上下文长度与成本。
 - `false`（默认）：保留历史轮次的 `reasoning_content` 并随上下文一同提供给模型。若希望启用 Preserved Thinking，必须在 messages 中完整、未修改、按原顺序透传历史 `reasoning_content`，缺失、裁剪、改写或重排会导致效果下降或无法生效。
+
+默认值按模型区分：glm-5.3 的默认值为 `true`，其他 GLM 模型的默认值为 `false`。
 
 <Note>
   该参数只影响跨轮次的历史思考内容，不改变模型在当前轮次内是否产生/输出思考。
@@ -888,7 +936,7 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
         import os
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         messages = [
           {"role": "user", "content": "请计算 15 * 23 是多少？"},
@@ -911,7 +959,7 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -934,7 +982,13 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
   <Tab title="DashScope">
     ```python
     import os
-    from dashscope import Generation
+    import dashscope
+
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
     messages = [
       {"role": "user", "content": "请计算 15 * 23 是多少？"},
       {"role": "assistant", "content": "15 乘以 23 等于 345。", "reasoning_content": "15 * 23 = 345"},
@@ -942,13 +996,12 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
       {"role": "assistant", "content": "345 加上 55 等于 400。", "reasoning_content": "345 + 55 = 400"},
       {"role": "user", "content": "刚才的中间结果是多少？"},
     ]
-    response = Generation.call(
-      api_key=os.getenv("DASHSCOPE_API_KEY"),
+    response = client.chat.completions.create(
       model="glm-5.2",
       messages=messages,
-      result_format="message",
       enable_thinking=True,
-      clear_thinking=True,
+      # clear_thinking 非 SDK 签名参数，统一通过 parameters 传入
+      parameters={"clear_thinking": True},
     )
     print(response.usage.input_tokens)
     ```
@@ -957,16 +1010,12 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
 
 ## 其它功能
 
-| **模型**               | **多轮对话** | **Function Calling** | **联网搜索**  | **异步调用** | **前缀续写** | **上下文缓存**    |
+| **模型**               | **多轮对话** | **Function Calling** | **结构化输出** | **联网搜索** | **前缀续写** | **上下文缓存**    |
 | -------------------- | -------- | -------------------- | --------- | -------- | -------- | ------------ |
-| glm-5.2              | ✓        | ✓                    | ✓（仅非思考模式） | —        | —        | ✓（仅支持隐式缓存）   |
-| glm-5.2-fast-preview | ✓        | ✓                    | ✓（仅非思考模式） | —        | —        | ✓（仅支持隐式缓存）   |
-| glm-5.1              | ✓        | ✓                    | ✓（仅非思考模式） | —        | —        | ✓（支持显式与隐式缓存） |
-| glm-5                | ✓        | ✓                    | ✓（仅非思考模式） | —        | —        | ✓（仅支持隐式缓存）   |
-| glm-4.7              | ✓        | ✓                    | ✓（仅非思考模式） | —        | —        | ✓（仅支持隐式缓存）   |
-| glm-4.6              | ✓        | ✓                    | ✓（仅非思考模式） | —        | —        | ✓（仅支持隐式缓存）   |
-| glm-4.5              | ✓        | ✓                    | ✓         | —        | —        | —            |
-| glm-4.5-air          | ✓        | ✓                    | ✓         | —        | —        | —            |
+| glm-5.2              | ✓        | ✓                    | ✓（仅非思考模式） | ✗        | ✗        | ✓（仅支持隐式缓存）   |
+| glm-5.2-fast-preview | ✓        | ✓                    | ✓（仅非思考模式） | ✗        | ✗        | ✓（仅支持隐式缓存）   |
+| glm-5.1              | ✓        | ✓                    | ✓（仅非思考模式） | ✗        | ✗        | ✓（支持显式与隐式缓存） |
+| glm-5                | ✓        | ✓                    | ✓（仅非思考模式） | ✗        | ✗        | ✓（仅支持隐式缓存）   |
 
 ## 参数默认值
 
@@ -976,10 +1025,6 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
 | glm-5.2-fast-preview | true                 | 1.0             | 0.95       | 20         | 1.0                     |
 | glm-5.1              | true                 | 1.0             | 0.95       | 20         | 1.0                     |
 | glm-5                | true                 | 1.0             | 0.95       | 20         | 1.0                     |
-| glm-4.7              | true                 | 1.0             | 0.95       | 20         | 1.0                     |
-| glm-4.6              | true                 | 1.0             | 0.95       | 20         | 1.0                     |
-| glm-4.5              | true                 | 0.6             | 0.95       | 20         | 1.0                     |
-| glm-4.5-air          | true                 | 0.6             | 0.95       | 20         | 1.0                     |
 
 ## 注意事项
 
@@ -987,14 +1032,20 @@ glm-5.2、glm-5.2-fast-preview 和 glm-5.1 默认开启思考模式，模型会�
   云上部署的三方开源模型（如 glm-5.2）与模型官方对超参数的处理逻辑不同：模型官方会对超参数进行阈值校验，超出阈值时回退为默认值；云上部署的处理逻辑是直接透传用户传入的参数值，不做阈值校验。因此，不当设置超参数（如将 `repetition_penalty` 设为 `0.1`）可能导致非预期输出（如循环打印）。建议三方开源模型使用默认超参数值（请参见上方参数默认值表），不建议自定义传入。
 </Warning>
 
+调用时，请遵循对应 API 的参数类型与必填字段要求，尤其注意：
+
+- `max_tokens` 必须为整数，例如 `1024`，不要传入布尔值 `true`。调用 glm-5.3 时，`true` 可能被按 `1` 处理，使输出在 1 个 Token 后截断，且不返回参数错误。此时可能只有思考内容，没有最终回答。
+- 使用 Anthropic 兼容接口时，`tools` 数组中的每个工具都必须包含 `name`，例如 `"name": "get_weather"`。缺少 `name` 会导致请求失败，请在发送请求前补全工具名称。
+
 ## 模型列表与计费
 
-GLM 系列模型是智谱AI专为智能体设计的混合推理模型，提供思考与非思考两种模式。
+GLM 系列模型是智谱AI专为智能体设计的推理模型。glm-5.3 仅支持思考模式；glm-5.2 与 glm-5.2-fast-preview 支持思考与非思考两种模式。
 
-- glm-5.2：GLM 最新模型，上下文长度 1M，支持 Function Calling、结构化输出及隐式缓存。支持 OpenAI 兼容、DashScope 及 Anthropic 兼容接口调用。
+- glm-5.3：GLM 系列模型，上下文长度 1M，支持 Function Calling、结构化输出及隐式缓存。支持 OpenAI 兼容、DashScope 及 Anthropic 兼容接口调用。
+- glm-5.2：上下文长度 1M，支持 Function Calling、结构化输出及隐式缓存。支持 OpenAI 兼容、DashScope 及 Anthropic 兼容接口调用。
 - glm-5.2-fast-preview：glm-5.2模型的快速模式。
 
-模型上下文长度与价格信息请参见千问AI平台控制台。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 计费。
 

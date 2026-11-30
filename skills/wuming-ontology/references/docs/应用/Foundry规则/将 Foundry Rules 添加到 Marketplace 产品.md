@@ -4,7 +4,7 @@
 
 # 将 Foundry Rules 添加到 Marketplace 产品 \[Beta]
 
-使用 [Foundry DevOps](https://www.palantir.com/docs/foundry/devops/overview/) 将您的 Foundry Rules 工作流包含在 [Marketplace 产品](https://www.palantir.com/docs/foundry/devops/core-concepts/#product)中，并允许其他用户安装和重用它们。[了解如何创建您的第一个产品](https://www.palantir.com/docs/foundry/foundry-devops/create-products/)。
+使用 [Foundry DevOps](https://www.palantir.com/docs/zh/foundry/devops/overview/) 将您的 Foundry Rules 工作流包含在 [Marketplace 产品](https://www.palantir.com/docs/zh/foundry/devops/core-concepts/#product)中，并允许其他用户安装和重用它们。[了解如何创建您的第一个产品](https://www.palantir.com/docs/zh/foundry/foundry-devops/create-products/)。
 
 ## 支持的功能
 
@@ -12,7 +12,7 @@
 
 ## 将 Foundry Rules 工作流添加到产品中
 
-要将 Foundry Rules 工作流添加到产品中，首先[创建一个产品](https://www.palantir.com/docs/foundry/foundry-devops/create-products/)，然后选择 **Workshop Application** 内容类型，接着选择您的 [Foundry Rules 编写应用](Deploy/%E7%BC%96%E5%86%99%E5%B9%B6%E8%BF%90%E8%A1%8C%E8%A7%84%E5%88%99.md)，如下所示。
+要将 Foundry Rules 工作流添加到产品中，首先[创建一个产品](https://www.palantir.com/docs/zh/foundry/foundry-devops/create-products/)，然后选择 **Workshop Application** 内容类型，接着选择您的 [Foundry Rules 编写应用](Deploy/%E7%BC%96%E5%86%99%E5%B9%B6%E8%BF%90%E8%A1%8C%E8%A7%84%E5%88%99.md)，如下所示。
 
 ![将您的 Foundry Rules 编写应用程序添加到您的产品中](../../../assets/foundry/foundry-rules/add-fr-workfhop.png)
 

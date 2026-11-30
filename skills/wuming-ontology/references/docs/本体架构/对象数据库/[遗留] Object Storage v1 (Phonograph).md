@@ -38,4 +38,4 @@ object类型或链接类型的**数据源**选项卡中的Phonograph部分显示
 
 ## 增量和批量重新索引
 
-在增量索引中，仅索引新的数据更新。Object Storage v1 (Phonograph)仅在数据源[事务类型](https://www.palantir.com/docs/foundry/data-integration/datasets/#transaction-types)为APPEND或UPDATE时增量索引新的数据源事务。对于SNAPSHOT事务，OSv1始终触发批量索引（其中所有object实例都被重新索引）。
+在增量索引中，仅索引新的数据更新。Object Storage v1 (Phonograph)仅在数据源[事务类型](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/#transaction-types)为APPEND或UPDATE时增量索引新的数据源事务。对于SNAPSHOT事务，OSv1始终触发批量索引（其中所有object实例都被重新索引）。

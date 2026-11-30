@@ -18,7 +18,7 @@
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
@@ -35,7 +35,7 @@
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
     });
 
     async function main() {
@@ -52,7 +52,7 @@
 
   <Tab title="curl">
     ```bash
-    curl https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
@@ -69,18 +69,14 @@
 
 ## 支持的 API
 
-| API                                   | Base URL（SDK 使用）                                                          | 说明              |
-| ------------------------------------- | ------------------------------------------------------------------------- | --------------- |
-| [Chat Completions](#chat-completions) | `https://dashscope.aliyuncs.com/compatible-mode/v1`                       | 文本生成、视觉理解、函数调用  |
-| [Responses](#responses-api)           | `https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1` | 内置工具、简化多轮对话     |
-| [Embedding](#embedding)               | `https://dashscope.aliyuncs.com/compatible-mode/v1`                       | 文本向量化           |
-| [File](#file-api)                     | `https://dashscope.aliyuncs.com/compatible-mode/v1`                       | 文件上传与管理         |
-| [Batch](#batch-api)                   | `https://dashscope.aliyuncs.com/compatible-mode/v1`                       | 异步批量处理，成本降低 50% |
-| [Conversations](#conversations-api)   | `https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1` | 自动管理多轮对话上下文     |
-
-<Warning>
-  Responses API 和 Conversations API 的 `base_url` 与其他四个 API **不同**，请确保使用正确的 `base_url`。
-</Warning>
+| API                                   | Base URL（SDK 使用）                                   | 说明              |
+| ------------------------------------- | -------------------------------------------------- | --------------- |
+| [Chat Completions](#chat-completions) | `https://maas.qianwenaiapi.com/compatible-mode/v1` | 文本生成、视觉理解、函数调用  |
+| [Responses](#responses-api)           | `https://maas.qianwenaiapi.com/compatible-mode/v1` | 内置工具、简化多轮对话     |
+| [Embedding](#embedding)               | `https://maas.qianwenaiapi.com/compatible-mode/v1` | 文本向量化           |
+| [File](#file-api)                     | `https://maas.qianwenaiapi.com/compatible-mode/v1` | 文件上传与管理         |
+| [Batch](#batch-api)                   | `https://maas.qianwenaiapi.com/compatible-mode/v1` | 异步批量处理，成本降低 50% |
+| [Conversations](#conversations-api)   | `https://maas.qianwenaiapi.com/compatible-mode/v1` | 自动管理多轮对话上下文     |
 
 ## Chat Completions
 
@@ -117,7 +113,7 @@ Chat Completions API（`/v1/chat/completions`）与 OpenAI 的 Chat API 基本�
 
 ## Responses API
 
-Responses API 使用**不同的 base\_url**：`https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1`。
+Responses API 的 `base_url` 与 Chat Completions 相同：`https://maas.qianwenaiapi.com/compatible-mode/v1`。
 
 相比 Chat Completions，Responses API 提供：
 
@@ -130,7 +126,7 @@ Responses API 使用**不同的 base\_url**：`https://dashscope.aliyuncs.com/ap
 
 从 Chat Completions 切换到 Responses API：
 
-1. 将 `base_url` 修改为 `https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1`，接口路径从 `/v1/chat/completions` 改为 `/v1/responses`。
+1. `base_url` 保持不变，接口路径从 `/v1/chat/completions` 改为 `/v1/responses`。
 2. 用 `output_text` 替代 `choices[0].message.content` 读取响应。
 3. 多轮对话时传入 `previous_response_id`，无需手动追加消息。
 
@@ -171,7 +167,7 @@ Batch API（`/v1/batches`）与 OpenAI 的 Batch API 兼容，主要差异：
 
 ## Conversations API
 
-Conversations API 是 Qwen 特有的功能，在 OpenAI 中没有对应接口。它可以跨设备和会话自动管理多轮对话上下文，`base_url` 与 Responses API 相同：`https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1`。
+Conversations API 是 Qwen 特有的功能，在 OpenAI 中没有对应接口。它可以跨设备和会话自动管理多轮对话上下文，`base_url` 与 Responses API 相同：`https://maas.qianwenaiapi.com/compatible-mode/v1`。
 
 配合 Responses API 使用，可自动注入历史上下文，无需手动同步消息。
 

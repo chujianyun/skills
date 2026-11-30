@@ -89,7 +89,7 @@ Prompt chaining is when each LLM call processes the output of the previous call.
 
 ![Prompt chaining](../../assets/images/67db68eaa8cd-prompt_chain.png)
 
-```python Graph API
+```python
 from typing_extensions import TypedDict
 from langgraph.graph import StateGraph, START, END
 from IPython.display import Image, display
@@ -172,57 +172,6 @@ else:
     print(state["joke"])
 ```
 
-```python Functional API
-from langgraph.func import entrypoint, task
-
-
-# Tasks
-@task
-def generate_joke(topic: str):
-    """First LLM call to generate initial joke"""
-    msg = llm.invoke(f"Write a short joke about {topic}")
-    return msg.content
-
-
-def check_punchline(joke: str):
-    """Gate function to check if the joke has a punchline"""
-    # Simple check - does the joke contain "?" or "!"
-    if "?" in joke or "!" in joke:
-        return "Fail"
-
-    return "Pass"
-
-
-@task
-def improve_joke(joke: str):
-    """Second LLM call to improve the joke"""
-    msg = llm.invoke(f"Make this joke funnier by adding wordplay: {joke}")
-    return msg.content
-
-
-@task
-def polish_joke(joke: str):
-    """Third LLM call for final polish"""
-    msg = llm.invoke(f"Add a surprising twist to this joke: {joke}")
-    return msg.content
-
-
-@entrypoint()
-def prompt_chaining_workflow(topic: str):
-    original_joke = generate_joke(topic).result()
-    if check_punchline(original_joke) == "Pass":
-        return original_joke
-
-    improved_joke = improve_joke(original_joke).result()
-    return polish_joke(improved_joke).result()
-
-# Invoke
-stream = prompt_chaining_workflow.stream_events("cats", version="v3")
-for snapshot in stream.values:
-    print(snapshot)
-    print("\n")
-```
-
 ## Parallelization
 
 With parallelization, LLMs work simultaneously on a task. This is either done by running multiple independent subtasks at the same time, or running the same task multiple times to check for different outputs. Parallelization is commonly used to:
@@ -237,7 +186,7 @@ Some examples include:
 
 ![parallelization.png](../../assets/images/50b4c36109ec-parallelization.png)
 
-```python Graph API
+```python
 # Graph state
 class State(TypedDict):
     topic: str
@@ -306,63 +255,13 @@ state = parallel_workflow.invoke({"topic": "cats"})
 print(state["combined_output"])
 ```
 
-```python Functional API
-@task
-def call_llm_1(topic: str):
-    """First LLM call to generate initial joke"""
-    msg = llm.invoke(f"Write a joke about {topic}")
-    return msg.content
-
-
-@task
-def call_llm_2(topic: str):
-    """Second LLM call to generate story"""
-    msg = llm.invoke(f"Write a story about {topic}")
-    return msg.content
-
-
-@task
-def call_llm_3(topic):
-    """Third LLM call to generate poem"""
-    msg = llm.invoke(f"Write a poem about {topic}")
-    return msg.content
-
-
-@task
-def aggregator(topic, joke, story, poem):
-    """Combine the joke and story into a single output"""
-
-    combined = f"Here's a story, joke, and poem about {topic}!\n\n"
-    combined += f"STORY:\n{story}\n\n"
-    combined += f"JOKE:\n{joke}\n\n"
-    combined += f"POEM:\n{poem}"
-    return combined
-
-
-# Build workflow
-@entrypoint()
-def parallel_workflow(topic: str):
-    joke_fut = call_llm_1(topic)
-    story_fut = call_llm_2(topic)
-    poem_fut = call_llm_3(topic)
-    return aggregator(
-        topic, joke_fut.result(), story_fut.result(), poem_fut.result()
-    ).result()
-
-# Invoke
-stream = parallel_workflow.stream_events("cats", version="v3")
-for snapshot in stream.values:
-    print(snapshot)
-    print("\n")
-```
-
 ## Routing
 
 Routing workflows process inputs and then directs them to context-specific tasks. This allows you to define specialized flows for complex tasks. For example, a workflow built to answer product related questions might process the type of question first, and then route the request to specific processes for pricing, refunds, returns, etc.
 
 ![routing.png](../../assets/images/5c23b6227814-routing.png)
 
-```python Graph API
+```python
 from typing_extensions import Literal
 from langchain.messages import HumanMessage, SystemMessage
 
@@ -469,78 +368,6 @@ state = router_workflow.invoke({"input": "Write me a joke about cats"})
 print(state["output"])
 ```
 
-```python Functional API
-from typing_extensions import Literal
-from pydantic import BaseModel
-from langchain.messages import HumanMessage, SystemMessage
-
-
-# Schema for structured output to use as routing logic
-class Route(BaseModel):
-    step: Literal["poem", "story", "joke"] = Field(
-        None, description="The next step in the routing process"
-    )
-
-
-# Augment the LLM with schema for structured output
-router = llm.with_structured_output(Route)
-
-
-@task
-def llm_call_1(input_: str):
-    """Write a story"""
-    result = llm.invoke(input_)
-    return result.content
-
-
-@task
-def llm_call_2(input_: str):
-    """Write a joke"""
-    result = llm.invoke(input_)
-    return result.content
-
-
-@task
-def llm_call_3(input_: str):
-    """Write a poem"""
-    result = llm.invoke(input_)
-    return result.content
-
-
-def llm_call_router(input_: str):
-    """Route the input to the appropriate node"""
-    # Run the augmented LLM with structured output to serve as routing logic
-    decision = router.invoke(
-        [
-            SystemMessage(
-                content="Route the input to story, joke, or poem based on the user's request."
-            ),
-            HumanMessage(content=input_),
-        ]
-    )
-    return decision.step
-
-
-# Create workflow
-@entrypoint()
-def router_workflow(input_: str):
-    next_step = llm_call_router(input_)
-    if next_step == "story":
-        llm_call = llm_call_1
-    elif next_step == "joke":
-        llm_call = llm_call_2
-    elif next_step == "poem":
-        llm_call = llm_call_3
-
-    return llm_call(input_).result()
-
-# Invoke
-stream = router_workflow.stream_events("Write me a joke about cats", version="v3")
-for snapshot in stream.values:
-    print(snapshot)
-    print("\n")
-```
-
 ## Orchestrator-worker
 
 In an orchestrator-worker configuration, the orchestrator:
@@ -553,7 +380,7 @@ In an orchestrator-worker configuration, the orchestrator:
 
 Orchestrator-worker workflows provide more flexibility and are often used when subtasks cannot be predefined the way they can with [parallelization](#parallelization). This is common with workflows that write code or need to update content across multiple files. For example, a workflow that needs to update installation instructions for multiple Python libraries across an unknown number of documents might use this pattern.
 
-```python Graph API
+```python
 from typing import Annotated, List
 import operator
 
@@ -576,84 +403,6 @@ class Sections(BaseModel):
 
 # Augment the LLM with schema for structured output
 planner = llm.with_structured_output(Sections)
-```
-
-```python Functional API
-from typing import List
-
-
-# Schema for structured output to use in planning
-class Section(BaseModel):
-    name: str = Field(
-        description="Name for this section of the report.",
-    )
-    description: str = Field(
-        description="Brief overview of the main topics and concepts to be covered in this section.",
-    )
-
-
-class Sections(BaseModel):
-    sections: List[Section] = Field(
-        description="Sections of the report.",
-    )
-
-
-# Augment the LLM with schema for structured output
-planner = llm.with_structured_output(Sections)
-
-
-@task
-def orchestrator(topic: str):
-    """Orchestrator that generates a plan for the report"""
-    # Generate queries
-    report_sections = planner.invoke(
-        [
-            SystemMessage(content="Generate a plan for the report."),
-            HumanMessage(content=f"Here is the report topic: {topic}"),
-        ]
-    )
-
-    return report_sections.sections
-
-
-@task
-def llm_call(section: Section):
-    """Worker writes a section of the report"""
-
-    # Generate section
-    result = llm.invoke(
-        [
-            SystemMessage(content="Write a report section."),
-            HumanMessage(
-                content=f"Here is the section name: {section.name} and description: {section.description}"
-            ),
-        ]
-    )
-
-    # Write the updated section to completed sections
-    return result.content
-
-
-@task
-def synthesizer(completed_sections: list[str]):
-    """Synthesize full report from sections"""
-    final_report = "\n\n---\n\n".join(completed_sections)
-    return final_report
-
-
-@entrypoint()
-def orchestrator_worker(topic: str):
-    sections = orchestrator(topic).result()
-    section_futures = [llm_call(section) for section in sections]
-    final_report = synthesizer(
-        [section_fut.result() for section_fut in section_futures]
-    ).result()
-    return final_report
-
-# Invoke
-report = orchestrator_worker.invoke("Create a report on LLM scaling laws")
-from IPython.display import Markdown
-Markdown(report)
 ```
 
 ### Creating workers in LangGraph
@@ -771,7 +520,7 @@ Evaluator-optimizer workflows are commonly used when there's particular success 
 
 ![evaluator\_optimizer.png](../../assets/images/14b079041538-evaluator_optimizer.png)
 
-```python Graph API
+```python
 # Graph state
 class State(TypedDict):
     joke: str
@@ -854,59 +603,6 @@ state = optimizer_workflow.invoke({"topic": "Cats"})
 print(state["joke"])
 ```
 
-```python Functional API
-# Schema for structured output to use in evaluation
-class Feedback(BaseModel):
-    grade: Literal["funny", "not funny"] = Field(
-        description="Decide if the joke is funny or not.",
-    )
-    feedback: str = Field(
-        description="If the joke is not funny, provide feedback on how to improve it.",
-    )
-
-
-# Augment the LLM with schema for structured output
-evaluator = llm.with_structured_output(Feedback)
-
-
-# Nodes
-@task
-def llm_call_generator(topic: str, feedback: Feedback):
-    """LLM generates a joke"""
-    if feedback:
-        msg = llm.invoke(
-            f"Write a joke about {topic} but take into account the feedback: {feedback}"
-        )
-    else:
-        msg = llm.invoke(f"Write a joke about {topic}")
-    return msg.content
-
-
-@task
-def llm_call_evaluator(joke: str):
-    """LLM evaluates the joke"""
-    feedback = evaluator.invoke(f"Grade the joke {joke}")
-    return feedback
-
-
-@entrypoint()
-def optimizer_workflow(topic: str):
-    feedback = None
-    while True:
-        joke = llm_call_generator(topic, feedback).result()
-        feedback = llm_call_evaluator(joke).result()
-        if feedback.grade == "funny":
-            break
-
-    return joke
-
-# Invoke
-stream = optimizer_workflow.stream_events("Cats", version="v3")
-for snapshot in stream.values:
-    print(snapshot)
-    print("\n")
-```
-
 ## Agents
 
 Agents are typically implemented as an LLM performing actions using [tools](https://docs.langchain.com/oss/python/langchain/tools.md). They operate in continuous feedback loops, and are used in situations where problems and solutions are unpredictable. Agents have more autonomy than workflows, and can make decisions about the tools they use and how to solve problems. You can still define the available toolset and guidelines for how agents behave.
@@ -961,7 +657,7 @@ tools_by_name = {tool.name: tool for tool in tools}
 llm_with_tools = llm.bind_tools(tools)
 ```
 
-```python Graph API
+```python
 from langgraph.graph import MessagesState
 from langchain.messages import SystemMessage, HumanMessage, ToolMessage
 
@@ -1037,63 +733,6 @@ messages = [HumanMessage(content="Add 3 and 4.")]
 messages = agent.invoke({"messages": messages})
 for m in messages["messages"]:
     m.pretty_print()
-```
-
-```python Functional API
-from langgraph.graph import add_messages
-from langchain.messages import (
-    SystemMessage,
-    HumanMessage,
-    ToolCall,
-)
-from langchain_core.messages import BaseMessage
-
-
-@task
-def call_llm(messages: list[BaseMessage]):
-    """LLM decides whether to call a tool or not"""
-    return llm_with_tools.invoke(
-        [
-            SystemMessage(
-                content="You are a helpful assistant tasked with performing arithmetic on a set of inputs."
-            )
-        ]
-        + messages
-    )
-
-
-@task
-def call_tool(tool_call: ToolCall):
-    """Performs the tool call"""
-    tool = tools_by_name[tool_call["name"]]
-    return tool.invoke(tool_call)
-
-
-@entrypoint()
-def agent(messages: list[BaseMessage]):
-    llm_response = call_llm(messages).result()
-
-    while True:
-        if not llm_response.tool_calls:
-            break
-
-        # Execute tools
-        tool_result_futures = [
-            call_tool(tool_call) for tool_call in llm_response.tool_calls
-        ]
-        tool_results = [fut.result() for fut in tool_result_futures]
-        messages = add_messages(messages, [llm_response, *tool_results])
-        llm_response = call_llm(messages).result()
-
-    messages = add_messages(messages, llm_response)
-    return messages
-
-# Invoke
-messages = [HumanMessage(content="Add 3 and 4.")]
-stream = agent.stream_events(messages, version="v3")
-for snapshot in stream.values:
-    print(snapshot)
-    print("\n")
 ```
 
 ### ToolNode

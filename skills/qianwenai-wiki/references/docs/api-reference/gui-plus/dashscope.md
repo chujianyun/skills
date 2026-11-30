@@ -15,7 +15,7 @@ info:
   description: 通过 DashScope 原生 HTTP API 调用 GUI-Plus 界面交互专用模型，支持流式输出和多模态输入（图片）。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: 中国
 security:
   - ApiKeyAuth: []
@@ -51,16 +51,13 @@ paths:
                 vl_high_resolution_images: true
       responses:
         "200":
-          description: 请求成功
+          description: HTTP 原始响应。Python SDK 2.0 返回扁平化响应，可通过 response.output_text 获取文本；调用失败抛出 DashScopeError，异常属性包含 status_code、code、message 和 request_id。
           content:
             application/json:
               schema:
                 $ref: "#/components/schemas/GuiPlusDashScopeResponse"
               example:
-                status_code: 200
                 request_id: b74b3a25-3968-4059-8c44-63d793c07f02
-                code: ""
-                message: ""
                 output:
                   text: null
                   finish_reason: null
@@ -125,6 +122,11 @@ paths:
             import os
             import dashscope
 
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
+
             system_prompt = """# Tools
 
             You may call one or more functions to assist with the user query.
@@ -163,14 +165,13 @@ paths:
                   {"text": "帮我打开浏览器。"}]
               }]
 
-            response = dashscope.MultiModalConversation.call(
-              api_key=os.getenv('DASHSCOPE_API_KEY'),
+            response = client.multimodal.chat.create(
               model='gui-plus-2026-02-26',
               messages=messages,
-              vl_high_resolution_images=True
+              parameters={"vl_high_resolution_images": True}
             )
 
-            print(response.output.choices[0].message.content[0]["text"])
+            print(response.output_text)
         - lang: java
           label: 非流式
           source: |-
@@ -236,7 +237,7 @@ paths:
         - lang: curl
           label: 非流式
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
@@ -273,6 +274,11 @@ paths:
           source: |-
             import os
             import dashscope
+
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             system_prompt = """# Tools
 
@@ -312,15 +318,16 @@ paths:
                   {"text": "帮我打开浏览器。"}]
               }]
 
-            response = dashscope.MultiModalConversation.call(
-              api_key=os.getenv('DASHSCOPE_API_KEY'),
+            response = client.multimodal.chat.create(
               model='gui-plus-2026-02-26',
               messages=messages,
-              vl_high_resolution_images=True,
+              parameters={"vl_high_resolution_images": True},
               stream=True
             )
             for chunk in response:
-              print(chunk)
+              delta = chunk.choices[0].delta
+              if delta.content:
+                print(delta.content)
         - lang: java
           label: 流式输出
           source: |-
@@ -400,7 +407,7 @@ paths:
         - lang: curl
           label: 流式输出
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H "Content-Type: application/json" \
               -H "X-DashScope-SSE: enable" \
@@ -584,18 +591,9 @@ components:
     GuiPlusDashScopeResponse:
       type: object
       properties:
-        status_code:
-          type: integer
-          description: 本次请求的状态码。`200` 表示成功。Java SDK 不返回该参数，调用失败会抛出异常。
         request_id:
           type: string
           description: 本次调用的唯一标识符。Java SDK 返回参数为 `requestId`。
-        code:
-          type: string
-          description: 错误码，调用成功时为空值。仅 Python SDK 返回该参数。
-        message:
-          type: string
-          description: 错误信息。
         output:
           type: object
           properties:

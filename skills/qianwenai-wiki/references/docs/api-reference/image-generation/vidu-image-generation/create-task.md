@@ -10,12 +10,15 @@
 
 ## 模型列表
 
-| 模型                                 | 能力                                   | 输入模态  | 输出图像规格           |
-| ---------------------------------- | ------------------------------------ | ----- | ---------------- |
-| `vidu/vidu-image_reference2image`  | 参考生图、文生图、图片编辑，中英文字精准渲染、UI/图表像素级还原    | 文本、图像 | 1K/2K/4K，1 张，PNG |
-| `vidu/viduq3-fast_reference2image` | 参考生图、文生图、图片编辑，高速高质低成本（比 Pro 降低约 50%） | 文本、图像 | 1K/2K/4K，1 张，PNG |
-| `vidu/viduq2-pro_reference2image`  | 参考生图、文生图、图片编辑，复杂逻辑处理、上下文一致性          | 文本、图像 | 1K/2K/4K，1 张，PNG |
-| `vidu/viduq2-fast_reference2image` | 参考生图、文生图、图片编辑，语义理解增强                 | 文本、图像 | 1K，1 张，PNG       |
+| 模型                                     | 能力                                   | 输入模态  | 输出图像规格           |
+| -------------------------------------- | ------------------------------------ | ----- | ---------------- |
+| `vidu/vidu-image_reference2image`      | 参考生图、文生图、图片编辑，中英文字精准渲染、UI/图表像素级还原    | 文本、图像 | 1K/2K/4K，1 张，PNG |
+| `vidu/vidu-image-pro_reference2image`  | 参考生图、文生图、图片编辑，中英文字精准渲染、UI/图表像素级还原    | 文本、图像 | 1K/2K/4K，1 张，PNG |
+| `vidu/vidu-image-lite_reference2image` | 参考生图、文生图、图片编辑，中英文字精准渲染、UI/图表像素级还原    | 文本、图像 | 1K/2K/4K，1 张，PNG |
+| `vidu/viduq3-fast_reference2image`     | 参考生图、文生图、图片编辑，高速高质低成本（比 Pro 降低约 50%） | 文本、图像 | 1K/2K/4K，1 张，PNG |
+| `vidu/viduq3.1-fast_reference2image`   | 参考生图、文生图、图片编辑，可通过分辨率与画幅比例指定输出尺寸      | 文本、图像 | 1K/2K/4K，1 张，PNG |
+| `vidu/viduq2-pro_reference2image`      | 参考生图、文生图、图片编辑，复杂逻辑处理、上下文一致性          | 文本、图像 | 1K/2K/4K，1 张，PNG |
+| `vidu/viduq2-fast_reference2image`     | 参考生图、文生图、图片编辑，语义理解增强                 | 文本、图像 | 1K，1 张，PNG       |
 
 ## HTTP 调用
 
@@ -25,7 +28,7 @@
 
 ## 可用尺寸列表
 
-### vidu-image
+### vidu-image、vidu-image-pro、vidu-image-lite
 
 | 分辨率 | 支持尺寸                                                                                                                               |
 | --- | ---------------------------------------------------------------------------------------------------------------------------------- |
@@ -33,7 +36,9 @@
 | 2K  | 2048\*2048, 1088\*2160, 2160\*1088, 2736\*2048, 2048\*2736, 2560\*1440, 1440\*2560, 3072\*2048, 2048\*3072, 2560\*1104, 1104\*2560 |
 | 4K  | 2880\*2880, 1440\*2880, 2880\*1440, 3312\*2480, 2480\*3312, 3840\*2160, 2160\*3840, 3520\*2352, 2352\*3520, 3840\*1648, 1648\*3840 |
 
-### viduq3-fast
+### viduq3-fast、viduq3.1-fast
+
+`vidu/viduq3-fast_reference2image` 和 `vidu/viduq3.1-fast_reference2image` 支持的尺寸相同。传入 `size` 时，服务端会将其映射为分辨率与画幅比例，此时请求中的 `aspect_ratio` 会被忽略。
 
 | 分辨率 | 支持尺寸                                                                                                                                                                     |
 | --- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
@@ -64,7 +69,7 @@ info:
   description: Vidu 参考生图模型支持文生图、图片编辑、参考图生图等任务。API 采用异步调用模式，包含"创建任务"和"查询结果"两个步骤。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -91,12 +96,6 @@ paths:
             type: string
             enum:
               - enable
-        - name: X-DashScope-Callback-URL
-          in: header
-          required: false
-          description: 任务完成后的回调通知地址。
-          schema:
-            type: string
       requestBody:
         required: true
         content:
@@ -118,9 +117,39 @@ paths:
                 $ref: "#/components/schemas/DashScopeErrorResponse"
       x-codeSamples:
         - lang: curl
+          label: 指定分辨率（viduq3.1-fast）
+          source: |-
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
+            --header 'X-DashScope-Async: enable' \
+            --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+            --header 'Content-Type: application/json' \
+            --data '{
+                "model": "vidu/viduq3.1-fast_reference2image",
+                "input": {
+                    "messages": [
+                        {
+                            "role": "user",
+                            "content": [
+                                {
+                                    "text": "把背景改成海边日落"
+                                },
+                                {
+                                    "image": "https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png"
+                                }
+                            ]
+                        }
+                    ]
+                },
+                "parameters": {
+                    "resolution": "1K",
+                    "aspect_ratio": "16:9",
+                    "n": 1
+                }
+            }'
+        - lang: curl
           label: 文生图
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
               --header 'X-DashScope-Async: enable' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
               --header 'Content-Type: application/json' \
@@ -147,7 +176,7 @@ paths:
         - lang: curl
           label: 参考图生图
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
               --header 'X-DashScope-Async: enable' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
               --header 'Content-Type: application/json' \
@@ -192,7 +221,10 @@ components:
           description: 模型名称。
           enum:
             - vidu/vidu-image_reference2image
+            - vidu/vidu-image-pro_reference2image
+            - vidu/vidu-image-lite_reference2image
             - vidu/viduq3-fast_reference2image
+            - vidu/viduq3.1-fast_reference2image
             - vidu/viduq2-pro_reference2image
             - vidu/viduq2-fast_reference2image
           example: vidu/vidu-image_reference2image
@@ -234,9 +266,39 @@ components:
       properties:
         size:
           type: string
-          description: 图片尺寸，格式为宽*高（如 2048*2048）。不传时默认 1024*1024。不同模型支持的尺寸列表请参见页面下方的可用尺寸列表。
+          description: |-
+            图片尺寸，格式为宽*高（如 2048*2048）。不传时默认 1024*1024。不同模型支持的尺寸列表请参见页面下方的可用尺寸列表。
+
+            使用 `vidu/viduq3.1-fast_reference2image` 时，size 须从可用尺寸列表中选择，不支持 `auto`，并与 `resolution` 二选一：两者都不传返回参数错误，同时传入时以 `resolution` 为准。
           default: 1024*1024
           example: 1024*1024
+        resolution:
+          type: string
+          description: 生成图像的分辨率档位，与 `size` 二选一；传入该参数时忽略 `size`。仅 `vidu/viduq3.1-fast_reference2image` 支持，不支持 `auto` 和 `512`。
+          enum:
+            - 1K
+            - 2K
+            - 4K
+        aspect_ratio:
+          type: string
+          description: 生成图像的画幅比例，仅在设置 `resolution` 时生效。仅 `vidu/viduq3.1-fast_reference2image` 支持；仅传 `aspect_ratio` 而不传 `resolution` 时，返回缺少 `resolution` 的参数错误。
+          enum:
+            - auto
+            - 1:1
+            - 2:3
+            - 3:2
+            - 3:4
+            - 4:3
+            - 4:5
+            - 5:4
+            - 9:16
+            - 16:9
+            - 21:9
+            - 1:4
+            - 4:1
+            - 1:8
+            - 8:1
+          default: auto
         n:
           type: integer
           description: 生成图片数量，当前仅支持 1。

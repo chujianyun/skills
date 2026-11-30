@@ -30,7 +30,7 @@ info:
   description: 使用 wanx-v1 模型根据文本描述生成图像。本 API 采用异步任务模式：先通过 POST 请求提交任务，再通过 GET 请求轮询结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 阿里云 DashScope API
 security:
   - BearerAuth: []
@@ -133,7 +133,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

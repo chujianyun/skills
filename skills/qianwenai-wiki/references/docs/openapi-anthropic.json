@@ -2,12 +2,12 @@
   "openapi": "3.1.0",
   "info": {
     "title": "Anthropic 兼容 Messages API",
-    "description": "通过兼容 Anthropic 格式的 Messages API 调用 Qwen 模型，支持深度思考、工具调用、流式输出、图片视频理解和上下文缓存。\n\n认证方式：通过 `x-api-key` 请求头或 `Authorization: Bearer` 请求头传入 API Key，二者选其一即可。",
+    "description": "通过兼容 Anthropic 格式的 Messages API 调用 Qwen 模型，支持深度思考、工具调用、联网搜索、流式输出、图片视频理解和上下文缓存。\n\n认证方式：通过 `x-api-key` 请求头或 `Authorization: Bearer` 请求头传入 API Key，二者选其一即可。",
     "version": "1.0.0"
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com",
+      "url": "https://maas.qianwenaiapi.com",
       "description": "中国"
     }
   ],
@@ -148,122 +148,137 @@
           {
             "lang": "python",
             "label": "基础调用",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\nmessage = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    system=\"You are a helpful assistant\",\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"你是谁？\"\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nprint(message.content[0].text)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nmessage = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    system=\"You are a helpful assistant\",\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"你是谁？\"\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nprint(message.content[0].text)"
           },
           {
             "lang": "javascript",
             "label": "基础调用",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst anthropic = new Anthropic({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n});\n\nasync function main() {\n  const message = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    system: \"You are a helpful assistant\",\n    messages: [{\n      role: \"user\",\n      content: \"你是谁？\"\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  console.log(message.content[0].text);\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst anthropic = new Anthropic({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n});\n\nasync function main() {\n  const message = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    system: \"You are a helpful assistant\",\n    messages: [{\n      role: \"user\",\n      content: \"你是谁？\"\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  console.log(message.content[0].text);\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "基础调用",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"system\": \"You are a helpful assistant\",\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"你是谁？\"\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"system\": \"You are a helpful assistant\",\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"你是谁？\"\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
           },
           {
             "lang": "python",
             "label": "流式输出",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    stream=True,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"请简单介绍一下人工智能。\"\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    stream=True,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"请简单介绍一下人工智能。\"\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
           },
           {
             "lang": "javascript",
             "label": "流式输出",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    stream: true,\n    messages: [{\n      role: \"user\",\n      content: \"请简单介绍一下人工智能。\"\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\" && 'text' in chunk.delta) {\n      process.stdout.write(chunk.delta.text);\n    }\n  }\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    stream: true,\n    messages: [{\n      role: \"user\",\n      content: \"请简单介绍一下人工智能。\"\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\" && 'text' in chunk.delta) {\n      process.stdout.write(chunk.delta.text);\n    }\n  }\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "流式输出",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  --no-buffer \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"stream\": true,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"请简单介绍一下人工智能。\"\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  --no-buffer \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"stream\": true,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"请简单介绍一下人工智能。\"\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
           },
           {
             "lang": "python",
             "label": "深度思考",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=2048,\n    stream=True,\n    thinking={\n        \"type\": \"enabled\",\n        \"budget_tokens\": 1024\n    },\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"分析一下量子计算的发展前景。\"\n        }\n    ]\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'thinking'):\n            print(chunk.delta.thinking, end=\"\", flush=True)\n        elif hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=2048,\n    stream=True,\n    thinking={\n        \"type\": \"enabled\",\n        \"budget_tokens\": 1024\n    },\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"分析一下量子计算的发展前景。\"\n        }\n    ]\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'thinking'):\n            print(chunk.delta.thinking, end=\"\", flush=True)\n        elif hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
           },
           {
             "lang": "javascript",
             "label": "深度思考",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 2048,\n    stream: true,\n    thinking: { type: \"enabled\", budget_tokens: 1024 },\n    messages: [{\n      role: \"user\",\n      content: \"分析一下量子计算的发展前景。\"\n    }]\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\") {\n      if ('thinking' in chunk.delta) {\n        process.stdout.write(chunk.delta.thinking);\n      } else if ('text' in chunk.delta) {\n        process.stdout.write(chunk.delta.text);\n      }\n    }\n  }\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 2048,\n    stream: true,\n    thinking: { type: \"enabled\", budget_tokens: 1024 },\n    messages: [{\n      role: \"user\",\n      content: \"分析一下量子计算的发展前景。\"\n    }]\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\") {\n      if ('thinking' in chunk.delta) {\n        process.stdout.write(chunk.delta.thinking);\n      } else if ('text' in chunk.delta) {\n        process.stdout.write(chunk.delta.text);\n      }\n    }\n  }\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "深度思考",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 2048,\n    \"stream\": true,\n    \"thinking\": {\n        \"type\": \"enabled\",\n        \"budget_tokens\": 1024\n    },\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"分析一下量子计算的发展前景。\"\n        }\n    ]\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 2048,\n    \"stream\": true,\n    \"thinking\": {\n        \"type\": \"enabled\",\n        \"budget_tokens\": 1024\n    },\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"分析一下量子计算的发展前景。\"\n        }\n    ]\n}' "
           },
           {
             "lang": "python",
             "label": "图片理解",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    stream=True,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"image\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/mqqmiy/animal_01.jpg\",\n                    },\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这张图片的内容。\"\n                },\n            ],\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    stream=True,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"image\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/mqqmiy/animal_01.jpg\",\n                    },\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这张图片的内容。\"\n                },\n            ],\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
           },
           {
             "lang": "javascript",
             "label": "图片理解",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    stream: true,\n    messages: [{\n      role: \"user\",\n      content: [\n        {\n          type: \"image\",\n          source: {\n            type: \"url\",\n            url: \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/mqqmiy/animal_01.jpg\",\n          },\n        },\n        { type: \"text\", text: \"描述这张图片的内容。\" },\n      ],\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\" && 'text' in chunk.delta) {\n      process.stdout.write(chunk.delta.text);\n    }\n  }\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    stream: true,\n    messages: [{\n      role: \"user\",\n      content: [\n        {\n          type: \"image\",\n          source: {\n            type: \"url\",\n            url: \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/mqqmiy/animal_01.jpg\",\n          },\n        },\n        { type: \"text\", text: \"描述这张图片的内容。\" },\n      ],\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\" && 'text' in chunk.delta) {\n      process.stdout.write(chunk.delta.text);\n    }\n  }\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "图片理解",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"stream\": true,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"image\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/mqqmiy/animal_01.jpg\"\n                    }\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这张图片的内容。\"\n                }\n            ]\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"stream\": true,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"image\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250414/mqqmiy/animal_01.jpg\"\n                    }\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这张图片的内容。\"\n                }\n            ]\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
           },
           {
             "lang": "python",
             "label": "视频理解",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    stream=True,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"video\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251208/zpupby/3e81ef38-98f0-4d55-bbb6-259334ca18d0.mp4\",\n                    },\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这段视频的内容。\"\n                },\n            ],\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nstream = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    stream=True,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"video\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251208/zpupby/3e81ef38-98f0-4d55-bbb6-259334ca18d0.mp4\",\n                    },\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这段视频的内容。\"\n                },\n            ],\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor chunk in stream:\n    if chunk.type == \"content_block_delta\":\n        if hasattr(chunk.delta, 'text'):\n            print(chunk.delta.text, end=\"\", flush=True)"
           },
           {
             "lang": "javascript",
             "label": "视频理解",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    stream: true,\n    messages: [{\n      role: \"user\",\n      content: [\n        {\n          type: \"video\",\n          source: {\n            type: \"url\",\n            url: \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251208/zpupby/3e81ef38-98f0-4d55-bbb6-259334ca18d0.mp4\",\n          },\n        },\n        { type: \"text\", text: \"描述这段视频的内容。\" },\n      ],\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\" && 'text' in chunk.delta) {\n      process.stdout.write(chunk.delta.text);\n    }\n  }\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n  });\n\n  const stream = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    stream: true,\n    messages: [{\n      role: \"user\",\n      content: [\n        {\n          type: \"video\",\n          source: {\n            type: \"url\",\n            url: \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251208/zpupby/3e81ef38-98f0-4d55-bbb6-259334ca18d0.mp4\",\n          },\n        },\n        { type: \"text\", text: \"描述这段视频的内容。\" },\n      ],\n    }],\n    thinking: { type: \"disabled\" },\n  });\n\n  for await (const chunk of stream) {\n    if (chunk.type === \"content_block_delta\" && 'text' in chunk.delta) {\n      process.stdout.write(chunk.delta.text);\n    }\n  }\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "视频理解",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"stream\": true,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"video\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251208/zpupby/3e81ef38-98f0-4d55-bbb6-259334ca18d0.mp4\"\n                    }\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这段视频的内容。\"\n                }\n            ]\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"stream\": true,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": [\n                {\n                    \"type\": \"video\",\n                    \"source\": {\n                        \"type\": \"url\",\n                        \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251208/zpupby/3e81ef38-98f0-4d55-bbb6-259334ca18d0.mp4\"\n                    }\n                },\n                {\n                    \"type\": \"text\",\n                    \"text\": \"描述这段视频的内容。\"\n                }\n            ]\n        }\n    ],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
           },
           {
             "lang": "python",
             "label": "Function Call",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\ntools = [\n    {\n        \"name\": \"get_weather\",\n        \"description\": \"获取指定城市的天气信息\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"city\": {\n                    \"type\": \"string\",\n                    \"description\": \"城市名称\"\n                }\n            },\n            \"required\": [\"city\"]\n        }\n    }\n]\n\nmessage = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    tools=tools,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"杭州今天天气怎么样？\"\n        }\n    ]\n)\n\nprint(message.content)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\ntools = [\n    {\n        \"name\": \"get_weather\",\n        \"description\": \"获取指定城市的天气信息\",\n        \"input_schema\": {\n            \"type\": \"object\",\n            \"properties\": {\n                \"city\": {\n                    \"type\": \"string\",\n                    \"description\": \"城市名称\"\n                }\n            },\n            \"required\": [\"city\"]\n        }\n    }\n]\n\nmessage = client.messages.create(\n    model=\"qwen3.7-plus\",\n    max_tokens=1024,\n    tools=tools,\n    messages=[\n        {\n            \"role\": \"user\",\n            \"content\": \"杭州今天天气怎么样？\"\n        }\n    ]\n)\n\nprint(message.content)"
           },
           {
             "lang": "javascript",
             "label": "Function Call",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n  });\n\n  const message = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    tools: [\n      {\n        name: \"get_weather\",\n        description: \"获取指定城市的天气信息\",\n        input_schema: {\n          type: \"object\",\n          properties: {\n            city: { type: \"string\", description: \"城市名称\" }\n          },\n          required: [\"city\"],\n        },\n      },\n    ],\n    messages: [{\n      role: \"user\",\n      content: \"杭州今天天气怎么样？\"\n    }],\n  });\n\n  console.log(JSON.stringify(message.content, null, 2));\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n  });\n\n  const message = await anthropic.messages.create({\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    tools: [\n      {\n        name: \"get_weather\",\n        description: \"获取指定城市的天气信息\",\n        input_schema: {\n          type: \"object\",\n          properties: {\n            city: { type: \"string\", description: \"城市名称\" }\n          },\n          required: [\"city\"],\n        },\n      },\n    ],\n    messages: [{\n      role: \"user\",\n      content: \"杭州今天天气怎么样？\"\n    }],\n  });\n\n  console.log(JSON.stringify(message.content, null, 2));\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "Function Call",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"tools\": [\n        {\n            \"name\": \"get_weather\",\n            \"description\": \"获取指定城市的天气信息\",\n            \"input_schema\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"city\": {\n                        \"type\": \"string\",\n                        \"description\": \"城市名称\"\n                    }\n                },\n                \"required\": [\"city\"]\n            }\n        }\n    ],\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"杭州今天天气怎么样？\"\n        }\n    ]\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"tools\": [\n        {\n            \"name\": \"get_weather\",\n            \"description\": \"获取指定城市的天气信息\",\n            \"input_schema\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"city\": {\n                        \"type\": \"string\",\n                        \"description\": \"城市名称\"\n                    }\n                },\n                \"required\": [\"city\"]\n            }\n        }\n    ],\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"杭州今天天气怎么样？\"\n        }\n    ]\n}' "
+          },
+          {
+            "lang": "python",
+            "label": "联网搜索",
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nmessage = client.messages.create(\n    model=\"qwen3.8-max\",\n    max_tokens=2048,\n    # 传入客户端标识，否则联网搜索不生效\n    system=[{\"type\": \"text\", \"text\": \"x-anthropic-billing-header: cc_entrypoint=cli;\"}],\n    messages=[{\"role\": \"user\", \"content\": \"杭州明天天气如何\"}],\n    tools=[\n        {\n            \"type\": \"web_search_20250305\",\n            \"name\": \"web_search\",\n            \"max_uses\": 8\n        }\n    ],\n    thinking={\"type\": \"disabled\"},\n)\n\nfor block in message.content:\n    print(f\"[{block.type}]\")\n    if block.type == \"server_tool_use\":\n        print(f\"  name: {block.name}, queries: {block.input.get('queries')}\")\n    elif block.type == \"web_search_tool_result\":\n        for result in block.content:\n            print(f\"  {result.title} - {result.url}\")\n    elif block.type == \"text\":\n        print(block.text)\n\nprint(f\"检索次数: {message.usage.server_tool_use.web_search_requests}\")"
+          },
+          {
+            "lang": "javascript",
+            "label": "联网搜索",
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nasync function main() {\n  const anthropic = new Anthropic({\n    apiKey: process.env.DASHSCOPE_API_KEY,\n    baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n  });\n\n  const message = await anthropic.messages.create({\n    model: \"qwen3.8-max\",\n    max_tokens: 2048,\n    // 传入客户端标识，否则联网搜索不生效\n    system: [{ type: \"text\", text: \"x-anthropic-billing-header: cc_entrypoint=cli;\" }],\n    messages: [{ role: \"user\", content: \"杭州明天天气如何\" }],\n    tools: [\n      {\n        type: \"web_search_20250305\",\n        name: \"web_search\",\n        max_uses: 8,\n      },\n    ],\n    thinking: { type: \"disabled\" },\n  });\n\n  for (const block of message.content) {\n    console.log(`[${block.type}]`);\n    if (block.type === \"server_tool_use\") {\n      console.log(`  name: ${block.name}, queries: ${block.input?.queries}`);\n    } else if (block.type === \"web_search_tool_result\") {\n      for (const result of block.content) {\n        console.log(`  ${result.title} - ${result.url}`);\n      }\n    } else if (block.type === \"text\") {\n      console.log(block.text);\n    }\n  }\n\n  console.log(`检索次数: ${message.usage.server_tool_use?.web_search_requests}`);\n}\n\nmain().catch(console.error);"
+          },
+          {
+            "lang": "curl",
+            "label": "联网搜索",
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.8-max\",\n    \"max_tokens\": 2048,\n    \"system\": [{\"type\": \"text\", \"text\": \"x-anthropic-billing-header: cc_entrypoint=cli;\"}],\n    \"messages\": [{\"role\": \"user\", \"content\": \"杭州明天天气如何\"}],\n    \"tools\": [{\"type\": \"web_search_20250305\", \"name\": \"web_search\", \"max_uses\": 8}],\n    \"thinking\": {\"type\": \"disabled\"}\n}' "
           },
           {
             "lang": "python",
             "label": "显式缓存",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\n# 模拟代码仓库内容，需达到最小可缓存长度（1024 Token）\nlong_text_content = \"<Your Code Here>\" * 400\n\n\ndef get_completion(user_input):\n    response = client.messages.create(\n        # 选择支持显式缓存的模型\n        model=\"qwen3.7-plus\",\n        max_tokens=1024,\n        system=[\n            {\n                \"type\": \"text\",\n                \"text\": long_text_content,\n                # 在 text 块上添加 cache_control 即标记缓存断点；也可放在 messages 数组的 content 块上\n                \"cache_control\": {\"type\": \"ephemeral\"},\n            }\n        ],\n        messages=[\n            {\"role\": \"user\", \"content\": user_input},\n        ],\n    )\n    return response\n\n\n# 第一次请求：创建缓存\nfirst = get_completion(\"这段代码的内容是什么\")\nprint(f\"创建缓存 Token：{first.usage.cache_creation_input_tokens}\")\nprint(f\"命中缓存 Token：{first.usage.cache_read_input_tokens}\")\nprint(\"=\" * 20)\n# 第二次请求：长内容相同，仅修改提问 → 命中缓存\nsecond = get_completion(\"这段代码可以怎么优化\")\nprint(f\"创建缓存 Token：{second.usage.cache_creation_input_tokens}\")\nprint(f\"命中缓存 Token：{second.usage.cache_read_input_tokens}\")"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\n# 模拟代码仓库内容，需达到最小可缓存长度（1024 Token）\nlong_text_content = \"<Your Code Here>\" * 400\n\n\ndef get_completion(user_input):\n    response = client.messages.create(\n        # 选择支持显式缓存的模型\n        model=\"qwen3.7-plus\",\n        max_tokens=1024,\n        system=[\n            {\n                \"type\": \"text\",\n                \"text\": long_text_content,\n                # 在 text 块上添加 cache_control 即标记缓存断点；也可放在 messages 数组的 content 块上\n                \"cache_control\": {\"type\": \"ephemeral\"},\n            }\n        ],\n        messages=[\n            {\"role\": \"user\", \"content\": user_input},\n        ],\n    )\n    return response\n\n\n# 第一次请求：创建缓存\nfirst = get_completion(\"这段代码的内容是什么\")\nprint(f\"创建缓存 Token：{first.usage.cache_creation_input_tokens}\")\nprint(f\"命中缓存 Token：{first.usage.cache_read_input_tokens}\")\nprint(\"=\" * 20)\n# 第二次请求：长内容相同，仅修改提问 → 命中缓存\nsecond = get_completion(\"这段代码可以怎么优化\")\nprint(f\"创建缓存 Token：{second.usage.cache_creation_input_tokens}\")\nprint(f\"命中缓存 Token：{second.usage.cache_read_input_tokens}\")"
           },
           {
             "lang": "javascript",
             "label": "显式缓存",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n});\n\n// 模拟代码仓库内容，需达到最小可缓存长度（1024 Token）\nconst longTextContent = \"<Your Code Here>\".repeat(400);\n\nasync function getCompletion(userInput) {\n  return client.messages.create({\n    // 选择支持显式缓存的模型\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    system: [\n      {\n        type: \"text\",\n        text: longTextContent,\n        // 在 text 块上添加 cache_control 即标记缓存断点；也可放在 messages 数组的 content 块上\n        cache_control: { type: \"ephemeral\" },\n      },\n    ],\n    messages: [{ role: \"user\", content: userInput }],\n  });\n}\n\n// 第一次请求：创建缓存\nconst first = await getCompletion(\"这段代码的内容是什么\");\nconsole.log(`创建缓存 Token：${first.usage.cache_creation_input_tokens}`);\nconsole.log(`命中缓存 Token：${first.usage.cache_read_input_tokens}`);\nconsole.log(\"=\".repeat(20));\n// 第二次请求：长内容相同，仅修改提问 → 命中缓存\nconst second = await getCompletion(\"这段代码可以怎么优化\");\nconsole.log(`创建缓存 Token：${second.usage.cache_creation_input_tokens}`);\nconsole.log(`命中缓存 Token：${second.usage.cache_read_input_tokens}`);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst client = new Anthropic({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n});\n\n// 模拟代码仓库内容，需达到最小可缓存长度（1024 Token）\nconst longTextContent = \"<Your Code Here>\".repeat(400);\n\nasync function getCompletion(userInput) {\n  return client.messages.create({\n    // 选择支持显式缓存的模型\n    model: \"qwen3.7-plus\",\n    max_tokens: 1024,\n    system: [\n      {\n        type: \"text\",\n        text: longTextContent,\n        // 在 text 块上添加 cache_control 即标记缓存断点；也可放在 messages 数组的 content 块上\n        cache_control: { type: \"ephemeral\" },\n      },\n    ],\n    messages: [{ role: \"user\", content: userInput }],\n  });\n}\n\n// 第一次请求：创建缓存\nconst first = await getCompletion(\"这段代码的内容是什么\");\nconsole.log(`创建缓存 Token：${first.usage.cache_creation_input_tokens}`);\nconsole.log(`命中缓存 Token：${first.usage.cache_read_input_tokens}`);\nconsole.log(\"=\".repeat(20));\n// 第二次请求：长内容相同，仅修改提问 → 命中缓存\nconst second = await getCompletion(\"这段代码可以怎么优化\");\nconsole.log(`创建缓存 Token：${second.usage.cache_creation_input_tokens}`);\nconsole.log(`命中缓存 Token：${second.usage.cache_read_input_tokens}`);"
           },
           {
             "lang": "curl",
             "label": "显式缓存",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"system\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"<请在此处放置长度 ≥ 1024 Token 的可缓存内容>\",\n        \"cache_control\": {\"type\": \"ephemeral\"}\n      }\n    ],\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"这段代码的内容是什么\"}\n    ]\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"qwen3.7-plus\",\n    \"max_tokens\": 1024,\n    \"system\": [\n      {\n        \"type\": \"text\",\n        \"text\": \"<请在此处放置长度 ≥ 1024 Token 的可缓存内容>\",\n        \"cache_control\": {\"type\": \"ephemeral\"}\n      }\n    ],\n    \"messages\": [\n      {\"role\": \"user\", \"content\": \"这段代码的内容是什么\"}\n    ]\n}' "
           },
           {
             "lang": "python",
             "label": "结构化输出",
-            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/apps/anthropic\",\n)\n\nmessage = client.messages.create(\n  model=\"deepseek-v4-pro\",\n  max_tokens=1024,\n  messages=[\n    {\n      \"role\": \"user\",\n      \"content\": \"提取以下邮件的关键信息：张三 (zhangsan@example.com) 对企业版方案感兴趣，希望预约下周二下午 2 点的演示。\"\n    }\n  ],\n  extra_body={\n    \"output_config\": {\n      \"format\": {\n        \"type\": \"json_schema\",\n        \"schema\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"name\": {\"type\": \"string\"},\n            \"email\": {\"type\": \"string\"},\n            \"plan_interest\": {\"type\": \"string\"},\n            \"demo_requested\": {\"type\": \"boolean\"}\n          },\n          \"required\": [\"name\", \"email\", \"plan_interest\", \"demo_requested\"],\n          \"additionalProperties\": False\n        }\n      }\n    }\n  },\n)\n\n# deepseek-v4-pro 模型会返回 thinking 块，需要找到 type='text' 的内容块\ntext_block = next(block for block in message.content if block.type == \"text\")\nprint(text_block.text)"
+            "source": "import anthropic\nimport os\n\nclient = anthropic.Anthropic(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/apps/anthropic\",\n)\n\nmessage = client.messages.create(\n  model=\"deepseek-v4-pro\",\n  max_tokens=1024,\n  messages=[\n    {\n      \"role\": \"user\",\n      \"content\": \"提取以下邮件的关键信息：张三 (zhangsan@example.com) 对企业版方案感兴趣，希望预约下周二下午 2 点的演示。\"\n    }\n  ],\n  extra_body={\n    \"output_config\": {\n      \"format\": {\n        \"type\": \"json_schema\",\n        \"schema\": {\n          \"type\": \"object\",\n          \"properties\": {\n            \"name\": {\"type\": \"string\"},\n            \"email\": {\"type\": \"string\"},\n            \"plan_interest\": {\"type\": \"string\"},\n            \"demo_requested\": {\"type\": \"boolean\"}\n          },\n          \"required\": [\"name\", \"email\", \"plan_interest\", \"demo_requested\"],\n          \"additionalProperties\": False\n        }\n      }\n    }\n  },\n)\n\n# deepseek-v4-pro 模型会返回 thinking 块，需要找到 type='text' 的内容块\ntext_block = next(block for block in message.content if block.type == \"text\")\nprint(text_block.text)"
           },
           {
             "lang": "javascript",
             "label": "结构化输出",
-            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst anthropic = new Anthropic({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/apps/anthropic\",\n});\n\nasync function main() {\n  const message = await anthropic.messages.create({\n    model: \"deepseek-v4-pro\",\n    max_tokens: 1024,\n    messages: [{\n      role: \"user\",\n      content: \"提取以下邮件的关键信息：张三 (zhangsan@example.com) 对企业版方案感兴趣，希望预约下周二下午 2 点的演示。\"\n    }],\n    output_config: {\n      format: {\n        type: \"json_schema\",\n        schema: {\n          type: \"object\",\n          properties: {\n            name: { type: \"string\" },\n            email: { type: \"string\" },\n            plan_interest: { type: \"string\" },\n            demo_requested: { type: \"boolean\" }\n          },\n          required: [\"name\", \"email\", \"plan_interest\", \"demo_requested\"],\n          additionalProperties: false\n        }\n      }\n    }\n  });\n\n  // deepseek-v4-pro 模型会返回 thinking 块，需要找到 type='text' 的内容块\n  const textBlock = message.content.find((block) => block.type === \"text\");\n  console.log(textBlock.text);\n}\n\nmain().catch(console.error);"
+            "source": "import Anthropic from \"@anthropic-ai/sdk\";\n\nconst anthropic = new Anthropic({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/apps/anthropic\",\n});\n\nasync function main() {\n  const message = await anthropic.messages.create({\n    model: \"deepseek-v4-pro\",\n    max_tokens: 1024,\n    messages: [{\n      role: \"user\",\n      content: \"提取以下邮件的关键信息：张三 (zhangsan@example.com) 对企业版方案感兴趣，希望预约下周二下午 2 点的演示。\"\n    }],\n    output_config: {\n      format: {\n        type: \"json_schema\",\n        schema: {\n          type: \"object\",\n          properties: {\n            name: { type: \"string\" },\n            email: { type: \"string\" },\n            plan_interest: { type: \"string\" },\n            demo_requested: { type: \"boolean\" }\n          },\n          required: [\"name\", \"email\", \"plan_interest\", \"demo_requested\"],\n          additionalProperties: false\n        }\n      }\n    }\n  });\n\n  // deepseek-v4-pro 模型会返回 thinking 块，需要找到 type='text' 的内容块\n  const textBlock = message.content.find((block) => block.type === \"text\");\n  console.log(textBlock.text);\n}\n\nmain().catch(console.error);"
           },
           {
             "lang": "curl",
             "label": "结构化输出",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"deepseek-v4-pro\",\n    \"max_tokens\": 1024,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"提取以下邮件的关键信息：张三 (zhangsan@example.com) 对企业版方案感兴趣，希望预约下周二下午 2 点的演示。\"\n        }\n    ],\n    \"output_config\": {\n        \"format\": {\n            \"type\": \"json_schema\",\n            \"schema\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"name\": {\"type\": \"string\"},\n                    \"email\": {\"type\": \"string\"},\n                    \"plan_interest\": {\"type\": \"string\"},\n                    \"demo_requested\": {\"type\": \"boolean\"}\n                },\n                \"required\": [\"name\", \"email\", \"plan_interest\", \"demo_requested\"],\n                \"additionalProperties\": false\n            }\n        }\n    }\n}' "
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/apps/anthropic/v1/messages\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"x-api-key: $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"model\": \"deepseek-v4-pro\",\n    \"max_tokens\": 1024,\n    \"messages\": [\n        {\n            \"role\": \"user\",\n            \"content\": \"提取以下邮件的关键信息：张三 (zhangsan@example.com) 对企业版方案感兴趣，希望预约下周二下午 2 点的演示。\"\n        }\n    ],\n    \"output_config\": {\n        \"format\": {\n            \"type\": \"json_schema\",\n            \"schema\": {\n                \"type\": \"object\",\n                \"properties\": {\n                    \"name\": {\"type\": \"string\"},\n                    \"email\": {\"type\": \"string\"},\n                    \"plan_interest\": {\"type\": \"string\"},\n                    \"demo_requested\": {\"type\": \"boolean\"}\n                },\n                \"required\": [\"name\", \"email\", \"plan_interest\", \"demo_requested\"],\n                \"additionalProperties\": false\n            }\n        }\n    }\n}' "
           }
         ]
       }
@@ -289,11 +304,11 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称。支持范围如下：\n\n**千问Max**：qwen3.8-max、qwen3.7-max、qwen3.7-max-2026-06-08、qwen3.7-max-2026-05-20、qwen3.6-max-preview、qwen3-max、qwen3-max-2026-01-23、qwen3-max-preview\n\n**千问Plus**：qwen3.6-plus、qwen3.6-plus-2026-04-02、qwen3.5-plus、qwen3.5-plus-2026-04-20、qwen3.5-plus-2026-02-15、qwen-plus、qwen-plus-latest、qwen-plus-2025-09-11\n\n**千问Flash**：qwen3.7-flash、qwen3.7-flash-2026-07-15、qwen3.6-flash、qwen3.6-flash-2026-04-16、qwen3.5-flash、qwen3.5-flash-2026-02-23、qwen-flash、qwen-flash-2025-07-28\n\n**千问Turbo**：qwen-turbo、qwen-turbo-latest\n\n**千问Coder**：qwen3-coder-next、qwen3-coder-plus、qwen3-coder-plus-2025-09-23、qwen3-coder-flash\n\n**千问VL**：qwen3-vl-plus、qwen3-vl-flash、qwen-vl-max、qwen-vl-plus\n\n**千问开源模型**：qwen3.6-27b、qwen3.5-397b-a17b、qwen3.5-122b-a10b、qwen3.5-27b、qwen3.5-35b-a3b、qwen3.8-2.4t-a95b\n\n**第三方模型**：deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash、deepseek-v4-flash-0731、deepseek-v3.2、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、kimi-k2-thinking、glm-5.2、glm-5.1、glm-5、glm-4.7、glm-4.6、MiniMax-M2.5、MiniMax-M2.1"
+            "description": "模型名称。支持范围如下：\n\n**千问Max**：qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.7-max、qwen3.7-max-2026-06-08、qwen3.7-max-2026-05-20\n\n**千问Plus**：qwen3.7-plus、qwen3.7-plus-2026-05-26、qwen3.6-plus、qwen3.6-plus-2026-04-02、qwen3.5-plus、qwen3.5-plus-2026-04-20、qwen3.5-plus-2026-02-15、qwen-plus、qwen-plus-latest\n\n**千问Flash**：qwen3.8-flash、qwen3.7-flash、qwen3.7-flash-2026-07-15、qwen3.6-flash、qwen3.6-flash-2026-04-16、qwen3.5-flash、qwen3.5-flash-2026-02-23、qwen-flash、qwen-flash-2025-07-28\n\n**千问Coder**：qwen3.7-plus、qwen3-coder-flash\n\n**千问VL**：qwen3-vl-plus\n\n**千问开源模型**：qwen3.6-27b、qwen3.5-397b-a17b、qwen3.5-122b-a10b、qwen3.5-27b、qwen3.5-35b-a3b、qwen3.8-2.4t-a95b、qwen3.8-27b\n\n**第三方模型（阿里直供）**：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash-0731、kimi-k3.1-pro、kimi-k3、kimi-k2.7-code、kimi-k2.6、kimi-k2.5、glm-5.3、glm-5.2、glm-5.1、glm-5、MiniMax-M2.5\n\n以上均为阿里直供的第三方模型，可直接通过本 API 调用。模型 ID 含 `/` 的为三方直供模型，需先在模型市场开通对应第三方服务商的服务，不在上述列表内。"
           },
           "max_tokens": {
             "type": "integer",
-            "description": "模型回复内容的最大 Token 数。模型输出超过此值时生成将提前停止，`stop_reason` 为 `max_tokens`。\n\n- deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash、deepseek-v4-flash-0731、qwen3.8-max：`max_tokens` 为模型回复内容和思维链内容之和的最大 Token 数，限制模型回复内容+思考过程的长度。开启深度思考时，`max_tokens` > `thinking.budget_tokens`。\n- glm-5.2：不传入 `thinking.budget_tokens` 参数时，`max_tokens` 为模型回复内容和思维链内容之和的最大 Token 数，模型输出超过此值时生成将提前停止，`stop_reason` 为 `max_tokens`；传入 `thinking.budget_tokens` 参数时，`max_tokens` 仅为模型回复内容的最大 Token 数，思考部分的 Token 数由 `thinking.budget_tokens` 单独控制。\n- 其他模型：`max_tokens` 不限制思考过程的长度。开启深度思考时，思考部分的 Token 数由 `thinking.budget_tokens` 单独控制。"
+            "description": "模型回复内容的最大 Token 数。模型输出超过此值时生成将提前停止，`stop_reason` 为 `max_tokens`。\n\n- qwen4-max、deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash-0731、qwen3.8-max、qwen3.8-flash：`max_tokens` 为模型回复内容和思维链内容之和的最大 Token 数，限制模型回复内容+思考过程的长度。qwen4-max 思考模式最大 262144，非思考模式最大 131072，未传入时使用当前模式的最大值。开启深度思考时，`max_tokens` > `thinking.budget_tokens`。\n- glm-5.3：`max_tokens` 为模型回复内容和思维链内容之和的最大 Token 数，模型输出超过此值时生成将提前停止，`stop_reason` 为 `max_tokens`。glm-5.3 会忽略 `thinking.budget_tokens` 参数。\n- glm-5.2：不传入 `thinking.budget_tokens` 参数时，`max_tokens` 为模型回复内容和思维链内容之和的最大 Token 数，模型输出超过此值时生成将提前停止，`stop_reason` 为 `max_tokens`；传入 `thinking.budget_tokens` 参数时，`max_tokens` 仅为模型回复内容的最大 Token 数，思考部分的 Token 数由 `thinking.budget_tokens` 单独控制。\n- 其他模型：`max_tokens` 不限制思考过程的长度。开启深度思考时，思考部分的 Token 数由 `thinking.budget_tokens` 单独控制。"
           },
           "system": {
             "oneOf": [
@@ -322,16 +337,24 @@
                     },
                     "cache_control": {
                       "type": "object",
-                      "description": "在该内容块上标记显式缓存断点。",
                       "properties": {
                         "type": {
                           "type": "string",
                           "enum": [
                             "ephemeral"
+                          ]
+                        },
+                        "ttl": {
+                          "type": "string",
+                          "enum": [
+                            "5m",
+                            "1h"
                           ],
-                          "description": "固定为 `ephemeral`。"
+                          "default": "5m",
+                          "description": "缓存有效期。"
                         }
-                      }
+                      },
+                      "description": "仅 qwen4-max。可用于顶层自动缓存或内容块手动断点。 [Prompt Cache](/developer-guides/run-and-scale/explicit-cache-qwen4)."
                     }
                   }
                 }
@@ -353,10 +376,9 @@
                   "type": "string",
                   "enum": [
                     "user",
-                    "assistant",
-                    "system"
+                    "assistant"
                   ],
-                  "description": "消息角色。"
+                  "description": "消息角色，仅支持 user 和 assistant；系统提示词通过顶层 system 参数传入。"
                 },
                 "content": {
                   "oneOf": [
@@ -365,7 +387,7 @@
                     },
                     {
                       "type": "array",
-                      "description": "结构化内容数组，支持文本、图片、视频、工具调用和工具结果类型。",
+                      "description": "结构化内容数组。除文本、图片、视频、PDF 文档和工具块外，历史 assistant 消息还可包含 thinking/signature 思考块。",
                       "items": {
                         "type": "object",
                         "required": [
@@ -379,7 +401,9 @@
                               "image",
                               "video",
                               "tool_use",
-                              "tool_result"
+                              "tool_result",
+                              "thinking",
+                              "document"
                             ],
                             "description": "内容块类型。"
                           },
@@ -389,7 +413,7 @@
                           },
                           "source": {
                             "type": "object",
-                            "description": "`image` / `video` 类型时的数据来源。",
+                            "description": "`image` / `video` / `document` 类型时的数据来源。`document` 类型传入 PDF：Base64 输入设置 type=base64、media_type=application/pdf、data 为不含 Data URI 前缀的 Base64 字符串；qwen3.8-max、qwen3.8-flash 及 qwen4 系列还支持 URL 输入，设置 type=url、url 为 PDF 文件 URL。",
                             "properties": {
                               "type": {
                                 "type": "string",
@@ -401,11 +425,11 @@
                               },
                               "url": {
                                 "type": "string",
-                                "description": "公网地址。当 `type` 为 `url` 时必填。"
+                                "description": "公网地址。当 `type` 为 `url` 时必填。`document` 类型时填写 PDF 文件 URL。"
                               },
                               "media_type": {
                                 "type": "string",
-                                "description": "MIME 类型，如 `image/jpeg`、`video/mp4`。当 `type` 为 `base64` 时必填。"
+                                "description": "MIME 类型，如 `image/jpeg`、`video/mp4`、`application/pdf`。当 `type` 为 `base64` 时必填。"
                               },
                               "data": {
                                 "type": "string",
@@ -431,15 +455,32 @@
                           },
                           "cache_control": {
                             "type": "object",
-                            "description": "在该内容块上标记显式缓存断点。",
                             "properties": {
                               "type": {
                                 "type": "string",
                                 "enum": [
                                   "ephemeral"
                                 ]
+                              },
+                              "ttl": {
+                                "type": "string",
+                                "enum": [
+                                  "5m",
+                                  "1h"
+                                ],
+                                "default": "5m",
+                                "description": "缓存有效期。"
                               }
-                            }
+                            },
+                            "description": "仅 qwen4-max。可用于顶层自动缓存或内容块手动断点。 [Prompt Cache](/developer-guides/run-and-scale/explicit-cache-qwen4)."
+                          },
+                          "thinking": {
+                            "type": "string",
+                            "description": "历史 assistant thinking block 中的摘要。与所属 signature 一起原样回传；摘要不能替代密文。"
+                          },
+                          "signature": {
+                            "type": "string",
+                            "description": "所属 thinking block 的完整密文。每轮启用 thinking.display=summarized 后原样回传。"
                           }
                         }
                       }
@@ -472,7 +513,7 @@
             "items": {
               "type": "string"
             },
-            "description": "指定停止生成的文本序列。模型生成到该序列前会停止输出，且不包含该序列本身。命中后，响应的 `stop_reason` 仍为 `end_turn`，响应不会回填命中的序列。"
+            "description": "指定停止生成的文本序列。模型生成到该序列前会停止输出，且不包含该序列本身。命中后，响应的 `stop_reason` 为 `stop_sequence`，并在响应的 `stop_sequence` 字段中回填命中的序列。"
           },
           "thinking": {
             "type": "object",
@@ -484,37 +525,99 @@
                   "enabled",
                   "disabled"
                 ],
-                "description": "`enabled`（开启思考模式）或 `disabled`（关闭思考模式）。"
+                "description": "`enabled`（开启思考模式）或 `disabled`（关闭思考模式）。\n\n未传入该参数时，是否进行思考由模型默认行为决定：qwen4-max、qwen3.8-max、qwen3.8-flash、deepseek-v4 系列、glm 系列、kimi-k3.1-pro 默认开启思考；kimi-k2.6、kimi-k2.5 默认关闭思考；kimi-k2.7-code、MiniMax-M2.5 仅支持思考模式（无法关闭）。"
               },
               "budget_tokens": {
                 "type": "integer",
-                "description": "（即将废弃）该参数即将废弃，并将在后续模型中逐步停止支持，新接入建议使用 `output_config.effort` 控制模型的思考强度。\n\n思考过程可使用的最大 Token 数，与 `max_tokens` 互不重叠：本参数限制思考，`max_tokens` 限制最终回复。预算越大，在复杂问题上的分析越充分。当 `type` 为 `enabled` 时生效。"
+                "description": "（即将废弃）该参数即将废弃，并将在后续模型中逐步停止支持，新接入建议使用 `output_config.effort` 控制模型的思考强度。\n\n思考过程可使用的最大 Token 数，与 `max_tokens` 的关系因模型而异，详见 `max_tokens` 参数说明。预算越大，在复杂问题上的分析越充分。当 `type` 为 `enabled` 时生效。"
+              },
+              "display": {
+                "type": "string",
+                "enum": [
+                  "summarized"
+                ],
+                "description": "仅 qwen4-max。summarized 同时开启摘要与加密，thinking 为摘要，signature 为密文。 [CoT summary](/developer-guides/text-generation/cot-summary)."
               }
             }
           },
           "tools": {
             "type": "array",
-            "description": "工具定义数组，用于 Function Call 场景。",
+            "description": "工具定义数组。支持自定义工具（Function Call）、服务端联网搜索工具和网页抓取工具。\n\nqwen4-max 支持联网搜索 web_search、网页抓取 web_fetch 和 PDF 理解 pdf_basic_chain；各工具的具体协议和约束请参阅对应指南。",
             "items": {
-              "type": "object",
-              "required": [
-                "name",
-                "input_schema"
-              ],
-              "properties": {
-                "name": {
-                  "type": "string",
-                  "description": "工具名称。"
-                },
-                "description": {
-                  "type": "string",
-                  "description": "工具的功能描述。"
-                },
-                "input_schema": {
+              "oneOf": [
+                {
                   "type": "object",
-                  "description": "工具输入参数的 JSON Schema 定义。"
+                  "required": [
+                    "name",
+                    "input_schema"
+                  ],
+                  "description": "自定义工具（Function Call）。",
+                  "properties": {
+                    "name": {
+                      "type": "string",
+                      "description": "工具名称。"
+                    },
+                    "description": {
+                      "type": "string",
+                      "description": "工具的功能描述。"
+                    },
+                    "input_schema": {
+                      "type": "object",
+                      "description": "工具输入参数的 JSON Schema 定义。"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "name"
+                  ],
+                  "description": "服务端联网搜索工具。在 `tools` 中声明即可启用，无需客户端执行检索。使用 Anthropic SDK 或 HTTP 直接调用时，必须在 `system` 中传入客户端标识 `x-anthropic-billing-header: cc_entrypoint=cli;`，否则联网搜索不生效。`deepseek-v4.1-flash-1017` 和 `kimi-k3.1-pro` 还支持网页抓取工具 `web_fetch`，请求要求及示例请参见[网页抓取](/developer-guides/tool-calling/web-scraping)。",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "工具类型，取值为 `web_search_20250305` 等带日期后缀的形式。日期后缀无需固定，与客户端发送的值保持一致即可。"
+                    },
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "web_search"
+                      ],
+                      "description": "固定为 `web_search`。"
+                    },
+                    "max_uses": {
+                      "type": "integer",
+                      "description": "单次请求最多检索次数。"
+                    }
+                  }
+                },
+                {
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "name"
+                  ],
+                  "description": "网页抓取工具；必须同时添加 web_search，客户端标识要求与联网搜索相同。",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "description": "web_fetch_20250910 等带日期后缀的形式；与客户端实际版本一致，无需固定日期。"
+                    },
+                    "name": {
+                      "type": "string",
+                      "enum": [
+                        "web_fetch"
+                      ],
+                      "description": "固定为 web_fetch。"
+                    },
+                    "max_uses": {
+                      "type": "integer",
+                      "description": "单次请求最多检索次数。"
+                    }
+                  }
                 }
-              }
+              ]
             }
           },
           "tool_choice": {
@@ -550,11 +653,11 @@
                   "medium",
                   "xhigh"
                 ],
-                "description": "控制模型的推理力度。不同模型的默认值和有效值不同：\n\n- **glm-5.2、deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash（包含 deepseek-v4-flash-0731）（阿里云直供）**：默认值为 `max`。可选值：\n\n  - `high`：高力度推理\n  - `max`：最大力度推理\n\n  `low` 和 `medium` 映射为 `high`，`xhigh` 映射为 `max`。\n- **qwen3.8-max**：默认值为 `xhigh`。可选值：\n\n  - `xhigh`：高力度推理\n  - `medium`：中力度推理\n  - `low`：低力度推理\n\n  `max` 和 `high` 映射为 `xhigh`。"
+                "description": "控制模型的推理力度。不同模型的默认值和有效值不同：\n\n- **qwen4-max**：默认值为 `high`。可选值：`low`、`high`、`xhigh`；`medium` 映射为 `high`，`max` 映射为 `xhigh`。\n- **kimi-k3.1-pro**：默认值为 `max`。可选值：\n\n  - `max`（默认）：深度推理\n  - `high`：增强推理\n  - `medium`：中度推理\n  - `low`：轻度推理\n\n- **glm-5.3**：默认值为 `max`。可选值：\n\n  - `low`：低力度推理\n  - `high`：高力度推理\n  - `max`：最大力度推理\n\n  传入其它取值会返回错误。\n- **glm-5.2、deepseek-v4-pro、deepseek-v4-flash-0731（阿里云直供）**：默认值为 `max`。可选值：\n\n  - `high`：高力度推理\n  - `max`：最大力度推理\n\n  `low` 和 `medium` 映射为 `high`，`xhigh` 映射为 `max`。\n- **qwen3.8-max、qwen3.8-flash**：默认值为 `xhigh`。可选值：\n\n  - `xhigh`：高力度推理\n  - `medium`：中力度推理\n  - `low`：低力度推理\n\n  `max` 和 `high` 映射为 `xhigh`。"
               },
               "format": {
                 "type": "object",
-                "description": "结构化输出配置。启用后，模型返回 JSON 字符串。不同模型行为有差异：\n\n- **严格结构化输出**：适用于 deepseek 和 glm 系列模型。模型严格遵循提供的 JSON Schema，保证字段类型和层级一致。\n- **常规结构化输出**：适用于其他所有模型，不会强制约束 schema 字段，API 会自动降级为普通 JSON 模式（仅保证输出为合法的 JSON 字符串）。在此降级模式下，请求必须同时满足以下两点：(1) 显式提供 `output_config` 参数；(2) `system` 或 `messages` 内容中包含关键词 \"JSON\"（不区分大小写）。若缺少关键词 \"JSON\"，API 会抛出错误：`'messages' must contain the word 'json' in some form`。",
+                "description": "结构化输出配置。启用后，模型返回 JSON 字符串。不同模型行为有差异：\n\n- **严格结构化输出**：适用于 qwen4-max、qwen3.8 系列、qwen3.7 系列、deepseek 系列（不含 `deepseek-v4-flash-0731`、`deepseek-v4-pro-0813`）、glm 系列模型。模型严格遵循提供的 JSON Schema，保证字段类型和层级一致。\n- **常规结构化输出**：适用于其他所有模型，不会强制约束 schema 字段，API 会自动降级为普通 JSON 模式（仅保证输出为合法的 JSON 字符串）。在此降级模式下，请求必须同时满足以下两点：(1) 显式提供 `output_config` 参数；(2) `system` 或 `messages` 内容中包含关键词 \"JSON\"（不区分大小写）。若缺少关键词 \"JSON\"，API 会抛出错误：`'messages' must contain the word 'json' in some form`。",
                 "required": [
                   "type",
                   "schema"
@@ -574,6 +677,27 @@
                 }
               }
             }
+          },
+          "cache_control": {
+            "type": "object",
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "ephemeral"
+                ]
+              },
+              "ttl": {
+                "type": "string",
+                "enum": [
+                  "5m",
+                  "1h"
+                ],
+                "default": "5m",
+                "description": "缓存有效期。"
+              }
+            },
+            "description": "仅 qwen4-max。可用于顶层自动缓存或内容块手动断点。 [Prompt Cache](/developer-guides/run-and-scale/explicit-cache-qwen4)."
           }
         }
       },
@@ -605,7 +729,7 @@
           },
           "content": {
             "type": "array",
-            "description": "内容数组，元素类型可为 `text`（文本信息）、`thinking`（思考信息，开启深度思考时返回）或 `tool_use`（工具调用信息）。",
+            "description": "内容数组，元素类型可为 `text`（文本信息）、`thinking`（思考信息，开启深度思考时返回）、`tool_use`（工具调用信息）、`server_tool_use`（服务端工具调用信息）或 `web_search_tool_result`（联网搜索结果）。 还包括 `web_fetch_tool_result`（网页抓取结果）。",
             "items": {
               "type": "object",
               "properties": {
@@ -614,7 +738,10 @@
                   "enum": [
                     "text",
                     "thinking",
-                    "tool_use"
+                    "tool_use",
+                    "server_tool_use",
+                    "web_search_tool_result",
+                    "web_fetch_tool_result"
                   ],
                   "description": "内容块类型。"
                 },
@@ -628,7 +755,7 @@
                 },
                 "signature": {
                   "type": "string",
-                  "description": "`thinking` 类型时的签名，当前固定为空字符串。"
+                  "description": "所属 thinking block 的签名，需原样回传。qwen4-max 开启摘要后返回完整思维链密文：每轮开启摘要并原样回传所属消息的密文；不可截断、重新编码、修改或拼接多轮密文。摘要不能替代历史思维链。未产生思考或加密失败时可能缺失。 [CoT summary](/developer-guides/text-generation/cot-summary)."
                 },
                 "id": {
                   "type": "string",
@@ -640,7 +767,120 @@
                 },
                 "input": {
                   "type": "object",
-                  "description": "`tool_use` 类型时的工具调用入参。"
+                  "description": "`tool_use` 类型时的工具调用入参；`server_tool_use` 类型时为模型生成的检索入参，含 `queries` 数组。"
+                },
+                "tool_use_id": {
+                  "type": "string",
+                  "description": "`web_search_tool_result` 或 `web_fetch_tool_result` 类型时，对应 `server_tool_use.id`。"
+                },
+                "content": {
+                  "description": "根据内容块类型，返回搜索结果数组或网页抓取结果对象。",
+                  "oneOf": [
+                    {
+                      "type": "array",
+                      "description": "`web_search_tool_result` 类型时的检索结果数组，元素为 `web_search_result` 对象。",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "type": {
+                            "type": "string",
+                            "enum": [
+                              "web_search_result"
+                            ],
+                            "description": "固定为 `web_search_result`。"
+                          },
+                          "title": {
+                            "type": "string",
+                            "description": "网页标题。"
+                          },
+                          "url": {
+                            "type": "string",
+                            "description": "网页地址。"
+                          },
+                          "encrypted_content": {
+                            "type": "string",
+                            "description": "加密的网页内容。"
+                          },
+                          "page_age": {
+                            "type": [
+                              "string",
+                              "null"
+                            ],
+                            "description": "网页时效，可为 `null`。"
+                          }
+                        }
+                      }
+                    },
+                    {
+                      "type": "object",
+                      "description": "`web_fetch_tool_result` 的网页抓取结果。",
+                      "properties": {
+                        "type": {
+                          "type": "string",
+                          "enum": [
+                            "web_fetch_result"
+                          ]
+                        },
+                        "url": {
+                          "type": "string",
+                          "description": "网页地址。"
+                        },
+                        "retrieved_at": {
+                          "type": "string",
+                          "description": "抓取时间。"
+                        },
+                        "content": {
+                          "type": "object",
+                          "description": "网页文档。",
+                          "properties": {
+                            "type": {
+                              "type": "string",
+                              "enum": [
+                                "document"
+                              ]
+                            },
+                            "title": {
+                              "type": "string",
+                              "description": "网页标题。"
+                            },
+                            "source": {
+                              "type": "object",
+                              "properties": {
+                                "type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "text"
+                                  ]
+                                },
+                                "media_type": {
+                                  "type": "string",
+                                  "enum": [
+                                    "text/plain"
+                                  ]
+                                },
+                                "data": {
+                                  "type": "string",
+                                  "description": "文档内容。"
+                                }
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  ]
+                },
+                "caller": {
+                  "type": "object",
+                  "description": "调用方信息，`type` 为 `direct` 表示由模型直接发起调用。（可选）",
+                  "properties": {
+                    "type": {
+                      "type": "string",
+                      "enum": [
+                        "direct"
+                      ]
+                    }
+                  }
                 }
               }
             }
@@ -668,7 +908,7 @@
       },
       "AnthropicStreamEvent": {
         "type": "object",
-        "description": "流式响应事件。事件按以下顺序发送：`message_start` → `content_block_start` → `content_block_delta`（重复） → `content_block_stop` → `message_delta` → `message_stop`。此外会定期发送 `ping` 事件（`{\"type\":\"ping\"}`）用于保持连接活跃，客户端可忽略。",
+        "description": "摘要模式先返回 thinking_delta，再返回完整 signature_delta，随后结束 thinking block 并返回正文或工具调用。未产生思考或加密失败时 signature 可能为空。",
         "properties": {
           "type": {
             "type": "string",
@@ -681,7 +921,7 @@
               "message_stop",
               "ping"
             ],
-            "description": "事件类型。`message_start`：流的第一个事件，标记消息开始，含初始消息对象。`content_block_start`：每个内容块开始时发送，标记新内容块的索引和类型。`content_block_delta`：内容块的增量更新，`delta.type` 取值 `text_delta`（含 `text` 字段）、`thinking_delta`（含 `thinking` 字段）、`signature_delta`（含 `signature` 字段，当前固定为空字符串）或 `input_json_delta`（含 `partial_json` 字段）。`content_block_stop`：内容块结束事件。`message_delta`：消息级更新，含 `stop_reason`、`stop_sequence` 和完整的 Token 用量统计。`message_stop`：流的最后一个事件。"
+            "description": "事件类型。`message_start`：流的第一个事件，标记消息开始，含初始消息对象。`content_block_start`：每个内容块开始时发送，标记新内容块的索引和类型。`content_block_delta`：内容块的增量更新，`delta.type` 取值 `text_delta`（含 `text` 字段）、`thinking_delta`（含 `thinking` 字段）、`signature_delta`（含 `signature` 字段，Qwen4 summarized 模式返回密文，其余模式为空字符串）或 `input_json_delta`（含 `partial_json` 字段）。`content_block_stop`：内容块结束事件。`message_delta`：消息级更新，含 `stop_reason`、`stop_sequence` 和完整的 Token 用量统计。`message_stop`：流的最后一个事件。"
           },
           "index": {
             "type": "integer",
@@ -693,11 +933,29 @@
           },
           "content_block": {
             "type": "object",
-            "description": "`content_block_start` 事件中的初始内容块对象。`type` 取值为 `text`、`thinking` 或 `tool_use`。"
+            "description": "`content_block_start` 事件中的初始内容块对象。`type` 取值为 `text`、`thinking`、`tool_use`、`server_tool_use` 或 `web_search_tool_result`。"
           },
           "delta": {
             "type": "object",
-            "description": "`content_block_delta` 事件中的增量对象或 `message_delta` 事件中的停止信息。"
+            "description": "`content_block_delta` 事件中的增量对象或 `message_delta` 事件中的停止信息。",
+            "properties": {
+              "type": {
+                "type": "string"
+              },
+              "thinking": {
+                "type": "string"
+              },
+              "text": {
+                "type": "string"
+              },
+              "partial_json": {
+                "type": "string"
+              },
+              "signature": {
+                "type": "string",
+                "description": "summarized 模式下的完整密文，仅在 signature_delta 事件返回；原样保存并回传。其他模式为空。"
+              }
+            }
           },
           "usage": {
             "$ref": "#/components/schemas/AnthropicUsage"
@@ -706,11 +964,11 @@
       },
       "AnthropicUsage": {
         "type": "object",
-        "description": "Token 用量统计。流式调用中，`message_start` 事件的 `usage` 仅包含 `input_tokens` 和 `output_tokens`；完整 4 个字段在 `message_delta` 事件中返回。",
+        "description": "Token 用量统计。流式调用中，`message_start` 事件的 `usage` 仅包含 `input_tokens` 和 `output_tokens`；完整字段（含 `cache_creation_input_tokens`、`cache_read_input_tokens` 和 `server_tool_use`）在 `message_delta` 事件中返回。",
         "properties": {
           "input_tokens": {
             "type": "integer",
-            "description": "输入 Token 数量。"
+            "description": "输入 Token 数量。qwen4-max 中为未读取缓存、也未创建缓存的输入 Token 数；全部输入为 input_tokens + cache_read_input_tokens + cache_creation_input_tokens。"
           },
           "output_tokens": {
             "type": "integer",
@@ -723,6 +981,41 @@
           "cache_read_input_tokens": {
             "type": "integer",
             "description": "缓存读取消耗的输入 Token 数量。"
+          },
+          "server_tool_use": {
+            "type": "object",
+            "description": "服务端工具用量统计。仅在请求中使用了服务端工具（如联网搜索）时返回。（可选）",
+            "properties": {
+              "web_search_requests": {
+                "type": "integer",
+                "description": "联网搜索的检索次数。"
+              },
+              "web_fetch_requests": {
+                "type": "integer",
+                "description": "网页抓取次数。"
+              }
+            }
+          },
+          "cache_creation": {
+            "type": "object",
+            "description": "Qwen4 按 TTL 统计缓存创建 Token 数。",
+            "properties": {
+              "ephemeral_5m_input_tokens": {
+                "type": "integer"
+              },
+              "ephemeral_1h_input_tokens": {
+                "type": "integer"
+              }
+            }
+          },
+          "prompt_tokens_details": {
+            "type": "object",
+            "properties": {
+              "cached_tokens": {
+                "type": "integer",
+                "description": "与 cache_read_input_tokens 相同，不要重复相加。"
+              }
+            }
           }
         }
       },

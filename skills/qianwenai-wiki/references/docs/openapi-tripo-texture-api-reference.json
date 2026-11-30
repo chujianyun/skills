@@ -1,0 +1,602 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Tripo-贴图",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/services/aigc/video-generation/3d-generation": {
+      "post": {
+        "summary": "Tripo-贴图",
+        "operationId": "tripo_texture_api_reference_post__api_v1_services_aigc_video_generation_3d_generation",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "必须设置为enable。缺少此请求头将报错：current user api does not support synchronous calls。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务提交成功。保存task_id用于查询状态和结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：PENDING（排队中）、RUNNING（处理中）、SUCCEEDED（成功）、FAILED（失败）、CANCELED（取消）、UNKNOWN（不存在或已过期）。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。查询有效期24小时。"
+                        }
+                      },
+                      "description": "任务输出信息。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    }
+                  }
+                },
+                "example": {
+                  "output": {
+                    "task_status": "PENDING",
+                    "task_id": "0385dc79-5ff8-4d82-bcb6-xxxxxx"
+                  },
+                  "request_id": "4909100c-7b5a-9f92-bfe5-xxxxxx"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。根据错误信息检查参数、请求格式和接口要求。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidParameter",
+                  "message": "The parameter is invalid.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 无效或缺失，鉴权失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidApiKey",
+                  "message": "No API-key provided.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型名称。固定值：`Tripo/Tripo-Texture`。",
+                    "enum": [
+                      "Tripo/Tripo-Texture"
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "model_url": {
+                        "type": "string",
+                        "description": "可公开访问的3D模型文件URL。与`original_model_task_id`二选一。\n\n模型限制：\n\n- 支持格式：GLB、GLTF、FBX、OBJ、STL。\n- 文件大小：不超过150MB。"
+                      },
+                      "original_model_task_id": {
+                        "type": "string",
+                        "description": "前序任务ID。传入前序任务创建时返回的`task_id`，系统会自动使用该任务输出的3D模型。与`model_url`二选一。\n\n前序任务可为任意产出3D模型文件（如GLB）的任务，例如[Tripo-文生/图生3D模型](/api-reference/3d-generation/create-task)。需满足以下条件：\n\n- 前序任务必须已执行成功。\n- 发起本次调用的账号须与前序任务的账号一致，引用其他账号创建的任务将返回400错误。\n- 前序任务不是Tripo-文生/图生3D模型任务时，须同时传入`texture_prompt`。\n- 使用`part_names`时，须传入[Tripo-网格分割](/api-reference/3d-generation/segmentation)任务的`task_id`。"
+                      }
+                    },
+                    "description": "输入信息。`original_model_task_id`与`model_url`必须二选一，不能同时传入。"
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "texture_quality": {
+                        "type": "string",
+                        "description": "贴图质量。可选值：\n\n- `standard`：默认值，标清贴图，兼顾质量与速度。\n- `detailed`：高清贴图，保真度更高，生成速度较慢。\n- `extreme`：8K贴图，保真度最高，相比`detailed`消耗更多积分。",
+                        "enum": [
+                          "standard",
+                          "detailed",
+                          "extreme"
+                        ],
+                        "default": "standard"
+                      },
+                      "texture_prompt": {
+                        "type": "object",
+                        "properties": {
+                          "text": {
+                            "type": "string",
+                            "description": "描述期望贴图风格的文本提示词。"
+                          },
+                          "image": {
+                            "type": "string",
+                            "description": "单张参考图的公网URL。"
+                          },
+                          "style_image": {
+                            "type": "string",
+                            "description": "风格参考图的公网URL，仅可与text搭配使用，建议分辨率不低于256×256像素。"
+                          },
+                          "images": {
+                            "description": "多视角参考图，必须提供正面且至少提供2个视角。对象省略缺失视角；数组按正面、左侧、背面、右侧排列，缺失视角传null或空字符串。",
+                            "oneOf": [
+                              {
+                                "type": "object",
+                                "required": [
+                                  "front"
+                                ],
+                                "minProperties": 2,
+                                "additionalProperties": false,
+                                "properties": {
+                                  "front": {
+                                    "type": "string",
+                                    "description": "正面参考图的公网URL。"
+                                  },
+                                  "left": {
+                                    "type": "string",
+                                    "description": "左侧参考图的公网URL。"
+                                  },
+                                  "back": {
+                                    "type": "string",
+                                    "description": "背面参考图的公网URL。"
+                                  },
+                                  "right": {
+                                    "type": "string",
+                                    "description": "右侧参考图的公网URL。"
+                                  }
+                                },
+                                "title": "按视角名称传入（对象）"
+                              },
+                              {
+                                "type": "array",
+                                "minItems": 4,
+                                "maxItems": 4,
+                                "items": {
+                                  "type": "string",
+                                  "nullable": true
+                                },
+                                "title": "按视角顺序传入（数组）"
+                              }
+                            ]
+                          }
+                        },
+                        "description": "贴图引导输入，用于通过文本或参考图指导贴图生成。待贴图模型由Tripo生成时可不传，但前序任务不是Tripo-文生/图生3D模型任务（如网格分割任务）时必须传入，否则任务失败。`text`、`image`、`images`三者互斥，只能选择其一；`style_image`仅可与`text`搭配使用。\n\n- `text`：描述期望贴图风格的文本提示词。示例：\n\n  ```json\n  {\"text\": \"磨损的皮革带划痕\"}\n  ```\n\n- `style_image`：风格参考图的公网URL，仅可与`text`搭配使用，建议分辨率不低于256×256像素。示例：\n\n  ```json\n  {\"text\": \"赛博朋克风格\", \"style_image\": \"https://.../xx.png\"}\n  ```\n- `image`：单张参考图的公网URL。\n- `images`：多视角参考图，须传入正面视角，且至少提供2个视角。支持以下两种写法：\n  - key-value写法（推荐）：传入一个对象，以视角名称为键、图片的公网URL为值。视角名称可选`front`（正面）、`left`（左侧）、`back`（背面）、`right`（右侧），没有的视角直接省略。\n\n    ```json\n    {\n        \"images\": {\n            \"front\": \"https://.../front.png\",\n            \"left\": \"https://.../left.png\"\n        }\n    }\n    ```\n\n  - 数组写法：传入长度为4的数组，按正面、左侧、背面、右侧的顺序依次填入图片的公网URL，缺失的视角传`null`或`\"\"`占位。\n\n    ```json\n    {\n        \"images\": [\n            \"https://.../front.png\",\n            \"https://.../left.png\",\n            null,\n            null\n        ]\n    }\n    ```\n\n参考图（`style_image`、`image`、`images`）须为公网URL，单张图片不超过20MB，建议使用JPG、PNG或WebP格式。\n\n若通过`original_model_task_id`发起贴图任务，建议在本次请求中重新传入参考图。\n\n`text`、`image`、`images`必须三选一，不能同时传入；`style_image`仅可与`text`搭配使用。"
+                      },
+                      "model_version": {
+                        "type": "string",
+                        "description": "贴图模型版本。请根据源3D模型的生成版本选择。可选值：\n\n- `v3.0-20250812`：默认值。推荐用于`v3.0-20250812`或`v3.1-20260211`版本生成的模型。\n- `v2.5-20250123`：推荐用于`v2.5-20250123`版本生成的模型。",
+                        "enum": [
+                          "v3.0-20250812",
+                          "v2.5-20250123"
+                        ],
+                        "default": "v3.0-20250812"
+                      },
+                      "pbr": {
+                        "type": "boolean",
+                        "description": "是否生成PBR材质。默认值为`true`。",
+                        "default": true
+                      },
+                      "texture_alignment": {
+                        "type": "string",
+                        "description": "贴图对齐优先级。可选值：\n\n- `original_image`：默认值，优先匹配输入图像的颜色。\n- `geometry`：优先匹配几何体。",
+                        "enum": [
+                          "original_image",
+                          "geometry"
+                        ],
+                        "default": "original_image"
+                      },
+                      "texture_seed": {
+                        "type": "integer",
+                        "description": "贴图生成的随机种子。取值范围：-2147483648\\~2147483647。\n\n使用相同种子将生成相同的贴图。不设置时每次使用随机种子。",
+                        "minimum": -2147483648,
+                        "maximum": 2147483647
+                      },
+                      "bake": {
+                        "type": "boolean",
+                        "description": "是否将高级材质效果烘焙到基础贴图中，以提高兼容性。默认值为`true`。",
+                        "default": true
+                      },
+                      "part_names": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "需要贴图的部件名称列表。\n\n- 部件名取自前序网格分割任务结果模型（GLB）中的部件节点名，形如`tripo_part_0`、`tripo_part_1`；任务结果字段不单独返回部件名，且编号可能不连续，请读取 GLB 的节点名获取。\n- 仅当前序任务为[Tripo-网格分割](/api-reference/3d-generation/segmentation)任务（或[Tripo-智能分割](/api-reference/3d-generation/smart-segmentation)返回的`seg_task_id`）时有效。\n- 不传则处理全部部件。\n- 传入不存在的名称不报错、照常计费。"
+                      },
+                      "compress": {
+                        "type": "string",
+                        "description": "压缩模式。不传则不压缩。可选值：\n\n- `geometry`：使用 meshopt 压缩几何数据，减小文件体积。",
+                        "enum": [
+                          "geometry"
+                        ]
+                      }
+                    },
+                    "description": "贴图参数。"
+                  }
+                },
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "模型URL + 文本引导",
+                  "value": {
+                    "model": "Tripo/Tripo-Texture",
+                    "input": {
+                      "model_url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260507/ffaaxt/tripo-text-to-3d-result.glb"
+                    },
+                    "parameters": {
+                      "texture_quality": "standard",
+                      "texture_prompt": {
+                        "text": "橘白相间的短毛猫"
+                      }
+                    }
+                  }
+                },
+                "example2": {
+                  "summary": "任务ID + 参考图引导",
+                  "value": {
+                    "model": "Tripo/Tripo-Texture",
+                    "input": {
+                      "original_model_task_id": "57f62a73-a9f0-4846-9627-xxxxxx"
+                    },
+                    "parameters": {
+                      "texture_quality": "detailed",
+                      "pbr": false,
+                      "bake": true,
+                      "texture_alignment": "geometry",
+                      "texture_prompt": {
+                        "image": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260424/liafix/tripo-images-1.png"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "模型URL + 文本引导",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/3d-generation' \\\n    -H 'X-DashScope-Async: enable' \\\n    -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n    -H 'Content-Type: application/json' \\\n    -d '{\n    \"model\": \"Tripo/Tripo-Texture\",\n    \"input\": {\n        \"model_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260507/ffaaxt/tripo-text-to-3d-result.glb\"\n    },\n    \"parameters\": {\n        \"texture_quality\": \"standard\",\n        \"texture_prompt\": {\n            \"text\": \"橘白相间的短毛猫\"\n        }\n    }\n}'"
+          },
+          {
+            "lang": "curl",
+            "label": "任务ID + 参考图引导",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/3d-generation' \\\n    -H 'X-DashScope-Async: enable' \\\n    -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n    -H 'Content-Type: application/json' \\\n    -d '{\n    \"model\": \"Tripo/Tripo-Texture\",\n    \"input\": {\n        \"original_model_task_id\": \"57f62a73-a9f0-4846-9627-xxxxxx\"\n    },\n    \"parameters\": {\n        \"texture_quality\": \"detailed\",\n        \"pbr\": false,\n        \"bake\": true,\n        \"texture_alignment\": \"geometry\",\n        \"texture_prompt\": {\n            \"image\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260424/liafix/tripo-images-1.png\"\n        }\n    }\n}'"
+          }
+        ],
+        "description": "为已有3D模型生成贴图。异步提交后，使用返回的task_id查询结果。"
+      }
+    },
+    "/api/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "查询任务结果",
+        "operationId": "tripo_texture_api_reference_get__api_v1_tasks__task_id_",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "任务 ID，使用提交任务返回的 task_id。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务状态查询成功。HTTP 200 表示查询请求成功；任务是否执行成功请检查 output.task_status。FAILED 和 UNKNOWN 等状态也通过此响应返回。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：PENDING（排队中）、RUNNING（处理中）、SUCCEEDED（成功）、FAILED（失败）、CANCELED（取消）、UNKNOWN（不存在或已过期）。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。查询有效期24小时。"
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "scheduled_time": {
+                          "type": "string",
+                          "description": "任务执行时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务完成时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "rendered_image_url": {
+                                "type": "string",
+                                "description": "3D模型预览渲染图的URL。"
+                              },
+                              "model_url": {
+                                "type": "string",
+                                "description": "贴图后3D模型的URL。有效期2小时，请及时下载。"
+                              },
+                              "pbr_model_url": {
+                                "type": "string",
+                                "description": "PBR材质模型的URL。按需返回。"
+                              }
+                            }
+                          },
+                          "description": "贴图结果列表。仅在 task_status 为 SUCCEEDED 时返回。各URL均为带签名的临时链接，有效期2小时，请及时下载。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                        }
+                      },
+                      "description": "任务输出信息。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "3d_task_type": {
+                          "type": "string",
+                          "description": "任务类型。贴图固定为`texture`。",
+                          "enum": [
+                            "texture"
+                          ]
+                        },
+                        "credits_consumed": {
+                          "type": "integer",
+                          "description": "本次任务消耗的积分，等于`texture_quality`。"
+                        },
+                        "texture_quality": {
+                          "type": "integer",
+                          "description": "生成贴图消耗的积分，按贴图质量计算。"
+                        }
+                      },
+                      "description": "输出信息统计。仅在任务成功时返回，任务失败时不返回。"
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    }
+                  }
+                },
+                "examples": {
+                  "succeeded": {
+                    "summary": "任务执行成功",
+                    "value": {
+                      "request_id": "26070204-a08e-998e-9366-xxxxxx",
+                      "output": {
+                        "task_id": "0cc7f681-4547-4183-af5e-xxxxxx",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2026-10-19 09:20:29.666",
+                        "scheduled_time": "2026-10-19 09:20:29.731",
+                        "end_time": "2026-10-19 09:21:36.232",
+                        "results": [
+                          {
+                            "rendered_image_url": "https://openapi.cdn.tripo3d.com/xxxx/legacy_mesh.webp?auth_key=xxxx",
+                            "model_url": "https://openapi.cdn.tripo3d.com/xxxx/tripo_texture_xxxx.glb?auth_key=xxxx"
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "3d_task_type": "texture",
+                        "credits_consumed": 10,
+                        "texture_quality": 10
+                      }
+                    }
+                  },
+                  "failed": {
+                    "summary": "任务执行失败",
+                    "value": {
+                      "request_id": "e5d70b02-ebd3-98ce-9fe8-xxxxxx",
+                      "output": {
+                        "task_id": "86ecf553-d340-4e21-af6e-xxxxxx",
+                        "task_status": "FAILED",
+                        "code": "InvalidParameter",
+                        "message": "The parameter is invalid xxxxxx"
+                      }
+                    }
+                  },
+                  "unknown": {
+                    "summary": "任务查询过期",
+                    "value": {
+                      "request_id": "a4de7c32-7057-9f82-8581-xxxxxx",
+                      "output": {
+                        "task_id": "502a00b1-19d9-4839-a82f-xxxxxx",
+                        "task_status": "UNKNOWN"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。根据错误信息检查参数、请求格式和接口要求。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidParameter",
+                  "message": "The parameter is invalid.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 无效或缺失，鉴权失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidApiKey",
+                  "message": "No API-key provided.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "查询任务结果",
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+          }
+        ],
+        "description": "首次在提交任务10秒后查询，之后每15～30秒轮询。task_id有效期24小时，过期后返回UNKNOWN。查询接口默认RPS为20。模型和预览图URL有效期2小时，请及时下载。"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

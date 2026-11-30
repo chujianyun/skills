@@ -18,12 +18,12 @@
 
 ### 如何获取计费字符数？
 
-- **Python — 非流式**：参见[字符计费规则](/api-reference/speech-synthesis/cosyvoice/python-sdk#字符计数规则)。
-- **Python — 流式/回调**：解析 `on_event` [ResultCallback](/api-reference/speech-synthesis/cosyvoice/python-sdk#回调接口-resultcallback) 返回的 JSON，读取 `usage.characters` 字段——取**最后一条**消息的值。
+- **Python — 非流式**：参见字符计费规则。
+- **Python — 流式/回调**：读取会话属性 [usage](/api-reference/speech-synthesis/cosyvoice/python-sdk#会话指标与响应-会话属性) 中的 `characters` 字段，或解析 `events()` 返回事件的 `payload.usage.characters`——取**最后一条**消息的值。
 - **Python — 日志**：设置 `DASHSCOPE_LOGGING_LEVEL=debug`，从最后一行日志中读取 `characters` 值。
-- **Java — 非流式**：参见[字符计费规则](/api-reference/speech-synthesis/cosyvoice/java-sdk#字符计数规则)。
-- **Java — 其他模式**：调用 [SpeechSynthesisResult](/api-reference/speech-synthesis/cosyvoice/java-sdk#响应) 的 `getUsage().getCharacters()`——取**最后一次**返回值。
-- **WebSocket**：读取 [result-generated](/api-reference/speech-synthesis/cosyvoice/websocket-api#2-结果已生成事件-result-generated) 事件中的 `payload.usage.characters`。
+- **Java — 非流式**：参见字符计费规则。
+- **Java — 其他模式**：调用 [SpeechSynthesisResult](/api-reference/speech-synthesis/cosyvoice/java-sdk#speechsynthesisresult) 的 `getUsage().getCharacters()`——取**最后一次**返回值。
+- **WebSocket**：读取 [result-generated](/api-reference/speech-synthesis/cosyvoice/server-events#result-generated) 事件中的 `payload.usage.characters`。
 
 ### 为什么 TTS 使用 WebSocket 而非 HTTP？（WebSocket）
 
@@ -31,16 +31,16 @@
 
 ### 如何获取请求 ID？
 
-- **Python**：通过 `on_event` JSON 获取，或调用 [SpeechSynthesizer](/api-reference/speech-synthesis/cosyvoice/python-sdk#speechsynthesizer-类) 的 `get_last_request_id`。
-- **Java**：调用 [SpeechSynthesisResult](/api-reference/speech-synthesis/cosyvoice/java-sdk#响应) 的 `getRequestId()`，或调用 [SpeechSynthesizer](/api-reference/speech-synthesis/cosyvoice/java-sdk#speechsynthesizer-类) 的 `getLastRequestId`。
-- **WebSocket**：从 [result-generated](/api-reference/speech-synthesis/cosyvoice/websocket-api#2-结果已生成事件-result-generated) 或 [task-finished](/api-reference/speech-synthesis/cosyvoice/websocket-api#3-任务已完成事件-task-finished) 事件中获取。
+- **Python**：读取会话属性 [last\_response](/api-reference/speech-synthesis/cosyvoice/python-sdk#会话指标与响应-会话属性) 的 `header.request_id`。
+- **Java**：调用 [SpeechSynthesisResult](/api-reference/speech-synthesis/cosyvoice/java-sdk#speechsynthesisresult) 的 `getRequestId()`，或调用 [SpeechSynthesizer](/api-reference/speech-synthesis/cosyvoice/java-sdk#speechsynthesizer) 的 `getLastRequestId`。
+- **WebSocket**：从 [result-generated](/api-reference/speech-synthesis/cosyvoice/server-events#result-generated) 或 [task-finished](/api-reference/speech-synthesis/cosyvoice/server-events#task-finished) 事件中获取。
 
 ### SSML 不生效怎么办？
 
 1. 确认符合 [SSML 使用限制](/developer-guides/speech/ssml)。
 2. 升级到[最新版 SDK](/api-reference/preparation/install-sdk)。
 3. **SDK**：SSML 仅支持 **`call` / 非流式**调用，不支持纯 `streaming_call` 模式。
-4. **WebSocket**：参见 [SSML 支持说明](/api-reference/speech-synthesis/cosyvoice/websocket-api#ssml-支持)。
+4. **WebSocket**：参见 [SSML 支持说明](/developer-guides/speech/ssml)。
 
 ### 音频无法播放怎么办？
 
@@ -57,18 +57,18 @@
 
 ### 末尾文本丢失或没有返回语音？
 
-- **Python**：调用 [SpeechSynthesizer](/api-reference/speech-synthesis/cosyvoice/python-sdk#speechsynthesizer-类) 的 `streaming_complete`。
-- **Java**：调用 [SpeechSynthesizer](/api-reference/speech-synthesis/cosyvoice/java-sdk#speechsynthesizer-类) 的 `streamingComplete`。
-- **WebSocket**：发送 [finish-task](/api-reference/speech-synthesis/cosyvoice/websocket-api#3-结束指令-finish-task-instruction) 指令。
+- **Python**：调用会话方法 [stop()](/api-reference/speech-synthesis/cosyvoice/python-sdk#stop-结束流式输入-会话方法)。
+- **Java**：调用 [SpeechSynthesizer](/api-reference/speech-synthesis/cosyvoice/java-sdk#speechsynthesizer) 的 `streamingComplete`。
+- **WebSocket**：发送 [finish-task](/api-reference/speech-synthesis/cosyvoice/client-events#finish-task) 指令。
 
 ### 音频混乱或出现杂音？（WebSocket）
 
-[run-task](/api-reference/speech-synthesis/cosyvoice/websocket-api#1-启动指令-run-task-instruction)、[continue-task](/api-reference/speech-synthesis/cosyvoice/websocket-api#2-续传指令-continue-task-instruction) 和 [finish-task](/api-reference/speech-synthesis/cosyvoice/websocket-api#3-结束指令-finish-task-instruction) 必须使用同一个 `task_id`，且不能乱序发送。
+[run-task](/api-reference/speech-synthesis/cosyvoice/client-events#run-task)、[continue-task](/api-reference/speech-synthesis/cosyvoice/client-events#continue-task) 和 [finish-task](/api-reference/speech-synthesis/cosyvoice/client-events#finish-task) 必须使用同一个 `task_id`，且不能乱序发送。
 
 ### WebSocket 连接关闭，报错 1007 或认证失败（WebSocket）
 
 - **1007**：检查 JSON 格式和必填字段；`payload.input` 只能为 `{}` 或文本。
-- **401/403**：检查 API Key / [排查认证失败问题](/api-reference/speech-synthesis/cosyvoice/websocket-api#排查认证失败)。
+- **401/403**：检查 API Key / 排查认证失败问题。
 
 ### SSL 或 `WebSocketApp` 报错（Python）
 
@@ -175,8 +175,8 @@ ffmpeg -f lavfi -i anullsrc=r=16000:cl=mono -t 1 -acodec pcm_s16le silent.wav
 
 ### 如何识别本地音频文件？
 
-- **Python**：使用 [Recognition 类](/api-reference/speech-recognition/fun-asr-realtime/python-sdk#recognition-类)的 `call` 方法进行完整文件识别（[非流式](/api-reference/speech-recognition/fun-asr-realtime/python-sdk#非流式调用)），或使用 `send_audio_frame` 进行流式识别（[双向流式](/api-reference/speech-recognition/fun-asr-realtime/python-sdk#双向流式调用)）。
-- **Java**：使用 `call`（[非流式](/api-reference/speech-recognition/fun-asr-realtime/java-sdk#非流式调用)），或使用 `sendAudioFrame` / `streamCall`（[回调模式](/api-reference/speech-recognition/fun-asr-realtime/java-sdk#双向流式调用-基于回调) / [Flowable 模式](/api-reference/speech-recognition/fun-asr-realtime/java-sdk#双向流式调用-基于-flowable)流式识别）。
+- **Python**：使用 [核心资源（`client.audio.asr`）](/api-reference/speech-recognition/fun-asr-realtime/python-sdk#核心资源-client-audio-asr) 的 `recognize_file` 方法进行完整文件识别（[非流式](/api-reference/speech-recognition/fun-asr-realtime/python-sdk#快速开始)），或使用 `recognize` 会话的 `send_audio_frame` 进行流式识别（[双向流式](/api-reference/speech-recognition/fun-asr-realtime/python-sdk#快速开始)）。
+- **Java**：使用 `call`（[非流式](/api-reference/speech-recognition/fun-asr-realtime/java-sdk#快速开始)），或使用 `sendAudioFrame` / `streamCall`（[回调模式](/api-reference/speech-recognition/fun-asr-realtime/java-sdk#快速开始) / [Flowable 模式](/api-reference/speech-recognition/fun-asr-realtime/java-sdk#快速开始)流式识别）。
 
 ### 为什么使用 WebSocket 而非 HTTP？（WebSocket）
 
@@ -223,7 +223,7 @@ WebSocket 支持全双工通信，HTTP 请求/响应模式无法满足连续实�
   通过浏览器或 `curl`/Postman 访问——确认返回 HTTP 200 且音频可正常播放。
 </Accordion>
 
-另见[使用限制](/api-reference/speech-recognition/fun-asr-recording/python-sdk#限制条件)。
+另见[音频规格](/developer-guides/speech/speech-to-text-models#音频规格)。
 
 ### 识别需要多长时间？
 

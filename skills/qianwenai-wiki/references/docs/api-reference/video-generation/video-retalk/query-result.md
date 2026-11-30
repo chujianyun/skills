@@ -46,7 +46,7 @@ info:
   version: 1.0.0
   description: 基于人物视频和人声音频，生成人物讲话口型与输入音频相匹配的新视频。
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -115,7 +115,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   schemas:

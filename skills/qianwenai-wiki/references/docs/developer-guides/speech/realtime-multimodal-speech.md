@@ -10,11 +10,11 @@
 
 ### 1. 建立连接
 
-Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket 适合服务端集成和快速接入；WebRTC 适合浏览器端、低延迟语音场景，音频通过 UDP 直接传输，内置回声消除和降噪。该模型除以上两种协议外，还支持通过 AOQ 协议接入；如果是客户端对接，且更看重稳定的延迟、弱网下的交互能力、实时双工的降噪与回声消除，可优先考虑 AOQ，协议对比与选型请参见 [Realtime API 概述](/developer-guides/realtime-api/overview)。
+通用 WebSocket 和 WebRTC 建连示例使用 `qwen3.8-omni-flash-realtime`；型号专属配置示例使用各自标注的模型。
 
-<Note>
-  单个 Qwen-Omni-Realtime WebSocket 会话最长持续 **120 分钟**。超时后服务会自动关闭连接。
-</Note>
+Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket 适合服务端集成和快速接入；WebRTC 适合浏览器端、低延迟语音场景，音频通过 UDP 直接传输，内置回声消除和降噪。该模型除以上两种协议外，还支持通过 AOQ 协议接入；如果是客户端对接，且更看重稳定的延迟、弱网下的交互能力、实时双工的降噪与回声消除，可优先考虑 AOQ，协议对比与选型请参见 [Realtime API 概述](/api-reference/realtime-api/overview)。
+
+连接相关的限制（会话时长、关闭连接耗时等）参见[使用限制](#使用限制)。
 
 <Tabs>
   <Tab title="WebSocket">
@@ -24,8 +24,8 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
 
 | 配置项  | 说明                                                                                                                                             |
 | ---- | ---------------------------------------------------------------------------------------------------------------------------------------------- |
-| 接入地址 | `wss://dashscope.aliyuncs.com/api-ws/v1/realtime`                                                                                              |
-| 查询参数 | 查询参数为 `model`，设置为要访问的模型名称。参见[模型选择](/developer-guides/speech/s2s-models)。示例：`?model=qwen3.5-omni-plus-realtime`                                 |
+| 接入地址 | `wss://maas.qianwenaiapi.com/api-ws/v1/realtime`                                                                                               |
+| 查询参数 | 查询参数为 `model`，设置为要访问的模型名称。参见[模型选择](/developer-guides/speech/s2s-models)。示例：`?model=qwen3.8-omni-flash-realtime`                                |
 | 请求头  | 使用 Bearer Token 认证：`Authorization: Bearer $DASHSCOPE_API_KEY`。DASHSCOPE\_API\_KEY 是你在千问AI平台上申请的 [API Key](/api-reference/preparation/api-key)。 |
 
         ```python
@@ -35,7 +35,7 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
         import os
 
         API_KEY=os.getenv("DASHSCOPE_API_KEY")
-        API_URL = "wss://dashscope.aliyuncs.com/api-ws/v1/realtime?model=qwen3.5-omni-plus-realtime"
+        API_URL = "wss://maas.qianwenaiapi.com/api-ws/v1/realtime?model=qwen3.8-omni-flash-realtime"
 
         headers = [
           "Authorization: Bearer " + API_KEY
@@ -64,39 +64,33 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
       <Tab title="DashScope SDK">
         <CodeGroup>
           ```python Python
-          # SDK 1.23.9 及以上版本
+          # SDK 2.0.1 及以上版本
           import os
           import json
-          from dashscope.audio.qwen_omni import OmniRealtimeConversation,OmniRealtimeCallback
           import dashscope
-          # 如果未配置 API Key，请将下一行替换为 dashscope.api_key = "sk-xxx"
-          dashscope.api_key = os.getenv("DASHSCOPE_API_KEY")
 
-          class PrintCallback(OmniRealtimeCallback):
-            def on_open(self) -> None:
-              print("连接成功")
-            def on_event(self, response: dict) -> None:
-              print("收到事件:")
-              print(json.dumps(response, indent=2, ensure_ascii=False))
-            def on_close(self, close_status_code: int, close_msg: str) -> None:
-              print(f"连接已关闭 (code={close_status_code}, msg={close_msg})。")
-
-          callback = PrintCallback()
-          conversation = OmniRealtimeConversation(
-            model="qwen3.5-omni-plus-realtime",
-            callback=callback,
-            url="wss://dashscope.aliyuncs.com/api-ws/v1/realtime"
+          client = dashscope.Client(
+            # 如果未配置 API Key，请将下一行替换为：api_key="sk-xxx"
+            api_key=os.getenv("DASHSCOPE_API_KEY"),
+            base_url="https://maas.qianwenaiapi.com/api/v1",
           )
+
           try:
-            conversation.connect()
-            print("会话已启动。按 Ctrl+C 退出。")
-            conversation.thread.join()
+            with client.audio.realtime.connect(
+                model="qwen3.8-omni-flash-realtime",
+            ) as session:
+              print("连接成功")
+              print("会话已启动。按 Ctrl+C 退出。")
+              # 接收线程：迭代服务端事件
+              for event in session.events():
+                print("收到事件:")
+                print(json.dumps(event, indent=2, ensure_ascii=False))
           except KeyboardInterrupt:
-            conversation.close()
+            pass
           ```
 
           ```java Java
-          // SDK 2.20.9 及以上版本
+          // SDK 2.22.15 及以上版本
           import com.alibaba.dashscope.audio.omni.*;
           import com.alibaba.dashscope.exception.NoApiKeyException;
           import com.google.gson.JsonObject;
@@ -106,9 +100,9 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
             public static void main(String[] args) throws InterruptedException, NoApiKeyException {
               CountDownLatch latch = new CountDownLatch(1);
               OmniRealtimeParam param = OmniRealtimeParam.builder()
-                  .model("qwen3.5-omni-plus-realtime")
+                  .model("qwen3.8-omni-flash-realtime")
                   .apikey(System.getenv("DASHSCOPE_API_KEY"))
-                  .url("wss://dashscope.aliyuncs.com/api-ws/v1/realtime")
+                  .url("wss://maas.qianwenaiapi.com/api-ws/v1/realtime")
                   .build();
 
               OmniRealtimeConversation conversation = new OmniRealtimeConversation(param, new OmniRealtimeCallback() {
@@ -146,14 +140,18 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
 
     SDP 交换的配置项：
 
-| 配置项          | 说明                                                                                                        |
-| ------------ | --------------------------------------------------------------------------------------------------------- |
-| 请求地址         | POST https\://{endpoint}/api/v1/webrtc/realtime <br /> <Note>WebRTC 功能目前为白名单开放，请联系商务经理获取 Endpoint。</Note> |
-| 查询参数         | 查询参数为 `model`，需指定为访问的模型名。示例：`?model=qwen3.5-omni-plus-realtime`                                           |
-| Content-Type | application/sdp                                                                                           |
-| 请求头          | Authorization: Bearer DASHSCOPE\_API\_KEY                                                                 |
-| 请求体          | 客户端生成的 Offer SDP 字符串                                                                                      |
-| 响应           | 成功：HTTP 200，返回服务端 Answer SDP 字符串。失败：HTTP 4xx，返回 JSON 错误信息。                                                |
+    <Note>
+      WebRTC 功能目前为白名单开放，请联系商务经理获取 Endpoint。
+    </Note>
+
+| 配置项          | 说明                                                                                                         |
+| ------------ | ---------------------------------------------------------------------------------------------------------- |
+| 请求地址         | POST https\://{endpoint}/api/v1/webrtc/realtime                                                            |
+| 查询参数         | 查询参数为 `model`，需指定为访问的模型名。示例：`?model=qwen3.8-omni-flash-realtime`；旧型号示例：`?model=qwen3.5-omni-plus-realtime` |
+| Content-Type | application/sdp                                                                                            |
+| 请求头          | Authorization: Bearer DASHSCOPE\_API\_KEY                                                                  |
+| 请求体          | 客户端生成的 Offer SDP 字符串                                                                                       |
+| 响应           | 成功：HTTP 200，返回服务端 Answer SDP 字符串。失败：HTTP 4xx，返回 JSON 错误信息。                                                 |
 
     建连示例代码：
 
@@ -165,7 +163,7 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
       from aiortc.mediastreams import AudioStreamTrack
 
       API_KEY = "REDACTED"
-      MODEL = "qwen3.5-omni-plus-realtime"
+      MODEL = "qwen3.8-omni-flash-realtime"
       SIGNALING_URL = f"https://{{endpoint}}/api/v1/webrtc/realtime?model={MODEL}"
 
       async def connect():
@@ -205,106 +203,113 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
         print("WebRTC 连接已建立")
         return pc
       ```
-
-      ```javascript JavaScript
-      const API_KEY = 'REDACTED';
-      const API_URL = 'https://{endpoint}/api/v1/webrtc/realtime?model=qwen3.5-omni-plus-realtime';
-
-      async function connect() {
-        const pc = new RTCPeerConnection({ iceServers: [] });
-
-        // 添加音频轨道，确保 Offer SDP 包含 m=audio（服务端必需）
-        const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        stream.getAudioTracks().forEach(t => pc.addTrack(t, stream));
-
-        // 创建 DataChannel 以触发 SDP 协商（名称可自定义，服务端会通过名为 "txt" 的通道推送事件）
-        pc.createDataChannel('oai-events');
-
-        // 等待 ICE 收集完成后发送 Offer 获取 Answer
-        pc.onicegatheringstatechange = async () => {
-          if (pc.iceGatheringState !== 'complete') return;
-          const resp = await fetch(API_URL, {
-            method: 'POST',
-            headers: {
-              'Content-Type': 'application/sdp',
-              'Authorization': `Bearer ${API_KEY}`,
-            },
-            body: pc.localDescription.sdp,
-          });
-          if (!resp.ok) throw new Error('SDP 交换失败: ' + resp.status);
-          const answerSdp = await resp.text();
-          // ICE 建连自动完成
-          await pc.setRemoteDescription({ type: 'answer', sdp: answerSdp });
-          console.log('WebRTC 连接已建立');
-        };
-
-        // 创建 Offer
-        const offer = await pc.createOffer();
-        await pc.setLocalDescription(offer);
-        return pc;
-      }
-      ```
     </CodeGroup>
+  </Tab>
+
+  <Tab title="AOQ">
+    AOQ 通过业务 AppServer 发起 HTTP 请求获取连接参数，再由客户端 SDK 建立媒体连接。鉴权步骤见[Token 鉴权](/api-reference/realtime-api/overview#tkauth-authentication-methods)。使用 `qwen3.8-omni-flash-realtime` 的完整示例见[实时通话](/developer-guides/tutorials/realtime/aoq-omni-realtime)或[按键语音对话](/developer-guides/tutorials/realtime/aoq-omni-ptt)。
   </Tab>
 </Tabs>
 
-### 2. 配置会话
+### 2. 配置会话 <span id="realtime-text-input" />
 
 发送 [session.update](/api-reference/real-time-multimodal/client-events) 客户端事件：
 
+在 `session.update` 的 `session` 对象中，用 `instructions` 设置业务背景和回复要求。
+
+通过 `session.update` 配置输出模态、音色、音频格式和 VAD。下面是 Qwen3.8-Omni-Flash-Realtime 的 WebSocket Manual 模式配置，与[最小音频问答](#qwen38-realtime)示例一致：
+
 ```json
 {
-  // 事件 ID，由客户端生成
-  "event_id": "event_ToPZqeobitzUJnt3QqtWg",
-  // 事件类型，固定为 session.update
   "type": "session.update",
-  // 会话配置
   "session": {
-    // 输出模态。支持 ["text"]（仅文本）或 ["text", "audio"]（文本和音频）
     "modalities": [
       "text",
       "audio"
     ],
-    // 输出音色
-    "voice": "Ethan",
-    // 推荐写法：同时配置音频格式和采样率（仅 qwen3.5-omni-plus-realtime / qwen3.5-omni-flash-realtime 支持）
-    // 输入格式：pcm / wav，默认 pcm；采样率：8000/16000/24000/48000，默认 16000
-    // 输出格式：pcm / wav，默认 pcm；采样率：8000/16000/24000/48000，默认 24000
+    "turn_detection": null,
     "audio": {
       "input": {
         "format": {
           "type": "pcm",
-          "sample_rate": 16000
+          "sample_rate": 16000,
+          "sample_format": "s16le",
+          "channels": 1,
+          "packing": "interleaved",
+          "channel_layout": "mono"
         }
       },
       "output": {
+        "voice": "longanlingxin",
         "format": {
           "type": "pcm",
           "sample_rate": 24000
         }
       }
-    },
-    // 系统消息，用于设置模型的目标或角色
-    "instructions": "你是某五星级酒店的AI客服专员，请准确且友好地解答客户关于房型、设施、价格、预订政策的咨询。请始终以专业和乐于助人的态度回应，杜绝提供未经证实或超出酒店服务范围的信息。",
-    // 是否启用语音活动检测。启用时传入配置对象，服务端会自动检测说话的开始和结束。
-    // 设为 null 则由客户端决定何时触发模型响应
-    "turn_detection": {
-      // VAD 类型
-      "type": "semantic_vad",
-      // VAD 检测阈值。嘈杂环境调高，安静环境调低
-      "threshold": 0.5,
-      // 检测语音停止的静音持续时间，超过此值后会触发模型响应。取值范围 200-6000，默认 800。金融核实等短回答场景建议 500-600。
-      "silence_duration_ms": 800
     }
   }
 }
 ```
 
-<Note>
-  音频格式与采样率可配置能力仅适用于 `qwen3.5-omni-plus-realtime` 和 `qwen3.5-omni-flash-realtime` 模型，历史兼容字段 `input_audio_format` / `output_audio_format` 仍有效，建议采用 `audio.input.format` / `audio.output.format` 字段。
-</Note>
+<Accordion title="Qwen3.5-Omni-Realtime 配置示例">
+  以下示例使用 Qwen3.5-Omni-Realtime 的 Ethan 音色和 `semantic_vad` 配置。
 
-每通会话结束后，发送 `session.finish` 事件关闭会话，或直接断开 WebSocket 连接。同一会话不关闭会导致上下文持续累积。
+  ```json
+  {
+    // 事件 ID，由客户端生成
+    "event_id": "event_ToPZqeobitzUJnt3QqtWg",
+    // 事件类型，固定为 session.update
+    "type": "session.update",
+    // 会话配置
+    "session": {
+      // 输出模态。支持 ["text"]（仅文本）或 ["text", "audio"]（文本和音频）
+      "modalities": [
+        "text",
+        "audio"
+      ],
+      // 输出音色
+      "voice": "Ethan",
+      // 推荐写法：同时配置音频格式和采样率（仅 qwen3.5-omni-plus-realtime / qwen3.5-omni-flash-realtime 支持）
+      // 输入格式：pcm / wav，默认 pcm；采样率：8000/16000/24000/48000，默认 16000
+      // 输出格式：pcm / wav，默认 pcm；采样率：8000/16000/24000/48000，默认 24000
+      "audio": {
+        "input": {
+          "format": {
+            "type": "pcm",
+            "sample_rate": 16000
+          }
+        },
+        "output": {
+          "format": {
+            "type": "pcm",
+            "sample_rate": 24000
+          }
+        }
+      },
+      // 系统消息，用于设置模型的目标或角色
+      "instructions": "你是某五星级酒店的AI客服专员，请准确且友好地解答客户关于房型、设施、价格、预订政策的咨询。请始终以专业和乐于助人的态度回应，杜绝提供未经证实或超出酒店服务范围的信息。",
+      // 是否启用语音活动检测。启用时传入配置对象，服务端会自动检测说话的开始和结束。
+      // 设为 null 则由客户端决定何时触发模型响应
+      "turn_detection": {
+        // VAD 类型
+        "type": "semantic_vad",
+        // VAD 检测阈值。嘈杂环境调高，安静环境调低
+        "threshold": 0.5,
+        // 检测语音停止的静音持续时间，超过此值后会触发模型响应。取值范围 200-6000，默认 800。金融核实等短回答场景建议 500-600。
+        "silence_duration_ms": 800
+      }
+    }
+  }
+  ```
+
+  <Note>
+    音频格式与采样率可配置能力仅适用于 `qwen3.5-omni-plus-realtime` 和 `qwen3.5-omni-flash-realtime` 模型，历史兼容字段 `input_audio_format` / `output_audio_format` 仍有效，建议采用 `audio.input.format` / `audio.output.format` 字段。
+  </Note>
+</Accordion>
+
+每通会话结束后，应断开连接。WebSocket 接入可调用 `close()` 关闭连接；WebRTC 接入需停止媒体并关闭 PeerConnection，具体步骤参见[结束会话与资源清理](/developer-guides/tutorials/realtime/webrtc-omni-realtime#结束会话与资源清理)。同一会话不关闭会导致上下文持续累积。
+
+多通道音频、视频聚合和 MCP 的配置及 SDK 示例见[扩展会话配置](#realtime-advanced-config)。
 
 ### 3. 输入音频和图像
 
@@ -315,6 +320,8 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
     <Info>
       启用服务端语音活动检测（VAD）时，服务端会自动提交数据并在检测到说话结束时触发响应。未启用 VAD（手动模式）时，客户端必须调用 [input\_audio\_buffer.commit](/api-reference/real-time-multimodal/client-events) 事件来提交数据。
     </Info>
+
+    使用 Qwen3.8-Omni-Flash-Realtime 系列模型进行客服或商务对话时，可将 `session.turn_detection.type` 设为 `semantic_vad_ec`。相比 `semantic_vad`，该模式更易于检测到用户说话并打断模型回复，同时仍可过滤背景音等无意义声音。
   </Tab>
 
   <Tab title="WebRTC">
@@ -355,18 +362,166 @@ Qwen-Omni-Realtime 支持 WebSocket 和 WebRTC 两种协议接入。WebSocket �
   </Tab>
 </Tabs>
 
-## 响应延迟与优化
+## 模型选型
 
-Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模型内同时完成语音识别、语义理解与语音生成，各环节无法像 ASR+LLM+TTS 拼接方案那样独立并行、单独优化，因此端到端方案的总响应时间通常高于拼接方案中单独的 LLM 环节。以 DashScope WebSocket API 为例，文本输入、`voice=Tina`、`silence_duration_ms=800` 场景下的实测参考值：qwen3.5-omni-flash-realtime 总响应约 5.1 秒，拼接方案中 LLM 环节单独调用约 3.1 秒，端到端比该 LLM 环节慢约 2.0 秒。以上为特定参数下的单次实测参考值，实际耗时会随输入长度、网络状况和语音活动检测（VAD）配置变化。
+实时音视频对话优先使用 **Qwen3.8-Omni-Flash-Realtime**，接收流式音视频输入，返回文本与音频，支持自定义 Function Calling、MCP、多通道音频和声音复刻。接入方式见[建立连接](#1-建立连接)。
 
-### 优化建议
+支持 [113 种语种和方言](/developer-guides/speech/omni-models)的语音识别，以及 [36 种语种和方言](/developer-guides/speech/omni-models)的语音生成；音色及试听见[音色列表](/developer-guides/speech/omni-voice-list#qwen38-voices)。
 
-1. **优先使用 Flash 版本**：实测 qwen3.5-omni-flash-realtime 总响应约 5.1 秒，qwen3.5-omni-plus-realtime 约 5.8 秒，flash 比 plus 快约 0.7 秒（714 毫秒）。对响应时效性敏感的场景建议优先选用 flash 版本。
-2. **降低网络延迟**：WebSocket 连接的往返时延会直接叠加到端到端响应时间上，建议将业务服务部署在靠近所调用地域服务端的区域（该模型支持华北 2（北京）和新加坡地域），并按"1. 建立连接"中的地域说明选择对应的调用地址。
+<Accordion title="Qwen3.5-Omni-Realtime 系列能力">
+  Qwen3.5-Omni-Realtime 系列模型是千问的实时多模态模型：
+
+  - **智能水平**
+
+    在文本生成、音频理解、图像理解能力上均有显著提升，更适合复杂任务和多轮对话场景。
+
+  - **语义打断**
+
+    自动识别对话意图，避免附和声和无意义背景音触发打断。
+</Accordion>
+
+## 使用限制
+
+`qwen3.8-omni-flash-realtime` 的全部输入 Token 总数上限为 196608，输入长度计算规则与 Qwen3.5-Omni-Realtime 一致。
+
+- 历史对话与本轮输入的 Token 总数超过最大输入长度时，服务端会自动截断历史对话并继续对话。文本和工具返回结果也计入输入长度。
+- 本轮输入本身超过最大输入长度时，服务端会返回错误。
+- **功能互斥**：联网搜索和工具调用不兼容，不可同时开启。
+- **会话时长**：单个 WebSocket 会话最长可持续 **120 分钟**，达到此上限后服务将主动关闭连接。
+- **关闭连接耗时**：调用 `close()` 关闭 WebSocket 连接时，若连接刚建立即关闭（无会话交互），关闭耗时约 5-10 秒，此为正常现象。服务端需完成音频流处理、上下文缓存及推理资源初始化后才能响应关闭请求。建议异步执行 `close()` 操作，避免阻塞主流程。
+
+### 对话历史上下文限制
+
+模型会维护对话历史上下文，当对话轮次或累计时长超过以下限制时，将自动丢弃更早的历史信息。**最大时长**指模型上下文中能保留的音频或视频（图像帧）累计时长上限。该时长不是整个会话的持续时间。
+
+| 模型                          | 音频最大轮次 | 视频最大轮次 | 音频最大时长 | 视频最大时长 |
+| --------------------------- | ------ | ------ | ------ | ------ |
+| qwen3.8-omni-flash-realtime | 100 轮  | 50 轮   | 600 秒  | 240 秒  |
+| qwen3.5-omni-plus-realtime  | 100 轮  | 50 轮   | 600 秒  | 240 秒  |
+| qwen3.5-omni-flash-realtime | 80 轮   | 50 轮   | 480 秒  | 120 秒  |
+
+<Note>
+  - 由于视频以抽帧方式输入（建议 1 帧/秒），视频最大时长即模型能保留的图像帧累计时长。例如 240 秒表示模型最多保留最近 240 秒内收到的帧，超过后更早的帧将被丢弃。
+</Note>
 
 ## 快速开始
 
 [获取 API Key](/api-reference/preparation/api-key)并[设置为环境变量](/api-reference/preparation/export-api-key-env)。
+
+<a id="qwen38-realtime" />
+
+### 最小音频问答
+
+先配置 [API Key](/api-reference/preparation/api-key)，安装 `websocket-client`。将 `PCM_FILE` 设为一段短的 16 kHz、16-bit little-endian、单声道、无文件头 PCM 语音文件路径。
+
+示例使用 Manual 模式：等待会话配置生效后发送音频、提交缓冲区，再请求回复。文本打印到终端，音频写入 `reply.pcm`（24 kHz PCM，非 WAV 文件）。
+
+在 macOS 或 Linux 终端中执行以下命令：
+
+```bash
+python3 -m pip install websocket-client
+export PCM_FILE="./input.pcm"
+```
+
+如果已有单声道、16 kHz、16-bit PCM 编码的 `input.wav`，可用 Python 提取 PCM 音频。此步骤检查格式，不进行重采样。
+
+```python
+import wave
+from pathlib import Path
+
+with wave.open("input.wav", "rb") as source:
+    if (source.getnchannels(), source.getframerate(), source.getsampwidth(),
+            source.getcomptype()) != (1, 16000, 2, "NONE"):
+        raise ValueError("Expected mono 16 kHz, 16-bit PCM WAV audio.")
+    Path("input.pcm").write_bytes(source.readframes(source.getnframes()))
+```
+
+准备好输入后，运行以下客户端：
+
+```python
+import base64
+import json
+import os
+from pathlib import Path
+import websocket
+
+url = "wss://maas.qianwenaiapi.com/api-ws/v1/realtime?model=qwen3.8-omni-flash-realtime"
+audio = Path(os.environ["PCM_FILE"]).read_bytes()
+if not audio or len(audio) % 2:
+    raise ValueError("Provide non-empty 16-bit mono PCM audio.")
+
+ws = websocket.create_connection(
+    url,
+    header=["Authorization: Bearer " + os.environ["DASHSCOPE_API_KEY"]],
+    timeout=30,
+)
+
+def receive():
+    event = json.loads(ws.recv())
+    if event["type"] == "error":
+        raise RuntimeError(event.get("error"))
+    return event
+
+try:
+    while receive()["type"] != "session.created":
+        pass
+    ws.send(json.dumps({
+        "type": "session.update",
+        "session": {
+            "modalities": ["text", "audio"],
+            "turn_detection": None,
+            "audio": {
+                "input": {"format": {
+                    "type": "pcm", "sample_rate": 16000,
+                    "sample_format": "s16le", "channels": 1,
+                    "packing": "interleaved", "channel_layout": "mono",
+                }},
+                "output": {
+                    "voice": "longanlingxin",
+                    "format": {"type": "pcm", "sample_rate": 24000},
+                },
+            },
+        },
+    }))
+    while receive()["type"] != "session.updated":
+        pass
+    for offset in range(0, len(audio), 3200):
+        ws.send(json.dumps({
+            "type": "input_audio_buffer.append",
+            "audio": base64.b64encode(audio[offset:offset + 3200]).decode("ascii"),
+        }))
+    ws.send(json.dumps({"type": "input_audio_buffer.commit"}))
+    while receive()["type"] != "input_audio_buffer.committed":
+        pass
+    ws.send(json.dumps({"type": "response.create"}))
+    with open("reply.pcm", "wb") as output:
+        while True:
+            event = receive()
+            if event["type"] == "response.audio.delta":
+                output.write(base64.b64decode(event["delta"]))
+            elif event["type"] in ("response.audio_transcript.delta", "response.text.delta"):
+                print(event["delta"], end="", flush=True)
+            elif event["type"] == "response.done":
+                print("\nResponse status:", event["response"]["status"])
+                break
+finally:
+    ws.close()
+```
+
+成功收到回复后，将 `reply.pcm` 包装为 WAV 文件，再使用音频播放器播放：
+
+```python
+import wave
+from pathlib import Path
+
+with wave.open("reply.wav", "wb") as target:
+    target.setnchannels(1)
+    target.setsampwidth(2)
+    target.setframerate(24000)
+    target.writeframes(Path("reply.pcm").read_bytes())
+```
+
+### SDK 实时录音示例
 
 <Tabs>
   <Tab title="DashScope Python SDK">
@@ -429,7 +584,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
       服务端自动判断用户何时开始和停止说话并作出响应。
 
-    - 手动模式（按住说话，松开发送）
+    - 手动模式（手动控制语音起止）
 
       由客户端控制说话的开始和结束。用户说完后，客户端需主动向服务端发送消息。
 
@@ -439,40 +594,37 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
         <Accordion title="vad_dash.py">
           ```python
-          # 依赖: dashscope >= 1.23.9, pyaudio
+          # 依赖: dashscope >= 2.0.1, pyaudio
           import os
           import base64
           import time
+          from concurrent.futures import ThreadPoolExecutor
+
           import pyaudio
-          from dashscope.audio.qwen_omni import MultiModality, AudioFormat,OmniRealtimeCallback,OmniRealtimeConversation
           import dashscope
 
-          # 配置参数: 接入地址, API Key, 音色, 模型, 模型角色
-          url = 'wss://dashscope.aliyuncs.com/api-ws/v1/realtime'
-          # 配置 API Key。如果未设置环境变量，请将下一行替换为 dashscope.api_key = "sk-xxx"
-          dashscope.api_key = os.getenv('DASHSCOPE_API_KEY')
+          client = dashscope.Client(
+            # 配置 API Key。如果未设置环境变量，请将下一行替换为：api_key="sk-xxx"
+            api_key=os.getenv('DASHSCOPE_API_KEY'),
+            base_url="https://maas.qianwenaiapi.com/api/v1",
+          )
           # 指定音色
           voice = 'Tina'
           # 指定模型
-          model = 'qwen3.5-omni-plus-realtime'
+          model = 'qwen3.8-omni-flash-realtime'
           # 指定模型角色
           instructions = "你是小云，一个私人助手。请用幽默风趣的方式回答用户的问题。"
-          class SimpleCallback(OmniRealtimeCallback):
-            def __init__(self, pya):
-              self.pya = pya
-              self.out = None
-            def on_open(self):
-              # 初始化音频输出
-              self.out = self.pya.open(
-                format=pyaudio.paInt16,
-                channels=1,
-                rate=24000,
-                output=True
-              )
-            def on_event(self, response):
+
+          # 1. 初始化音频设备与输出流
+          pya = pyaudio.PyAudio()
+          out = pya.open(format=pyaudio.paInt16, channels=1, rate=24000, output=True)
+
+          # 2. 接收线程：迭代服务端事件，播放音频并打印文本
+          def receive_events(session):
+            for response in session.events():
               if response['type'] == 'response.audio.delta':
                 # 播放音频
-                self.out.write(base64.b64decode(response['delta']))
+                out.write(base64.b64decode(response['delta']))
               elif response['type'] == 'conversation.item.input_audio_transcription.delta':
                 # 流式预览：text为已确认前缀，stash为待确认后缀
                 preview = response.get('text', '') + response.get('stash', '')
@@ -484,30 +636,31 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                 # 打印模型回复的文本
                 print(f"[模型] {response['transcript']}")
 
-          # 1. 初始化音频设备
-          pya = pyaudio.PyAudio()
-          # 2. 创建回调函数和会话
-          callback = SimpleCallback(pya)
-          conv = OmniRealtimeConversation(model=model, callback=callback, url=url)
-          # 3. 建立连接并配置会话
-          conv.connect()
-          conv.update_session(output_modalities=[MultiModality.AUDIO, MultiModality.TEXT], voice=voice, instructions=instructions)
-          # 4. 初始化音频输入
-          mic = pya.open(format=pyaudio.paInt16, channels=1, rate=16000, input=True)
-          # 5. 主循环处理音频输入
-          print("会话已启动。对着麦克风说话（按 Ctrl+C 退出）...")
-          try:
-            while True:
-              audio_data = mic.read(3200, exception_on_overflow=False)
-              conv.append_audio(base64.b64encode(audio_data).decode())
-              time.sleep(0.01)
-          except KeyboardInterrupt:
-            # 清理资源
-            conv.close()
-            mic.close()
-            callback.out.close()
-            pya.terminate()
-            print("\n会话已结束")
+          # 3. 创建会话（进入 with 上下文时自动建立连接）并配置
+          with client.audio.realtime.connect(model=model) as session:
+            session.update_session(
+              output_modalities=['audio', 'text'],
+              voice=voice,
+              instructions=instructions,
+            )
+            # 4. 初始化音频输入
+            mic = pya.open(format=pyaudio.paInt16, channels=1, rate=16000, input=True)
+            # 5. 主循环处理音频输入
+            print("会话已启动。对着麦克风说话（按 Ctrl+C 退出）...")
+            try:
+              with ThreadPoolExecutor(max_workers=1) as pool:
+                receiver = pool.submit(receive_events, session)
+                while True:
+                  audio_data = mic.read(3200, exception_on_overflow=False)
+                  session.append_audio(audio_data)
+                  time.sleep(0.01)
+            except KeyboardInterrupt:
+              # 清理资源
+              session.close()
+              mic.close()
+              out.close()
+              pya.terminate()
+              print("\n会话已结束")
           ```
         </Accordion>
 
@@ -519,85 +672,56 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
         <Accordion title="manual_dash.py">
           ```python
-          # 依赖: dashscope >= 1.23.9, pyaudio
+          # 依赖: dashscope >= 2.0.1, pyaudio
+          # 此示例使用 Qwen3.5-Omni-Plus-Realtime，演示输入转写及会话控制
           import os
           import base64
           import sys
           import threading
+          from concurrent.futures import ThreadPoolExecutor
+
           import pyaudio
-          from dashscope.audio.qwen_omni import *
           import dashscope
 
-          # 如果未设置环境变量，请将下一行替换为你的 API Key: dashscope.api_key = "sk-xxx"
-          dashscope.api_key = os.getenv('DASHSCOPE_API_KEY')
+          client = dashscope.Client(
+            # 如果未设置环境变量，请将下一行替换为你的 API Key：api_key="sk-xxx"
+            api_key=os.getenv('DASHSCOPE_API_KEY'),
+            base_url="https://maas.qianwenaiapi.com/api/v1",
+          )
           voice = 'Tina'
 
-          class MyCallback(OmniRealtimeCallback):
-            """最简回调: 连接后初始化扬声器，直接在事件中播放返回的音频"""
-            def __init__(self, ctx):
-              super().__init__()
-              self.ctx = ctx
-
-            def on_open(self) -> None:
-              # 连接建立后初始化 PyAudio 和扬声器 (24k/单声道/16bit)
-              print('连接已打开')
-              try:
-                self.ctx['pya'] = pyaudio.PyAudio()
-                self.ctx['out'] = self.ctx['pya'].open(
-                  format=pyaudio.paInt16,
-                  channels=1,
-                  rate=24000,
-                  output=True
-                )
-                print('音频输出已初始化')
-              except Exception as e:
-                print('[错误] 初始化失败: {}'.format(e))
-
-            def on_close(self, close_status_code, close_msg) -> None:
-              print('连接已关闭 code: {}, msg: {}'.format(close_status_code, close_msg))
-              sys.exit(0)
-
-            def on_event(self, response: str) -> None:
-              try:
+          # 接收线程: 迭代服务端事件，播放音频并打印文本
+          def receive_events(session, ctx):
+            try:
+              for response in session.events():
                 t = response['type']
-                handlers = {
-                  'session.created': lambda r: print('会话开始: {}'.format(r['session']['id'])),
-                  'conversation.item.input_audio_transcription.delta': lambda r: print('\r用户问题: {}'.format(r.get('text', '') + r.get('stash', '')), end='', flush=True),
-                  'conversation.item.input_audio_transcription.completed': self._transcription_completed,
-                  'response.audio_transcript.delta': lambda r: print('模型回复: {}'.format(r['delta'])),
-                  'response.audio.delta': self._play_audio,
-                  'response.done': self._response_done,
-                }
-                h = handlers.get(t)
-                if h:
-                  h(response)
-              except Exception as e:
-                print('[错误] {}'.format(e))
-
-            def _transcription_completed(self, response):
-              print()
-              self.ctx['transcription_done'].set()
-
-            def _play_audio(self, response):
-              # 直接解码 base64 并写入输出流播放
-              if self.ctx['out'] is None:
-                return
-              try:
-                data = base64.b64decode(response['delta'])
-                self.ctx['out'].write(data)
-              except Exception as e:
-                print('[错误] 音频播放失败: {}'.format(e))
-
-            def _response_done(self, response):
-              # 标记本轮对话完成，用于主循环等待
-              if self.ctx['conv'] is not None:
-                print('[Metric] response: {}, first text delay: {}, first audio delay: {}'.format(
-                  self.ctx['conv'].get_last_response_id(),
-                  self.ctx['conv'].get_last_first_text_delay(),
-                  self.ctx['conv'].get_last_first_audio_delay(),
-                ))
-              if self.ctx['resp_done'] is not None:
-                self.ctx['resp_done'].set()
+                if t == 'session.created':
+                  print('会话开始: {}'.format(response['session']['id']))
+                elif t == 'conversation.item.input_audio_transcription.delta':
+                  print('\r用户问题: {}'.format(response.get('text', '') + response.get('stash', '')), end='', flush=True)
+                elif t == 'conversation.item.input_audio_transcription.completed':
+                  print()
+                  ctx['transcription_done'].set()
+                elif t == 'response.audio_transcript.delta':
+                  print('模型回复: {}'.format(response['delta']))
+                elif t == 'response.audio.delta':
+                  # 直接解码 base64 并写入输出流播放
+                  if ctx['out'] is None:
+                    return
+                  try:
+                    ctx['out'].write(base64.b64decode(response['delta']))
+                  except Exception as e:
+                    print('[错误] 音频播放失败: {}'.format(e))
+                elif t == 'response.done':
+                  # 标记本轮对话完成，用于主循环等待
+                  print('[Metric] response: {}, first text delay: {}, first audio delay: {}'.format(
+                    session.last_response_id,
+                    session.last_first_text_delay,
+                    session.last_first_audio_delay,
+                  ))
+                  ctx['resp_done'].set()
+            except Exception as e:
+              print('[错误] {}'.format(e))
 
           def shutdown_ctx(ctx):
             """安全释放音频和 PyAudio 资源"""
@@ -614,7 +738,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
             except Exception:
               pass
 
-          def stream_record_and_send(pya_inst, conversation, sample_rate=16000, chunk_size=3200):
+          def stream_record_and_send(pya_inst, session, sample_rate=16000, chunk_size=3200):
             stop_evt = threading.Event()
             stream = pya_inst.open(
               format=pyaudio.paInt16,
@@ -628,7 +752,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
               while not stop_evt.is_set():
                 try:
                   data = stream.read(chunk_size, exception_on_overflow=False)
-                  conversation.append_audio(base64.b64encode(data).decode())
+                  session.append_audio(data)
                 except Exception:
                   break
 
@@ -642,58 +766,62 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
           if __name__  == '__main__':
             print('初始化中 ...')
             # 运行时上下文: 存储音频和会话句柄
-            ctx = {'pya': None, 'out': None, 'conv': None, 'resp_done': threading.Event(), 'transcription_done': threading.Event()}
-            callback = MyCallback(ctx)
-            conversation = OmniRealtimeConversation(
-              model='qwen3.5-omni-plus-realtime',
-              callback=callback,
-              url="wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
-            )
-            try:
-              conversation.connect()
-            except Exception as e:
-              print('[错误] 连接失败: {}'.format(e))
-              sys.exit(1)
+            ctx = {'pya': None, 'out': None, 'resp_done': threading.Event(), 'transcription_done': threading.Event()}
 
-            ctx['conv'] = conversation
-            # 会话配置: 开启文本和音频输出 (关闭服务端 VAD，切换为手动录音)
-            conversation.update_session(
-              output_modalities=[MultiModality.AUDIO, MultiModality.TEXT],
-              voice=voice,
-              enable_input_audio_transcription=True,
-              # 用于转写输入音频的模型，仅支持 gummy-realtime-v1
-              input_audio_transcription_model='gummy-realtime-v1',
-              enable_turn_detection=False,
-              instructions="你是小云，一个私人助手。请准确、友好地回答用户的问题，始终保持乐于助人的态度。"
-            )
+            # 创建会话: 进入 with 上下文时自动建立连接
+            with client.audio.realtime.connect(
+                model='qwen3.8-omni-flash-realtime',
+            ) as session:
+              # 初始化扬声器 (24k/单声道/16bit)
+              ctx['pya'] = pyaudio.PyAudio()
+              ctx['out'] = ctx['pya'].open(
+                format=pyaudio.paInt16,
+                channels=1,
+                rate=24000,
+                output=True
+              )
+              print('音频输出已初始化')
 
-            try:
-              turn = 1
-              while True:
-                print(f"\n--- 第 {turn} 轮 ---")
-                print("按 Enter 开始录音（输入 q 退出）...")
-                user_input = input()
-                if user_input.strip().lower() in ['q', 'quit']:
-                  print("用户请求退出...")
-                  break
-                print("录音中... 再次按 Enter 停止。")
-                if ctx['pya'] is None:
-                  ctx['pya'] = pyaudio.PyAudio()
-                stream_record_and_send(ctx['pya'], conversation)
+              # 会话配置: 开启文本和音频输出 (关闭服务端 VAD，切换为手动录音)
+              session.update_session(
+                output_modalities=['audio', 'text'],
+                voice=voice,
+                enable_input_audio_transcription=True,
+                # 用于转写输入音频的模型，仅支持 qwen3-asr-flash-realtime
+                input_audio_transcription_model='qwen3-asr-flash-realtime',
+                enable_turn_detection=False,
+                instructions="你是小云，一个私人助手。请准确、友好地回答用户的问题，始终保持乐于助人的态度。"
+              )
 
-                ctx['transcription_done'].clear()
-                ctx['resp_done'].clear()
-                conversation.commit()
-                ctx['transcription_done'].wait(timeout=10)
-                print("等待模型回复...")
-                conversation.create_response()
-                ctx['resp_done'].wait()
-                turn += 1
-            except KeyboardInterrupt:
-              print("\n程序被用户中断。")
-            finally:
-              shutdown_ctx(ctx)
-              print("程序已退出。")
+              with ThreadPoolExecutor(max_workers=1) as pool:
+                receiver = pool.submit(receive_events, session, ctx)
+                try:
+                  turn = 1
+                  while True:
+                    print(f"\n--- 第 {turn} 轮 ---")
+                    print("按 Enter 开始录音（输入 q 退出）...")
+                    user_input = input()
+                    if user_input.strip().lower() in ['q', 'quit']:
+                      print("用户请求退出...")
+                      break
+                    print("录音中... 再次按 Enter 停止。")
+                    if ctx['pya'] is None:
+                      ctx['pya'] = pyaudio.PyAudio()
+                    stream_record_and_send(ctx['pya'], session)
+
+                    ctx['transcription_done'].clear()
+                    ctx['resp_done'].clear()
+                    session.commit()
+                    ctx['transcription_done'].wait(timeout=10)
+                    print("等待模型回复...")
+                    session.create_response()
+                    ctx['resp_done'].wait()
+                    turn += 1
+                except KeyboardInterrupt:
+                  print("\n程序被用户中断。")
+                finally:
+                  shutdown_ctx(ctx)
+                  print("程序已退出。")
           ```
         </Accordion>
 
@@ -713,7 +841,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
   </Tab>
 
   <Tab title="DashScope Java SDK">
-    DashScope Java SDK 需 2.20.9 及以上版本。Maven 和 Gradle 配置参见[安装 SDK](/api-reference/preparation/install-sdk)。
+    DashScope Java SDK 需 2.22.15 及以上版本。Maven 和 Gradle 配置参见[安装 SDK](/api-reference/preparation/install-sdk)。
 
     **选择交互模式**
 
@@ -721,7 +849,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
       Realtime API 自动判断用户何时开始和停止说话并作出响应。
 
-    - 手动模式（按住说话，松开发送）
+    - 手动模式（手动控制语音起止）
 
       由客户端控制说话的开始和结束。用户说完后，客户端需主动向服务端发送消息。
 
@@ -796,9 +924,9 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                 AtomicBoolean shouldStop = new AtomicBoolean(false);
 
                 OmniRealtimeParam param = OmniRealtimeParam.builder()
-                    .model("qwen3.5-omni-plus-realtime")
+                    .model("qwen3.8-omni-flash-realtime")
                     .apikey(System.getenv("DASHSCOPE_API_KEY"))
-                    .url("wss://dashscope.aliyuncs.com/api-ws/v1/realtime")
+                    .url("wss://maas.qianwenaiapi.com/api-ws/v1/realtime")
                     .build();
 
                 OmniRealtimeConversation conversation = new OmniRealtimeConversation(param, new OmniRealtimeCallback() {
@@ -836,7 +964,9 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                   int bytesRead = mic.read(buffer.array(), 0, buffer.capacity());
                   if (bytesRead > 0) {
                     try {
-                      conversation.appendAudio(Base64.getEncoder().encodeToString(buffer.array()));
+                      byte[] chunk = new byte[bytesRead];
+                      System.arraycopy(buffer.array(), 0, chunk, 0, bytesRead);
+                      conversation.appendAudio(Base64.getEncoder().encodeToString(chunk));
                     } catch (Exception e) {
                       if (e.getMessage() != null && e.getMessage().contains("closed")) {
                         System.out.println("会话已关闭。停止录音。");
@@ -903,7 +1033,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
       <Tab title="手动模式">
         <Accordion title="OmniWithoutServerVad.java">
           ```java
-          // DashScope Java SDK 2.20.9 及以上版本
+          // DashScope Java SDK 2.22.15 及以上版本
 
           import com.alibaba.dashscope.audio.omni.*;
           import com.alibaba.dashscope.exception.NoApiKeyException;
@@ -1061,7 +1191,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                   .model("qwen3.5-omni-plus-realtime")
                   // 如果未配置环境变量，请将下一行替换为你的 API Key: .apikey("sk-xxx")
                   .apikey(System.getenv("DASHSCOPE_API_KEY"))
-                  .url("wss://dashscope.aliyuncs.com/api-ws/v1/realtime")
+                  .url("wss://maas.qianwenaiapi.com/api-ws/v1/realtime")
                   .build();
               AtomicReference<CountDownLatch> responseDoneLatch = new AtomicReference<>(null);
               responseDoneLatch.set(new CountDownLatch(1));
@@ -1254,6 +1384,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
           class TurnDetectionMode(Enum):
             SERVER_VAD = "server_vad"
+            SEMANTIC_VAD = "semantic_vad"
             MANUAL = "manual"
 
           class OmniRealtimeClient:
@@ -1419,6 +1550,8 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                     self._is_responding = False
                     self._current_response_id = None
                     self._current_item_id = None
+                    if event_type in self.extra_event_handlers:
+                      self.extra_event_handlers[event_type](event)
                   elif event_type == "input_audio_buffer.speech_started":
                     print("检测到说话开始")
                     if self._is_responding:
@@ -1474,7 +1607,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
           服务端自动判断用户何时开始和停止说话并作出响应。
 
-        - 手动模式（按住说话，松开发送）
+        - 手动模式（手动控制语音起止）
 
           由客户端控制说话的开始和结束。用户说完后，客户端需主动向服务端发送消息。
 
@@ -1528,12 +1661,12 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                 player = AudioPlayer(pyaudio_instance=p)
 
                 client = OmniRealtimeClient(
-                  base_url="wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+                  base_url="wss://maas.qianwenaiapi.com/api-ws/v1/realtime",
                   api_key=os.environ.get("DASHSCOPE_API_KEY"),
                   model="qwen3.5-omni-plus-realtime",
                   voice="Tina",
                   instructions="你是小云，一个风趣幽默的助手。",
-                  turn_detection_mode=TurnDetectionMode.SERVER_VAD,
+                  turn_detection_mode=TurnDetectionMode.SEMANTIC_VAD,
                   on_text_delta=lambda t: print(f"\n助手: {t}", end="", flush=True),
                   on_audio_delta=player.add_audio,
                 )
@@ -1873,7 +2006,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                   audio_player.stop_receiving_data()
 
                 realtime_client = OmniRealtimeClient(
-                  base_url="wss://dashscope.aliyuncs.com/api-ws/v1/realtime",
+                  base_url="wss://maas.qianwenaiapi.com/api-ws/v1/realtime",
                   api_key=api_key,
                   model="qwen3.5-omni-plus-realtime",
                   voice="Tina",
@@ -2027,7 +2160,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
           # 替换为您的 API Key，或通过环境变量 DASHSCOPE_API_KEY 设置
           API_KEY = os.getenv("DASHSCOPE_API_KEY", "your-api-key")
-          MODEL = "qwen3.5-omni-plus-realtime"
+          MODEL = "qwen3.8-omni-flash-realtime"
           # 替换 {endpoint} 为您联系商务经理获取的接入地址
           SIGNALING_URL = f"https://{{endpoint}}/api/v1/webrtc/realtime?model={MODEL}"
 
@@ -2786,7 +2919,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
                setAnswerBtn.disabled = false;
 
                const escapedSdp = sdp.replace(/'/g, "'\\''");
-               curlBox.value = `curl -X POST 'https://{endpoint}/api/v1/webrtc/realtime?model=qwen3.5-omni-plus-realtime' \\\n  -H 'Content-Type: application/sdp' \\\n  -H 'Authorization: Bearer $DASHSCOPE_API_KEY' \\\n  --data-binary '${escapedSdp}'`;
+               curlBox.value = `curl -X POST 'https://{endpoint}/api/v1/webrtc/realtime?model=qwen3.8-omni-flash-realtime' \\\n  -H 'Content-Type: application/sdp' \\\n  -H "Authorization: Bearer $DASHSCOPE_API_KEY" \\\n  --data-binary '${escapedSdp}'`;
                copyCurlBtn.disabled = false;
 
                setStatus('Offer SDP 已生成，复制 curl 命令到终端获取 Answer SDP', 'connecting');
@@ -2932,58 +3065,63 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
   </Tab>
 </Tabs>
 
-## 交互流程
+VAD/手动模式交互流程以及 Qwen3.8-Omni-Flash-Realtime MCP 交互流程（工具发现、调用、审批与续接），参见[交互流程](/api-reference/real-time-multimodal/interaction-process)。
 
-<Tabs>
-  <Tab title="VAD 模式">
-    在 [session.update](/api-reference/real-time-multimodal/client-events) 事件中将 `session.turn_detection.type` 设为 `"server_vad"` 或 `"semantic_vad"` 即可启用 VAD 模式。适用于语音通话场景。WebSocket 和 WebRTC 均支持 VAD 模式，两者的服务端事件一致，区别在于音频和图片的传输方式不同。
+## 多通道音频、视频聚合与 MCP <span id="realtime-advanced-config" />
 
-    <Note>
-      WebRTC 仅支持 VAD 模式，不支持 Manual 模式。WebRTC 的音频通过 RTP 直接传输，无需发送 `input_audio_buffer.append` 事件；图片通过视频轨道传输，不支持 `input_image_buffer.append` 事件。控制指令和服务端事件通过 DataChannel 传输，事件类型与 WebSocket 一致。
-    </Note>
+以下配置适用于 Qwen3.8-Omni-Flash-Realtime，按需在首次输入音频前配置。
 
-    交互流程如下：
+- **多通道音频（WebSocket 接入）**：在首段音频前设置 `session.audio.input.format`。支持 1、2、4 声道；多通道必须为 PCM、16000 Hz、s16le、interleaved。2 声道使用 `raw_mic_array`，4 声道使用 `foa_ambix`。字段约束和 JSON 片段见[客户端事件](/api-reference/real-time-multimodal/client-events#session-audio-multichannel)。
+- **视频聚合**：`session.video.input.representation_compact` 默认为 `none`；设为 `normal` 可聚合视频表征，降低计算开销，适用于不依赖细粒度视觉信息的场景。也必须在首段音频前配置，开始输入后不得修改。
+- **Function Calling**：工具结果通过 `conversation.item.create` 回填，`item.type` 设为 `function_call_output`。
+- **音色**：默认音色为 `Tina`。新接入使用 `session.audio.output.voice`，它优先于兼容字段 `session.voice`。支持 `longanlingxin`（龙安灵心，知心温暖音）等音色。使用方式和声音复刻入口见[音色列表](/developer-guides/speech/omni-voice-list#qwen38-voices)。
+- **MCP**：在 `session.tools` 中配置公网 HTTPS MCP Streamable HTTP 服务；默认需要审批。先确认工具发现完成，再发起需要该工具的 Response。执行结果、拒绝和失败处理以及续答步骤见[交互流程](/api-reference/real-time-multimodal/interaction-process#mcp-工具调用)。
 
-    1. 客户端发送音频数据。WebSocket 通过 [input\_audio\_buffer.append](/api-reference/real-time-multimodal/client-events) 事件发送；WebRTC 通过音频轨道（RTP）自动传输，无需手动发送事件。
-    2. 服务端检测到语音开始，通过 DataChannel（WebRTC）或 WebSocket 发送 [input\_audio\_buffer.speech\_started](/api-reference/real-time-multimodal/server-events) 事件。
-    3. 服务端检测到语音结束，发送 [input\_audio\_buffer.speech\_stopped](/api-reference/real-time-multimodal/server-events) 事件。
-    4. 服务端自动提交音频缓冲区，发送 [input\_audio\_buffer.committed](/api-reference/real-time-multimodal/server-events) 事件。
-    5. 服务端开始生成响应，依次发送 [response.created](/api-reference/real-time-multimodal/server-events)、[conversation.item.created](/api-reference/real-time-multimodal/server-events) 等事件。模型的音频回复通过 WebSocket 的 [response.audio.delta](/api-reference/real-time-multimodal/server-events) 事件增量返回，或通过 WebRTC 的音频轨道（RTP）直接传输。
-    6. 响应过程中，服务端通过 [response.audio\_transcript.delta](/api-reference/real-time-multimodal/server-events) 事件增量返回文字转录，最终发送 [response.done](/api-reference/real-time-multimodal/server-events) 事件标志响应完成。
+### SDK 配置视频聚合
 
-| 生命周期    | 客户端事件                                                                                                                                                                                                                                             | 服务端事件                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 会话初始化   | [session.update](/api-reference/real-time-multimodal/client-events) - 会话配置                                                                                                                                                                        | [session.created](/api-reference/real-time-multimodal/server-events) - 会话已创建。[session.updated](/api-reference/real-time-multimodal/server-events) - 会话配置已更新                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| 用户音频输入  | WebSocket：[input\_audio\_buffer.append](/api-reference/real-time-multimodal/client-events) - 将音频追加到缓冲区。[input\_image\_buffer.append](/api-reference/real-time-multimodal/client-events) - 将图像追加到缓冲区。WebRTC：音频通过 RTP 音频轨道自动传输，图片通过视频轨道传输，无需发送上述事件。 | [input\_audio\_buffer.speech\_started](/api-reference/real-time-multimodal/server-events) - 检测到语音开始。[input\_audio\_buffer.speech\_stopped](/api-reference/real-time-multimodal/server-events) - 检测到语音结束。[input\_audio\_buffer.committed](/api-reference/real-time-multimodal/server-events) - 服务端已收到提交的音频                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| 服务端音频输出 | 无                                                                                                                                                                                                                                                 | [response.created](/api-reference/real-time-multimodal/server-events) - 服务端开始生成响应。[conversation.item.created](/api-reference/real-time-multimodal/server-events) - 对话项已创建。[response.audio\_transcript.delta](/api-reference/real-time-multimodal/server-events) - 增量生成的转写文本。WebSocket：[response.audio.delta](/api-reference/real-time-multimodal/server-events) - 模型增量生成的音频。WebRTC：音频通过 RTP 音频轨道直接传输，不返回此事件。[response.audio\_transcript.done](/api-reference/real-time-multimodal/server-events) - 文本转写完成。[response.audio.done](/api-reference/real-time-multimodal/server-events) - 音频生成完成。[response.done](/api-reference/real-time-multimodal/server-events) - 响应完成。`conversation.item.input_audio_transcription.delta` - 用户语音输入的文字流式转录（需在 session.update 中启用 input\_audio\_transcription）。`conversation.item.input_audio_transcription.completed` - 用户语音输入的文字转录完成（需在 session.update 中启用 input\_audio\_transcription） |
-  </Tab>
+Qwen3.8-Omni-Flash-Realtime 使用 DashScope Python SDK 2.0.1 及以上版本，或 Java SDK 2.22.15 及以上版本。视频聚合参数通过 SDK 透传：Python 在 `update_session` 中传入 `input_video_representation_compact`，Java 通过 `OmniRealtimeConfig.builder().parameters(...)` 传入。
 
-  <Tab title="手动模式">
-    在 [session.update](/api-reference/real-time-multimodal/client-events) 事件中将 `session.turn_detection` 设为 `null` 即可启用手动模式。在此模式下，客户端通过显式发送 `input_audio_buffer.commit` 和 `response.create` 事件来请求服务端响应。该模式适用于按键说话场景，如聊天应用中的语音消息。
+以下示例配置一个 Manual 模式会话：文本与音频输出、`Tina` 音色、关闭输入转写，并启用视频聚合。先按下方 SDK 示例建立连接，将模型设为 `qwen3.8-omni-flash-realtime`，用本例替换该示例的会话配置调用，在首段音频输入前调用一次。`session` 为已连接的 SDK 会话。SDK 会同时发送音色、VAD 等配置；如需其他音色、VAD 或转写设置，在同一次调用中完整设置。Java 需导入 `java.util.Arrays`、`java.util.Map`、`java.util.HashMap`、`com.alibaba.dashscope.audio.omni.OmniRealtimeConfig` 和 `com.alibaba.dashscope.audio.omni.OmniRealtimeModality`。
 
-    交互流程如下：
+<CodeGroup>
+  ```python Python
+  session.update_session(
+      output_modalities=['audio', 'text'],
+      voice="Tina",
+      enable_turn_detection=False,
+      enable_input_audio_transcription=False,
+      input_video_representation_compact="normal",
+  )
+  ```
 
-    1. 客户端可随时发送 [input\_audio\_buffer.append](/api-reference/real-time-multimodal/client-events) 和 [input\_image\_buffer.append](/api-reference/real-time-multimodal/client-events) 事件，将音频和图像数据追加到缓冲区。
-       <Info>在发送 input\_image\_buffer.append 事件之前，需至少发送一次 input\_audio\_buffer.append 事件。</Info>
-    2. 客户端发送 [input\_audio\_buffer.commit](/api-reference/real-time-multimodal/client-events) 事件，提交音频和图像缓冲区。这告知服务端当前轮次的所有用户输入（包括音频和图像）已发送完毕。
-    3. 服务端返回 [input\_audio\_buffer.committed](/api-reference/real-time-multimodal/server-events) 事件。
-    4. 客户端发送 [response.create](/api-reference/real-time-multimodal/client-events) 事件，等待服务端的模型输出。
-    5. 服务端返回 [conversation.item.created](/api-reference/real-time-multimodal/server-events) 事件。
+  ```java Java
+  Map<String, Object> videoInput = new HashMap<>();
+  videoInput.put("representation_compact", "normal");
 
-| 生命周期    | 客户端事件                                                                                                                                                                                                                                                                                                                                                                  | 服务端事件                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 会话初始化   | [session.update](/api-reference/real-time-multimodal/client-events) - 会话配置                                                                                                                                                                                                                                                                                             | [session.created](/api-reference/real-time-multimodal/server-events) - 会话创建。[session.updated](/api-reference/real-time-multimodal/server-events) - 会话配置已更新                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
-| 用户音频输入  | [input\_audio\_buffer.append](/api-reference/real-time-multimodal/client-events) - 将音频追加到缓冲区。[input\_image\_buffer.append](/api-reference/real-time-multimodal/client-events) - 将图像追加到缓冲区。[input\_audio\_buffer.commit](/api-reference/real-time-multimodal/client-events) - 向服务端提交音频和图像。[response.create](/api-reference/real-time-multimodal/client-events) - 创建模型响应 | [input\_audio\_buffer.committed](/api-reference/real-time-multimodal/server-events) - 服务端已收到提交的音频                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-| 服务端音频输出 | [input\_audio\_buffer.clear](/api-reference/real-time-multimodal/client-events) - 清空音频缓冲区中的音频                                                                                                                                                                                                                                                                          | [response.created](/api-reference/real-time-multimodal/server-events) - 服务端开始生成响应。[response.output\_item.added](/api-reference/real-time-multimodal/server-events) - 响应期间新增输出内容。[conversation.item.created](/api-reference/real-time-multimodal/server-events) - 对话项已创建。[response.content\_part.added](/api-reference/real-time-multimodal/server-events) - 助手消息项中新增输出内容。[response.audio\_transcript.delta](/api-reference/real-time-multimodal/server-events) - 增量生成的转写文本。[response.audio.delta](/api-reference/real-time-multimodal/server-events) - 模型增量生成的音频。[response.audio\_transcript.done](/api-reference/real-time-multimodal/server-events) - 文本转写完成。[response.audio.done](/api-reference/real-time-multimodal/server-events) - 音频生成完成。[response.content\_part.done](/api-reference/real-time-multimodal/server-events) - 助手消息的文本或音频流式输出完成。[response.output\_item.done](/api-reference/real-time-multimodal/server-events) - 助手消息的整个输出项流式传输完成。[response.done](/api-reference/real-time-multimodal/server-events) - 响应完成 |
-  </Tab>
-</Tabs>
+  Map<String, Object> video = new HashMap<>();
+  video.put("input", videoInput);
+
+  Map<String, Object> parameters = new HashMap<>();
+  parameters.put("video", video);
+
+  OmniRealtimeConfig config =
+      OmniRealtimeConfig.builder()
+          .modalities(Arrays.asList(OmniRealtimeModality.AUDIO, OmniRealtimeModality.TEXT))
+          .voice("Tina")
+          .enableTurnDetection(false)
+          .enableInputAudioTranscription(false)
+          .parameters(parameters)
+          .build();
+  conversation.updateSession(config);
+  ```
+</CodeGroup>
 
 ## 联网搜索
 
 联网搜索功能允许模型使用实时检索到的信息进行回复，适用于需要最新信息的场景，如股票价格、天气预报等。模型会自主决定是否进行联网搜索。
 
 <Info>
-  仅 `Qwen3.5-Omni-Plus-Realtime` 模型支持联网搜索。默认情况下该功能处于关闭状态，需要通过 `session.update` 事件开启。
+  Qwen3.8-Omni-Flash-Realtime 和 Qwen3.5-Omni-Realtime 系列模型支持联网搜索，默认关闭，需通过 `session.update` 事件启用。
 
   有关计费详情，请参阅[计费说明](/developer-guides/getting-started/pricing)中 `agent` 策略的说明。
 </Info>
@@ -3037,25 +3175,27 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
     import os
     import base64
     import time
-    import json
+    from concurrent.futures import ThreadPoolExecutor
+
     import pyaudio
-    from dashscope.audio.qwen_omni import MultiModality, AudioFormat, OmniRealtimeCallback, OmniRealtimeConversation
     import dashscope
 
-    dashscope.api_key = os.getenv('DASHSCOPE_API_KEY')
-    url = 'wss://dashscope.aliyuncs.com/api-ws/v1/realtime'
-    model = 'qwen3.5-omni-plus-realtime'
+    client = dashscope.Client(
+      # 如果未设置环境变量，请将下一行替换为你的 API Key：api_key="sk-xxx"
+      api_key=os.getenv('DASHSCOPE_API_KEY'),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+    model = 'qwen3.8-omni-flash-realtime'
     voice = 'Tina'
 
-    class SearchCallback(OmniRealtimeCallback):
-      def __init__(self, pya):
-        self.pya = pya
-        self.out = None
-      def on_open(self):
-        self.out = self.pya.open(format=pyaudio.paInt16, channels=1, rate=24000, output=True)
-      def on_event(self, response):
+    pya = pyaudio.PyAudio()
+    out = pya.open(format=pyaudio.paInt16, channels=1, rate=24000, output=True)
+
+    # 接收线程: 迭代服务端事件
+    def receive_events(session):
+      for response in session.events():
         if response['type'] == 'response.audio.delta':
-          self.out.write(base64.b64decode(response['delta']))
+          out.write(base64.b64decode(response['delta']))
         elif response['type'] == 'conversation.item.input_audio_transcription.delta':
           preview = response.get('text', '') + response.get('stash', '')
           print(f"\r[用户] {preview}", end='', flush=True)
@@ -3069,30 +3209,29 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
           if plugins.get('search'):
             print(f"[搜索] count={plugins['search']['count']}, strategy={plugins['search']['strategy']}")
 
-    pya = pyaudio.PyAudio()
-    callback = SearchCallback(pya)
-    conv = OmniRealtimeConversation(model=model, callback=callback, url=url)
-    conv.connect()
-    conv.update_session(
-      output_modalities=[MultiModality.AUDIO, MultiModality.TEXT],
-      voice=voice,
-      instructions="你是小云，一个私人助手",
-      enable_search=True,
-      search_options={'enable_source': True}
-    )
-    mic = pya.open(format=pyaudio.paInt16, channels=1, rate=16000, input=True)
-    print("联网搜索已开启。对着麦克风说话（按 Ctrl+C 退出）...")
-    try:
-      while True:
-        audio_data = mic.read(3200, exception_on_overflow=False)
-        conv.append_audio(base64.b64encode(audio_data).decode())
-        time.sleep(0.01)
-    except KeyboardInterrupt:
-      conv.close()
-      mic.close()
-      callback.out.close()
-      pya.terminate()
-      print("\n对话已结束")
+    with client.audio.realtime.connect(model=model) as session:
+      session.update_session(
+        output_modalities=['audio', 'text'],
+        voice=voice,
+        instructions="你是小云，一个私人助手",
+        enable_search=True,
+        search_options={'enable_source': True}
+      )
+      mic = pya.open(format=pyaudio.paInt16, channels=1, rate=16000, input=True)
+      print("联网搜索已开启。对着麦克风说话（按 Ctrl+C 退出）...")
+      try:
+        with ThreadPoolExecutor(max_workers=1) as pool:
+          receiver = pool.submit(receive_events, session)
+          while True:
+            audio_data = mic.read(3200, exception_on_overflow=False)
+            session.append_audio(audio_data)
+            time.sleep(0.01)
+      except KeyboardInterrupt:
+        session.close()
+        mic.close()
+        out.close()
+        pya.terminate()
+        print("\n对话已结束")
     ```
   </Tab>
 
@@ -3151,9 +3290,9 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
           AtomicBoolean shouldStop = new AtomicBoolean(false);
 
           OmniRealtimeParam param = OmniRealtimeParam.builder()
-              .model("qwen3.5-omni-plus-realtime")
+              .model("qwen3.8-omni-flash-realtime")
               .apikey(System.getenv("DASHSCOPE_API_KEY"))
-              .url("wss://dashscope.aliyuncs.com/api-ws/v1/realtime")
+              .url("wss://maas.qianwenaiapi.com/api-ws/v1/realtime")
               .build();
 
           OmniRealtimeConversation conversation = new OmniRealtimeConversation(param, new OmniRealtimeCallback() {
@@ -3211,7 +3350,9 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
           while (!shouldStop.get()) {
             int bytesRead = mic.read(buffer.array(), 0, buffer.capacity());
             if (bytesRead > 0) {
-              conversation.appendAudio(Base64.getEncoder().encodeToString(buffer.array()));
+              byte[] chunk = new byte[bytesRead];
+              System.arraycopy(buffer.array(), 0, chunk, 0, bytesRead);
+              conversation.appendAudio(Base64.getEncoder().encodeToString(chunk));
             }
             Thread.sleep(20);
           }
@@ -3241,7 +3382,7 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
     import threading
 
     API_KEY = os.getenv("DASHSCOPE_API_KEY")
-    API_URL = "wss://dashscope.aliyuncs.com/api-ws/v1/realtime?model=qwen3.5-omni-plus-realtime"
+    API_URL = "wss://maas.qianwenaiapi.com/api-ws/v1/realtime?model=qwen3.8-omni-flash-realtime"
 
     pya = pyaudio.PyAudio()
     out_stream = pya.open(format=pyaudio.paInt16, channels=1, rate=24000, output=True)
@@ -3300,7 +3441,12 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
   </Tab>
 </Tabs>
 
-- [服务端事件](/api-reference/real-time-multimodal/server-events)
+## API 参考
+
+- **事件协议**：[客户端事件](/api-reference/real-time-multimodal/client-events)、[服务端事件](/api-reference/real-time-multimodal/server-events)
+- **SDK**：[Python SDK](/api-reference/real-time-multimodal/realtime-python-sdk)、[Java SDK](/api-reference/real-time-multimodal/realtime-java-sdk)
+- **AOQ 协议**：[AOQ SDK 概述](/api-reference/realtime-api/aoq-sdk-intro)
+- **协议选型**：[Realtime API 概述](/api-reference/realtime-api/overview)（WebSocket、WebRTC 与 AOQ 的对比）
 
 ## 计费与限流
 
@@ -3308,26 +3454,31 @@ Qwen3.5-Omni-Realtime 系列这类端到端实时多模态模型，在单个模�
 
 Qwen-Omni-Realtime 按不同输入模态（如音频和图像）消耗的 Token 数量计费。有关计费的详细信息，请参阅[计费说明](/developer-guides/getting-started/pricing)。
 
+输出语音时，`qwen3.8-omni-flash-realtime` 的音频及对应文本分别按音频输出和文本输出单价计费；Qwen3.5-Omni-Realtime 系列仅对音频计费，对应文本不计费。
+
+MCP 工具调用不额外收费，模型推理仍按模型价格计费。调用流程与使用限制见[交互流程](/api-reference/real-time-multimodal/interaction-process#mcp-工具调用)。
+
 <Note>
   在多轮实时对话中，模型每次生成响应时，需要将上下文窗口内的所有历史对话内容（包括之前各轮的音频、图片和文本）与本轮新增输入一并作为输入 Token 进行处理。因此，输入 Token 会随对话轮次的增加而逐轮累积，而非仅计算当前轮次的新增输入。
 
   例如，假设一段 10 秒的音频输入转换为 70 个 Token（Qwen3.5-Omni-Realtime 系列模型），在第 3 轮对话时，该音频仍在上下文窗口内，则它依然会被计入第 3 轮的输入 Token。实际计费的输入 Token 数 = 上下文窗口内所有历史轮次的内容 Token 数 + 本轮新增输入的 Token 数。
 </Note>
 
-<Accordion title="音频和图片 Token 换算规则">
+<Accordion title="音频、图片、视频 Token 换算规则">
   <Tabs>
     <Tab title="音频">
-      - Qwen3.5-Omni-Realtime：输入音频总 Token 数 = 音频时长（秒）x 7；输出音频总 Token 数 = 音频时长（秒）x 12.5
-      - Qwen3-Omni-Flash-Realtime：输入与输出音频的总 Token 数 = 音频时长（秒）x 12.5
-      - Qwen-Omni-Turbo-Realtime：输入与输出音频的总 Token 数 = 音频时长（秒）x 25
+      - Qwen3.8-Omni-Flash-Realtime、Qwen3.5-Omni-Realtime：输入音频总 Token 数 = 音频时长（秒）x 7；输出音频总 Token 数 = 音频时长（秒）x 12.5
+      - `qwen3-omni-flash-realtime-2025-09-15`：输入与输出音频总 Token 数 = 音频时长（秒）x 12.5
 
       若音频时长不足 1 秒，按 1 秒计算。
+
+      `qwen3.8-omni-flash-realtime` 开启空间音频输入时，音频输入 Token 数为普通音频的 2 倍，2 通道和 4 通道的倍数相同。
     </Tab>
 
     <Tab title="图片">
-      - `Qwen3.5-Omni-Plus-Realtime` 模型：每 `32x32` 像素消耗 1 Token
-      - `Qwen3-Omni-Flash-Realtime` 系列模型：每 `32x32` 像素消耗 1 Token
-      - `Qwen-Omni-Turbo-Realtime` 模型：每 `28x28` 像素消耗 1 Token
+      <a id="realtime-image-tokens" />
+
+      - `qwen3.8-omni-flash-realtime`、Qwen3.5-Omni-Realtime 系列模型、`qwen3-omni-flash-realtime-2025-09-15`：每 `32x32` 像素消耗 1 Token
 
       单张图片最少消耗 4 个 Token，最多支持 1,280 个 Token。可使用以下代码估算图片消耗的总 Token 数：
 
@@ -3336,9 +3487,7 @@ Qwen-Omni-Realtime 按不同输入模态（如音频和图像）消耗的 Token 
       from PIL import Image
       import math
 
-      # Qwen-Omni-Turbo-Realtime 模型的缩放因子为 28
-      # factor = 28
-      # Qwen3-Omni-Flash-Realtime 和 Qwen3.5-Omni-Realtime 系列模型的缩放因子为 32
+      # Qwen3.8-Omni-Flash-Realtime、Qwen3.5-Omni-Realtime 系列模型、qwen3-omni-flash-realtime-2025-09-15 的缩放因子为 32
       factor = 32
 
       def token_calculate(image_path='', duration=10):
@@ -3392,6 +3541,12 @@ Qwen-Omni-Realtime 按不同输入模态（如音频和图像）消耗的 Token 
         total_token = token_calculate(image_path="xxx/test.jpg", duration=10)
       ```
     </Tab>
+
+    <Tab title="视频">
+      `qwen3.8-omni-flash-realtime` 的视频基础计量沿用 Qwen3.5-Omni-Realtime，视频画面的像素换算见[图片 Token 规则](#realtime-image-tokens)。
+
+      `qwen3.8-omni-flash-realtime` 的视频输入在 `representation_compact="normal"` 时，视频 Token 数为未开启聚合时的 1/4。
+    </Tab>
   </Tabs>
 </Accordion>
 
@@ -3399,7 +3554,22 @@ Qwen-Omni-Realtime 按不同输入模态（如音频和图像）消耗的 Token 
 
 有关模型限流规则的详细信息，请参阅[限流说明](/developer-guides/administration/rate-limits)。
 
-## 常见问题
+## 常见问题 <span id="realtime-faq" />
+
+### 连接着但不说话，也会计费吗？ <span id="faq-silence-billing" />
+
+保持连接本身不计费。上传的静音是否计入音频输入用量，取决于所用模式：
+
+- **服务端 VAD**：被服务端过滤的静音不会计入音频输入用量。
+- **Manual 模式**：客户端手动提交的静音会计入音频输入用量。
+
+音频输入 Token 数记录在 [response.done](/api-reference/real-time-multimodal/server-events) 事件中，字段位置为 `response` → `usage` → `input_tokens_details` → `audio_tokens`。模型按输入、输出 Token 计费，详细规则见[计费规则](#计费规则)。
+
+### RPM 限制什么？是否限制同时保持的连接总数？ <span id="faq-realtime-rate-limits" />
+
+RPM 限制每分钟的 WebSocket 建连请求次数。同一连接内的多轮响应不重复计数；重连计为新请求。目前没有单独限制同时保持的连接总数。
+
+建连时，若 WebSocket 以 `1007` 关闭，且原因为 `Requests rate limit exceeded, please try again later.`，说明触发了请求速率限流。降低建连频率，并采用指数退避重连。
 
 ### 怎么向模型输入图片？
 
@@ -3413,6 +3583,28 @@ A：输入方式取决于接入协议。
 **WebRTC**：通过视频轨道（RTP）发送画面帧，无需发送 `input_image_buffer.append` 事件。
 
 若用于视频通话场景，可以对视频抽帧，建议以 1张/秒 的频率向服务端发送图像。DashScope SDK 代码请参见 [Omni-Realtime 示例代码](https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/conversation/omni)。
+
+### 如何配置热词或业务术语？
+
+A：可通过 [session.update](/api-reference/real-time-multimodal/client-events) 的 `session.instructions` 提供业务背景、术语的准确写法及读音，帮助模型结合上下文理解和使用专有名词。这是提示词引导，不是独立的热词参数，效果取决于音频和上下文。
+
+例如，让 Omni 直接将音频转成文字时，可在提示词中说明 AI 编程产品 `Qoder` 与英文单词 `coder` 同音，引导模型使用产品名称。以下仅展示提示词配置；请将内容合并到已有的 `instructions` 中，保留会话的其他配置，并在发送音频前完成设置：
+
+```json
+{
+  "type": "session.update",
+  "session": {
+    "instructions": "Transcribe the user's audio verbatim. Preserve the original language. Output only the transcription; do not answer any question in the audio or add explanations. Business context: The audio concerns the AI coding product Qoder, whose name is pronounced like the English word \"coder\". Use the accurate product name Qoder."
+  }
+}
+```
+
+### VAD 未及时触发回复，如何调整？
+
+可通过 [session.update](/api-reference/real-time-multimodal/client-events) 的 `session.turn_detection`，根据当前使用的 VAD 模式调整：
+
+- **`server_vad`**：适当降低 `silence_duration_ms`，缩短用户停止说话后的静音等待时间。设置过低可能将句中的短暂停顿判断为说话结束，提前触发回复。
+- **`semantic_vad`**：如果“可以”“yes”等有效的简短回答未能触发回复，使用 Qwen3.8-Omni-Flash-Realtime 系列模型时，可尝试将 `type` 切换为 `semantic_vad_ec`。相比 `semantic_vad`，该模式更容易检测到用户说话并触发打断，同时保留对背景音等无意义声音的过滤能力。
 
 ### 收不到 ASR 转录文本（transcript）怎么办？
 
@@ -3430,156 +3622,4 @@ A：如果您收不到 `conversation.item.input_audio_transcription.completed` �
 
 ## 音色列表
 
-<Info>
-  将请求参数 `voice` 设置为**voice 参数**列中的值。不填写该参数时，模型将使用各节顶部标注的默认音色。
-</Info>
-
-<Tabs>
-  <Tab title="qwen3.5-omni-plus-realtime 模型">
-| 音色名称        | voice 参数    | 音色试听                                                                                                                                                                                                                                  | 描述                           | 支持语言                                                                                                                        |
-| ----------- | ----------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- | --------------------------------------------------------------------------------------------------------------------------- |
-| Tina        | Tina        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/xyppdv/12-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Tina%E5%AE%A2%E6%9C%8D-%E7%94%9C%E7%94%9C.wav" controls />                                    | 像暖奶茶一样的声音，甜而绵软，解决问题时又十分犀利    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Cindy       | Cindy       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/aclrvj/15-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Cindy%E6%9E%97%E6%AC%A3%E5%AE%9C.wav" controls />                                             | 甜言蜜语的台湾小女生                   | 中文（台湾腔）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| Liora Mira  | Liora Mira  | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/persfp/55-%E8%B6%85%E8%87%AA%E7%84%B6-Liora+Mira%E6%B8%85%E6%AC%A2.wav" controls />                                                          | 用温柔将日常温暖编织的声音                | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Sunnybobi   | Sunnybobi   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/qrllli/56-%E8%B6%85%E8%87%AA%E7%84%B6-Sunnybobi%E7%9F%A5%E8%8A%9D.wav" controls />                                                           | 开朗又有些社恐的邻家女孩                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Raymond     | Raymond     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/xmgmiq/57-%E8%B6%85%E8%87%AA%E7%84%B6-Raymond%E6%9E%97%E5%B7%9D%E9%87%8E.wav" controls />                                                    | 声音清澈、爱吃外卖的宅男                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Ethan       | Ethan       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/yiltdj/2-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Ethan%E6%99%A8%E7%85%A6.wav" controls />                                                       | 标准的普通话略带北方口音，明亮、温暖、充满活力和少年感  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Theo Calm   | Theo Calm   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ahrmvm/14-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Theo+Calm%E4%BA%88%E5%AE%89.wav" controls />                                                  | 在沉默中表达理解，用语言进行治愈             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Serena      | Serena      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/fwbyvg/3-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Serena%E8%8B%8F%E7%91%B6.wav" controls />                                                      | 温柔的小女生                       | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Harvey      | Harvey      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/zerjrv/13-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Harvey%E5%8E%9A.wav" controls />                                                              | 带着岁月沉淀感的嗓音，低沉醇厚，弥漫着咖啡与旧书页的气息 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Maia        | Maia        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/sjijzk/4-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Maia%E5%9B%9B%E6%9C%88.wav" controls />                                                        | 知性与温柔的融合                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Evan        | Evan        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ofoawp/16-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Evan%E6%B1%9F%E6%99%A8.wav" controls />                                                       | 大学生——青春可人                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Qiao        | Qiao        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/mmeiqp/9-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Qiao%E5%B0%8F%E4%B9%94%E5%A6%B9.wav" controls />                                               | 不只是可爱——表面甜美，内在充满个性           | 中文（台湾腔）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| Momo        | Momo        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/oceaso/7-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Momo%E8%8C%89%E5%85%94.wav" controls />                                                        | 调皮捣蛋，专门来逗你开心的                | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Wil         | Wil         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/rikanp/18-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Wil%E4%BC%9F%E4%BC%A6.wav" controls />                                                        | 说话带有港台腔的深圳小伙子                | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Angel       | Angel       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/rvlqxi/22-%E7%99%BE%E4%BA%BA%E4%B8%AD%E8%8B%B1-Angel%E5%8F%B0%E6%99%AE-%E5%AE%89%E7%90%AA.wav" controls />                                   | 带点台湾腔，而且特别甜                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Li Cassian  | Li Cassian  | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/zrumyi/20-%E7%99%BE%E4%BA%BA%E4%B8%AD%E8%8B%B1-Li+Cassian%E4%B8%9C%E5%8E%82-%E6%9D%8E%E5%85%AC%E5%85%AC.wav" controls />                     | 说话克制，三分留白，七分看眼色              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Mia         | Mia         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/mvvjsr/23-%E7%99%BE%E4%BA%BA%E4%B8%AD%E8%8B%B1-Mia%E6%B8%A9%E6%9F%94%E7%94%9F%E6%B4%BB%E5%8D%9A%E4%B8%BB-%E8%88%92%E7%84%B6.wav" controls /> | 生活艺术家，用舒缓的声音分享慢生活美学与日常的舒适    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Joyner      | Joyner      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/kqdpuc/21-%E7%99%BE%E4%BA%BA%E4%B8%AD%E8%8B%B1-Joyner%E5%96%9C%E5%89%A7%E6%8B%85%E5%BD%93-%E9%98%BF%E9%80%97.wav" controls />                | 搞笑、夸张、接地气                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Gold        | Gold        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/itneib/17-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Gold%E9%87%91%E7%88%B7.wav" controls />                                                       | 美国西海岸黑人说唱歌手                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Katerina    | Katerina    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/snmpko/1-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Katerina%E5%8D%A1%E6%8D%B7%E7%90%B3%E5%A8%9C.wav" controls />                                  | 成熟御姐音，节奏感和共鸣感十足              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Ryan        | Ryan        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/qoberf/6-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Ryan%E7%94%9C%E8%8C%B6.wav" controls />                                                        | 节奏紧凑，充满戏剧张力，真实与张力并存          | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Jennifer    | Jennifer    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/jlniab/5-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Jennifer%E8%A9%B9%E5%A6%AE%E5%BC%97.wav" controls />                                           | 电影级质感的高级美式女声                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Aiden       | Aiden       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/kpjpsh/8-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-Aiden%E8%89%BE%E7%99%BB.wav" controls />                                                       | 擅长烹饪的美式青年                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Mione       | Mione       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/egonpc/10-%E7%B2%BE%E5%93%81%E4%B8%AD%E8%8B%B1-%E6%95%8F%E5%84%BFMione.wav" controls />                                                      | 成熟知性的英国邻家女孩                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| 四川 - Sunny  | Sunny       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/sapgqb/24-%E6%96%B9%E8%A8%80-Sunny%E5%9B%9B%E5%B7%9D-%E6%99%B4%E5%84%BF.wav" controls />                                                     | 甜系四川女孩，暖到你心窝                 | 中文（四川话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| 北京 - Dylan  | Dylan       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/dyfsbo/25-%E6%96%B9%E8%A8%80-Dylan%E5%8C%97%E4%BA%AC-%E6%99%93%E4%B8%9C.wav" controls />                                                     | 北京胡同里长大的小爷                   | 中文（北京话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| 四川 - Eric   | Eric        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ryrviu/29-%E6%96%B9%E8%A8%80-Eric%E5%9B%9B%E5%B7%9D-%E7%A8%8B%E5%B7%9D.wav" controls />                                                      | 四川成都的耙耳朵                     | 中文（四川话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| 天津 - Peter  | Peter       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ijvjvm/30-%E6%96%B9%E8%A8%80-Peter%E5%A4%A9%E6%B4%A5-%E6%9D%8E%E5%BD%BC%E5%BE%97.wav" controls />                                            | 天津范儿相声演员，专业捧哏                | 中文（天津话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| Joseph Chen | Joseph Chen | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/hoevpf/31-%E6%96%B9%E8%A8%80-Joseph+Chen%E9%98%BF%E6%A8%B8%E4%BC%AF.wav" controls />                                                         | 久居东南亚的华侨，温暖而怀旧的声音            | 中文（闽南话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| 陕西 - Marcus | Marcus      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/aeujio/27-%E6%96%B9%E8%A8%80-Marcus%E9%99%95%E8%A5%BF-%E7%A7%A6%E5%B7%9D.wav" controls />                                                    | 脸宽话少心眼实，嗓子低沉——最地道的陕西味        | 中文（陕西话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| 南京 - Li     | Li          | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/qzvjna/26-%E6%96%B9%E8%A8%80-Li%E5%8D%97%E4%BA%AC-%E8%80%81%E6%9D%8E.wav" controls />                                                        | 脾气暴躁的舅舅                      | 中文（南京话）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文 |
-| 粤语 - Rocky  | Rocky       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/tqrrbv/28-%E6%96%B9%E8%A8%80-Rocky%E7%B2%A4%E8%AF%AD-%E9%98%BF%E5%BC%BA.wav" controls />                                                     | 风趣幽默的线上聊天搭子                  | 中文（粤语）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文  |
-| Sohee       | Sohee       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/uzquwr/32-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Sohee%E7%B4%A0%E7%86%99.wav" controls />                                                               | 温暖开朗、充满情感的韩国欧尼               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Lenn        | Lenn        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ouyvix/36-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Lenn%E8%8E%B1%E6%81%A9.wav" controls />                                                                | 理性内核，叛逆细节——穿西装听朋克后摇的德国青年     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Ono Anna    | Ono Anna    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/hroefj/41-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Ono+Anna%E5%B0%8F%E9%87%8E%E6%9D%8F.wav" controls />                                                   | 古灵精怪的青梅竹马                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Sonrisa     | Sonrisa     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/yenlcd/33-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Sonrisa%E7%B4%A2%E5%B0%BC%E8%8E%8E.wav" controls />                                                    | 温暖外向的拉美女性                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Bodega      | Bodega      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/fxupdt/40-%E5%A4%9A%E8%AF%AD%E7%A7%8D-_Bodega%E5%8D%9A%E5%BE%B7%E5%8A%A0_.wav" controls />                                                   | 热情温暖的西班牙男士                   | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Emilien     | Emilien     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/nccsml/39-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Emilien%E5%9F%83%E7%B1%B3%E5%B0%94%E5%AE%89.wav" controls />                                           | 浪漫的法国大哥哥                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Andre       | Andre       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/brawiq/35-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Andre%E5%AE%89%E5%BE%B7%E9%9B%B7.wav" controls />                                                      | 充满磁性、自然且沉稳的男声                | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Radio Gol   | Radio Gol   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/fdwthh/38-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Radio+Gol%E6%8B%89%E8%BF%AA%E5%A5%A5%C2%B7%E6%88%88%E5%B0%94.wav" controls />                          | 充满激情的足球解说员，用诗意的方式解说比赛        | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Alek        | Alek        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/qnvjpt/34-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Alek%E9%98%BF%E5%88%97%E5%85%8B.wav" controls />                                                       | 冷如俄罗斯灵魂，暖如大衣毛衬               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Rizky       | Rizky       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ayiemz/53-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Rizky%E9%98%BF%E5%8A%9B.wav" controls />                                                               | 声音辨识度高的印尼青年                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Roya        | Roya        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/cdwqkx/51-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Roya%E8%90%9D%E9%9B%85.wav" controls />                                                                | 热爱运动的自由女孩                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Arda        | Arda        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/fwyavd/44-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Arda%E9%98%BF%E5%B0%94%E8%BE%BE.wav" controls />                                                       | 不高不低——干净、清脆、微暖               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Hana        | Hana        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/cjnmjx/49-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Hana%E9%98%BF%E5%B9%B8.wav" controls />                                                                | 爱狗的成熟越南女性                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Dolce       | Dolce       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ucuzdb/37-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Dolce%E5%A4%9A%E5%B0%94%E5%88%87.wav" controls />                                                      | 慵懒的意大利男士                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Jakub       | Jakub       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/hihfhl/52-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Jakub%E9%9B%85%E5%85%8B.wav" controls />                                                               | 有魅力的波兰小镇文艺青年                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Griet       | Griet       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/faclxs/47-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Griet%E6%B5%B7%E5%A8%9C.wav" controls />                                                               | 成熟有艺术感的荷兰女性                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Eliska      | Eliska      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/yxcryo/42-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Elis%CC%8Cka%E8%89%BE%E8%8E%89%E5%8D%A1.wav" controls />                                               | 每个词都带着中欧的手工艺感和温暖             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Marina      | Marina      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/lcwqne/54-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Marina%E7%8E%9B%E4%B8%BD%E5%A8%9C.wav" controls />                                                     | 在多元文化城市长大的女孩                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Siiri       | Siiri       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/cmisss/43-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Siiri%E8%A5%BF%E8%8A%AC.wav" controls />                                                               | 克制而柔和——说话节奏像平静的湖面            | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Ingrid      | Ingrid      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/trlafw/45-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Ingrid%E6%9E%97%E6%81%A9.wav" controls />                                                              | 来自挪威乡村的女性                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Sigga       | Sigga       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/ddoxbu/50-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Sigga%E6%B5%B7%E5%A8%9C.wav" controls />                                                               | 冰岛小镇走出的知性女生                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Bea         | Bea         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/cxvkiu/48-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Bea%E9%9B%85%E5%A8%9C.wav" controls />                                                                 | 爱喝咖啡的甜美菲律宾女性                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Chloe       | Chloe       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260330/pdgxsp/46-%E5%A4%9A%E8%AF%AD%E7%A7%8D-Chloe%E6%80%9D%E6%80%A1.wav" controls />                                                               | 马来西亚上班族                      | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Cherry      | Cherry      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/beuyzk/cherry.wav" controls />                                                                                                               | 阳光、积极、友好、自然的小女生              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| Chelsie     | Chelsie     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/vwbycc/chelsie.wav" controls />                                                                                                              | 二次元虚拟女友                      | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文         |
-| 粤语 - Kiki   | Kiki        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/uytsln/Kiki.wav" controls />                                                                                                                 | 甜甜的香港闺蜜型女孩                   | 中文（粤语）、中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文、泰文、印尼文、阿拉伯文、越南文、土耳其文、芬兰文、波兰文、印地文、荷兰文、捷克文、乌尔都文、塔加洛文、瑞典文、丹麦文、希伯来文、冰岛文、马来文、挪威文、波斯文  |
-  </Tab>
-
-  <Tab title="qwen3-omni-flash-realtime-2025-12-01 模型">
-| 音色名称        | voice 参数    | 音色试听                                                                                                                         | 描述                          | 支持语言                                 |
-| ----------- | ----------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------ |
-| Cherry      | Cherry      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/beuyzk/cherry.wav" controls />      | 阳光、积极、友好、自然的小女生             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Serena      | Serena      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/jaryjr/serena.wav" controls />      | 温柔的小女生                      | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Ethan       | Ethan       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/zdypqw/ethan.wav" controls />       | 标准的普通话略带北方口音，阳光、温暖、充满活力和少年感 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Chelsie     | Chelsie     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/vwbycc/chelsie.wav" controls />     | 二次元虚拟女友                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Momo        | Momo        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/wwvnai/Momo.wav" controls />        | 调皮捣蛋，专门来逗你开心的               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Vivian      | Vivian      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/nsceii/Vivian.wav" controls />      | 自信、可爱，带点小脾气                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Moon        | Moon        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/ofwrbi/Moon.wav" controls />        | 酷感十足的月白                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Maia        | Maia        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/nyolrs/Maia.wav" controls />        | 知性与温柔的融合                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Kai         | Kai         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/auvfor/Kai.wav" controls />         | 耳朵的听觉 SPA                   | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Nofish      | Nofish      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/xfujvu/Nofish.wav" controls />      | 不会发翘舌音的设计师                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Bella       | Bella       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/sqifuq/Bella.wav" controls />       | 爱喝酒，但醉了不打人的小女生              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Jennifer    | Jennifer    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/mpnadj/Jennifer.wav" controls />    | 电影级质感的高级美式英语女声              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Ryan        | Ryan        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/golfay/Ryan.wav" controls />        | 节奏紧凑，充满戏剧张力，真实与张力并存         | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Katerina    | Katerina    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/kccink/Katerina.wav" controls />    | 成熟御姐音，节奏感令人难忘               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Aiden       | Aiden       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/tqvufz/Aiden.wav" controls />       | 擅长烹饪的美式英语青年                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Eldric Sage | Eldric Sage | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/spivxs/Eldric+Sage.wav" controls /> | 沉稳睿智的长者                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Mia         | Mia         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/lmltol/Mia.wav" controls />         | 温柔如春水，乖巧如新雪                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Mochi       | Mochi       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/rkufkm/Mochi.wav" controls />       | 聪明伶俐的青年                     | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Bellona     | Bellona     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/tygsle/Bellona.wav" controls />     | 有力而清晰的声音，赋予角色生命             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Vincent     | Vincent     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/kebnyr/Vincent.wav" controls />     | 独特的烟嗓                       | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Bunny       | Bunny       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/ghplhs/Bunny.wav" controls />       | 萌度爆棚的小女生                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Neil        | Neil        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/pijnzm/Neil.wav" controls />        | 平直基线音准，精准清晰的咬字              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Elias       | Elias       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/nmmxxu/Elias.wav" controls />       | 保持学术严谨的同时运用故事叙述技巧           | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Arthur      | Arthur      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/meallp/Arthur.wav" controls />      | 简单质朴的声音，沉浸在岁月与烟草的气息中        | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Nini        | Nini        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/eyqilp/Nini.wav" controls />        | 软糯如年糕的黏糯音                   | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Ebona       | Ebona       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/luobgc/Ebona.wav" controls />       | 神秘的耳语声                      | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Seren       | Seren       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/dgkixm/Seren.wav" controls />       | 温柔舒缓的入眠音，让你更快入睡             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Pip         | Pip         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/imoqkf/Pip.wav" controls />         | 古灵精怪、充满童趣的小男孩               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Stella      | Stella      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/yaveza/Stella.wav" controls />      | 甜美迷离的少女音，正义绝不偏航             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Bodega      | Bodega      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/zmgtoy/Bodega.wav" controls />      | 热情满满的西班牙男士                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Sonrisa     | Sonrisa     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/vvfnbj/Sonrisa.wav" controls />     | 开朗外向的拉美女性                   | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Alek        | Alek        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/zhsjeg/Alek.wav" controls />        | 冷如伏特加，暖如羊绒衫                 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Dolce       | Dolce       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/relmip/Dolce.wav" controls />       | 慵懒的意大利男士                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Sohee       | Sohee       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/rtwsqc/Sohee.wav" controls />       | 温暖开朗、充满情感的韩国欧尼              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Ono Anna    | Ono Anna    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/zuyjhc/Ono+Anna.wav" controls />    | 古灵精怪的青梅竹马                   | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Lenn        | Lenn        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/aydjlf/Lenn.wav" controls />        | 穿西装听朋克后摇的德国青年               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Emilien     | Emilien     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/uyxxsv/Emilien.wav" controls />     | 浪漫的法国大哥哥                    | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Andre       | Andre       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/nvvnme/Andre.wav" controls />       | 充满磁性、自然且沉稳的男声               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Radio Gol   | Radio Gol   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251120/wqzuwr/Radio+Gol.wav" controls />   | 足球诗人 Radio Gol              | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| 上海 - Jada   | Jada        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/yivmnv/Jada.wav" controls />        | 语速快、精力充沛的上海阿姨               | 上海话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 北京 - Dylan  | Dylan       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/zpcsut/Dylan.wav" controls />       | 北京胡同里长大的小伙子                 | 北京话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 南京 - Li     | Li          | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/qnznyp/Li.wav" controls />          | 耐心的瑜伽老师                     | 南京话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 陕西 - Marcus | Marcus      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/jrzvli/Marcus.wav" controls />      | 脸宽话少心眼实，嗓子低沉                | 陕西话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 闽南话 - Roy   | Roy         | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/mbnpyn/Roy.wav" controls />         | 幽默直爽的台湾小伙子                  | 闽南话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 天津 - Peter  | Peter       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/myvkvo/Peter.wav" controls />       | 天津味儿相声，专业捧哏                 | 天津话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 四川 - Sunny  | Sunny       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/xyenuq/Sunny.wav" controls />       | 甜到化不开的四川女孩                  | 四川话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 四川 - Eric   | Eric        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/nmvyje/Eric.wav" controls />        | 在成都街头走一走的四川男子               | 四川话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 粤语 - Rocky  | Rocky       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/ppiqel/Rocky.wav" controls />       | 幽默风趣的阿强，线上聊天搭子              | 粤语、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| 粤语 - Kiki   | Kiki        | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/uytsln/Kiki.wav" controls />        | 甜甜的香港闺蜜型女孩                  | 粤语、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-  </Tab>
-
-  <Tab title="qwen3-omni-flash-realtime / qwen3-omni-flash-realtime-2025-09-15 模型">
-| 音色名称        | voice 参数 | 音色试听                                                                                                                         | 描述                          | 支持语言                                 |
-| ----------- | -------- | ---------------------------------------------------------------------------------------------------------------------------- | --------------------------- | ------------------------------------ |
-| Cherry      | Cherry   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/beuyzk/cherry.wav" controls />      | 阳光、积极、友好、自然的小女生             | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Ethan       | Ethan    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/zdypqw/ethan.wav" controls />       | 标准的普通话略带北方口音，阳光、温暖、充满活力和少年感 | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Nofish      | Nofish   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/mstuvi/Nofish.wav" controls />      | 不会发翘舌音的设计师                  | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Jennifer    | Jennifer | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/gttbqe/Jennifer.wav" controls />    | 电影级质感的高级美式女声                | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Ryan        | Ryan     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/gobhpm/Ryan.wav" controls />        | 节奏紧凑，充满戏剧张力，真实与张力并存         | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Katerina    | Katerina | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/kzqjth/Katerina_01.wav" controls /> | 成熟御姐音，节奏感令人难忘               | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| Elias       | Elias    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/xdilkl/Elias.wav" controls />       | 保持学术严谨的同时运用故事叙述技巧           | 中文、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| 上海 - Jada   | Jada     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/yivmnv/Jada.wav" controls />        | 语速快、精力充沛的上海阿姨               | 上海话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 北京 - Dylan  | Dylan    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/zpcsut/Dylan.wav" controls />       | 北京胡同里长大的小伙子                 | 北京话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 四川 - Sunny  | Sunny    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/xyenuq/Sunny.wav" controls />       | 甜到化不开的四川女孩                  | 四川话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 南京 - Li     | Li       | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/qnznyp/Li.wav" controls />          | 耐心的瑜伽老师                     | 南京话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 陕西 - Marcus | Marcus   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/jrzvli/Marcus.wav" controls />      | 脸宽话少心眼实，嗓子低沉                | 陕西话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 闽南话 - Roy   | Roy      | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/mbnpyn/Roy.wav" controls />         | 幽默直爽的台湾小伙子                  | 闽南话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 天津 - Peter  | Peter    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/myvkvo/Peter.wav" controls />       | 天津味儿相声，专业捧哏                 | 天津话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-| 粤语 - Rocky  | Rocky    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/ppiqel/Rocky.wav" controls />       | 幽默风趣的阿强，线上聊天搭子              | 粤语、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| 粤语 - Kiki   | Kiki     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/uytsln/Kiki.wav" controls />        | 甜甜的香港闺蜜型女孩                  | 粤语、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文  |
-| 四川 - Eric   | Eric     | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250916/nmvyje/Eric.wav" controls />        | 在成都街头走一走的四川男子               | 四川话、英文、法文、德文、俄文、意大利文、西班牙文、葡萄牙文、日文、韩文 |
-  </Tab>
-
-  <Tab title="Qwen-Omni-Turbo-Realtime 模型">
-| 音色名称    | voice 参数 | 音色试听                                                                                                                     | 描述                          | 支持语言  |
-| ------- | -------- | ------------------------------------------------------------------------------------------------------------------------ | --------------------------- | ----- |
-| Cherry  | Cherry   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/beuyzk/cherry.wav" controls />  | 阳光、积极、友好、自然的小女生             | 中文、英文 |
-| Serena  | Serena   | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/jaryjr/serena.wav" controls />  | 温柔的小女生                      | 中文、英文 |
-| Ethan   | Ethan    | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/zdypqw/ethan.wav" controls />   | 标准的普通话略带北方口音，阳光、温暖、充满活力和少年感 | 中文、英文 |
-| Chelsie | Chelsie  | <audio src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20250804/vwbycc/chelsie.wav" controls /> | 二次元虚拟女友                     | 中文、英文 |
-  </Tab>
-</Tabs>
+各全模态模型支持的音色、试听样例和 `voice` 参数取值，见[全模态音色列表](/developer-guides/speech/omni-voice-list)。

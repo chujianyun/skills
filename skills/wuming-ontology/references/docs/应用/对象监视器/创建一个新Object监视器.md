@@ -5,7 +5,7 @@
 # 创建一个新Object监视器
 
 :::callout{theme="warning"}
-Object监视器已被[Automate](https://www.palantir.com/docs/foundry/automate/overview/)取代。Automate是一个完全向后兼容的产品，提供了平台中所有业务自动化的单一入口。
+Object监视器已被[Automate](https://www.palantir.com/docs/zh/foundry/automate/overview/)取代。Automate是一个完全向后兼容的产品，提供了平台中所有业务自动化的单一入口。
 :::
 
 :::callout{theme="neutral"}

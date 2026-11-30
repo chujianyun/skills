@@ -1,0 +1,22 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 删除记忆", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/memory_nodes/{memory_node_id}": {
+      "delete": {
+        "operationId": "deleteMemory",
+        "summary": "删除记忆",
+        "description": "删除指定的记忆片段条目。删除后不可恢复。",
+        "parameters": [
+          { "name": "memory_node_id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "记忆节点 ID" }
+        ],
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

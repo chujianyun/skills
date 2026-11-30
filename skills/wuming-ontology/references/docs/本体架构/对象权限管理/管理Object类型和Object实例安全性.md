@@ -7,16 +7,16 @@
 \*\*Ontology数据（Object类型）\*\*的访问控制和权限管理主要有两种形式：[Object输入数据源](#object-input-datasources)和[细粒度访问控制](#granular-access-controls-in-the-foundry-ontology)。
 
 :::callout{theme="neutral"}
-侧边栏中的**检查访问**面板可用于检查某人对Workshop或Slate应用的访问权限，包括对相关Object类型、其数据源和细粒度访问控制的访问。更多信息，请参见[检查访问面板文档](https://www.palantir.com/docs/foundry/security/checking-permissions/)。
+侧边栏中的**检查访问**面板可用于检查某人对Workshop或Slate应用的访问权限，包括对相关Object类型、其数据源和细粒度访问控制的访问。更多信息，请参见[检查访问面板文档](https://www.palantir.com/docs/zh/foundry/security/checking-permissions/)。
 :::
 
 ## Object输入数据源
 
 Foundry Ontology中[Object实例](../../%E5%AE%9A%E4%B9%89%E6%9C%AC%E4%BD%93/%E5%AF%B9%E8%B1%A1%E9%93%BE%E6%8E%A5%E7%B1%BB%E5%9E%8B/Object%20types/%E6%A6%82%E8%A7%88.md)的数据权限由应用于输入数据源的权限控制。Foundry Ontology中的Object类型可以将三种类型的资源作为其输入数据源：Foundry数据集、Foundry受限视图和Foundry流。正在开发以支持Ontology中的其他数据源类型。
 
-* **[Foundry数据集](https://www.palantir.com/docs/foundry/data-integration/datasets/)：** Foundry数据集是用于在Foundry Ontology中创建Object实例的最常见输入数据源。数据集中的每一行对应于Foundry Ontology中的一个完整Object实例，任何对数据集拥有至少`Viewer`权限的用户都可以访问从该数据集创建的所有Object实例。
-* **[Foundry受限视图（RVs）](https://www.palantir.com/docs/foundry/security/restricted-views/)：** Foundry受限视图是用于在Foundry中授予行级权限的资源。受限视图也用于在Foundry Ontology中授予Object实例级别的访问控制。通过满足策略限制来访问受限视图中某特定行的用户，也可以访问从该行创建的Object实例。
-* **[Foundry流](https://www.palantir.com/docs/foundry/data-integration/streams/)：** Foundry流是用于Foundry Ontology中低延迟流数据的输入数据源。通过偏离用于非流Foundry数据集的批处理基础设施，流能够在秒或分钟级别将数据索引到Foundry Ontology。任何对流数据源拥有至少`Viewer`权限的用户都可以访问从该流数据源创建的所有Object实例。
+* **[Foundry数据集](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/)：** Foundry数据集是用于在Foundry Ontology中创建Object实例的最常见输入数据源。数据集中的每一行对应于Foundry Ontology中的一个完整Object实例，任何对数据集拥有至少`Viewer`权限的用户都可以访问从该数据集创建的所有Object实例。
+* **[Foundry受限视图（RVs）](https://www.palantir.com/docs/zh/foundry/security/restricted-views/)：** Foundry受限视图是用于在Foundry中授予行级权限的资源。受限视图也用于在Foundry Ontology中授予Object实例级别的访问控制。通过满足策略限制来访问受限视图中某特定行的用户，也可以访问从该行创建的Object实例。
+* **[Foundry流](https://www.palantir.com/docs/zh/foundry/data-integration/streams/)：** Foundry流是用于Foundry Ontology中低延迟流数据的输入数据源。通过偏离用于非流Foundry数据集的批处理基础设施，流能够在秒或分钟级别将数据索引到Foundry Ontology。任何对流数据源拥有至少`Viewer`权限的用户都可以访问从该流数据源创建的所有Object实例。
 
 ## Foundry Ontology中的细粒度访问控制
 

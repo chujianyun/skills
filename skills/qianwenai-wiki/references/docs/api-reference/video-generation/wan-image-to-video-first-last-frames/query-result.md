@@ -28,7 +28,7 @@ info:
   description: 使用 Wan kf2v 模型，基于首帧图像、尾帧图像和文本提示词，生成过渡自然流畅的视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -103,7 +103,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -123,7 +123,7 @@ components:
           description: 模型名称。
           enum:
             - wan2.2-kf2v-flash
-            - wan2.1-kf2v-plus
+            - wanx2.1-kf2v-plus
           example: wan2.2-kf2v-flash
         input:
           type: object
@@ -144,11 +144,11 @@ components:
               example: low resolution, error, worst quality, low quality, deformed, extra fingers, bad proportions
             first_frame_url:
               type: string
-              description: 首帧图像的 URL。输出视频的宽高比与该图像一致。必须可公开访问（HTTP 或 HTTPS）。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 360–2000 像素；文件大小：不超过 10 MB。
+              description: 首帧图像的 URL。输出视频的宽高比与该图像一致。必须可公开访问（HTTP 或 HTTPS）。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 240–8000 像素；文件大小：不超过 10 MB。
               example: https://wanx.alicdn.com/material/20250318/first_frame.png
             last_frame_url:
               type: string
-              description: 尾帧图像的 URL。必须可公开访问（HTTP 或 HTTPS）。分辨率可与首帧不同，无需对齐。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 360–2000 像素；文件大小：不超过 10 MB。
+              description: 尾帧图像的 URL。必须可公开访问（HTTP 或 HTTPS）。分辨率可与首帧不同，无需对齐。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 240–8000 像素；文件大小：不超过 10 MB。
               example: https://wanx.alicdn.com/material/20250318/last_frame.png
         parameters:
           $ref: "#/components/schemas/I2VFirstLastParameters"
@@ -158,7 +158,7 @@ components:
       properties:
         resolution:
           type: string
-          description: 生成视频的分辨率档位。调整清晰度（总像素数）但不改变宽高比。视频宽高比与首帧图像一致。**分辨率影响计费**：1080P > 720P > 480P。可选值取决于模型：`wan2.2-kf2v-flash`：480P、720P、1080P（默认：720P）；`wan2.1-kf2v-plus`：480P、720P（默认：720P）。
+          description: 生成视频的分辨率档位。调整清晰度（总像素数）但不改变宽高比。视频宽高比与首帧图像一致。**分辨率影响计费**：1080P > 720P > 480P。可选值取决于模型：`wan2.2-kf2v-flash`：480P、720P、1080P（默认：720P）；`wanx2.1-kf2v-plus`：480P、720P（默认：720P）。
           enum:
             - 480P
             - 720P
@@ -175,6 +175,10 @@ components:
           type: boolean
           description: 是否启用提示词优化。启用后，大语言模型将对输入提示词进行改写，对短提示词效果更佳，但会增加处理时间。默认值：`true`。
           default: true
+        template:
+          type: string
+          description: 视频特效模板的名称。使用此参数时，仅需传入 `first_frame_url`，无需传入 prompt 和 last_frame_url。不同模型支持不同的特效模板，调用前请查阅万相-图生视频-视频特效列表，以免调用失败。
+          example: hanfu-1
         watermark:
           type: boolean
           description: 在视频右下角添加「AI 生成」水印。默认值：`false`。

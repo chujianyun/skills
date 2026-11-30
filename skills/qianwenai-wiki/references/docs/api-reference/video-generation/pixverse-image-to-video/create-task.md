@@ -4,15 +4,122 @@
 
 # 爱诗 PixVerse — 创建任务
 
-> 提交 PixVerse 图生视频任务
+> 基于首帧图片提交爱诗 PixVerse 图生视频异步任务
 
-从单张图片生成最长 15 秒、最高 1080P 分辨率的视频，支持多镜头和自动音效。
+<Note>
+  请先[获取 API Key](/api-reference/preparation/api-key) 并[配置为环境变量](/api-reference/preparation/export-api-key-env)。
+</Note>
 
-## 模型选择
+## 模型概览
 
-- **pixverse/pixverse-c1-it2v**：擅长动作、特效和快速运动场景。多镜头通过提示词格式实现（`镜头1：... 镜头2：...`），无需 `shot_type` 参数。
-- **pixverse/pixverse-v6-it2v**：通用图生视频模型。多镜头需设置 `shot_type: "multi"`。
-- **pixverse/pixverse-v5.6-it2v**：旧版模型，建议升级至 v6。
+| 模型名                           | 说明                                              |
+| ----------------------------- | ----------------------------------------------- |
+| pixverse/pixverse-v6-max-it2v | 新一代旗舰模型（推荐），支持最长 15 秒、有声视频与 360P～1080P 多种分辨率    |
+| pixverse/pixverse-c1-it2v     | 旗舰动作与特效模型，适合动态镜头、打光等复杂运动场景；首帧模式支持通过提示词格式指定镜头类型  |
+| pixverse/pixverse-v6-it2v     | 通用高质量模型，适合人像、风景等多种主题；通过 `shot_type` 参数开启多镜头模式   |
+| pixverse/pixverse-v5.6-it2v   | 旧版模型，最大分辨率 1080P，支持时长 5、8、10 秒（1080P 仅支持 5、8 秒） |
+
+## 输入限制
+
+**首帧图像要求**
+
+| 限制项    | 要求                                 |
+| ------ | ---------------------------------- |
+| 格式     | JPG、PNG、WEBP                       |
+| 边长     | 建议单边不低于 100 像素；不支持单边超过 10000 像素的图片 |
+| 文件大小   | 不超过 20 MB                          |
+| URL 类型 | HTTP/HTTPS 公网可访问地址                 |
+| 数量     | 推荐传入 1 张；传入多张时系统只采用最后一张            |
+
+媒体对象的 `type` 固定为 `image_url`。**提示词**支持中英文，UTF-8 编码，超出长度会自动截断：v6-max、c1、v6 模型不超过 5000 字符，v5.6 模型不超过 2048 字符。
+
+**分辨率与时长**
+
+| 模型                            | 支持分辨率                | 支持时长                                  |
+| ----------------------------- | -------------------- | ------------------------------------- |
+| pixverse/pixverse-v6-max-it2v | 360P、540P、720P、1080P | 1–15 秒                                |
+| pixverse/pixverse-c1-it2v     | 360P、540P、720P、1080P | 1–15 秒                                |
+| pixverse/pixverse-v6-it2v     | 360P、540P、720P、1080P | 1–15 秒                                |
+| pixverse/pixverse-v5.6-it2v   | 360P、540P、720P、1080P | 360P/540P/720P: 5、8、10 秒；1080P: 5、8 秒 |
+
+## 多镜头模式
+
+**c1 模型**：在 `input.prompt` 中描述多镜头场景即可，模型会根据提示词内容自动生成对应镜头运动。不支持设置 `shot_type` 参数。
+
+**v6 模型**：将 `parameters.shot_type` 设为 `multi`，模型将自动生成多镜头组合视频；设为 `single`（默认）则输出单一连续镜头。
+
+## 使用流程
+
+1. 调用本接口提交图生视频任务，获取 `task_id`。
+2. 调用[查询结果](/api-reference/video-generation/pixverse-image-to-video/query-result)接口，使用 `task_id` 轮询任务状态，直到获取生成的视频 URL。
+
+## 错误码
+
+大模型服务通用状态码请查阅[错误码](/api-reference/preparation/error-messages)。
+
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    media = [{'type': 'image_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp'}]
+
+    def sample_async_call():
+        # 异步提交视频生成任务
+        try:
+            # audio 不在具名签名内，经 parameters 透传
+            job = client.videos.jobs.create(
+                model='pixverse/pixverse-c1-it2v',
+                media=media,
+                prompt='镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。',
+                resolution='720P',
+                duration=5,
+                watermark=True,
+                parameters={'audio': False})
+            print(job)
+            print("task_id: %s" % job.task_id)
+        except DashScopeError as e:
+            print(f"HTTP返回码：{e.status_code}")
+            print(f"错误码：{e.code}")
+            print(f"错误信息：{e.message}")
+            print("请参考文档：/api-reference/preparation/error-messages")
+            return
+
+        # 查询任务状态
+        try:
+            snapshot = client.videos.jobs.fetch(job.task_id)
+            print(snapshot.status)
+        except DashScopeError as e:
+            print(f"HTTP返回码：{e.status_code}")
+            print(f"错误码：{e.code}")
+            print(f"错误信息：{e.message}")
+            print("请参考文档：/api-reference/preparation/error-messages")
+
+        # 等待任务完成（指数退避轮询，默认总预算24小时）
+        try:
+            done = client.videos.jobs.wait(job)
+            print(done)
+            print(done.video_url)
+        except DashScopeError as e:
+            print(f"HTTP返回码：{e.status_code}")
+            print(f"错误码：{e.code}")
+            print(f"错误信息：{e.message}")
+            print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+        sample_async_call()
+    ```
+  </Tab>
+</Tabs>
 
 ## OpenAPI
 
@@ -23,7 +130,7 @@ info:
   description: 爱诗 PixVerse 图生视频模型根据输入图像和文本提示词，生成一段流畅的视频。API 采用异步调用方式：先 POST 创建任务获取 task_id，再 GET 轮询查询任务状态与结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -63,9 +170,34 @@ paths:
                 $ref: "#/components/schemas/DashScopeErrorResponse"
       x-codeSamples:
         - lang: curl
+          label: cURL - 图生视频（v6-max）
+          source: |-
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
+              -H 'X-DashScope-Async: enable' \
+              -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              -H 'Content-Type: application/json' \
+              -d '{
+              "model": "pixverse/pixverse-v6-max-it2v",
+              "input": {
+                "media": [
+                  {
+                    "type": "image_url",
+                    "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260121/zlpocv/wan-i2v-haigui.webp"
+                  }
+                ],
+                "prompt": "镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。"
+              },
+              "parameters": {
+                "resolution": "720P",
+                "duration": 5,
+                "audio": true,
+                "watermark": true
+              }
+            }'
+        - lang: curl
           label: cURL - 图生视频（c1）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -90,7 +222,7 @@ paths:
         - lang: curl
           label: cURL - 图生视频多镜头（c1，prompt 方式）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -115,7 +247,7 @@ paths:
         - lang: curl
           label: cURL - 图生视频多镜头（v6，shot_type 参数）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -155,10 +287,13 @@ components:
           type: string
           description: |-
             模型名称。可选值：
+
+            - `pixverse/pixverse-v6-max-it2v`：新一代旗舰模型，推荐使用
             - `pixverse/pixverse-c1-it2v`：针对打斗、法术特效及高速运动等动态场景
             - `pixverse/pixverse-v6-it2v`：通用场景
-            - `pixverse/pixverse-v5.6-it2v`：建议升级至 v6
+            - `pixverse/pixverse-v5.6-it2v`：旧版模型，建议升级至 v6
           enum:
+            - pixverse/pixverse-v6-max-it2v
             - pixverse/pixverse-c1-it2v
             - pixverse/pixverse-v6-it2v
             - pixverse/pixverse-v5.6-it2v
@@ -171,7 +306,7 @@ components:
           properties:
             prompt:
               type: string
-              description: 文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-c1-it2v 和 pixverse-v6-it2v 不超过 5000 个字符，pixverse-v5.6-it2v 不超过 2048 个字符，超过部分会自动截断。
+              description: 文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-v6-max-it2v、pixverse-c1-it2v 和 pixverse-v6-it2v 不超过 5000 个字符，pixverse-v5.6-it2v 不超过 2048 个字符，超过部分会自动截断。
               example: 镜头从海龟下方缓缓上移，海龟悠然游动，腹部细节清晰可见。
             media:
               type: array
@@ -212,7 +347,7 @@ components:
           type: integer
           description: |-
             生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。
-            - pixverse-c1-it2v 和 pixverse-v6-it2v：取值范围 [1, 15] 之间的整数
+            - pixverse-v6-max-it2v、pixverse-c1-it2v 和 pixverse-v6-it2v：取值范围 [1, 15] 之间的整数
             - pixverse-v5.6-it2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8
           minimum: 1
           maximum: 15

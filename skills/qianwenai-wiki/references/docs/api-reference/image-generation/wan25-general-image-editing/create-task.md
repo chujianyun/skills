@@ -21,7 +21,7 @@ info:
   description: Wan2.5 通用图像编辑 API。通过文本提示词对图像进行编辑，保持主体一致性。支持单图编辑和多图融合，最多支持三张参考图。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -83,7 +83,7 @@ paths:
         - lang: curl
           label: 单图编辑
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -103,7 +103,7 @@ paths:
         - lang: curl
           label: 多图融合
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -125,24 +125,25 @@ paths:
           source: |-
             import base64
             import mimetypes
-            from http import HTTPStatus
             from urllib.parse import urlparse, unquote
             from pathlib import PurePosixPath
 
             import dashscope
             import requests
-            from dashscope import ImageSynthesis
+            from dashscope import DashScopeError
             import os
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # --- 图像输入：使用 Base64 编码 ---
             def encode_file(file_path):
               mime_type, _ = mimetypes.guess_type(file_path)
               if not mime_type or not mime_type.startswith("image/"):
-                raise ValueError("Unsupported or unrecognized image format")
+                raise ValueError("不支持或无法识别的图像格式")
               with open(file_path, "rb") as image_file:
                 encoded_string = base64.b64encode(image_file.read()).decode('utf-8')
               return f"data:{mime_type};base64,{encoded_string}"
@@ -167,39 +168,42 @@ paths:
             # image_url_2 = encode_file("./image_2.png")
 
             print('----同步调用，请稍候----')
-            rsp = ImageSynthesis.call(api_key=api_key,
-                                      model="wan2.5-i2i-preview",
-                                      prompt="Place the alarm clock from Image 1 next to the vase on the dining table in Image 2.",
-                                      images=[image_url_1, image_url_2],
-                                      negative_prompt="",
-                                      n=1,
-                                      # size="1280*1280",
-                                      prompt_extend=True,
-                                      watermark=False,
-                                      seed=12345)
-            print('response: %s' % rsp)
-            if rsp.status_code == HTTPStatus.OK:
-              for result in rsp.output.results:
+            try:
+              # generate 为一步式调用（提交+等待），返回已完成的任务结果
+              job = client.images.generate(model="wan2.5-i2i-preview",
+                                           prompt="Place the alarm clock from Image 1 next to the vase on the dining table in Image 2.",
+                                           extra_input={'images': [image_url_1, image_url_2]},
+                                           negative_prompt="",
+                                           n=1,
+                                           # size="1280*1280",
+                                           prompt_extend=True,
+                                           watermark=False,
+                                           seed=12345)
+              print('response: %s' % job)
+              for result in job.results:
                 file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
                 with open('./%s' % file_name, 'wb+') as f:
                   f.write(requests.get(result.url).content)
-            else:
-              print('同步调用失败，status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
+            except DashScopeError as e:
+              print(f"HTTP返回码：{e.status_code}")
+              print(f"错误码：{e.code}")
+              print(f"错误信息：{e.message}")
+              print("请参考文档：/api-reference/preparation/error-messages")
         - lang: python
           label: Python SDK - 异步调用
           source: |-
             import os
-            from http import HTTPStatus
             from urllib.parse import urlparse, unquote
             from pathlib import PurePosixPath
             import dashscope
             import requests
-            from dashscope import ImageSynthesis
+            from dashscope import DashScopeError
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             image_url_1 = "https://img.alicdn.com/imgextra/i3/O1CN0157XGE51l6iL9441yX_!!6000000004770-49-tps-1104-1472.webp"
             image_url_2 = "https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp"
@@ -211,57 +215,45 @@ paths:
               wait_async_task(task_info)
 
             def create_async_task():
-              rsp = ImageSynthesis.async_call(api_key=api_key,
-                              model="wan2.5-i2i-preview",
-                              prompt="Place the alarm clock from Image 1 next to the vase on the dining table in Image 2.",
-                              images=[image_url_1, image_url_2],
-                              negative_prompt="",
-                              n=1,
-                              # size="1280*1280",
-                              prompt_extend=True,
-                              watermark=False,
-                              seed=12345)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output)
-              else:
-                print('调用失败，status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
-              return rsp
+              job = client.images.jobs.create(model="wan2.5-i2i-preview",
+                                              prompt="Place the alarm clock from Image 1 next to the vase on the dining table in Image 2.",
+                                              extra_input={'images': [image_url_1, image_url_2]},
+                                              negative_prompt="",
+                                              n=1,
+                                              # size="1280*1280",
+                                              prompt_extend=True,
+                                              watermark=False,
+                                              seed=12345)
+              print(job)
+              print(job.task_id, job.status)
+              return job
 
             def wait_async_task(task):
-              rsp = ImageSynthesis.wait(task=task, api_key=api_key)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output)
-                for result in rsp.output.results:
-                  file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
-                  with open('./%s' % file_name, 'wb+') as f:
-                    f.write(requests.get(result.url).content)
-              else:
-                print('调用失败，status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              done = client.images.jobs.wait(task)
+              print(done)
+              print(done.status)
+              for result in done.results:
+                file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
+                with open('./%s' % file_name, 'wb+') as f:
+                  f.write(requests.get(result.url).content)
 
             def fetch_task_status(task):
-              status = ImageSynthesis.fetch(task=task, api_key=api_key)
-              print(status)
-              if status.status_code == HTTPStatus.OK:
-                print(status.output.task_status)
-              else:
-                print('调用失败，status_code: %s, code: %s, message: %s' %
-                          (status.status_code, status.code, status.message))
+              snapshot = client.images.jobs.fetch(task)
+              print(snapshot)
+              print(snapshot.status)
 
             def cancel_task(task):
-              rsp = ImageSynthesis.cancel(task=task, api_key=api_key)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.task_status)
-              else:
-                print('调用失败，status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              job = client.images.jobs.cancel(task)
+              print(job)
 
             if __name__ == '__main__':
-              async_call()
+              try:
+                async_call()
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
         - lang: java
           label: Java SDK - 同步调用
           source: |-
@@ -285,7 +277,7 @@ paths:
             public class Image2Image {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -401,7 +393,7 @@ paths:
             public class Image2Image {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -566,7 +558,7 @@ components:
           example: 1
         watermark:
           type: boolean
-          description: 是否在图像右下角添加固定文字 "AI-generated" 水印。
+          description: 是否添加水印标识，水印位于图片右下角，文案固定为"AI生成"。
           default: false
           example: false
         prompt_extend:

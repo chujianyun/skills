@@ -32,7 +32,7 @@ info:
   description: Wan2.5 通用图像编辑 API。通过文本提示词对图像进行编辑，保持主体一致性。支持单图编辑和多图融合，最多支持三张参考图。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -112,7 +112,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交响应中返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -206,7 +206,7 @@ components:
           example: 1
         watermark:
           type: boolean
-          description: 是否在图像右下角添加固定文字 "AI-generated" 水印。
+          description: 是否添加水印标识，水印位于图片右下角，文案固定为"AI生成"。
           default: false
           example: false
         prompt_extend:

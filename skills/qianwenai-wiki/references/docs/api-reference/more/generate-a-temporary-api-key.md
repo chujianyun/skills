@@ -21,7 +21,7 @@
 临时 API Key 默认 60 秒后过期，可通过 `expire_in_seconds` 设置 1 到 1,800 秒的有效期。
 
 ```bash
-curl -X POST "https://dashscope.aliyuncs.com/api/v1/tokens?expire_in_seconds=1800" \
+curl -X POST "https://maas.qianwenaiapi.com/api/v1/tokens?expire_in_seconds=1800" \
 -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 

@@ -4,7 +4,7 @@
 
 # Webhooks
 
-[Webhook](https://www.palantir.com/docs/foundry/data-connection/webhooks-overview/) 是数据连接中的一个概念，它可以向外部系统（如 Salesforce、SAP 或任何已配置的 HTTP 服务器）发送请求，通常用于修改该外部系统中的数据。
+[Webhook](https://www.palantir.com/docs/zh/foundry/data-connection/webhooks-overview/) 是数据连接中的一个概念，它可以向外部系统（如 Salesforce、SAP 或任何已配置的 HTTP 服务器）发送请求，通常用于修改该外部系统中的数据。
 
 通过设置 Webhook 并将其配置用于一个操作，当终端用户在 Foundry 中应用一个操作时，可以将数据发送到外部系统。这使得 Foundry 中的工作流程能够直接连接到源系统，并将数据和决策写入这些系统。
 
@@ -45,7 +45,7 @@
 
 ## 输入参数
 
-为了在操作中配置 Webhook，您必须填写其所有必需的输入参数。有关 Webhook 输入参数的一般参考资料，请参阅[数据连接文档](https://www.palantir.com/docs/foundry/data-connection/webhooks-reference/#input-parameters)。
+为了在操作中配置 Webhook，您必须填写其所有必需的输入参数。有关 Webhook 输入参数的一般参考资料，请参阅[数据连接文档](https://www.palantir.com/docs/zh/foundry/data-connection/webhooks-reference/#input-parameters)。
 
 有两种方式配置 Webhook 输入参数：通过映射到操作参数，或使用函数。
 
@@ -143,7 +143,7 @@ export class MyFunctions {
 
 当Webhook被配置为[数据输出 Webhook](#writeback-webhooks)时，可以在后续规则中使用其输出参数。当外部系统返回的数据需要立即写入Foundry对象或在后续的[通知](%E9%80%9A%E7%9F%A5.md)或[副作用 Webhook](#side-effect-webhooks)中使用时，这将非常有用。
 
-有关Webhook输出参数的一般参考资料，请参阅[数据连接文档](https://www.palantir.com/docs/foundry/data-connection/webhooks-reference/#output-parameters)。
+有关Webhook输出参数的一般参考资料，请参阅[数据连接文档](https://www.palantir.com/docs/zh/foundry/data-connection/webhooks-reference/#output-parameters)。
 
 要在后续逻辑规则中使用输出参数，请在为逻辑规则填充值时选择**数据输出响应**，然后选择您希望使用的特定输出：
 

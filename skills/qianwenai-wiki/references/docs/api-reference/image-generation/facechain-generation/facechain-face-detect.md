@@ -23,7 +23,7 @@ info:
   description: 人物图像检测 API。检测输入图像中是否包含人脸，用于人物写真生成前的图像筛选。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: Beijing
 security:
   - BearerAuth: []
@@ -110,7 +110,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/vision/facedetection/detect' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/vision/facedetection/detect' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{

@@ -30,7 +30,7 @@ info:
   description: PixVerse 参考生视频模型支持传入多张参考图片或视频，通过文本提示词描述场景，将图片中的主体角色融合生成一段流畅的视频。支持通过 `@ref_name` 语法精确引用参考图中的主体。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -114,7 +114,7 @@ paths:
           label: 查询任务结果
           source: |-
             # 将 {task_id} 替换为创建任务接口返回的实际 task ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -158,11 +158,11 @@ components:
           example: "@男人 坐在靠窗的椅子上，手持@吉他 ，在@咖啡厅 旁演奏一首舒缓的美国乡村民谣"
         media:
           type: array
-          description: 媒体素材列表，用于指定视频生成所需的参考图像或视频。数组的每个元素为一个媒体对象，包含 type 和 url 字段。图像数量：1～7 张。
+          description: 媒体素材列表，用于指定视频生成所需的参考图像或视频。数组的每个元素为一个媒体对象，包含 type 和 url 字段。图像数量：`pixverse/pixverse-v6-r2v-omni` 最多 10 张，其他模型最多 7 张。视频数量（仅 `pixverse/pixverse-v6-r2v-omni` 支持）：1～2 个。
           items:
             $ref: "#/components/schemas/MediaItem"
           minItems: 1
-          maxItems: 7
+          maxItems: 10
     MediaItem:
       type: object
       required:
@@ -179,7 +179,7 @@ components:
         url:
           type: string
           format: uri
-          description: 媒体文件的 URL 地址，必须为公网可访问的 URL。支持 HTTP 或 HTTPS 协议。图像格式支持 JPG、PNG、WEBP，分辨率宽度和高度均不超过 10000 像素，文件大小不超过 20MB。视频格式支持 MP4。
+          description: 媒体文件的 URL 地址，必须为公网可访问的 URL。支持 HTTP 或 HTTPS 协议。图像格式支持 JPG、PNG、WEBP，分辨率宽度和高度均不超过 10000 像素，文件大小不超过 20MB。视频格式支持 MP4、MOV。
         ref_name:
           type: string
           description: 参考图片中主体的名称标识，用于在 prompt 中通过 `@ref_name` 引用对应的参考图片主体。

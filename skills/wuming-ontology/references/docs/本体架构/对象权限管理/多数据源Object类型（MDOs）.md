@@ -8,7 +8,7 @@
 多数据源Object类型（MDOs）仅在Object Storage v2中可用。
 :::
 
-多数据源Object类型（MDO）由Ontology中的多个数据源支持。目前，数据源可以是[Foundry数据集](https://www.palantir.com/docs/foundry/data-integration/datasets/)或[受限视图](https://www.palantir.com/docs/foundry/security/restricted-views/)。
+多数据源Object类型（MDO）由Ontology中的多个数据源支持。目前，数据源可以是[Foundry数据集](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/)或[受限视图](https://www.palantir.com/docs/zh/foundry/security/restricted-views/)。
 
 ## 多数据源Object类型（MDOs）的类型
 

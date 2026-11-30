@@ -1,0 +1,388 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "RAG 知识检索 API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/indices/knowledge/search": {
+      "post": {
+        "operationId": "knowledgeSearch",
+        "summary": "知识检索",
+        "description": "跨多个知识库执行联合语义检索，返回相关切片。检索策略（多库权重、路由、混排、rerank、top_k 等）预先在控制台配置好并发布，调用方只需传入查询意图（query / images）和 agent_id。调用前必须先在控制台发布 agent，否则会报 Agent 未发布。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/KnowledgeSearchRequest"
+              },
+              "example": {
+                "agent_id": "aid-xxxxxxxxxxxxxxxx",
+                "query": "推荐一件适合秋冬的运动夹克",
+                "images": [],
+                "kb_search_configs": [
+                  {
+                    "id": "kb_product_001",
+                    "search_filters": [
+                      {
+                        "tags": [
+                          "秋冬",
+                          "运动"
+                        ]
+                      },
+                      {
+                        "doc_id": [
+                          "file_abc_123"
+                        ]
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "检索成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/KnowledgeSearchResponse"
+                },
+                "example": {
+                  "code": "Success",
+                  "status_code": 200,
+                  "data": {
+                    "total": 5,
+                    "nodes": [
+                      {
+                        "score": 0.9201360940933228,
+                        "metadata": {
+                          "_rc_v_score": 0.9662528038024902,
+                          "image_url": [
+                            "https://example.com/image.jpeg"
+                          ],
+                          "_score": 0.9201360940933228,
+                          "doc_id": "table_xxxxxxxxxxxx_10034682_5780",
+                          "_score_with_weight": 0.9201360940933228,
+                          "_rank_weight": 1,
+                          "doc_name": "商品图库",
+                          "pipeline_id": "your_kb_id",
+                          "_id": "llm-xxxxxxxxxxxx_your_kb_id_table_xxxxxxxxxxxx_10034682_5780",
+                          "media_url": "https://example.com/image.jpeg",
+                          "update_date": "2023-11-4 0:03",
+                          "product_id": "SKU-001",
+                          "product_name": "运动夹克示例",
+                          "category": "服装",
+                          "_knowledge_type": "image",
+                          "_knowledge_scene": "image_qa"
+                        },
+                        "text": "media_url: https://example.com/image.jpeg\nupdate_date: 2023-11-4 0:03\nproduct_id: SKU-001\nproduct_name: 运动夹克示例\ncategory: 服装"
+                      }
+                    ],
+                    "cost_time": 2629
+                  },
+                  "success": true,
+                  "message": "success",
+                  "request_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx",
+                  "status": "SUCCESS"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "InvalidParameter",
+                  "status_code": 400,
+                  "message": "Required parameter missing or invalid.",
+                  "request_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "鉴权失败 — API Key 无效或缺失",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "InvalidApiKey",
+                  "status_code": 401,
+                  "message": "Invalid API-key provided.",
+                  "request_id": "xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/api/v1/indices/knowledge/search\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"agent_id\": \"aid-xxxxxxxxxxxxxxxx\",\n    \"query\": \"推荐一件适合秋冬的运动夹克\",\n    \"images\": [],\n    \"kb_search_configs\": [\n      {\n        \"id\": \"kb_product_001\",\n        \"search_filters\": [\n          {\"tags\": [\"秋冬\", \"运动\"]}\n        ]\n      }\n    ]\n  }'"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nimport requests\n\nresp = requests.post(\n    \"https://maas.qianwenaiapi.com/api/v1/indices/knowledge/search\",\n    headers={\n        \"Authorization\": f\"Bearer {os.getenv('DASHSCOPE_API_KEY')}\",\n        \"Content-Type\": \"application/json\",\n    },\n    json={\n        \"agent_id\": \"aid-xxxxxxxxxxxxxxxx\",\n        \"query\": \"推荐一件适合秋冬的运动夹克\",\n        \"kb_search_configs\": [\n            {\n                \"id\": \"kb_product_001\",\n                \"search_filters\": [\n                    {\"tags\": [\"秋冬\", \"运动\"]}\n                ],\n            }\n        ],\n    },\n)\nprint(resp.json())"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "DashScope API Key，在控制台 [API Key 页面](https://platform.qianwenai.com/home/api-keys) 获取。"
+      }
+    },
+    "schemas": {
+      "KnowledgeSearchRequest": {
+        "type": "object",
+        "required": [
+          "agent_id"
+        ],
+        "properties": {
+          "agent_id": {
+            "type": "string",
+            "description": "知识检索服务（agent）实例 ID。服务端据此加载已发布的 agent_config（含全部 A 类检索策略）。在控制台知识检索页面创建并发布后获取。"
+          },
+          "query": {
+            "type": "string",
+            "default": "",
+            "description": "文本检索意图。与 `images` 至少传入一个；纯图搜时可传空串；非纯图搜场景（未传 `images`）下必填，否则返回 `InvalidParameter`。"
+          },
+          "images": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "default": [],
+            "description": "图片检索意图，元素为图片 URL（须公网可访问）。与 `query` 至少传入一个，可同时传入实现多模态检索。"
+          },
+          "agent_version": {
+            "type": "string",
+            "description": "agent 版本。标准接口仅暴露 `agent_id` / `agent_version` / `query` / `images` / `kb_search_configs`，其余检索策略一律走 agent_config，不在请求中暴露。"
+          },
+          "kb_search_configs": {
+            "type": "array",
+            "description": "知识库过滤配置数组。每个元素对应一个知识库，可指定文档/标签过滤条件。`id` 必须属于 agent 已绑定的知识库，同一请求中不可重复。",
+            "items": {
+              "$ref": "#/components/schemas/KbSearchConfig"
+            }
+          }
+        }
+      },
+      "KbSearchConfig": {
+        "type": "object",
+        "required": [
+          "id"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "description": "知识库 ID（pipeline_id），必须属于 agent 已绑定的知识库。"
+          },
+          "search_filters": {
+            "type": "array",
+            "description": "过滤条件数组，每个元素是一个 JSON 对象。支持按 doc_id、tags、自定义 meta 字段过滤。在线传入的 search_filters 会追加到离线配置的 search_filters 末尾（AND 关系），而非替换。总字节数不超过 80,000。非结构化知识库仅允许 tags 和 meta 两种 key，数组长度不超过 1,000。",
+            "items": {
+              "type": "object",
+              "additionalProperties": true
+            }
+          }
+        }
+      },
+      "KnowledgeSearchResponse": {
+        "type": "object",
+        "description": "检索响应。code、status_code、status、success、message 这几个字段意思接近，建议直接看 success 判断成功与否，用 request_id 关联日志排查。",
+        "properties": {
+          "code": {
+            "type": "string",
+            "description": "业务状态码，`Success` 表示成功；失败时为对应错误码字符串。"
+          },
+          "status_code": {
+            "type": "integer",
+            "description": "语义状态码，成功为 200。"
+          },
+          "status": {
+            "type": "string",
+            "description": "状态枚举，成功 `SUCCESS`，失败 `ERROR`。"
+          },
+          "success": {
+            "type": "boolean",
+            "description": "是否成功。**调用方以此字段作为主判定。**"
+          },
+          "message": {
+            "type": "string",
+            "description": "状态描述。"
+          },
+          "request_id": {
+            "type": "string",
+            "description": "请求唯一标识，排查问题时请提供此 ID。"
+          },
+          "data": {
+            "type": "object",
+            "properties": {
+              "total": {
+                "type": "integer",
+                "description": "命中结果总数。"
+              },
+              "nodes": {
+                "type": "array",
+                "description": "检索结果节点列表，按相关性排序。",
+                "items": {
+                  "$ref": "#/components/schemas/SearchNode"
+                }
+              },
+              "cost_time": {
+                "type": "integer",
+                "description": "本次检索耗时（毫秒）。"
+              }
+            }
+          }
+        }
+      },
+      "SearchNode": {
+        "type": "object",
+        "description": "一条检索结果，包含相关性分数、拼接好的文本和元数据。",
+        "properties": {
+          "score": {
+            "type": "number",
+            "description": "切片与查询的相关性分数，0 到 1 之间，越大越相关。"
+          },
+          "text": {
+            "type": "string",
+            "description": "拼接好的切片文本，按 `字段名: 值` 逐行拼成，默认包含文档名、标题、正文。"
+          },
+          "metadata": {
+            "$ref": "#/components/schemas/SearchNodeMetadata"
+          }
+        }
+      },
+      "SearchNodeMetadata": {
+        "type": "object",
+        "description": "切片元数据，字段随知识库类型变化，按用途分组，详见 metadata 字段分组",
+        "additionalProperties": true,
+        "properties": {
+          "doc_id": {
+            "type": "string",
+            "description": "文档/数据行唯一 ID，如 `table_..._10034682_5780`。"
+          },
+          "doc_name": {
+            "type": "string",
+            "description": "文档名称。"
+          },
+          "title": {
+            "type": "string",
+            "description": "切片标题。"
+          },
+          "hier_title": {
+            "type": "string",
+            "description": "层级标题，按 `>` 分隔的标题路径。"
+          },
+          "content": {
+            "type": "string",
+            "description": "切片原始正文内容。"
+          },
+          "image_url": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "切片包含的图片地址列表。"
+          },
+          "audio_url": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "切片包含的音频地址列表。"
+          },
+          "video_url": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "切片包含的视频地址列表。"
+          },
+          "_knowledge_type": {
+            "type": "string",
+            "description": "知识类型，如 `document`、`image`。"
+          },
+          "_knowledge_scene": {
+            "type": "string",
+            "description": "知识场景，如 `basic_document_qa`、`image_qa`。"
+          },
+          "pipeline_id": {
+            "type": "string",
+            "description": "所属知识库 ID。"
+          },
+          "workspace_id": {
+            "type": "string",
+            "description": "所属业务空间 ID。"
+          },
+          "_id": {
+            "type": "string",
+            "description": "切片 ID。"
+          },
+          "nid": {
+            "type": "string",
+            "description": "文档解析 layout ID。"
+          },
+          "page_number": {
+            "type": "array",
+            "items": {
+              "type": "integer"
+            },
+            "description": "切片所属页码列表。"
+          },
+          "doc_url": {
+            "type": "string",
+            "description": "原始文档 URL。"
+          },
+          "_score": {
+            "type": "number",
+            "description": "切片的相关性分数，0 到 1 之间（内部字段，不稳定）。"
+          },
+          "_rc_v_score": {
+            "type": "number",
+            "description": "向量匹配分数（内部，不稳定）。"
+          },
+          "_rc_t_score": {
+            "type": "number",
+            "description": "关键词匹配分数（内部，不稳定）。"
+          },
+          "_score_with_weight": {
+            "type": "number",
+            "description": "加权后的相关性分数（内部字段，不稳定）。"
+          },
+          "_rank_weight": {
+            "type": "number",
+            "description": "加权排序权重（内部，不稳定）。"
+          },
+          "is_displayed_chunk_content": {
+            "type": "boolean",
+            "description": "该切片内容是否用于展示。"
+          }
+        }
+      }
+    }
+  }
+}

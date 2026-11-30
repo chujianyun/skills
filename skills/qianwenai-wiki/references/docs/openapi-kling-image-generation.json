@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1"
+      "url": "https://maas.qianwenaiapi.com/api/v1"
     }
   ],
   "paths": {
@@ -83,12 +83,12 @@
           {
             "lang": "curl",
             "label": "文生图",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"kling/kling-v3-image-generation\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\n                        \"text\": \"一间有着精致窗户的花店,漂亮的木质门,摆放着花朵\"\n                    }\n                ]\n            }\n        ]\n    },\n    \"parameters\": {\n        \"n\": 2,\n        \"aspect_ratio\": \"1:1\",\n        \"resolution\": \"1k\"\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"kling/kling-v3-image-generation\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\n                        \"text\": \"一间有着精致窗户的花店,漂亮的木质门,摆放着花朵\"\n                    }\n                ]\n            }\n        ]\n    },\n    \"parameters\": {\n        \"n\": 2,\n        \"aspect_ratio\": \"1:1\",\n        \"resolution\": \"1k\"\n    }\n}'"
           },
           {
             "lang": "curl",
             "label": "图生图（组图模式）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"kling/kling-v3-omni-image-generation\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\n                        \"text\": \"参考图1的风格和图2的背景，生成番茄炒蛋\"\n                    },\n                    {\n                        \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n                    },\n                    {\n                        \"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp\"\n                    }\n                ]\n            }\n        ]\n    },\n    \"parameters\": {\n        \"n\": 4,\n        \"result_type\": \"series\",\n        \"aspect_ratio\": \"1:1\",\n        \"resolution\": \"1k\"\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"kling/kling-v3-omni-image-generation\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"role\": \"user\",\n                \"content\": [\n                    {\n                        \"text\": \"参考图1的风格和图2的背景，生成番茄炒蛋\"\n                    },\n                    {\n                        \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n                    },\n                    {\n                        \"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp\"\n                    }\n                ]\n            }\n        ]\n    },\n    \"parameters\": {\n        \"n\": 4,\n        \"result_type\": \"series\",\n        \"aspect_ratio\": \"1:1\",\n        \"resolution\": \"1k\"\n    }\n}'"
           }
         ]
       }
@@ -187,7 +187,7 @@
           {
             "lang": "curl",
             "label": "查询任务结果",
-            "source": "curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

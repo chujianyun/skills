@@ -10,18 +10,15 @@
   调用 API 前，请先[获取 API Key](/api-reference/preparation/api-key) 并[将其设置为环境变量](/api-reference/preparation/export-api-key-env)。如果使用 OpenAI SDK，请先[安装 SDK](/api-reference/preparation/install-sdk)。
 </Note>
 
-## 支持的模型
-
-| 模型                | 向量维度                                  | 最大 Token 数 | 批量大小 | 语言支持       |
-| ----------------- | ------------------------------------- | ---------- | ---- | ---------- |
-| text-embedding-v4 | 2048、1536、1024（默认）、768、512、256、128、64 | 8,192      | 10   | 100+ 种主流语言 |
-| text-embedding-v3 | 1024（默认）、768、512                      | 8,192      | 10   | 50+ 种语言    |
-
 关于模型计费，请参见[模型市场](https://www.qianwenai.com/models)。
+
+<Note>
+  OpenAI 兼容接口不支持稀疏向量输出。使用 `text-embedding-v4` 时，如需设置 `output_type=sparse`，请调用 [DashScope 文本向量接口](/api-reference/text-embedding/dashscope-embedding)。通过 OpenAI 兼容接口传入 `output_type=sparse` 会返回 HTTP 200，但 embedding 结果为空。
+</Note>
 
 ## 服务地址
 
-`POST https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings`
+`POST https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings`
 
 SDK 使用 base URL 时无需包含 `/embeddings`。
 
@@ -34,7 +31,7 @@ info:
   description: 文本向量模型 API 参考文档，支持 OpenAI 兼容协议和 DashScope 协议。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: 服务端点
 security:
   - bearer: []
@@ -74,7 +71,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),  # 如未配置环境变量，请用您的 API Key 替换此处。
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
             )
 
             completion = client.embeddings.create(
@@ -103,7 +100,7 @@ paths:
                   System.out.println("DASHSCOPE_API_KEY not found in environment variables");
                   return;
                 }
-                String baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings";
+                String baseUrl = "https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings";
                 HttpClient client = HttpClient.newHttpClient();
 
                 Map<String, Object> requestBody = new HashMap<>();
@@ -135,7 +132,7 @@ paths:
         - lang: bash
           label: 输入字符串
           source: |
-            curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings' \
+            curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -152,7 +149,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),  # 如未配置环境变量，请用您的 API Key 替换此处。
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
             )
 
             completion = client.embeddings.create(
@@ -184,7 +181,7 @@ paths:
                   System.out.println("DASHSCOPE_API_KEY not found in environment variables");
                   return;
                 }
-                String baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings";
+                String baseUrl = "https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings";
                 HttpClient client = HttpClient.newHttpClient();
                 Map<String, Object> requestBody = new HashMap<>();
                 requestBody.put("model", "text-embedding-v4");
@@ -220,7 +217,7 @@ paths:
         - lang: bash
           label: 输入字符串列表
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings' \
+            curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -242,7 +239,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),  # 如未配置环境变量，请用您的 API Key 替换此处。
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
             )
             # 请将 'texts_to_embedding.txt' 替换为您自己的文件名或路径。
             with open('texts_to_embedding.txt', 'r', encoding='utf-8') as f:
@@ -274,7 +271,7 @@ paths:
                   System.out.println("DASHSCOPE_API_KEY not found in environment variables");
                   return;
                 }
-                String baseUrl = "https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings";
+                String baseUrl = "https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings";
                 HttpClient client = HttpClient.newHttpClient();
 
                 /** 读取输入文件。 */
@@ -320,7 +317,7 @@ paths:
           label: 输入文件
           source: |-
             FILE_CONTENT=$(cat texts_to_embedding.txt | jq -Rs .)
-            curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings' \
+            curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -344,7 +341,7 @@ components:
       properties:
         model:
           type: string
-          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。
+          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。 text-embedding-v4 支持 100+ 种语言；text-embedding-v3 支持 50+ 种语言。
           example: text-embedding-v4
         input:
           description: 待处理的输入文本。支持字符串、字符串数组或文件。单个字符串最多包含 8,192 个 token；字符串列表或文件最多包含 10 条（行），每条最多 8,192 个 token。
@@ -357,7 +354,7 @@ components:
               description: 字符串数组（最多 10 条）。
         dimensions:
           type: integer
-          description: 向量维度。可选值：2048（仅 text-embedding-v4）、1536（仅 text-embedding-v4）、1024、768、512、256（仅 text-embedding-v4）、128（仅 text-embedding-v4）、64（仅 text-embedding-v4）。默认值：1024。
+          description: 向量维度。text-embedding-v4 支持 2048、1536、1024、768、512、256、128、64；text-embedding-v3 支持 1024、768、512、256、128、64。两个模型的默认值均为 1024。
           default: 1024
           enum:
             - 2048
@@ -441,7 +438,7 @@ components:
       properties:
         model:
           type: string
-          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。
+          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。 text-embedding-v4 支持 100+ 种语言；text-embedding-v3 支持 50+ 种语言。
           example: text-embedding-v4
         input:
           type: object
@@ -471,7 +468,7 @@ components:
                 - document
             dimension:
               type: integer
-              description: 向量维度。可选值：2048（仅 text-embedding-v4）、1536（仅 text-embedding-v4）、1024、768、512、256（仅 text-embedding-v4）、128（仅 text-embedding-v4）、64（仅 text-embedding-v4）。默认值：1024。
+              description: 向量维度。text-embedding-v4 支持 2048、1536、1024、768、512、256、128、64；text-embedding-v3 支持 1024、768、512、256、128、64。两个模型的默认值均为 1024。
               default: 1024
               enum:
                 - 2048

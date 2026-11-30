@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1",
+      "url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
       "description": "DashScope"
     }
   ],
@@ -56,17 +56,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nconversation = client.conversations.create(\n  metadata={\"topic\": \"demo\"},\n  items=[\n    {\"type\": \"message\", \"role\": \"system\", \"content\": \"Alice, a gentle and resilient woman, was born in Beijing. She is 20 years old, and her hobbies are music and chess.\"}\n  ]\n)\nprint(conversation)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nconversation = client.conversations.create(\n  metadata={\"topic\": \"demo\"},\n  items=[\n    {\"type\": \"message\", \"role\": \"system\", \"content\": \"Alice, a gentle and resilient woman, was born in Beijing. She is 20 years old, and her hobbies are music and chess.\"}\n  ]\n)\nprint(conversation)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst conversation = await client.conversations.create({\n  metadata: { topic: \"demo\" },\n  items: [\n    {\n      type: \"message\",\n      role: \"system\",\n      content: \"Alice, a gentle and resilient woman, was born in Beijing. She is 20 years old, and her hobbies are music and chess.\"\n    }\n  ]\n});\nconsole.log(conversation);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst conversation = await client.conversations.create({\n  metadata: { topic: \"demo\" },\n  items: [\n    {\n      type: \"message\",\n      role: \"system\",\n      content: \"Alice, a gentle and resilient woman, was born in Beijing. She is 20 years old, and her hobbies are music and chess.\"\n    }\n  ]\n});\nconsole.log(conversation);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"metadata\": {\n      \"topic\": \"demo\"\n    },\n    \"items\": [\n      {\n        \"type\": \"message\",\n        \"role\": \"system\",\n        \"content\": \"Alice, a gentle and resilient woman, was born in Beijing. She is 20 years old, and her hobbies are music and chess.\"\n      }\n    ]\n  }'"
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"metadata\": {\n      \"topic\": \"demo\"\n    },\n    \"items\": [\n      {\n        \"type\": \"message\",\n        \"role\": \"system\",\n        \"content\": \"Alice, a gentle and resilient woman, was born in Beijing. She is 20 years old, and her hobbies are music and chess.\"\n      }\n    ]\n  }'"
           }
         ]
       }
@@ -112,17 +112,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nconversation = client.conversations.retrieve(\"conv_xxx\")\nprint(conversation)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nconversation = client.conversations.retrieve(\"conv_xxx\")\nprint(conversation)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst conversation = await client.conversations.retrieve(\n  \"conv_xxx\"\n);\nconsole.log(conversation);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst conversation = await client.conversations.retrieve(\n  \"conv_xxx\"\n);\nconsole.log(conversation);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       },
@@ -176,17 +176,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nupdated = client.conversations.update(\n  \"conv_xxx\",\n  metadata={\"topic\": \"update\"}\n)\nprint(updated)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nupdated = client.conversations.update(\n  \"conv_xxx\",\n  metadata={\"topic\": \"update\"}\n)\nprint(updated)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst updated = await client.conversations.update(\n  \"conv_xxx\",\n  { metadata: { topic: \"update\" } }\n);\nconsole.log(updated);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst updated = await client.conversations.update(\n  \"conv_xxx\",\n  { metadata: { topic: \"update\" } }\n);\nconsole.log(updated);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"metadata\": {\n      \"topic\": \"update\"\n    }\n  }'"
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"metadata\": {\n      \"topic\": \"update\"\n    }\n  }'"
           }
         ]
       },
@@ -227,17 +227,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nresult = client.conversations.delete(\"conv_xxx\")\nprint(result)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nresult = client.conversations.delete(\"conv_xxx\")\nprint(result)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst result = await client.conversations.delete(\n  \"conv_xxx\"\n);\nconsole.log(result);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst result = await client.conversations.delete(\n  \"conv_xxx\"\n);\nconsole.log(result);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X DELETE \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X DELETE \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -304,17 +304,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nitems = client.conversations.items.create(\n  \"conv_xxx\",\n  items=[\n    {\n      \"type\": \"message\",\n      \"role\": \"user\",\n      \"content\": [{\"type\": \"input_text\", \"text\": \"Alice's major is teacher education\"}],\n    }\n  ],\n)\nprint(items.data)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nitems = client.conversations.items.create(\n  \"conv_xxx\",\n  items=[\n    {\n      \"type\": \"message\",\n      \"role\": \"user\",\n      \"content\": [{\"type\": \"input_text\", \"text\": \"Alice's major is teacher education\"}],\n    }\n  ],\n)\nprint(items.data)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst items = await client.conversations.items.create(\n  \"conv_xxx\",\n  {\n    items: [\n      {\n        type: \"message\",\n        role: \"user\",\n        content: [{ type: \"input_text\", text: \"Alice's major is teacher education\" }]\n      }\n    ]\n  }\n);\nconsole.log(items.data);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst items = await client.conversations.items.create(\n  \"conv_xxx\",\n  {\n    items: [\n      {\n        type: \"message\",\n        role: \"user\",\n        content: [{ type: \"input_text\", text: \"Alice's major is teacher education\" }]\n      }\n    ]\n  }\n);\nconsole.log(items.data);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx/items\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"items\": [\n      {\n        \"type\": \"message\",\n        \"role\": \"user\",\n        \"content\": [{\n          \"type\": \"input_text\",\n          \"text\": \"Alice'\\''s major is teacher education\"\n        }]\n      }\n    ]\n  }'"
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx/items\" \\\n  -H \"Content-Type: application/json\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -d '{\n    \"items\": [\n      {\n        \"type\": \"message\",\n        \"role\": \"user\",\n        \"content\": [{\n          \"type\": \"input_text\",\n          \"text\": \"Alice'\\''s major is teacher education\"\n        }]\n      }\n    ]\n  }'"
           }
         ]
       },
@@ -417,17 +417,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nitems = client.conversations.items.list(\"conv_xxx\")\nprint(items.data)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nitems = client.conversations.items.list(\"conv_xxx\")\nprint(items.data)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst items = await client.conversations.items.list(\n  \"conv_xxx\"\n);\nconsole.log(items.data);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst items = await client.conversations.items.list(\n  \"conv_xxx\"\n);\nconsole.log(items.data);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx/items?limit=10&order=asc\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx/items?limit=10&order=asc\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -487,17 +487,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nitem = client.conversations.items.retrieve(\n  \"msg_xxx\",\n  conversation_id=\"conv_xxx\"\n)\nprint(item)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nitem = client.conversations.items.retrieve(\n  \"msg_xxx\",\n  conversation_id=\"conv_xxx\"\n)\nprint(item)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst item = await client.conversations.items.retrieve(\n  \"msg_xxx\",\n  { conversation_id: \"conv_xxx\" }\n);\nconsole.log(item);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst item = await client.conversations.items.retrieve(\n  \"msg_xxx\",\n  { conversation_id: \"conv_xxx\" }\n);\nconsole.log(item);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx/items/msg_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx/items/msg_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       },
@@ -548,17 +548,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n)\n\nresult = client.conversations.items.delete(\n  \"msg_xxx\",\n  conversation_id=\"conv_xxx\"\n)\nprint(result)"
+            "source": "import os\nfrom openai import OpenAI\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nresult = client.conversations.items.delete(\n  \"msg_xxx\",\n  conversation_id=\"conv_xxx\"\n)\nprint(result)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1\",\n});\n\nconst result = await client.conversations.items.delete(\n  \"msg_xxx\",\n  { conversation_id: \"conv_xxx\" }\n);\nconsole.log(result);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst result = await client.conversations.items.delete(\n  \"msg_xxx\",\n  { conversation_id: \"conv_xxx\" }\n);\nconsole.log(result);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X DELETE \"https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx/items/msg_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X DELETE \"https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx/items/msg_xxx\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

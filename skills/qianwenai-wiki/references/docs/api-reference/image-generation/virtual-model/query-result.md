@@ -19,8 +19,8 @@ info:
   description: 万相-虚拟模特可以对上传的真人实拍商品展示图进行智能生成，将其中的模特和背景替换为心仪的内容，在保持人物姿态不变的情况下，使用虚拟模特对商品进行更加精美、多样的展示。支持各种与模特产生互动的商品，如手持小商品、服装、鞋靴、配饰等。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -99,7 +99,7 @@ paths:
         - lang: curl
           label: cURL — 获取任务结果
           source: |-
-            curl --location --request GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

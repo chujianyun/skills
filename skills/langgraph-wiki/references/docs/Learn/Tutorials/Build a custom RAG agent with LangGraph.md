@@ -100,7 +100,7 @@ docs = [load_web_page(url) for url in urls]
 
 **2. Split documents**
 
-Split the fetched documents into smaller chunks for indexing into the vector store:
+Split the fetched documents into smaller chunks for indexing into the vector store. For guidance on choosing chunk size and a splitting strategy, see [Chunk documents for retrieval](https://docs.langchain.com/oss/python/langchain/chunking.md).
 
 ```python
 from langchain_text_splitters import RecursiveCharacterTextSplitter
@@ -585,8 +585,9 @@ def run_agentic_rag() -> None:
 
 ## See also
 
-* [Retrieval](https://docs.langchain.com/oss/python/langchain/retrieval.md)
+* [Retrieval](https://docs.langchain.com/oss/python/deepagents/retrieval.md)
 * [Graph API](../../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md)
 * [Agents](https://docs.langchain.com/oss/python/langchain/agents.md)
 * [Build a RAG agent](https://docs.langchain.com/oss/python/deepagents/rag.md)
 * [Build a semantic search engine](https://docs.langchain.com/oss/python/langchain/knowledge-base.md)
+* [Chunk documents for retrieval](https://docs.langchain.com/oss/python/langchain/chunking.md)

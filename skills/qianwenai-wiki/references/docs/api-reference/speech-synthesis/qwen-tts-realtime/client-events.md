@@ -2,238 +2,111 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Qwen-TTS client events
+# 客户端事件
 
-> WebSocket 客户端事件参考
+> 本文介绍 Qwen3-TTS-Realtime API 的客户端事件。
 
-客户端事件是通过 WebSocket 发送的 JSON 消息，用于配置语音参数、流式传输文本以及标记输入完成。
-
-<Note>连接端点、请求头和交互流程请参阅 [WebSocket API](/api-reference/speech-synthesis/qwen-tts-realtime/websocket-api)。完整用户指南请参阅[实时流式语音合成](/developer-guides/speech/realtime-streaming)。</Note>
-
-## 事件概览
-
-| 客户端事件                      | 服务端响应                         | 说明                                        |
-| -------------------------- | ----------------------------- | ----------------------------------------- |
-| （连接建立时，服务端主动发送）            | `session.created`             | 服务端推送默认会话配置，客户端可据此决定是否发送 `session.update` |
-| `session.update`           | `session.updated`             | 设置语音、音频格式、模式等会话参数                         |
-| `input_text_buffer.append` | `response.created`            | 向合成缓冲区追加文本                                |
-| `input_text_buffer.commit` | `input_text_buffer.committed` | 提交缓冲文本，开始合成                               |
-| `input_text_buffer.clear`  | `input_text_buffer.cleared`   | 清空缓冲区中的所有文本                               |
-| `session.finish`           | `session.finished`            | 结束会话；服务端刷新剩余音频，客户端收到后应主动关闭连接              |
+> 相关文档：[实时语音合成](/developer-guides/speech/realtime-streaming)。
 
 ## session.update
 
-WebSocket 连接建立后，服务端会主动发送 `session.created` 事件，包含默认会话配置。客户端可在收到后发送 `session.update` 覆盖默认配置；省略则保持默认值。服务端返回 `session.updated` 确认。
+用于更新会话配置。在WebSocket连接建立成功后，可立即发送此事件作为交互的第一步。如果未发送，系统将使用默认配置。服务端成功处理此事件后，会返回`session.updated`事件作为确认。
 
-```json Example
+```json
 {
-  "event_id": "event_123",
-  "type": "session.update",
-  "session": {
-    "voice": "Cherry",
-    "mode": "server_commit",
-    "language_type": "Chinese",
-    "response_format": "pcm",
-    "sample_rate": 24000,
-    "instructions": "",
-    "optimize_instructions": false
-  }
+    "event_id": "event_123",
+    "type": "session.update",
+    "session": {
+        "voice": "Cherry",
+        "mode": "server_commit",
+        "language_type": "Chinese",
+        "response_format": "pcm",
+        "sample_rate": 24000,
+        "instructions": "",
+        "optimize_instructions": false
+    }
 }
 ```
 
-<ParamField body="event_id" type="string" required>
-  事件唯一标识符，在会话中必须唯一。
-</ParamField>
-
-<ParamField body="type" type="string" required>
-  设置为 `session.update`。
-</ParamField>
-
-<ParamField body="session" type="object">
-  会话配置。
-
-  <Expandable title="properties">
-    <ParamField body="voice" type="string" required>
-      合成语音。
-
-      - **系统语音**：适用于 Qwen3-TTS-Instruct-Flash-Realtime、Qwen3-TTS-Flash-Realtime 和 Qwen-TTS-Realtime。
-      - **自定义语音**：
-        - [声音克隆](/api-reference/speech-synthesis/voice-cloning/create-voice)：仅限 Qwen3-TTS-VC-Realtime。
-        - [声音设计](/api-reference/speech-synthesis/voice-design/create-voice)：仅限 Qwen3-TTS-VD-Realtime。
-    </ParamField>
-
-    <ParamField body="mode" type="string">
-      控制缓冲文本的合成时机。默认值：`server_commit`。
-
-| 值               | 行为                                                      |
-| --------------- | ------------------------------------------------------- |
-| `server_commit` | 由服务端决定合成时机，自动平衡延迟与质量。推荐使用。                              |
-| `commit`        | 由客户端发送 `input_text_buffer.commit` 触发合成。延迟最低，但需自行管理句子边界。 |
-    </ParamField>
-
-    <ParamField body="language_type" type="string">
-      输出音频的语言。默认值：`Auto`。
-
-      - `Auto` -- 适用于语言未知或多语言混合的文本。模型自动匹配各片段的发音，但无法保证每段都准确。
-      - 指定语言可提升质量。支持的值：
-
-| 值          | 值            | 值         |
-| ---------- | ------------ | --------- |
-| `Chinese`  | `English`    | `German`  |
-| `Italian`  | `Portuguese` | `Spanish` |
-| `Japanese` | `Korean`     | `French`  |
-| `Russian`  |              |           |
-    </ParamField>
-
-    <ParamField body="response_format" type="string">
-      音频输出格式。默认值：`pcm`。
-
-| 值      | 说明                             |
-| ------ | ------------------------------ |
-| `pcm`  | 默认格式。Qwen-TTS-Realtime 仅支持此格式。 |
-| `wav`  |                                |
-| `mp3`  |                                |
-| `opus` | 支持通过 `bit_rate` 配置比特率。         |
-    </ParamField>
-
-    <ParamField body="sample_rate" type="integer">
-      音频采样率，单位 Hz。默认值：`24000`。
-
-      支持的值：`8000`、`16000`、`24000`、`48000`。
-
-      <Note>Qwen-TTS-Realtime 仅支持 `24000`。</Note>
-    </ParamField>
-
-    <ParamField body="speech_rate" type="float">
-      播放速度。小于 1.0 减速，大于 1.0 加速。默认值：`1.0`。范围：0.5--2.0。
-
-      <Note>Qwen-TTS-Realtime 不支持此参数。</Note>
-    </ParamField>
-
-    <ParamField body="volume" type="integer">
-      音频音量。默认值：`50`。范围：0--100。
-
-      <Note>Qwen-TTS-Realtime 不支持此参数。</Note>
-    </ParamField>
-
-    <ParamField body="pitch_rate" type="float">
-      音频音调。默认值：`1.0`。范围：0.5--2.0。
-
-      <Note>Qwen-TTS-Realtime 不支持此参数。</Note>
-    </ParamField>
-
-    <ParamField body="bit_rate" type="integer">
-      音频[比特率](https://opus-codec.org/)，单位 kbps。值越高质量越好，但文件体积也越大。仅在 `response_format` 为 `opus` 时生效。默认值：`128`。范围：6--510。
-
-      <Note>Qwen-TTS-Realtime 不支持此参数。</Note>
-    </ParamField>
-
-    <ParamField body="instructions" type="string">
-      控制输出语音的风格和表现力。详情参阅[实时流式语音合成](/developer-guides/speech/realtime-streaming)。最大长度：1600 tokens。
-
-      支持语言：仅中文和英文。
-
-      <Note>仅 Qwen3-TTS-Instruct-Flash-Realtime 支持此参数。</Note>
-    </ParamField>
-
-    <ParamField body="optimize_instructions" type="boolean">
-      设为 `true` 时，系统会自动优化 `instructions` 以提升语音的自然度和表现力。适用于精细的语音风格控制。默认值：`false`。
-
-      `instructions` 为空时不生效。
-
-      <Note>仅 Qwen3-TTS-Instruct-Flash-Realtime 支持此参数。</Note>
-    </ParamField>
-  </Expandable>
-</ParamField>
+| **参数**                         | **类型**  | **说明**                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------------------ | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| event\_id                      | string  | **（必选）** 客户端生成的唯一事件ID。在单次WebSocket连接会话中必须保持唯一。强烈建议使用 UUID（通用唯一标识符）。                                                                                                                                                                                                                                                                                                                 |
+| type                           | string  | **（必选）** 事件类型，固定为`session.update`。                                                                                                                                                                                                                                                                                                                                                  |
+| session                        | object  | （可选） 会话配置。                                                                                                                                                                                                                                                                                                                                                                          |
+| session.voice                  | string  | **（必选）** 语音合成所使用的音色。参见[支持的音色](/developer-guides/speech/realtime-streaming#支持的音色)。 支持系统音色： <ul><li>**系统音色**：仅限千问3-TTS-Flash-Realtime和千问-TTS-Realtime系列模型。音色效果请参见：[支持的音色](/developer-guides/speech/realtime-streaming#支持的音色)。</li></ul>                                                                                                                                               |
+| session.mode                   | string  | （可选） 交互模式，可选值： <ul><li>`server_commit`（默认）：服务端自动判断合成时机，平衡延迟与质量，推荐大多数场景使用</li><li>`commit`：客户端手动触发合成，延迟最低，但需自行管理句子完整性</li></ul>                                                                                                                                                                                                                                                      |
+| session.language\_type         | string  | （可选） 指定合成音频的语种，默认为 `Auto`。 <ul><li>`Auto`：适用无法确定文本的语种或文本包含多种语言的场景，模型会自动为文本中的不同语言片段匹配各自的发音，但无法保证发音完全精准。</li><li>指定语种：适用于文本为单一语种的场景，此时指定为具体语种，能显著提升合成质量，效果通常优于 `Auto`。可选值包括：</li></ul> <ul><li>`Chinese`</li><li>`English`</li><li>`German`</li><li>`Italian`</li><li>`Portuguese`</li><li>`Spanish`</li><li>`Japanese`</li><li>`Korean`</li><li>`French`</li><li>`Russian`</li></ul> |
+| session.response\_format       | string  | （可选） 模型输出音频的格式。 支持的格式： <ul><li>`pcm`（默认）</li><li>`wav`</li><li>`mp3`</li><li>`opus`</li></ul> 千问-TTS-Realtime（参见[支持的模型](/developer-guides/speech/realtime-streaming)）仅支持`pcm`。                                                                                                                                                                                                      |
+| session.sample\_rate           | integer | （可选） 模型输出音频的采样率（Hz）。 支持的采样率： <ul><li>8000</li><li>16000</li><li>24000（默认）</li><li>48000</li></ul> 千问-TTS-Realtime（参见[支持的模型](/developer-guides/speech/realtime-streaming)）仅支持24000。                                                                                                                                                                                                  |
+| session.speech\_rate           | float   | （可选） 音频的语速。1.0为正常语速，小于1.0为慢速，大于1.0为快速。 默认值：1.0。 取值范围：\[0.5, 2.0]。 千问-TTS-Realtime（参见[支持的模型](/developer-guides/speech/realtime-streaming)）不支持该参数。                                                                                                                                                                                                                                    |
+| session.volume                 | integer | （可选） 音频的音量。 默认值：50。 取值范围：\[0, 100]。 千问-TTS-Realtime（参见[支持的模型](/developer-guides/speech/realtime-streaming)）不支持该参数。                                                                                                                                                                                                                                                                  |
+| session.pitch\_rate            | float   | （可选） 合成音频的语调。 默认值：1.0。 取值范围：\[0.5, 2.0]。 千问-TTS-Realtime（参见[支持的模型](/developer-guides/speech/realtime-streaming)）不支持该参数。                                                                                                                                                                                                                                                             |
+| session.bit\_rate              | integer | （可选） 指定音频的[码率](https://opus-codec.org/)（kbps）。码率越大，音质越好，音频文件体积越大。仅在音频格式（`response_format`）为`opus`时可用。 默认值：128。 取值范围：\[6, 510]。 千问-TTS-Realtime（参见[支持的模型](/developer-guides/speech/realtime-streaming)）不支持该参数。                                                                                                                                                                       |
+| session.instructions           | string  | （可选） 设置指令，参见[指令控制](/developer-guides/speech/realtime-streaming#指令控制)。 默认值：无默认值，不设置不生效。 长度限制：长度不得超过 1600 Token。 支持语言：仅支持中文和英文。 指令控制功能已迁移至CosyVoice系列模型，详见[指令控制](/developer-guides/speech/realtime-streaming#指令控制)。                                                                                                                                                                   |
+| session.optimize\_instructions | boolean | （可选） 是否对 `instructions` 进行优化，以提升语音合成的自然度和表现力。 默认值：false。 行为说明：当设置为 true 时，系统将对 `instructions` 的内容进行语义增强与重写，生成更适合语音合成的内部指令。 适用场景：推荐在追求高品质、精细化语音表达的场景下开启。 依赖关系：此参数依赖于 `instructions` 参数被设置。如果 `instructions` 为空，此参数不生效。 指令控制功能已迁移至CosyVoice系列模型，详见[指令控制](/developer-guides/speech/realtime-streaming#指令控制)。                                                                           |
 
 ## input\_text\_buffer.append
 
-向合成缓冲区追加文本。`server_commit` 模式下缓冲区在服务端，`commit` 模式下在客户端。
+用于将待合成文本追加到文本缓冲区。在server\_commit模式中，文本将追加到服务端的文本缓冲区；在commit模式中，文本将追加到客户端的文本缓冲区。
 
-新的响应开始时，服务端返回 `response.created`。
-
-```json Example
+```json
 {
   "event_id": "event_B4o9RHSTWobB5OQdEHLTo",
   "type": "input_text_buffer.append",
-  "text": "Hello, I am Qwen."
+  "text": "您好，我是千问。"
 }
 ```
 
-<ParamField body="event_id" type="string" required>
-  事件唯一标识符，在会话中必须唯一。
-</ParamField>
-
-<ParamField body="type" type="string" required>
-  设置为 `input_text_buffer.append`。
-</ParamField>
-
-<ParamField body="text" type="string" required>
-  待合成的文本。
-</ParamField>
+| **参数**    | **类型** | **说明**                                                              |
+| --------- | ------ | ------------------------------------------------------------------- |
+| event\_id | string | **（必选）** 客户端生成的唯一事件ID。在单次WebSocket连接会话中必须保持唯一。强烈建议使用 UUID（通用唯一标识符）。 |
+| type      | string | **（必选）** 事件类型，固定为`input_text_buffer.append`。                        |
+| text      | string | **（必选）** 待合成文本。                                                     |
 
 ## input\_text\_buffer.commit
 
-提交缓冲文本并创建用户消息项。服务端返回 `input_text_buffer.committed`。对空缓冲区执行此操作会返回错误。
+用于提交用户输入文本缓冲区，从而在对话中创建新的用户消息项。 如果输入的文本缓冲区为空，此事件将产生错误。处于“server\_commit”模式时，用户提交此事件，表示立即合成之前的所有文本，服务器不再缓存文本。处于“commit”模式时，客户端必须提交文本缓冲区才能创建用户消息项。提交输入文本缓冲区不会从模型创建响应，服务器将返回 `input_text_buffer.committed` 事件进行响应。
 
-不同模式下的行为：
-
-- **`server_commit`**：立即合成所有缓冲文本。服务端停止缓存并处理全部内容。
-- **`commit`**：将缓冲文本创建为用户消息项。
-
-<Note>提交仅触发语音合成，不会触发模型响应生成。</Note>
-
-```json Example
+```json
 {
-  "event_id": "event_C7p2MKVFXqrA3TBzNJUse",
+  "event_id": "event_B4o9RHSTWobB5OQdEHLTo",
   "type": "input_text_buffer.commit"
 }
 ```
 
-<ParamField body="event_id" type="string" required>
-  事件唯一标识符，在会话中必须唯一。
-</ParamField>
-
-<ParamField body="type" type="string" required>
-  设置为 `input_text_buffer.commit`。
-</ParamField>
+| **参数**    | **类型** | **说明**                                                              |
+| --------- | ------ | ------------------------------------------------------------------- |
+| event\_id | string | **（必选）** 客户端生成的唯一事件ID。在单次WebSocket连接会话中必须保持唯一。强烈建议使用 UUID（通用唯一标识符）。 |
+| type      | string | **（必选）** 事件类型，固定为`input_text_buffer.commit`。                        |
 
 ## input\_text\_buffer.clear
 
-清空缓冲区中的所有文本。服务端返回 `input_text_buffer.cleared`。
+用于清除缓冲区中的文本。服务端返回`input_text_buffer.cleared` 事件进行响应。
 
-<Note>仅在 `mode: "commit"` 时可用。`server_commit` 模式下发送此事件，服务端会返回错误：`only client commit mode supports clear operation`。</Note>
-
-```json Example
+```json
 {
   "event_id": "event_2728",
   "type": "input_text_buffer.clear"
 }
 ```
 
-<ParamField body="event_id" type="string" required>
-  事件唯一标识符，在会话中必须唯一。
-</ParamField>
-
-<ParamField body="type" type="string" required>
-  设置为 `input_text_buffer.clear`。
-</ParamField>
+| **参数**    | **类型** | **说明**                                                              |
+| --------- | ------ | ------------------------------------------------------------------- |
+| event\_id | string | **（必选）** 客户端生成的唯一事件ID。在单次WebSocket连接会话中必须保持唯一。强烈建议使用 UUID（通用唯一标识符）。 |
+| type      | string | **（必选）** 事件类型，固定为`input_text_buffer.clear`。                         |
 
 ## session.finish
 
-通知服务端没有更多文本需要发送。服务端刷新剩余音频，返回 `session.finished`；客户端应在收到此事件后主动关闭连接。
+客户端发送 `session.finish` 事件通知服务端不再有文本输入，服务端将剩余音频返回，随后关闭连接。
 
-```json Example
+```json
 {
   "event_id": "event_2239",
   "type": "session.finish"
 }
 ```
 
-<ParamField body="event_id" type="string" required>
-  事件唯一标识符，在会话中必须唯一。
-</ParamField>
-
-<ParamField body="type" type="string" required>
-  设置为 `session.finish`。
-</ParamField>
+| **参数**    | **类型** | **说明**                                                              |
+| --------- | ------ | ------------------------------------------------------------------- |
+| event\_id | string | **（必选）** 客户端生成的唯一事件ID。在单次WebSocket连接会话中必须保持唯一。强烈建议使用 UUID（通用唯一标识符）。 |
+| type      | string | **（必选）** 事件类型，固定为`session.finish`。                                  |

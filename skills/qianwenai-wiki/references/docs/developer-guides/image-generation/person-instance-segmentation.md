@@ -77,14 +77,14 @@
 接口返回任务ID，可根据任务ID查询图像生成的结果。
 
 ```bash
-curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
 --data-raw '{
   "model": "image-instance-segmentation",
   "input": {
-    "image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E4%BA%BA%E5%83%8F%E5%88%86%E5%89%B2.png"
+    "image_url": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/0184161571/p841095.png"
   },
   "parameters": {}
 }'
@@ -93,15 +93,13 @@ curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/a
 **2. 根据任务ID查询结果**
 
 ```bash
-curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
 -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
 ## 计费说明
 
 - 按**成功生成的图片数量**计费。模型调用失败或处理出错不会产生费用。
-- 免费额度与计费详情请参见[免费额度](/resources/free-quota)和[计费说明](/developer-guides/getting-started/pricing)。
-- 限流信息请在[控制台](https://platform.qianwenai.com/home/benefits)查看。
 
 ## API参考
 

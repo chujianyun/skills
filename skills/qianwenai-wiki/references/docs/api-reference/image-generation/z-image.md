@@ -23,8 +23,8 @@ info:
   description: Z-Image 文生图 API。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -96,7 +96,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --data '{

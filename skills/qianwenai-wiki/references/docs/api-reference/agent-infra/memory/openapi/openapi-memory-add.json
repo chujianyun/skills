@@ -1,0 +1,53 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 添加记忆", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/add": {
+      "post": {
+        "operationId": "addMemory",
+        "summary": "添加记忆",
+        "description": "将用户对话存储为记忆片段，自动提取关键信息。也支持直接指定自定义内容存储。若需提取用户画像，需传入 profile_schema。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "user_id": { "type": "string", "description": "记忆实体 ID，最大 64 字符" },
+                  "messages": { "type": "array", "description": "对话消息列表，最多 50 条。与 custom_content 互斥", "items": { "type": "object", "properties": { "role": { "type": "string", "enum": ["user", "assistant"] }, "content": { "type": "string" } } } },
+                  "custom_content": { "type": "string", "description": "自定义内容，最大 512 字符。与 messages 互斥" },
+                  "profile_schema": { "type": "string", "description": "画像模板 ID。不传则不提取用户画像，仅写入记忆片段" },
+                  "memory_library_id": { "type": "string", "description": "记忆库 ID，不传则使用默认记忆库" },
+                  "meta_data": { "type": "object", "description": "用户自定义信息" }
+                },
+                "required": ["user_id"]
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": { "type": "string" },
+                    "memory_nodes": { "type": "array", "items": { "type": "object", "properties": { "memory_node_id": { "type": "string" }, "content": { "type": "string" }, "event": { "type": "string" } } } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

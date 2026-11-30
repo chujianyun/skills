@@ -24,7 +24,7 @@ info:
   description: Wan 2.7 参考内容生视频 API。基于参考图片或视频生成表演视频，支持多模态输入（文本、图像、视频）。采用新协议，通过 media 数组传入参考内容，支持分辨率和比例参数配置，并提供增强版响应元数据。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -66,7 +66,7 @@ paths:
         - lang: curl
           label: cURL - 多主体参考
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -90,7 +90,7 @@ paths:
         - lang: curl
           label: cURL - 单图参考
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -112,123 +112,133 @@ paths:
         - lang: python
           label: Python - 同步调用
           source: |-
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
             import os
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
             # 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             def sample_sync_call_r2v():
                 # 同步调用，直接返回结果
                 print('please wait...')
-                rsp = VideoSynthesis.call(
-                    api_key=api_key,
-                    model='wan2.7-r2v-2026-06-12',
-                    prompt='视频1抱着图3，在图4的椅子上弹奏一支舒缓的乡村民谣，并说道：“今天的阳光真好。”图1手中拿着图2，路过视频1，把手中的图2放到视频1旁边的桌子上，并说道：“真好听，能不能再唱一遍”。 ',
-                    media=[
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/sjuytr/wan-r2v-object-girl.jpg",
-                            "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/gbqewz/wan-r2v-girl-voice.mp3"
-                        },
-                        {
-                            "type": "reference_video",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4",
-                            "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/isllrq/wan-r2v-boy-voice.mp3"
-                        },
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/rtjeqf/wan-r2v-object3.png"
-                        },
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png"
-                        },
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png"
-                        }
-                    ],
-                    resolution='720P',
-                    ratio='16:9',
-                    duration=10,
-                    prompt_extend=False,
-                    watermark=True)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.video_url)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+                    job = client.videos.generate(
+                        model='wan2.7-r2v-2026-06-12',
+                        prompt='视频1抱着图3，在图4的椅子上弹奏一支舒缓的乡村民谣，并说道：“今天的阳光真好。”图1手中拿着图2，路过视频1，把手中的图2放到视频1旁边的桌子上，并说道：“真好听，能不能再唱一遍”。 ',
+                        media=[
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/sjuytr/wan-r2v-object-girl.jpg",
+                                "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/gbqewz/wan-r2v-girl-voice.mp3"
+                            },
+                            {
+                                "type": "reference_video",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4",
+                                "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/isllrq/wan-r2v-boy-voice.mp3"
+                            },
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/rtjeqf/wan-r2v-object3.png"
+                            },
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png"
+                            },
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png"
+                            }
+                        ],
+                        resolution='720P',
+                        ratio='16:9',
+                        duration=10,
+                        prompt_extend=False,
+                        watermark=True)
+                    print(job)
+                    print(job.video_url)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
             if __name__ == '__main__':
                 sample_sync_call_r2v()
         - lang: python
           label: Python - 异步调用
           source: |-
             import os
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
             # 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             def sample_async_call_r2v():
                 # 异步调用，返回一个task_id
-                rsp = VideoSynthesis.async_call(
-                    api_key=api_key,
-                    model='wan2.7-r2v-2026-06-12',
-                    prompt='视频1抱着图3，在图4的椅子上弹奏一支舒缓的乡村民谣，并说道：“今天的阳光真好。”图1手中拿着图2，路过视频1，把手中的图2放到视频1旁边的桌子上，并说道：“真好听，能不能再唱一遍”。 ',
-                    media=[
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/sjuytr/wan-r2v-object-girl.jpg",
-                            "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/gbqewz/wan-r2v-girl-voice.mp3"
-                        },
-                        {
-                            "type": "reference_video",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4",
-                            "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/isllrq/wan-r2v-boy-voice.mp3"
-                        },
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/rtjeqf/wan-r2v-object3.png"
-                        },
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png"
-                        },
-                        {
-                            "type": "reference_image",
-                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png"
-                        }
-                    ],
-                    resolution='720P',
-                    ratio='16:9',
-                    duration=10,
-                    prompt_extend=False,
-                    watermark=True)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print("task_id: %s" % rsp.output.task_id)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    job = client.videos.jobs.create(
+                        model='wan2.7-r2v-2026-06-12',
+                        prompt='视频1抱着图3，在图4的椅子上弹奏一支舒缓的乡村民谣，并说道：“今天的阳光真好。”图1手中拿着图2，路过视频1，把手中的图2放到视频1旁边的桌子上，并说道：“真好听，能不能再唱一遍”。 ',
+                        media=[
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/sjuytr/wan-r2v-object-girl.jpg",
+                                "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/gbqewz/wan-r2v-girl-voice.mp3"
+                            },
+                            {
+                                "type": "reference_video",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4",
+                                "reference_voice": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260408/isllrq/wan-r2v-boy-voice.mp3"
+                            },
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/rtjeqf/wan-r2v-object3.png"
+                            },
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png"
+                            },
+                            {
+                                "type": "reference_image",
+                                "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png"
+                            }
+                        ],
+                        resolution='720P',
+                        ratio='16:9',
+                        duration=10,
+                        prompt_extend=False,
+                        watermark=True)
+                    print(job)
+                    print("task_id: %s" % job.task_id)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
+                    return
                 # 获取异步任务信息
-                status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
-                if status.status_code == HTTPStatus.OK:
-                    print(status.output.task_status)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (status.status_code, status.code, status.message))
-                # 等待异步任务结束
-                rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.video_url)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    snapshot = client.videos.jobs.fetch(job.task_id)
+                    print(snapshot.status)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
+                # 等待异步任务结束（指数退避轮询，默认总预算24小时）
+                try:
+                    done = client.videos.jobs.wait(job)
+                    print(done)
+                    print(done.video_url)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
             if __name__ == '__main__':
                 sample_async_call_r2v()
         - lang: java
@@ -249,7 +259,7 @@ paths:
             import java.util.Map;
             public class Ref2Video {
                 static {
-                            Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                            Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
                 // 若没有配置环境变量，请用API Key将下行替换为：apiKey="sk-xxx"
                     public static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -326,7 +336,7 @@ paths:
             import java.util.Map;
             public class Ref2VideoAsync {
                 static {
-                            Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                            Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
                 // 若没有配置环境变量，请用API Key将下行替换为：apiKey="sk-xxx"
                     public static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -446,19 +456,6 @@ components:
             $ref: "#/components/schemas/MediaItem"
           minItems: 1
           maxItems: 5
-        reference_voice:
-          type: string
-          format: uri
-          description: |-
-            用于音色参考的音频文件 URL。配合 `reference_image` 或 `reference_video` 使用，为主角指定音色。该音频仅用于音色参考，与说话内容无关。
-
-            支持格式：WAV、MP3。时长：1-10 秒。文件大小上限：15 MB。
-
-            **默认行为**：若 `reference_video` 包含音频且未指定 `reference_voice`，则使用视频原音作为音色参考。
-
-            **优先级**：若同时提供了 `reference_video` 音频和 `reference_voice`，则以 `reference_voice` 为准。
-
-            为获得最佳效果，参考音频的语言应与提示词语言一致。
     MediaItem:
       type: object
       required:
@@ -481,6 +478,17 @@ components:
           type: string
           format: uri
           description: 参考媒体文件的 URL。
+        reference_voice:
+          type: string
+          format: uri
+          description: |-
+            音频 URL，用于指定该参考素材中主体角色的音色。与 `reference_image` 或 `reference_video` 搭配使用，该音频仅参考音色，与说话内容无关。建议参考音频语种与提示词语种保持一致。
+
+            支持格式：WAV、MP3。时长：1-10 秒。文件大小上限：15 MB。
+
+            **默认行为**：若 `reference_video` 本身包含音频，但未指定 `reference_voice`，默认使用视频原声。
+
+            **优先级**：若同时传入 `reference_video`（含音频）和 `reference_voice`，则优先使用 `reference_voice` 的音色，覆盖视频原声。
     Wan27RefToVideoParameters:
       type: object
       description: Wan 2.7 参考内容生视频的生成参数。

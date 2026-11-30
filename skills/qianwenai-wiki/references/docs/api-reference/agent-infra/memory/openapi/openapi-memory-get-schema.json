@@ -1,0 +1,22 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 获取画像模板", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/profile_schemas/{profile_schema_id}": {
+      "get": {
+        "operationId": "getProfileSchema",
+        "summary": "获取画像模板",
+        "description": "获取指定画像模板的详情。",
+        "parameters": [
+          { "name": "profile_schema_id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "画像模板 ID" }
+        ],
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

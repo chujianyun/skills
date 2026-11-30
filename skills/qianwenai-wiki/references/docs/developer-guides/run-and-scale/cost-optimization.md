@@ -14,7 +14,7 @@
 
 - **合并 API 调用**：如果需要发送多个小请求，可以合并为一次调用。例如，在一个 prompt 中同时对十个条目做分类，而不是发送十次单独的请求。
 - **精简 prompt**：删除系统 prompt 中的冗余指令，将对话历史限制在最近几轮，并设置 `max_tokens` 防止输出过长。
-- **按任务复杂度选择模型**：仅在确实需要高级推理能力时使用高性能模型（如 qwen3.8-max）。对于分类、信息提取或摘要等简单任务，轻量级模型（如 qwen3.5-flash）即可胜任，费用仅为前者的一小部分。模型能力对比详见[模型概览](/developer-guides/getting-started/model-selection)。
+- **按任务复杂度选择模型**：仅在确实需要高级推理能力时使用高性能模型（如 qwen3.8-max）。对于分类、信息提取或摘要等简单任务，轻量级模型（如 qwen3.8-flash、qwen3.5-flash）即可胜任，费用仅为前者的一小部分。模型能力对比详见[模型概览](/developer-guides/getting-started/model-selection)。
 
 这些做法通常也能提升响应速度。更多延迟优化技巧请参阅[延迟优化](/developer-guides/run-and-scale/latency-optimization)。
 
@@ -49,7 +49,7 @@
 - 批量分类或数据标注
 - 大规模 embedding 生成
 
-支持的模型：qwen-max、qwen-plus、qwen-flash、qwen-turbo。
+支持的模型：qwen-max、qwen-plus、qwen-flash。
 
 [开始使用批量调用](/developer-guides/text-generation/batch)
 

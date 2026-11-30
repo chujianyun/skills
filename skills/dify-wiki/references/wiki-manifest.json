@@ -402,6 +402,12 @@
       "source_url": "https://assets-docs.dify.ai/dify-enterprise-mintlify/en/guides/workflow/node/83bca46bcde07069660ff649e5c7cf4c.png",
       "updated_at": "2026-11-07T14:46:13Z"
     },
+    "images/222cda9e755b96b568c7de33.png": {
+      "content_hash": "sha256:ba1ce295e258a34331bf097c1b922b9ae28a33520f26ce1a7da228f259401d87",
+      "local_path": "images/222cda9e755b96b568c7de33.png",
+      "source_url": "https://raw.githubusercontent.com/langgenius/dify-docs/main/images/use-dify/basic-app/agent-knowledge-retrieval-group-01.png",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "images/22859a9808274570f39ca7a1.png": {
       "content_hash": "sha256:ab27d2d8c17e25a723ad32c904e576ce5b6aff8b30e429c887a6ef947df7ec00",
       "local_path": "images/22859a9808274570f39ca7a1.png",
@@ -780,6 +786,12 @@
       "source_url": "https://assets-docs.dify.ai/2025/04/a2c02ccc559743b85b0f972aa513e47a.png",
       "updated_at": "2026-11-07T14:46:13Z"
     },
+    "images/44854cae8e91c9736dde3df6.png": {
+      "content_hash": "sha256:f8f5f1749a3ad037811bb11dd06daeed79a2eeafbfb2f9ac9cda74a00cc81712",
+      "local_path": "images/44854cae8e91c9736dde3df6.png",
+      "source_url": "https://raw.githubusercontent.com/langgenius/dify-docs/main/images/use-dify/basic-app/agent-knowledge-retrieval-separate.png",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "images/453a6ec296b9b2a0f65abc58.png": {
       "content_hash": "sha256:84e71cdc23bdaef216634161088b5185068dece619d87ad54fa9d8df216fc465",
       "local_path": "images/453a6ec296b9b2a0f65abc58.png",
@@ -815,6 +827,12 @@
       "local_path": "images/474c64c310465b6e82155a30.png",
       "source_url": "https://assets-docs.dify.ai/dify-enterprise-mintlify/en/guides/monitoring/integrate-external-ops-tools/26cfbb94e312a100c39e217fdd0b4406.png",
       "updated_at": "2026-11-07T14:46:13Z"
+    },
+    "images/4784a7e6d778a9ebfd18e651.png": {
+      "content_hash": "sha256:95dab0ce7d99d1395f0d6f3d4c679f84419c71bf103433b026932c1ea6bc9a9f",
+      "local_path": "images/4784a7e6d778a9ebfd18e651.png",
+      "source_url": "https://raw.githubusercontent.com/langgenius/dify-docs/main/images/use-dify/basic-app/agent-knowledge-retrieval-group-02.png",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "images/47ca7dc61696666604e1eeaa.png": {
       "content_hash": "sha256:0e658cd5aa0848a526442a389b0d21b0449de0db024b9f8f34fa354cb0fe25d3",
@@ -994,12 +1012,6 @@
       "content_hash": "sha256:957b29e6e515c5e2805092b23b33519d98a328a74fb342b3dede3878293b476b",
       "local_path": "images/533f743b31042cf1077ff661.png",
       "source_url": "https://raw.githubusercontent.com/langgenius/dify-docs/main/images/use-dify/get-started/deeper-dive-workflow-overview.png",
-      "updated_at": "2026-11-07T14:46:13Z"
-    },
-    "images/535c169c0d30ad84ea3fa8cc.gif": {
-      "content_hash": "sha256:294c47440613c7bda17998717033d8b5a9aeb8dfc28832382a81ac986c111084",
-      "local_path": "images/535c169c0d30ad84ea3fa8cc.gif",
-      "source_url": "https://raw.githubusercontent.com/langgenius/dify-docs/main/images/use-dify/workflow/command-k.gif",
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "images/539158fcfbc54ab045d352a7.png": {
@@ -1405,10 +1417,10 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "images/7d2a51777e88fc6d143dc4f8.png": {
-      "content_hash": "sha256:a2af3b59c1748fedf34f225a9ef94275babe88ed568a36d1a2b7be7b842da890",
+      "content_hash": "sha256:7d23a189269214f4ebee6d65f83a74e8fe0216b92bfcab7e78d16a6f31c88b2f",
       "local_path": "images/7d2a51777e88fc6d143dc4f8.png",
       "source_url": "https://assets-docs.dify.ai/2024/11/763dbf86e4319591415dc5a1b6948ccb.png",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "images/7d97f46de8b829c70dddc001.png": {
       "content_hash": "sha256:334d404d5786bb62fa547b28c1b02540ac3952a073d53bf8c56100c1b5701a73",
@@ -3067,16 +3079,16 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "openapi_service.json": {
-      "content_hash": "sha256:a87f9be88b377d8b81f76b8809ad452509ba03a41e0143d7cbfa3e80f98e272e",
+      "content_hash": "sha256:225e586c9fbd011ae99bebd3a6f87553f3ea76561c41131282d56286d33a2c6b",
       "local_path": "openapi_service.json",
       "source_url": "https://docs.dify.ai/zh/api-reference/openapi_service.json",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     }
   },
   "coverage": {
-    "captured": 332,
+    "captured": 336,
     "complete": true,
-    "discovered": 332,
+    "discovered": 336,
     "excluded": [
       {
         "reason": "Different language",
@@ -3237,7 +3249,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/工作空间/个人设置.md": {
-      "content_hash": "sha256:7532ab8e413c0069f9d0562deb0a5d48d3c023e4661b87525e072783487ebd77",
+      "content_hash": "sha256:3d47cdb65d370ec279441fafa02a4013caf084e9162517bdf3c65c1b87ebf70f",
       "keywords": [
         "personal-account-management",
         "使用",
@@ -3248,10 +3260,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/personal-account-management",
       "summary": "管理你在所有工作空间中的个人资料和偏好设置",
       "title": "个人设置",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/工作空间/导出和导入应用.md": {
-      "content_hash": "sha256:4d10d8989b57e6a56318f1c775872a20f488c35bd2f8fc6976b7a2e023875f0d",
+      "content_hash": "sha256:11671f998db34a7a3ba46d292abe2c8d3a5395cf4a89de6e80fc8b285391e355",
       "keywords": [
         "export-import-apps",
         "使用",
@@ -3262,10 +3274,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/export-import-apps",
       "summary": "导出应用以备份、分享或迁移，导入应用包以创建新应用或更新已有应用",
       "title": "导出和导入应用",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/工作空间/工作空间.md": {
-      "content_hash": "sha256:1f8e3362a21968260c0eac2c458871ad4cb543ae5c0e1000b5afc9eb9b7ca4be",
+      "content_hash": "sha256:5b9e1ba43525b28c22269d09abc7fefd3eff7c10c6c20e04537fb4614fe9e070",
       "keywords": [
         "readme",
         "使用",
@@ -3276,10 +3288,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/readme",
       "summary": "工作空间是 Dify 中的基础组织单位，你的团队所构建、配置和管理的一切都存在于工作空间中",
       "title": "工作空间",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/工作空间/管理成员.md": {
-      "content_hash": "sha256:f15ea318201aba1199a983b473e1962b535915e901ba904ecc0afd9d46449677",
+      "content_hash": "sha256:68e849639eb6d4aed735e03a3f5e9376e41958f211a8cab051e14ee1a3c683fb",
       "keywords": [
         "team-members-management",
         "使用",
@@ -3290,7 +3302,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/team-members-management",
       "summary": "添加团队成员，并通过角色管理他们的访问权限",
       "title": "管理成员",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/工作空间/计费.md": {
       "content_hash": "sha256:a0d5bf270b63d573194cd98a62c5bb325a4f34d6724ee3f34333880a0dc548e2",
@@ -3349,7 +3361,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/监控/集成/集成 Arize.md": {
-      "content_hash": "sha256:6c43c24f411c0fff7f0842738c2fd528e79610a9904db0627062dd7aed22eef6",
+      "content_hash": "sha256:69c0bae13d3bc757fc2639ef518d20339bb71334ca056ce57470d0733a5bb8f5",
       "keywords": [
         "integrate-arize",
         "使用",
@@ -3361,10 +3373,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-arize",
       "summary": "",
       "title": "集成 Arize",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/监控/集成/集成 LangSmith.md": {
-      "content_hash": "sha256:25305a76d6a4607361f0f0032f8b4ad1bd8dad3cc2e1d90f15cc5a0c88c72a7b",
+      "content_hash": "sha256:3c53a36de4461c72d926814415c64954b437ec7480e76d02c613c7f433d4e6ec",
       "keywords": [
         "integrate-langsmith",
         "使用",
@@ -3376,10 +3388,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-langsmith",
       "summary": "",
       "title": "集成 LangSmith",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/监控/集成/集成 Langfuse.md": {
-      "content_hash": "sha256:0abc16df1b490485c9c440e1fcb67265c8e53e1372f6494acedd3a10bea97cb5",
+      "content_hash": "sha256:c77225cf71dbe035bb077f88a89325cc55ae59efe99621fd84f73094d8b7d6b5",
       "keywords": [
         "integrate-langfuse",
         "使用",
@@ -3391,10 +3403,25 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-langfuse",
       "summary": "",
       "title": "集成 Langfuse",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "使用/监控/集成/集成 OpenTelemetry.md": {
+      "content_hash": "sha256:565ab47cf12d32c5697a87013c7c27d6042ae495c13f7044e9d86281fc10d9a7",
+      "keywords": [
+        "integrate-opentelemetry",
+        "使用",
+        "监控",
+        "集成"
+      ],
+      "local_path": "使用/监控/集成/集成 OpenTelemetry.md",
+      "source_path": "/zh/cloud/use-dify/monitor/integrations/integrate-opentelemetry",
+      "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-opentelemetry",
+      "summary": "将应用和 Agent 的追踪发送到你自己的 OpenTelemetry 后端，确认追踪已送达，并在后端查找运行",
+      "title": "集成 OpenTelemetry",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/监控/集成/集成 Opik.md": {
-      "content_hash": "sha256:b4ac65b4f09ecf50e437005ca8c5dc9ecfbf59cdd9390baea1c0d4955e2d69a6",
+      "content_hash": "sha256:12cb9e61e3cbc5deb9aadf3e92c8884b14eb2252515a5ba8e5744f51536328ce",
       "keywords": [
         "integrate-opik",
         "使用",
@@ -3406,10 +3433,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-opik",
       "summary": "",
       "title": "集成 Opik",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/监控/集成/集成 Phoenix.md": {
-      "content_hash": "sha256:6342e2658d1848db49fb63289b49acaddf689784254f0c4d9e12f0276c0774a1",
+      "content_hash": "sha256:f56bb30e3f77f37330b4ec2e8bf835c01cb9a6dcacbd2a43e6b637b5c2d7850c",
       "keywords": [
         "integrate-phoenix",
         "使用",
@@ -3421,10 +3448,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-phoenix",
       "summary": "",
       "title": "集成 Phoenix",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/监控/集成/集成 W&B Weave.md": {
-      "content_hash": "sha256:06808ba80094ae9cf722a88f9d9777383bb863a17629164a9ff2d1d595e329c7",
+      "content_hash": "sha256:697092c8915504235a5cb6c6db268d0c01e629b291cae8af8507939d3a37e70f",
       "keywords": [
         "integrate-weave",
         "使用",
@@ -3436,10 +3463,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-weave",
       "summary": "通过 W&B Weave 实现 Dify 应用的 LLM 可观测性，将追踪数据发送至 W&B Weave",
       "title": "集成 W&B Weave",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/监控/集成/集成阿里云云监控.md": {
-      "content_hash": "sha256:4cc8b3794fd349d9f9cac3692b37354bd708884ebacd9392ed2ed8a419df3493",
+      "content_hash": "sha256:5e279c6475f2edbfde74a970512aeeddfbca753ce77eed2c6d759cb85a292d13",
       "keywords": [
         "integrate-aliyun",
         "使用",
@@ -3451,7 +3478,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-aliyun",
       "summary": "",
       "title": "集成阿里云云监控",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/Agent 知识库/Agent 知识库.md": {
       "content_hash": "sha256:b475b2556afe2c103a71f9e3d32a5e38babf4374c0095edeb3385fe4288f2eed",
@@ -3484,7 +3511,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/知识库/Agent 知识库/创建 Agent 知识库.md": {
-      "content_hash": "sha256:442773394b8f3121b0f9f4c9a31e87c744e0be539e0311a5d170537ee80effab",
+      "content_hash": "sha256:83827f96691868085767ce0dfc0d5e37e270544b68d0c1ebf2a1dbc37c3fecc5",
       "keywords": [
         "Agent 知识库",
         "create-knowledge-base",
@@ -3496,7 +3523,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge-base/create-knowledge-base",
       "summary": "创建 Agent 知识库，从数据源导入或上传文件来添加内容，为测试做好准备",
       "title": "创建 Agent 知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/Agent 知识库/多模态检索.md": {
       "content_hash": "sha256:76904efe6dcebff3c09dba28443c3a461131e946e05032cf71e9fdb1a694f6c5",
@@ -3514,7 +3541,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/知识库/Agent 知识库/接入应用、Agent 和代码.md": {
-      "content_hash": "sha256:d2d17d129d6c313d28809ea3ae8520843a8b51550f03f8850f6bb94c5688b4c0",
+      "content_hash": "sha256:9514dd1236c34a44b37e0f1bd9d65c125b979426b8570a419e3b7634497bb9e2",
       "keywords": [
         "Agent 知识库",
         "use-knowledge-in-apps",
@@ -3526,7 +3553,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge-base/use-knowledge-in-apps",
       "summary": "Agent 知识库可在哪些地方使用，以及如何分别关闭各类访问",
       "title": "接入应用、Agent 和代码",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/Agent 知识库/检查已索引的文档.md": {
       "content_hash": "sha256:82a260b927e7fbc96d9f2bcde9e0dab810d5c476a7f2e4e37c2dd2f4d2f05517",
@@ -3588,8 +3615,38 @@
       "title": "维护 Agent 知识库",
       "updated_at": "2026-11-07T14:46:13Z"
     },
+    "使用/知识库/文件安全扫描/扫描上传文件中的恶意软件.md": {
+      "content_hash": "sha256:90daed35eec30cf60c757767bc63423cefdff6f83c843517c41eeabd1f5f3c00",
+      "keywords": [
+        "file-security-scan",
+        "使用",
+        "文件安全扫描",
+        "知识库"
+      ],
+      "local_path": "使用/知识库/文件安全扫描/扫描上传文件中的恶意软件.md",
+      "source_path": "/zh/cloud/use-dify/knowledge/file-security-scan",
+      "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/file-security-scan",
+      "summary": "借助托管扫描服务或公司自有的扫描服务检查上传至经典知识库和 Agent 知识库的文件，拦截其中的恶意软件",
+      "title": "扫描上传文件中的恶意软件",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "使用/知识库/文件安全扫描/自定义端点扫描服务 API.md": {
+      "content_hash": "sha256:a03d7f34fd4aaef8d77f80ed48ad7e89f52a440aa1f08b451e4faaae28985000",
+      "keywords": [
+        "file-security-scan-custom-endpoint",
+        "使用",
+        "文件安全扫描",
+        "知识库"
+      ],
+      "local_path": "使用/知识库/文件安全扫描/自定义端点扫描服务 API.md",
+      "source_path": "/zh/cloud/use-dify/knowledge/file-security-scan-custom-endpoint",
+      "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/file-security-scan-custom-endpoint",
+      "summary": "搭建供 Dify 通过公网调用的扫描服务，逐一检查上传至知识库的文件",
+      "title": "自定义端点扫描服务 API",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "使用/知识库/知识库.md": {
-      "content_hash": "sha256:d6541e8902d490420aea036113910c3be44a398b0b801b00c2315800839aaf19",
+      "content_hash": "sha256:ebc0e6c660a518b03c64a5592f187263aea9c2e97908a4001e51113cda8e41c6",
       "keywords": [
         "overview",
         "使用",
@@ -3600,7 +3657,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/overview",
       "summary": "让应用依据你自己的内容作答，并选定要使用哪一类知识库",
       "title": "知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/知识库存储与文档配额.md": {
       "content_hash": "sha256:c2b02a68c56274070d13bf421df0fc96f57cb854c3b5510a7caf6f833d7bc351",
@@ -3617,7 +3674,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/知识库/知识库请求频率限制.md": {
-      "content_hash": "sha256:1f2abf326f3cc79b0dbf2e473f914f410f595bb2bb5d9a123c99e6de10c51005",
+      "content_hash": "sha256:4db71998793f295aab3b581ec44637f89bc7b1b67b9c98f72d9901a54c01b30b",
       "keywords": [
         "knowledge-request-rate-limit",
         "使用",
@@ -3628,7 +3685,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/knowledge-request-rate-limit",
       "summary": "工作空间每分钟可发起多少次知识库请求、两类知识库各有哪些操作计入，以及达到上限后如何处理",
       "title": "知识库请求频率限制",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/经典知识库/创建即用型知识库/创建即用型知识库.md": {
       "content_hash": "sha256:9912d8c26de4edd748f306ca28af591a4d338784e6d534268b5c8a3991613125",
@@ -3694,7 +3751,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/知识库/经典知识库/导入数据/上传本地文件.md": {
-      "content_hash": "sha256:404364386e086616ae0fd934dff18bba7746b2122bd7c394eefbdb19dc9f47a6",
+      "content_hash": "sha256:01f3e5e7641a25dee873a1a9912295905563c3aa27910714fa2519320b362e95",
       "keywords": [
         "readme",
         "使用",
@@ -3707,7 +3764,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/create-knowledge/import-text-data/readme",
       "summary": "",
       "title": "上传本地文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/经典知识库/导入数据/从 Notion 导入数据.md": {
       "content_hash": "sha256:ccaad981add2ea9679add89d3eeff466b8f4c38329ebd0105218629cb9707031",
@@ -3901,7 +3958,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/知识库/经典知识库/管理/调整知识库设置.md": {
-      "content_hash": "sha256:5b4aa07a851f9bd41e101f604000d3b2e7cc4d49a8d958e5fba2578a3714a5e2",
+      "content_hash": "sha256:dfa61220fbd2ed525da3331794687ab0a7139d840fe953aecceb8a3f9df2633e",
       "keywords": [
         "introduction",
         "使用",
@@ -3914,10 +3971,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/manage-knowledge/introduction",
       "summary": "",
       "title": "调整知识库设置",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/经典知识库/经典知识库.md": {
-      "content_hash": "sha256:4e41f8b41174ff1c09130229a7fe4015763807bd4d1364c5bac8f4f4a00423b8",
+      "content_hash": "sha256:4df0a62210fbee10c307508cada360e7ffde68551f287ca4eb5287b561af9b25",
       "keywords": [
         "readme",
         "使用",
@@ -3929,7 +3986,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/knowledge/readme",
       "summary": "自己设置分段、索引和检索方式，设计专属的处理流程，或接入你已在运行的外部知识库",
       "title": "经典知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/知识库/经典知识库/连接外部知识库/外部知识库 API.md": {
       "content_hash": "sha256:a1d2cce1c8b0e0b89ec9baa89f163596a51f1e4e38031c04e392507da42f4b0a",
@@ -3979,7 +4036,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/Agent/构建 Agent.md": {
-      "content_hash": "sha256:3e53f9039be875533dbdeea114b9cb69ceaace332c5f3c3f14f7740d37213833",
+      "content_hash": "sha256:317ff64a7b71504f2c541cd905ba33426ff3de307b31419f67b61690636d42c8",
       "keywords": [
         "Agent",
         "build",
@@ -3991,10 +4048,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/build/new-agent/build",
       "summary": "创建 Agent 并塑造它的能力，可逐项手动配置，也可通过描述需求来构建",
       "title": "构建 Agent",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/Workflow 与 Chatflow/Snippets.md": {
-      "content_hash": "sha256:b74245af33d19e422684835b3ea14fb9a84c2a1d3cb8cd28caad7f4ec6a62810",
+      "content_hash": "sha256:d3a27e464c8c55247d3654106bd0ba43922fb3cccbbd3092a11738d3c6d8a4d9",
       "keywords": [
         "Workflow 与 Chatflow",
         "snippet",
@@ -4006,7 +4063,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/build/snippet",
       "summary": "在多个工作流中复用和共享节点组合",
       "title": "Snippets",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/Workflow 与 Chatflow/Workflow 与 Chatflow.md": {
       "content_hash": "sha256:700bb57b739918f6c01a416bb0eacd7e3b85f3fc8f4cc31633e1892c60f1591b",
@@ -4021,22 +4078,6 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/build/workflow-chatflow",
       "summary": "构建将 AI 模型、工具和逻辑组合为可靠、可重复流程的 Agentic 工作流",
       "title": "Workflow 与 Chatflow",
-      "updated_at": "2026-11-07T14:46:13Z"
-    },
-    "使用/编排/Workflow 与 Chatflow/人工介入/人工介入.md": {
-      "content_hash": "sha256:4a02bb87a7c86e67796af547d6c1f693a3ddf708171b0ec19d5bddcbf48832e2",
-      "keywords": [
-        "Workflow 与 Chatflow",
-        "human-input",
-        "人工介入",
-        "使用",
-        "编排"
-      ],
-      "local_path": "使用/编排/Workflow 与 Chatflow/人工介入/人工介入.md",
-      "source_path": "/zh/cloud/use-dify/nodes/human-input",
-      "source_url": "https://docs.dify.ai/zh/cloud/use-dify/nodes/human-input",
-      "summary": "暂停工作流以请求人工输入",
-      "title": "人工介入",
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/Workflow 与 Chatflow/开始/开始节点.md": {
@@ -4072,7 +4113,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/Workflow 与 Chatflow/快捷键.md": {
-      "content_hash": "sha256:c69a668812e3e649e620f6418dd3563fe67a634dadd37e2027d0a16eac5e2858",
+      "content_hash": "sha256:260afc80e67cc1f8b6162d0df57cd2396a799b7727b6d3d5cc7f9fe2621d3573",
       "keywords": [
         "Workflow 与 Chatflow",
         "shortcut-key",
@@ -4084,7 +4125,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/build/shortcut-key",
       "summary": "使用键盘快捷键更快地构建 Dify 工作流",
       "title": "快捷键",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/Workflow 与 Chatflow/版本控制.md": {
       "content_hash": "sha256:c03f2a6ff07617255113bc3d4bafe5dfa7ca827d59076e06abf2c02fe107b7f3",
@@ -4133,7 +4174,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/Workflow 与 Chatflow/节点/Agent.md": {
-      "content_hash": "sha256:74bade45f93f796cfa5b9feb68373b6063e2ce6477044fb7c543119a042bbbe9",
+      "content_hash": "sha256:906e38912d37c35ea1e031d64a6886722ffc623a4f7e9609154902a61dbf67d6",
       "keywords": [
         "Workflow 与 Chatflow",
         "agent",
@@ -4146,7 +4187,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/nodes/agent",
       "summary": "将 Agent 作为工作流中的一步运行，通过推理和调用工具完成任务",
       "title": "Agent",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/Workflow 与 Chatflow/节点/HTTP 请求.md": {
       "content_hash": "sha256:858c01d46653702ad5f73480b7deb0f42ccdd590addd6f9ddcf8f5ae4163dfa0",
@@ -4180,8 +4221,24 @@
       "title": "If-Else",
       "updated_at": "2026-11-07T14:46:13Z"
     },
+    "使用/编排/Workflow 与 Chatflow/节点/人工介入.md": {
+      "content_hash": "sha256:196150208561ee839831837045c0a17b912c6a77cd601a3ee344d60946ef97fa",
+      "keywords": [
+        "Workflow 与 Chatflow",
+        "human-input",
+        "使用",
+        "编排",
+        "节点"
+      ],
+      "local_path": "使用/编排/Workflow 与 Chatflow/节点/人工介入.md",
+      "source_path": "/zh/cloud/use-dify/nodes/human-input",
+      "source_url": "https://docs.dify.ai/zh/cloud/use-dify/nodes/human-input",
+      "summary": "暂停工作流以请求人工输入",
+      "title": "人工介入",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "使用/编排/Workflow 与 Chatflow/节点/代码.md": {
-      "content_hash": "sha256:5c1cad0c091913c6ac42284ca361b6f48974c9064186553c004569a85a619dcd",
+      "content_hash": "sha256:c09b45793af801a01db0ca3916bbdceb2876481eb0e1cee2aaa3d62e6cbb0c36",
       "keywords": [
         "Workflow 与 Chatflow",
         "code",
@@ -4194,7 +4251,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/nodes/code",
       "summary": "",
       "title": "代码",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/Workflow 与 Chatflow/节点/列表操作符.md": {
       "content_hash": "sha256:0adf32e516036cbc5394c39f017866c37c188c2ba2da7810dd8b93b49b9a13f3",
@@ -4357,7 +4414,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/Workflow 与 Chatflow/节点/经典知识检索.md": {
-      "content_hash": "sha256:7cee0934bfebec8062c705481ef68f208fb280a70cbe0ee2f517e0f7c9737ec6",
+      "content_hash": "sha256:0e9aa8067dd98dd69ff01cfd109825fadccfac2ac52af1f88c9b6be3279e1242",
       "keywords": [
         "Workflow 与 Chatflow",
         "knowledge-retrieval",
@@ -4370,7 +4427,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/nodes/knowledge-retrieval",
       "summary": "从经典知识库中检索相关内容，作为下游节点的上下文",
       "title": "经典知识检索",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/Workflow 与 Chatflow/节点/输出.md": {
       "content_hash": "sha256:736b12f368be534b3748036f1349fe4c8863c0dd17dba270e0e67f5795a68901",
@@ -4565,7 +4622,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/全局搜索.md": {
-      "content_hash": "sha256:713c6c86cd5e22012f4c2c2276e3ddf714898430202a479ffb845fd9f69e58de",
+      "content_hash": "sha256:13f735261c1097c0258d78918f9e3ab163fccf84532b997300224369d383d0a2",
       "keywords": [
         "goto-anything",
         "使用",
@@ -4576,7 +4633,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/build/goto-anything",
       "summary": "通过快捷键快速搜索并跳转到应用、Agent、集成、知识库和工作流节点",
       "title": "全局搜索",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/编排/基础应用/Agent.md": {
       "content_hash": "sha256:3b313cd26035a8680944df3b6e8d84707273b5c550df65c39203cb6477cd7daa",
@@ -4624,7 +4681,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/编排/应用工具箱.md": {
-      "content_hash": "sha256:a0afb9ed4b35f9a36ed1fe8ddbf14e98382a451344769e6048e708702677d457",
+      "content_hash": "sha256:67da4c7b6b1b283be63078811d39329286730f1cf6c8822020b9a93a721cdc92",
       "keywords": [
         "additional-features",
         "使用",
@@ -4635,10 +4692,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/build/additional-features",
       "summary": "让 Dify 应用更实用的可选功能",
       "title": "应用工具箱",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/集成/Dify 工具.md": {
-      "content_hash": "sha256:b564dc4c274348054912b3b1ea8d48f7e6265cae26a13a5d44ae7b1c6043fdf0",
+      "content_hash": "sha256:d7112091f7800d19609e5a667a893c35e00c26be2330ae46aa251c166128dd18",
       "keywords": [
         "tools",
         "使用",
@@ -4649,7 +4706,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/tools",
       "summary": "管理使 LLM 能够与外部服务和 API 交互的工具",
       "title": "Dify 工具",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/集成/模型供应商.md": {
       "content_hash": "sha256:611f9ef88d69ef5e93a42dbe22fce580314fc1c6704c79dfbb11697f9481604c",
@@ -4696,7 +4753,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "使用/集成/自定义端点/敏感内容审查.md": {
-      "content_hash": "sha256:2eaed6768421898a4a50d8337fc573f39cfcc40b26020678a2240943358647e1",
+      "content_hash": "sha256:96d4ec1aa76ae78a5d4c1e89a18645a640da41d98af646e79832f72a4e308d51",
       "keywords": [
         "moderation-api-extension",
         "使用",
@@ -4708,10 +4765,10 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/api-extension/moderation-api-extension",
       "summary": "",
       "title": "敏感内容审查",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/集成/自定义端点/自定义端点.md": {
-      "content_hash": "sha256:376f8051b34fc21a2bff64f7cec02cb4ff69d208b34114647ed2d80a803b8346",
+      "content_hash": "sha256:ee0cf3f190ce9d47762ca2e5d47f3d42ade4095d303e47bd00ea4c457c00efb8",
       "keywords": [
         "api-extension",
         "使用",
@@ -4723,7 +4780,7 @@
       "source_url": "https://docs.dify.ai/zh/cloud/use-dify/workspace/api-extension/api-extension",
       "summary": "",
       "title": "自定义端点",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "使用/集成/集成.md": {
       "content_hash": "sha256:317d58a9cef1a5454e4b741646fde5078151caa8fa78aa1e20c92ef2925a141f",
@@ -4987,7 +5044,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/API/应用 API/人工介入/提交人工介入表单.md": {
-      "content_hash": "sha256:5d4499a525b5f85b7d57b18a19f7001ecac1b19efd7012afa89a3ae8bd77dd35",
+      "content_hash": "sha256:0b5f024967c6a9d848cfa12b3c1e2e9644c4995ac2fddbb93ae31ccb11c4712a",
       "keywords": [
         "API",
         "submit-human-input-form",
@@ -5000,10 +5057,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/human-input/submit-human-input-form",
       "summary": "**适用于**：Chatflow、Workflow。",
       "title": "提交人工介入表单",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/人工介入/获取人工介入表单.md": {
-      "content_hash": "sha256:619aec599f1754762ea175080b32ad2e95d8bc7d49ed257af620aa70f0fabfce",
+      "content_hash": "sha256:f458d2ea3593865f5df6fa02df0b722e23813e8dcc902c1d6c7492a334b89bf8",
       "keywords": [
         "API",
         "get-human-input-form",
@@ -5016,10 +5073,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/human-input/get-human-input-form",
       "summary": "**适用于**：Chatflow、Workflow。",
       "title": "获取人工介入表单",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/会话管理/删除会话.md": {
-      "content_hash": "sha256:80b2783878bccd61ee87144f72173d9ff5e8f4ad8ad4141e12f580333030d8ef",
+      "content_hash": "sha256:0ec4a4a04bd8d940bd1be75ad327dfd9ac8b8b15f993126f6bed6e319dd4d530",
       "keywords": [
         "API",
         "delete-conversation",
@@ -5032,10 +5089,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/conversations/delete-conversation",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
       "title": "删除会话",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/会话管理/更新会话变量.md": {
-      "content_hash": "sha256:908c487643a83f6ef3d13d7637ea8573bd74b2dcfde711de2b74fa421b3f5a3a",
+      "content_hash": "sha256:1aa44af864a85c61182b4cd3c1be42bba4ae92a1ef3e931416d7a06d5f109d29",
       "keywords": [
         "API",
         "update-conversation-variable",
@@ -5048,10 +5105,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/conversations/update-conversation-variable",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "更新会话变量",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/会话管理/获取会话列表.md": {
-      "content_hash": "sha256:40fb9938c6ccfcf383c2f8415f6b31aa2313f0324693c243d05491378d817996",
+      "content_hash": "sha256:741e839dfb0c813e1f19335a75cb67df952dbb46420a5ff62a1c1aa7ed991a98",
       "keywords": [
         "API",
         "list-conversations",
@@ -5064,10 +5121,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/conversations/list-conversations",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
       "title": "获取会话列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/会话管理/获取会话历史消息.md": {
-      "content_hash": "sha256:c8353a3a43ef5b03a5412cb0e8407e1c46c649e0579d4e580dde96b19dd0c37c",
+      "content_hash": "sha256:a2d0b6e173084eeaa5bb3643d303869a9204f5b86a0f74f566c0012fdbdc1494",
       "keywords": [
         "API",
         "list-conversation-messages",
@@ -5080,10 +5137,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/conversations/list-conversation-messages",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
       "title": "获取会话历史消息",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/会话管理/获取会话变量.md": {
-      "content_hash": "sha256:4e9ab0bdeaa29c2cc6357f09aec2a690fcf87153f9423c31f18bc86210fb962c",
+      "content_hash": "sha256:1e0efd31e14221612b564f14b5d2bfb38f5bd417b5bfd736443f913d48d42b06",
       "keywords": [
         "API",
         "list-conversation-variables",
@@ -5096,10 +5153,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/conversations/list-conversation-variables",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "获取会话变量",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/会话管理/重命名会话.md": {
-      "content_hash": "sha256:f50f282ee36c056499696b534d7fbc42a85bf71ae495e6fef25c83bb88828dd1",
+      "content_hash": "sha256:a35547a8abab3ce022d786211e4513a34abd95ac8e09e13833a7333206036609",
       "keywords": [
         "API",
         "rename-conversation",
@@ -5112,10 +5169,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/conversations/rename-conversation",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
       "title": "重命名会话",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
-    "开发者资源/API/应用 API/对话消息/停止响应.md": {
-      "content_hash": "sha256:d8777dc0bc1d1eb5467d8b2fdbc7808595b6aed8088cdb6e2aa1117ca785117a",
+    "开发者资源/API/应用 API/对话消息/停止对话消息生成.md": {
+      "content_hash": "sha256:3f082b36d0a8b7fddeec7d7f86f9be403cbe4412e002f0707a53a068c1c4989d",
       "keywords": [
         "API",
         "stop-chat-message-generation",
@@ -5123,15 +5180,15 @@
         "应用 API",
         "开发者资源"
       ],
-      "local_path": "开发者资源/API/应用 API/对话消息/停止响应.md",
+      "local_path": "开发者资源/API/应用 API/对话消息/停止对话消息生成.md",
       "source_path": "/zh/api-reference/chat-messages/stop-chat-message-generation",
       "source_url": "https://docs.dify.ai/zh/api-reference/chat-messages/stop-chat-message-generation",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
-      "title": "停止响应",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "title": "停止对话消息生成",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/对话消息/发送对话消息.md": {
-      "content_hash": "sha256:6e32f5e77e4d23aee7fe8abe0f6e2856686823a3741d45f01606c3411bb55b79",
+      "content_hash": "sha256:799095cb68cf6714924f7dfa03d8ea9ef6f9c5adfb11213a69038f2f0a70bba2",
       "keywords": [
         "API",
         "send-chat-message",
@@ -5144,10 +5201,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chat-messages/send-chat-message",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
       "title": "发送对话消息",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/对话消息/获取下一轮建议问题列表.md": {
-      "content_hash": "sha256:1fb0dc8337c068e13b8b7c0643723279d094fbe12ee616172db790df3d1b3934",
+      "content_hash": "sha256:848a0df1e985d0fbb9ea19dc889dfd40a84435cbe5f6d385e60c2eef8a733eab",
       "keywords": [
         "API",
         "get-next-suggested-questions",
@@ -5160,10 +5217,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chat-messages/get-next-suggested-questions",
       "summary": "**适用于**：Chatflow、Agent、聊天助手、旧版 Agent。",
       "title": "获取下一轮建议问题列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/工作流运行/停止工作流任务.md": {
-      "content_hash": "sha256:974d7dcded715e2c5046b5635f5ece639e24a6f3d34196628a11474ad004ddc9",
+      "content_hash": "sha256:6ec90e42c49f300c77d964405b306b272cc191988f2c78d61055a8d8d0f60f30",
       "keywords": [
         "API",
         "stop-workflow-task",
@@ -5176,10 +5233,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/workflow-runs/stop-workflow-task",
       "summary": "**适用于**：Workflow。",
       "title": "停止工作流任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/工作流运行/执行工作流.md": {
-      "content_hash": "sha256:9c74cac3ee59173edc8e905f036a4e8afc96101a178c9d258d3e461368853e89",
+      "content_hash": "sha256:c3206ad5b34127c99eb22619a2a96c4257ef568d2c38249a21729c9bf0b212b1",
       "keywords": [
         "API",
         "run-workflow",
@@ -5192,10 +5249,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/workflow-runs/run-workflow",
       "summary": "**适用于**：Workflow。",
       "title": "执行工作流",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/工作流运行/按 ID 执行工作流.md": {
-      "content_hash": "sha256:ffafc844d57b1cfaa76eba09e385748caae4fe75451eb65e864f65ad8fc113eb",
+      "content_hash": "sha256:4af951ffb4a57cf89f5172ad3729a92c8f500b2504c8b78d751f755cee30d031",
       "keywords": [
         "API",
         "run-workflow-by-id",
@@ -5208,10 +5265,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/workflow-runs/run-workflow-by-id",
       "summary": "**适用于**：Workflow。",
       "title": "按 ID 执行工作流",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/工作流运行/流式获取工作流事件.md": {
-      "content_hash": "sha256:cdbe069dd829d843b55d45762b92aaca60f6306f383d056dde0f4e6a7ff802ae",
+      "content_hash": "sha256:33455f7ce44f053a16a4aec5185182331a3e4f7b65b4552bbe1542fa7c719e88",
       "keywords": [
         "API",
         "stream-workflow-events",
@@ -5224,10 +5281,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/workflow-runs/stream-workflow-events",
       "summary": "**适用于**：Chatflow、Workflow。",
       "title": "流式获取工作流事件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/工作流运行/获取工作流执行情况.md": {
-      "content_hash": "sha256:60c51a366cd3649bb92aa95bf85887c0c36b2c14a46ffa06a8727aeb4f058f5a",
+      "content_hash": "sha256:baeab8ed36655574045f13abfd947aeba56cc46eb2b1dba8eb78833f56a0e4e7",
       "keywords": [
         "API",
         "get-workflow-run-detail",
@@ -5240,10 +5297,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/workflow-runs/get-workflow-run-detail",
       "summary": "**适用于**：Chatflow、Workflow。",
       "title": "获取工作流执行情况",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/工作流运行/获取工作流日志.md": {
-      "content_hash": "sha256:1bde8bc973aa89696f984fd1c6cf2d2ffcd6205d54e5017f4a4c36860ea10d99",
+      "content_hash": "sha256:4c597a9dbf3514c6e90c0dc80b15f09f99d4734936ad3ef9628436d889e02073",
       "keywords": [
         "API",
         "list-workflow-logs",
@@ -5256,10 +5313,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/workflow-runs/list-workflow-logs",
       "summary": "**适用于**：Chatflow、Workflow。",
       "title": "获取工作流日志",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/应用配置/获取应用 WebApp 设置.md": {
-      "content_hash": "sha256:a5aab557247817c4c3381c443a9b35e48abc9f6098100f56c08a727e9648b5e8",
+      "content_hash": "sha256:93e1b9ddea42942e1c930e1f8d2231071fac3b69947f8b3e43c2eb6bd3b24448",
       "keywords": [
         "API",
         "get-app-webapp-settings",
@@ -5272,10 +5329,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/applications/get-app-webapp-settings",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "获取应用 WebApp 设置",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/应用配置/获取应用元数据.md": {
-      "content_hash": "sha256:4ffe31295dc2fae14e1d00cf86a0e458e80f282bda9501656c756dd0335552eb",
+      "content_hash": "sha256:cba3983b5284dd99b37d08bb8d2b8aa14e9050bca2ceec498aad7299bd4d434c",
       "keywords": [
         "API",
         "get-app-meta",
@@ -5288,10 +5345,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/applications/get-app-meta",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "获取应用元数据",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/应用配置/获取应用参数.md": {
-      "content_hash": "sha256:3a0f6b7c0d41732fdec6fbec8aa5149fe2a7e47611357efce2f4b6b96be10669",
+      "content_hash": "sha256:2e8563c708dc159bedbb8cbef268e8d8c7b3d5100544947c48c5d279cd286970",
       "keywords": [
         "API",
         "get-app-parameters",
@@ -5304,10 +5361,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/applications/get-app-parameters",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "获取应用参数",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/应用配置/获取应用基本信息.md": {
-      "content_hash": "sha256:383bf4b53a64ae1f7148e0abee84796ee6a13798f22a3a59cfb5eab67a279de8",
+      "content_hash": "sha256:5904416cb1c196d001db97ced9f0f73293a7beaf7b3100022be473169feb7cdc",
       "keywords": [
         "API",
         "get-app-info",
@@ -5320,10 +5377,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/applications/get-app-info",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "获取应用基本信息",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/文件操作/上传文件.md": {
-      "content_hash": "sha256:3c69a91cdeb41f0f3ab609929ac513a32f6e1a3e1886a1e49fe6ed49995f83f8",
+      "content_hash": "sha256:cd8b01b4c8f2d293323303a2daa69449cc7978812b4ddcc784e76ed65f912b8d",
       "keywords": [
         "API",
         "upload-file",
@@ -5336,10 +5393,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/files/upload-file",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "上传文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/文件操作/下载文件.md": {
-      "content_hash": "sha256:749d832d3214990e84a96981431b58c8a6f7f42637ea0727a8230e895df5ed67",
+      "content_hash": "sha256:0cb2611ad539e58144025c84fb3c67a6955e3e7f77c516d3a35623827f1dcc58",
       "keywords": [
         "API",
         "download-file",
@@ -5352,10 +5409,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/files/download-file",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent、文本生成应用。",
       "title": "下载文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
-    "开发者资源/API/应用 API/文本生成消息/停止响应.md": {
-      "content_hash": "sha256:91c09a9ced3dfac8a7dad8c294c1f582b6681b915b024ce9407b17cb02b30771",
+    "开发者资源/API/应用 API/文本生成消息/停止消息生成.md": {
+      "content_hash": "sha256:6b54f1e8dde22e21be2aec93b18f2a706c69b79e516ab3600c6b245e9f249519",
       "keywords": [
         "API",
         "stop-completion-message-generation",
@@ -5363,15 +5420,15 @@
         "开发者资源",
         "文本生成消息"
       ],
-      "local_path": "开发者资源/API/应用 API/文本生成消息/停止响应.md",
+      "local_path": "开发者资源/API/应用 API/文本生成消息/停止消息生成.md",
       "source_path": "/zh/api-reference/completion-messages/stop-completion-message-generation",
       "source_url": "https://docs.dify.ai/zh/api-reference/completion-messages/stop-completion-message-generation",
       "summary": "**适用于**：文本生成应用。",
-      "title": "停止响应",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "title": "停止消息生成",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/文本生成消息/发送消息.md": {
-      "content_hash": "sha256:79e9ae197e832f1bb094621113858368a934713e7bda9becc8481f8fed74c8a3",
+      "content_hash": "sha256:2b53ad9b73af6fa60c52f493734d2649b293e5b95f435bb318d3968bd4589ecf",
       "keywords": [
         "API",
         "send-completion-message",
@@ -5384,10 +5441,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/completion-messages/send-completion-message",
       "summary": "**适用于**：文本生成应用。",
       "title": "发送消息",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/标注管理/创建标注.md": {
-      "content_hash": "sha256:79ebc1b23eed72d2efd0d77599c22b39d07ae9ca1291a38d2bf5308c0ba33ae0",
+      "content_hash": "sha256:309da8a8a44b714ea29e6dc604bf3b55d2813efad118fb0a7a0ae5c9f12a7016",
       "keywords": [
         "API",
         "create-annotation",
@@ -5400,10 +5457,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/annotations/create-annotation",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "创建标注",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/标注管理/删除标注.md": {
-      "content_hash": "sha256:1364735fa2cc4aaa13bb56920a45b789596b1602ff986935670e683eced3e9ad",
+      "content_hash": "sha256:aa1b84490fe96b7c1c542d5dd374a670fd1111c995b3343b5cad6b224facc60a",
       "keywords": [
         "API",
         "delete-annotation",
@@ -5416,10 +5473,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/annotations/delete-annotation",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "删除标注",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/标注管理/更新标注.md": {
-      "content_hash": "sha256:40a5d361f87fd598637b43d0ca51f371a9275262f2e719bbf87cf6c7198f7ee2",
+      "content_hash": "sha256:0832e885febaed5e62c2e25a7c5f434d8600b2d0549fe69f260ae2918b591ff0",
       "keywords": [
         "API",
         "update-annotation",
@@ -5432,10 +5489,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/annotations/update-annotation",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "更新标注",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/标注管理/查询标注回复配置任务状态.md": {
-      "content_hash": "sha256:d96bb889be710cb5e265233fc46af727f10339a402a1fe3968f38b4d518a57da",
+      "content_hash": "sha256:2292ceda8aa53e776f7850c0b0a246b67a9f4547977385b743fc7b171a8d47ea",
       "keywords": [
         "API",
         "get-annotation-reply-job-status",
@@ -5448,10 +5505,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/annotations/get-annotation-reply-job-status",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "查询标注回复配置任务状态",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/标注管理/获取标注列表.md": {
-      "content_hash": "sha256:642b8a417c7a683ec13b02c448ffa9615ce166bc3e2f866361198fed04afa446",
+      "content_hash": "sha256:29e6e8d9fd09a4cf89c7ea4c3909e4c2970c54ae357e147cd8f2ba1340215f68",
       "keywords": [
         "API",
         "list-annotations",
@@ -5464,10 +5521,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/annotations/list-annotations",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "获取标注列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/标注管理/配置标注回复.md": {
-      "content_hash": "sha256:c816ad94d0e1e544e3d35bbaa6d4232fe14c2c70dfdd7bf726806f9f38cb9983",
+      "content_hash": "sha256:1ff5e0b22ad27ef463e41ac345ba1b436870ec16bc50e3e872d2d4642313ced5",
       "keywords": [
         "API",
         "configure-annotation-reply",
@@ -5480,10 +5537,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/annotations/configure-annotation-reply",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent。",
       "title": "配置标注回复",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/消息反馈/提交消息反馈.md": {
-      "content_hash": "sha256:8deaecbcfcd9f3b19ac39b6ddab031c1573117a88dd92ab12a32a4035d3f2f71",
+      "content_hash": "sha256:562afc49eddd2580ff6054d630252d2e9a66604fe8c92a4e9e5a4c5168a0d6d9",
       "keywords": [
         "API",
         "submit-message-feedback",
@@ -5496,10 +5553,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/feedback/submit-message-feedback",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent、文本生成应用。",
       "title": "提交消息反馈",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/消息反馈/获取应用的消息反馈.md": {
-      "content_hash": "sha256:c22c3eb38815208265ba13826665efdd2d145d418568c335f2424e88903e2641",
+      "content_hash": "sha256:217f902d6ba9b08fed1d990953a3f7c71e768327eea99989659657e05973752e",
       "keywords": [
         "API",
         "list-app-feedbacks",
@@ -5512,10 +5569,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/feedback/list-app-feedbacks",
       "summary": "**适用于**：Chatflow、聊天助手、旧版 Agent、文本生成应用。",
       "title": "获取应用的消息反馈",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/终端用户/获取终端用户信息.md": {
-      "content_hash": "sha256:78f6142991ca5426cfcb8e1fba55b5b9eea4d6fe436528be32c6a0458c4f2d76",
+      "content_hash": "sha256:1478a7c127a2a32f062ad595a61f9c730d738572c869f36793991c0b1c3a9c39",
       "keywords": [
         "API",
         "get-end-user-info",
@@ -5528,10 +5585,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/end-users/get-end-user-info",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "获取终端用户信息",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/语音与文字转换/文字转语音.md": {
-      "content_hash": "sha256:35f367ff6f3c7a974d76076955b6b2c779c9bf65d60bd85b00449939aa515b96",
+      "content_hash": "sha256:03bac81ed7b37ace750c7d1e0e4ffc502580db891158ea4a6697c6ffaf37aa5d",
       "keywords": [
         "API",
         "convert-text-to-audio",
@@ -5544,10 +5601,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/audio/convert-text-to-audio",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "文字转语音",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/应用 API/语音与文字转换/语音转文字.md": {
-      "content_hash": "sha256:278b24dfc845a8db054d7cd01b3abdda06b4144de834c844e6889abbbe38c039",
+      "content_hash": "sha256:8df2d75838dae86b8a0bfa948bda4e001c7e7d83eaed755e8146a7b349c0ea1f",
       "keywords": [
         "API",
         "convert-audio-to-text",
@@ -5560,10 +5617,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/audio/convert-audio-to-text",
       "summary": "**适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。",
       "title": "语音转文字",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/API 概览/Agent API.md": {
-      "content_hash": "sha256:e04c942f511a54a7b7816b7bdbe875368e184c935f45841e4120fba53e5d87b2",
+      "content_hash": "sha256:b14eba2a2b5e6072b32e99f4df71e0de67349af6247202a3f2f8ec7948618b81",
       "keywords": [
         "API",
         "API 概览",
@@ -5576,10 +5633,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/agent",
       "summary": "面向 Agent 应用的 API，涵盖流式对话消息、会话管理、文件上传及应用配置",
       "title": "Agent API",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/API 概览/Chatflow 应用 API.md": {
-      "content_hash": "sha256:31eb584266f4d06119499c63da85630c26da79680617eb45c25f379832b7dee0",
+      "content_hash": "sha256:06963585ac416960589356df42c7c3ea76d001c06f0dd065531dc861a4071a33",
       "keywords": [
         "API",
         "API 概览",
@@ -5592,10 +5649,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/chatflow",
       "summary": "Chatflow 应用 API，涵盖对话消息、工作流级别流式事件、会话管理、人工介入暂停",
       "title": "Chatflow 应用 API",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/API 概览/Workflow 应用 API.md": {
-      "content_hash": "sha256:e3a46df554331643cd85e73187b75620cbb97f45281a839f0452df945a7edf24",
+      "content_hash": "sha256:d9a9849251dd60f1c93b3fdd7a24eafa2a26579cb4214bea6566d66219eb9b44",
       "keywords": [
         "API",
         "API 概览",
@@ -5608,10 +5665,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/workflow",
       "summary": "Workflow 应用 API，涵盖工作流执行、运行控制与流式传输、人工介入暂停、运行历史查询",
       "title": "Workflow 应用 API",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/API 概览/对话型应用 API.md": {
-      "content_hash": "sha256:817adf5f9eb9ddb1341f06e556c4f3ead75c7b6a3d66be85a1e4057e49174153",
+      "content_hash": "sha256:95028c30ab8053686d49512d03179f42832b6812621d6e4b6dac47a03af121e8",
       "keywords": [
         "API",
         "API 概览",
@@ -5624,10 +5681,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/chat",
       "summary": "面向聊天助手和旧版 Agent 应用的 API，涵盖对话消息、会话管理、文件上传、语音转换及标注管理",
       "title": "对话型应用 API",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/API 概览/文本生成应用 API.md": {
-      "content_hash": "sha256:80e80212fe212582ed812eb082fc9e60b945a4095e8e6b49945cccbfb03dc1bd",
+      "content_hash": "sha256:981176c057cf05ba0aba041f561c74ed51eb73a2045a6026950923e29bc5c2e1",
       "keywords": [
         "API",
         "API 概览",
@@ -5640,7 +5697,7 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/completion",
       "summary": "面向文本生成应用的 API，涵盖文本生成消息、文件上传、语音转换及反馈收集",
       "title": "文本生成应用 API",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/API 概览/知识库/Agent 知识库 API.md": {
       "content_hash": "sha256:354f098b3d708029ee52fda5efcd22ce20972d5340f82ead0c9592b0f848f1c6",
@@ -5709,7 +5766,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/API/指南/人工介入 API 集成流程.md": {
-      "content_hash": "sha256:3e488317781c51cc34ac50250d3b0deca35e39e9ea32aee4a5a4c18d6cbd20aa",
+      "content_hash": "sha256:b70ec0e15c3e5c8a3d4b74d2a8d36de3aa74b4e18e98ea501b159d2e1939a6f4",
       "keywords": [
         "API",
         "human-input-flow",
@@ -5721,10 +5778,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/human-input-flow",
       "summary": "通过 API 处理暂停中的人工介入表单的端到端流程",
       "title": "人工介入 API 集成流程",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/处理流式响应.md": {
-      "content_hash": "sha256:d1dcd190d2cd7cb1ebb8eddc52ee2986aaf4285450d73f0ecaa4e7349c0cbb8b",
+      "content_hash": "sha256:a0a181389ab7741565721f8624b7b89e2482173cdc454308ca1865fc6243bc06",
       "keywords": [
         "API",
         "streaming",
@@ -5736,7 +5793,7 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/guides/streaming",
       "summary": "选择响应模式、解析 SSE 流、按事件类型分发处理，并在连接断开后恢复",
       "title": "处理流式响应",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/指南/处理错误与速率限制.md": {
       "content_hash": "sha256:bc4fa53fb92ec861ce166ef0dbab35e51db65f0aeffd0a72e0c7c297bab0ece7",
@@ -5769,7 +5826,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/删除作业/获取删除作业.md": {
-      "content_hash": "sha256:77abfca8808da6e884a665515bf091175e9fed88fb2aa7cf2318c43b7d1d4953",
+      "content_hash": "sha256:2971a1bf74fc6b1b2dc78631f6e22ac7191840660edf795f8420fedb27eedb0f",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5783,10 +5840,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/deletion-jobs/get-deletion-job",
       "summary": "返回通过 [删除文档](/zh/api-reference/documents-and-chunks/delete-document)、[删除文档文件](/zh/api-reference/documents-and-chunks/delete-document-file) 或 [删除数据源](/zh/api-reference/sources/delete-source) 发起的删除进度，或 [批量删除文档文件](/zh/api-reference/documents-and-chunks/delete-document-files-in-batch) 中单个文件的删除进度。轮询直到 `ru…",
       "title": "获取删除作业",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/删除作业/获取删除批次.md": {
-      "content_hash": "sha256:47aa73cbfd1209449e652c719488a1b3c126fdc94d0666aec2233120d63d733a",
+      "content_hash": "sha256:275b5f3805722c651d62be5db4cf98d32e7c83e732c97808b42685e186ac8a11",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5800,10 +5857,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/deletion-jobs/get-deletion-batch",
       "summary": "返回一次 [批量删除文档文件](/zh/api-reference/documents-and-chunks/delete-document-files-in-batch) 请求，包括每个文件的处理结果，以及每个已受理文件的删除作业当前状态。只有发送该批次的 API 密钥能读取它。",
       "title": "获取删除批次",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/创建数据源.md": {
-      "content_hash": "sha256:abe2f2415abc3848ee129e29edc615a17b7e3eb5436edec31cd3ebaa6aea1fc4",
+      "content_hash": "sha256:21638a7a65623319d26424a3875ed0f924476d943d679d018dd2fc535d5eae31",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5817,10 +5874,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/create-source",
       "summary": "添加一个通过现有连接读取内容的数据源，连接可通过 [获取数据源连接列表](/zh/api-reference/sources/list-source-connections) 查找。此操作不会抓取或导入任何内容。",
       "title": "创建数据源",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/删除数据源.md": {
-      "content_hash": "sha256:a2328d041e4edf73576d6055381e0e7e1bb807c2b4806cec9289829f038189b2",
+      "content_hash": "sha256:7326c4eb1ee4c2e3744f345cbd36f21aa4540e4ea57f28edb60e1a58593b8578",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5834,10 +5891,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/delete-source",
       "summary": "请求删除数据源，并返回删除作业。",
       "title": "删除数据源",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/更新同步策略.md": {
-      "content_hash": "sha256:f6d0cc60cfafbf76eca081c64bf1ec461fe61ae4bee56cd964f6eaba042087b7",
+      "content_hash": "sha256:bef230be6775cf90b1437340d9d2472145779a88257e9e6645f490195aa93e45",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5851,10 +5908,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/update-sync-policy",
       "summary": "设置数据源的定时同步，替换原有设置，并返回新设置。",
       "title": "更新同步策略",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/更新数据源.md": {
-      "content_hash": "sha256:5bb200f5d18ce22799e1e71e2cbc256883acfbf0a459e377cbd47a6dbb4ff2f7",
+      "content_hash": "sha256:36e22daf01f38a828d002102596bf01eb6d757181ebbb64e9bd76a4753df536a",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5868,10 +5925,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/update-source",
       "summary": "更新数据源的名称、状态、URI、元数据或提供商参数；配置有变化时，可同时启动一次同步。",
       "title": "更新数据源",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/测试数据源凭据.md": {
-      "content_hash": "sha256:4678d63a2d77734fa1d5ce13af5d6b7d50e45df55d3821967e9991c5b3bd8b53",
+      "content_hash": "sha256:0b948db2ac3043ebfb410eb5d7b36dba47cf037b2838a6b96619c1478948cee2",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5885,10 +5942,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/test-source-credentials",
       "summary": "由数据源提供商验证该数据源的凭据，并返回结果。不会对数据源做任何更改。",
       "title": "测试数据源凭据",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/获取同步策略.md": {
-      "content_hash": "sha256:e6155a6527c0fb781186268d9c295449d458c9966549fb93e2bb8c5d33292fed",
+      "content_hash": "sha256:eaf90947612b076100ff225c1613c5a7024a4cf912fd474fd6335c4907fed658",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5902,10 +5959,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/get-sync-policy",
       "summary": "返回数据源的定时同步设置，以及 [更新同步策略](/zh/api-reference/sources/update-sync-policy) 所需的 `revision`。",
       "title": "获取同步策略",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/获取数据源.md": {
-      "content_hash": "sha256:fc76fdf495858f71c3209ae54eb71ceaa66f92a0b929b215519951dd6ce366c8",
+      "content_hash": "sha256:52117b38b96cc906899351b55b2b770861b99e38dddd388aa214382953290534",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5919,10 +5976,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/get-source",
       "summary": "返回一个数据源的存储内容。",
       "title": "获取数据源",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/获取数据源列表.md": {
-      "content_hash": "sha256:e3ac50872e5f66bcacb3f80a9e300029f9045c302485476fb67bd4d84fc1c11b",
+      "content_hash": "sha256:b659476671871091b6f340a9932b6b1c5ca49a6b76617dbd90caa373bc963c28",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5936,10 +5993,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/list-sources",
       "summary": "按数据源 ID 升序列出知识库的数据源。每个数据源附带其定时同步设置、最近一次完成的同步或导入，以及当前运行；没有正在进行的运行时，改为附带最近一次同步。",
       "title": "获取数据源列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/获取数据源文件列表.md": {
-      "content_hash": "sha256:3306730b21b82c346c58a537770f8ef22634f5296de42afac2984bca87a4e171",
+      "content_hash": "sha256:88a786c98c481c0b94343764e531f3748f21a4a09192c20728c902ba3386ca8f",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5953,10 +6010,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/list-source-files",
       "summary": "列出在线云盘数据源在其提供商处可见的存储桶和文件。",
       "title": "获取数据源文件列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/获取数据源连接列表.md": {
-      "content_hash": "sha256:145eff4ba573d541c8d2bc460c73f0745774439e91e69d4e19ef29372eade723",
+      "content_hash": "sha256:af013ad69c737cfda639d6ed6961228e51cb8eddd467fca2d80b5228baae3d03",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5970,10 +6027,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/list-source-connections",
       "summary": "列出该知识库的连接，最早的在前。将某个连接的 `id` 作为 `connectionId` 传给 [创建数据源](/zh/api-reference/sources/create-source)，即可添加通过该连接读取内容的数据源。",
       "title": "获取数据源连接列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源/获取数据源页面列表.md": {
-      "content_hash": "sha256:4f605638d7814d80123effe7690f2dc6fabcd5344dcf33a55147910a22e882da",
+      "content_hash": "sha256:7a2f0e30346639e8ae4fc691684bc19fc1e920c54adca7389f55c37db36202f4",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -5987,10 +6044,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/sources/list-source-pages",
       "summary": "列出在线文档数据源在其提供商处可见的页面，按提供商工作空间分组。",
       "title": "获取数据源页面列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/取消数据源运行.md": {
-      "content_hash": "sha256:d9585a2f0598d900d35dc4ecbf9968a943fa1d4911f7d0be33620debc78977f9",
+      "content_hash": "sha256:7a1ddd2c78845f3af44d4825c70d48f757bf1fdb9b9f141cd2ddd9dd93118220",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6004,10 +6061,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/cancel-source-run",
       "summary": "取消尚未结束的数据源运行，并返回该运行。",
       "title": "取消数据源运行",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/同步数据源.md": {
-      "content_hash": "sha256:ab551002a34b4a137c87a72425db8395350b20a44832133b83e80a9930dd3cff",
+      "content_hash": "sha256:611f0d7b1855a01e0a7702cfa7c351c71e9e4860ec9cedb661aa8ba7bb933729",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6021,10 +6078,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/sync-source",
       "summary": "立即启动数据源同步，并返回运行。用其 `id` 轮询 [获取数据源运行](/zh/api-reference/source-syncs-and-imports/get-source-run)，直到 `state` 为 `completed`、`failed` 或 `canceled`。",
       "title": "同步数据源",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/导入所选页面.md": {
-      "content_hash": "sha256:a24b67d27b22b679680228341389d4cc42eb6f4651f4cf4a597aa740eef8fbc5",
+      "content_hash": "sha256:fc1ed42054029129eee02654d5f4c4a8355656607076747e0e74870d391e611a",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6038,10 +6095,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/import-selected-pages",
       "summary": "将抓取预览中的页面导入为文档，并返回同一个运行，此时它已排队等待导入。用相同的 `id` 轮询 [获取数据源运行](/zh/api-reference/source-syncs-and-imports/get-source-run)，直到 `state` 为 `completed`、`failed` 或 `canceled`。",
       "title": "导入所选页面",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/导入数据源条目.md": {
-      "content_hash": "sha256:15f00242a8300c54e55b9ddee5c3c68a55e4b47c84f2c4fc3ab2808736a0626a",
+      "content_hash": "sha256:9f5fc721c9b1337118a55bae9247c533a8f2fb3529641897230cdb214804cf65",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6055,10 +6112,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/import-source-items",
       "summary": "将在线文档页面或在线云盘文件导入连接器数据源，并返回运行。用其 `id` 轮询 [获取数据源运行](/zh/api-reference/source-syncs-and-imports/get-source-run)，直到 `state` 为 `completed`、`failed` 或 `canceled`。",
       "title": "导入数据源条目",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/导入网站页面.md": {
-      "content_hash": "sha256:3a97a959e9d8b4a9a392aca60b98c96b5fd9dcb8063c65374e50c671ef503cb0",
+      "content_hash": "sha256:c9085bbcae3611a0e4bb17828a4afbd97af52511d9b7ffe6f4e35deafc4108a6",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6072,10 +6129,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/import-website-pages",
       "summary": "将已知 URL 导入网站数据源，并返回运行。用其 `id` 轮询 [获取数据源运行](/zh/api-reference/source-syncs-and-imports/get-source-run)，直到 `state` 为 `completed`、`failed` 或 `canceled`。",
       "title": "导入网站页面",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/获取抓取预览页面列表.md": {
-      "content_hash": "sha256:6e7bfe3c1379a32ae825b5f0a0c5bc989ed3adbd38b7c79e593930cd45ce5111",
+      "content_hash": "sha256:63a160f5f9ddf62d07fcb8b2793470d6dc636e8148f285b994d2fddf51c0f423",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6089,10 +6146,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/list-crawl-preview-pages",
       "summary": "列出抓取预览发现的页面，以及传给 [导入所选页面](/zh/api-reference/source-syncs-and-imports/import-selected-pages) 所需的 `page_id`。不返回页面内容。",
       "title": "获取抓取预览页面列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/获取数据源运行.md": {
-      "content_hash": "sha256:6c57075c24ad8c72ce01b14e48d5bb60a858847ddd65d3e74ddc8fbc50c0fdff",
+      "content_hash": "sha256:837109801b570d9b99aadf2570169408508f21f2ff84d4ae814dd76eaa999ff7",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6106,10 +6163,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/get-source-run",
       "summary": "返回一个数据源运行。可按 ID 跟踪任意运行，包括 [获取数据源列表](/zh/api-reference/sources/list-sources) 不显示的抓取预览，以及从预览发起的导入。",
       "title": "获取数据源运行",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/获取数据源运行列表.md": {
-      "content_hash": "sha256:23f4452ba24415b6f7c609a27f9e1aca31152a8ef2a5d82b7a07e789ff100d50",
+      "content_hash": "sha256:d100e129f78dc7d9677839d9140af9fffe364b6665cae2a91eed8bbb70c103df",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6123,10 +6180,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/list-source-runs",
       "summary": "列出知识库的数据源运行（同步、抓取预览和导入），包括由定时同步或在 Dify 中启动的运行。只列出该密钥可读取的数据源的运行。",
       "title": "获取数据源运行列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/重试数据源运行.md": {
-      "content_hash": "sha256:490966546680dc5341a4104fb92e41909346ecef1ce133527d1e0acf5d3ce7d9",
+      "content_hash": "sha256:df8ccac4136cd1c27639a44c99eaf3c93cf6d938babbffb64d731e6f0372e708",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6140,10 +6197,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/retry-source-run",
       "summary": "以相同的运行 ID，从头重新执行状态为 `failed` 或 `canceled` 的数据源运行，并返回已排队的运行。进度会重置，导入会重新获取每个条目，同步会从头开始。已选定页面的抓取预览会直接重新导入这些页面，不再抓取。",
       "title": "重试数据源运行",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/数据源同步与导入/预览网站抓取.md": {
-      "content_hash": "sha256:0e758ad3f7f59eb5729c6641badc0fffaa952676bde81bd79bfbece4c3d6ffee",
+      "content_hash": "sha256:6666e02ef79deae2d22ba05277a71a75a57610f6b814699251540a0e9030e8b1",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6157,10 +6214,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/source-syncs-and-imports/preview-website-crawl",
       "summary": "抓取网站数据源，并暂存找到的页面供你挑选，不导入任何内容。返回运行。用其 `id` 轮询 [获取数据源运行](/zh/api-reference/source-syncs-and-imports/get-source-run)，直到 `state` 为 `preview_ready`、`zero_results`、`failed` 或 `canceled`。",
       "title": "预览网站抓取",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/删除文档.md": {
-      "content_hash": "sha256:15148977f41167dbf139423b34dd64463126d12a12b52e3b88c72afcf4d0370d",
+      "content_hash": "sha256:3abf473bad22b3d637f6e9260187bf81b1453058525b99775bb6b984634d7f70",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6174,10 +6231,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/delete-document",
       "summary": "请求删除一个文档，并返回删除作业。该操作会移除文档本身、其所有修订版本，以及仅由该文档使用的文档文件。作业完成后，该文档不再占用文档配额。",
       "title": "删除文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/删除文档文件.md": {
-      "content_hash": "sha256:4d7e74eb23e6272307c4e5f84a58b589f266a61fed6aceb21846203b7955108b",
+      "content_hash": "sha256:6b0515e27105085acb3841b83b130df6656ea79da159aa670da847f7da9c215d",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6191,10 +6248,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/delete-document-file",
       "summary": "请求删除一个文档文件，并返回删除作业。基于该文件构建的所有修订版本都不再通过 [获取分段列表](/zh/api-reference/documents-and-chunks/list-chunks) 返回分段。",
       "title": "删除文档文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/批量删除文档文件.md": {
-      "content_hash": "sha256:bb1722e58186b8a92eb0e7abd4cf0bf99c43d5cdbbff101a1c7ddee03da0fb3e",
+      "content_hash": "sha256:0e223a4a6cbe8a097216fc26065103d6692f206de18a6e82398841c7088e37f4",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6208,10 +6265,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/delete-document-files-in-batch",
       "summary": "一次调用请求删除最多 100 个文档文件，并返回每个文件的处理结果。与 [删除文档文件](/zh/api-reference/documents-and-chunks/delete-document-file) 一样，不要删除生效修订版本的文件。",
       "title": "批量删除文档文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/按文件获取文档.md": {
-      "content_hash": "sha256:5c9c74241824f41abbc88c122019cbc951b63c8854696992e0f857da912b70b1",
+      "content_hash": "sha256:34ac00cf1ccb3dd5c3a17ada02870cb7bf584c08267626eeb130ba8cea22d933",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6225,10 +6282,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/get-document-by-file",
       "summary": "返回文档 ID，以及由文档文件某个版本构建的修订版本。可用它从引用找到对应的文档：查询记录和研究任务结果通过 `documentAssetId` 和 `documentVersion` 引用文档文件。",
       "title": "按文件获取文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/更新文档元数据.md": {
-      "content_hash": "sha256:e8c51c5c60d955cd51d433e1c725aae5990cff0f63d7367ac524b4889d5cb4da",
+      "content_hash": "sha256:6638f22e7444e05127d7151647f807eae11abdcb86925ce82c6d24dcdaa71b83",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6242,10 +6299,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/update-document-metadata",
       "summary": "将键合并到文档的 `user_metadata` 中，并返回更新后的文档。与此路径上的其他操作不同，它接收的是文档 ID，而不是文档文件 ID。",
       "title": "更新文档元数据",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取分段.md": {
-      "content_hash": "sha256:2e51118c4583da95f1443921dcdc2cd58a016cdc1f44eef4d9d1d07a2238ea92",
+      "content_hash": "sha256:51a066a874bcfb8d2b078ef480d56ecec0bd0558c4e491c8663de0a4cea8fceb",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6259,10 +6316,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/get-chunk",
       "summary": "返回文档某个修订版本中的一个分段。接收 [获取文档列表](/zh/api-reference/documents-and-chunks/list-documents) 返回的文档 ID（而不是文档文件 ID），以及修订版本号和分段 ID。",
       "title": "获取分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取分段列表.md": {
-      "content_hash": "sha256:97aefe20ab31bdfe96f0fdda34aa88825c6f3a55d83b45ebd0a77f154367526d",
+      "content_hash": "sha256:c11e4f27231a064d7b16166df143b2c606cdaa007f1e8f8b4c188ca182c8604d",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6276,10 +6333,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/list-chunks",
       "summary": "列出文档某个修订版本的分段，按分段 ID 排序，而非按在文档中的位置排序。接收 [获取文档列表](/zh/api-reference/documents-and-chunks/list-documents) 返回的文档 ID（而不是文档文件 ID），以及修订版本号。",
       "title": "获取分段列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取文档.md": {
-      "content_hash": "sha256:e5323c4d84ea668dd113540865365bbfb6623390df066dad820cacbd43bb3083",
+      "content_hash": "sha256:84df55372c8353566b2711423947a9b91d893d93930e83a98f0b84574a0f4829",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6293,10 +6350,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/get-document",
       "summary": "返回一个文档，包括其状态、自定义元数据、`row_version`、生效的修订版本和最近一次索引任务。",
       "title": "获取文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取文档修订版本列表.md": {
-      "content_hash": "sha256:62b07e2da938a14b5920bb168065a34121b9aceb22a9372b1e520ae1a2a52042",
+      "content_hash": "sha256:4d8b0236db30b3bbc4c6dc2599eceb0e41a1945254a1086d91ec0e944700d73b",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6310,10 +6367,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/list-document-revisions",
       "summary": "列出文档的修订版本，最新的在前。接收的是 [获取文档列表](/zh/api-reference/documents-and-chunks/list-documents) 返回的文档 ID，而不是文档文件 ID。",
       "title": "获取文档修订版本列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取文档列表.md": {
-      "content_hash": "sha256:1dc48fd9bb4a2bc0dabd3f4628dee114e319373a628cd6dab48251fd7aa635c7",
+      "content_hash": "sha256:459a6d6348500ddb6e4d395364e852b754539c51961f4cf17b48b500f2e8ffcc",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6327,10 +6384,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/list-documents",
       "summary": "列出知识库中的文档，最早的在前，包括每个文档的状态、自定义元数据、生效的修订版本和最近一次索引任务。",
       "title": "获取文档列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取文档大纲.md": {
-      "content_hash": "sha256:bac74a7f03f5c1cd14fe2f7606955a4925ddad15bf1b951a0b71e73b9a13c9d5",
+      "content_hash": "sha256:03f15bf24a786da14e9e0a832cf2c9f81947ce43b4620f10ce9cfbeecbd1c5d1",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6344,10 +6401,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/get-document-outline",
       "summary": "返回为文档文件当前版本构建的标题树。",
       "title": "获取文档大纲",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取文档文件.md": {
-      "content_hash": "sha256:02c351009d4616d54836e15bed64e7f0f8ac0253472937f68b350bc8d217547b",
+      "content_hash": "sha256:f23224ea9e2157d8b8502c79a03f48ad35315f402a9c8409b3df54722a029dbc",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6361,10 +6418,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/get-document-file",
       "summary": "返回一个文档文件，即文档背后存储的文件，包括其 `version` 和 `parser_status`。",
       "title": "获取文档文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/获取文档文件列表.md": {
-      "content_hash": "sha256:c7376c587fac26ef4ba4e9a5b558343b8a1849e22585736d06057914d86ed617",
+      "content_hash": "sha256:f5000fab8908aa6d8d74443062350ea6baf7f8a7d0c73b917c079a737e53ed39",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6378,10 +6435,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/list-document-files",
       "summary": "列出知识库中存储的文档文件。返回的是文档文件 ID，而非文档 ID。如需列出文档，使用 [获取文档列表](/zh/api-reference/documents-and-chunks/list-documents)。",
       "title": "获取文档文件列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/文档与分段/重新索引文档.md": {
-      "content_hash": "sha256:37a539ab037be009c2d03af75e66459d2055f253243013c2db09921d8b357db3",
+      "content_hash": "sha256:401d78ab4509d28dbb7b47cc6b89a846d81158b452dde7b1bc53a5748f4891f4",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6395,10 +6452,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents-and-chunks/re-index-documents",
       "summary": "为每个选中的文档排入一个索引任务，根据其当前文件重建索引。返回一个批量任务 ID，用于统一跟踪这些任务。",
       "title": "重新索引文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询/创建查询令牌.md": {
-      "content_hash": "sha256:352993e5fb66005323aafe814017775b58b6cc26222479a373cc61d66199fc20",
+      "content_hash": "sha256:9ff42510e65721333e52dfe71cb75c4f0c5131eab19dc4e54a7a3b1a6ea3a8dd",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6412,10 +6469,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/queries/create-query-token",
       "summary": "为 [运行查询](/zh/api-reference/queries/run-query) 签发查询令牌，并返回需随令牌一起发送的请求体。详见 [查询知识库](/zh/api-reference/guides/knowledge-base#query-the-knowledge-base)。",
       "title": "创建查询令牌",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询/运行查询.md": {
-      "content_hash": "sha256:e355d9ad03354c572a3c63f1aa964cc27ece480e50dd7cb5b63c3073b8647b39",
+      "content_hash": "sha256:7a642bcce847075f3366ac6ef3637e6c67155aabc56f0a8e3d093be617f3cbf7",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6429,10 +6486,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/queries/run-query",
       "summary": "运行已通过 [创建查询令牌](/zh/api-reference/queries/create-query-token) 获取令牌的查询，并以 Server-Sent Events 流式返回回答。此接口以查询令牌作为凭据，不使用知识库 API 密钥。服务端在受理请求时校验令牌。",
       "title": "运行查询",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询记录/获取查询冲突列表.md": {
-      "content_hash": "sha256:1b6b70e9fc35d31286592dae9dc2296fa11d1ef81cf1f1d69040b2a5da988714",
+      "content_hash": "sha256:4113e9fcdd5d94632893083717739d65f381c1812878d7a414af34385bc59f91",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6446,10 +6503,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/query-records/list-query-conflicts",
       "summary": "列出一次查询运行所检索分段上记录的全部冲突，每个冲突一条。",
       "title": "获取查询冲突列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询记录/获取查询分段列表.md": {
-      "content_hash": "sha256:d5f933ffac85fade7fda8190deb76ac109df9726a6cfa1b522b0c4714ac364d5",
+      "content_hash": "sha256:56b2dd5673cf471578b408b2733ca158bcc80d063baff725f5ddbfd23ea140f1",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6463,10 +6520,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/query-records/list-query-chunks",
       "summary": "列出一次查询运行检索到的分段，每个分段一条，包含其主引用、分数、时效性和文本。",
       "title": "获取查询分段列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询记录/获取查询记录.md": {
-      "content_hash": "sha256:7bb5d98ed34d7687a04d1511395e3137bab72eadfc5049f8a252a38aec1f0b54",
+      "content_hash": "sha256:124b63c3ea1a6c374c4cc40ad8a55e13915f5894552647e05cd08dde16cf9d6a",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6480,10 +6537,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/query-records/get-query-record",
       "summary": "返回一条完整的查询记录：查询内容、检索深度、调用方，以及按执行顺序排列的流水线步骤及其元数据。`query.generate` 步骤的元数据内嵌了所有检索分段，因此响应可能较大（最大 2 MiB）。",
       "title": "获取查询记录",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询记录/获取查询记录列表.md": {
-      "content_hash": "sha256:db6a830b1e74bc7116f6ef641c5b2c0ecbdbc21d2f23c90a250eb36995c00e48",
+      "content_hash": "sha256:1a6995933bb8e3f992c242cb6b369efb5599c2d5714eccfe96c13bfed90e3c9a",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6497,10 +6554,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/query-records/list-query-records",
       "summary": "列出知识库的查询记录，最新的在前。每次调用 [运行查询](/zh/api-reference/queries/run-query)，流一建立就会保存一条记录，之后失败的运行也不例外；但客户端断开连接，或运行以 `RETRIEVAL_EXECUTION_LEASE_LOST` 失败时，不保存记录。",
       "title": "获取查询记录列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/查询记录/获取缺失分段列表.md": {
-      "content_hash": "sha256:9f36779c615e7930e36c0d11a7b9c8131f170256ba68fb09f0f47b5a063dfa5f",
+      "content_hash": "sha256:8d5632b6ca88e95a44f68fe15e9fe7854a1a020d2acb0815e06b9c957a564173",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6514,10 +6571,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/query-records/list-missing-chunks",
       "summary": "列出一次查询运行预期使用但未能使用的分段，每个分段一条。`data` 为空且 `truncated: false` 表示本次运行没有记录此类分段。",
       "title": "获取缺失分段列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/研究任务/创建研究任务.md": {
-      "content_hash": "sha256:53dcac672f1400089470aa0240804aa0502ee60416c86d05958798d5e056ebc8",
+      "content_hash": "sha256:9d9069f871e72a19b81391b4081f510be2714f02223f1119fcbc8c8439233208",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6531,10 +6588,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/research-tasks/create-research-task",
       "summary": "为一个问题创建研究任务，返回的任务 `stage` 为 `queued`，随后在后台运行。规划、创建、轮询和读取结果的完整流程，详见 [运行研究任务](/zh/api-reference/guides/knowledge-base#run-a-research-task)。",
       "title": "创建研究任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/研究任务/取消研究任务.md": {
-      "content_hash": "sha256:5e8325d25fab38b41dc964c366d3c224017e184962ccde83470e7f1f8cf67f5e",
+      "content_hash": "sha256:79191ec41c684adc0963983be1553e7fdaa36571b414648080c0348947ad6817",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6548,10 +6605,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/research-tasks/cancel-research-task",
       "summary": "取消尚未结束的研究任务，返回的任务 `stage` 为 `canceled`。",
       "title": "取消研究任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/研究任务/获取研究任务.md": {
-      "content_hash": "sha256:b912fd276c3ed57855d8f045657ddef944965da1fc26e96cedf5aa3e3fc81613",
+      "content_hash": "sha256:8603e6165578e62f7f96eee68a5fd8c87f738bcee34ff04b542e6fd3ce2ab896",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6565,10 +6622,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/research-tasks/get-research-task",
       "summary": "返回研究任务的当前状态：`stage`、目前为止的花费、限制、时间戳，以及失败时的错误详情。",
       "title": "获取研究任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/研究任务/获取研究任务列表.md": {
-      "content_hash": "sha256:7b2155e8a1f44ca68a12416da991941490db740d4d9788fa4848020b54f1ab8f",
+      "content_hash": "sha256:6a4b8dc998d33f91c19c021e6aeeb3d5b3e3b2228d7fc4fb05e01eaaed5e6907",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6582,10 +6639,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/research-tasks/list-research-tasks",
       "summary": "列出知识库中归属于当前 API 密钥的研究任务，最新的在前。",
       "title": "获取研究任务列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/研究任务/获取研究任务结果列表.md": {
-      "content_hash": "sha256:9d62045a6537f5c0851962af61e943d1a84814928c10f52e51cdc5aeb14b50d5",
+      "content_hash": "sha256:0c7dccb757a4f8d4cb0a812cd41a7461ee27cf82be22ea63b56dac24d2c3e88f",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6599,10 +6656,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/research-tasks/list-research-task-results",
       "summary": "列出研究任务目前已写入的结果，按 `sequence` 升序排列。",
       "title": "获取研究任务结果列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/研究任务/规划研究任务.md": {
-      "content_hash": "sha256:9716ea2b05cb26b8a30514d6622a07241dfcfce4c340a00f8c653ae16c591573",
+      "content_hash": "sha256:c54482e3b1aecba68f87799a894a67c0f090e40b5a2831b3e05147cf2b200b43",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6616,10 +6673,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/research-tasks/plan-research-task",
       "summary": "估算研究任务，但不创建任务。返回实际采用的检索深度，以及成本、延迟和工作量的估算，包括是否在拟定的预算之内。",
       "title": "规划研究任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/取消索引任务.md": {
-      "content_hash": "sha256:ab1f8993f84c4e49903d8381ec0f940c651eab3caad878fafd7a1c69a861ec45",
+      "content_hash": "sha256:2876f73055094b4edba2ffb338edeab495793b870a78dd233bcfd88d3d6b241e",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6633,10 +6690,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/cancel-indexing-task",
       "summary": "请求取消一个索引任务，并返回更新后的任务。",
       "title": "取消索引任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/获取后台任务列表.md": {
-      "content_hash": "sha256:90946bca796883a4a05aded5cce1e7a0389ca3d1589d67505780acda4dd80993",
+      "content_hash": "sha256:0165f7189c4a88c945b0a9f58b0b3ef86f996d553794b026c9763c78af031e37",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6650,10 +6707,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/list-background-tasks",
       "summary": "在同一个列表中汇总知识库的后台工作，或按 ID 查找指定任务：",
       "title": "获取后台任务列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/获取批量任务.md": {
-      "content_hash": "sha256:ff3cc54aca3518a5ea50423d873ee10b443ff2c0aca594cf94c8b44cccc97b74",
+      "content_hash": "sha256:2f29ccb2aeff5ff07de5057b7b83cb681a04d866dd5b8f790b5146606e628dfc",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6667,10 +6724,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/get-bulk-task",
       "summary": "返回批量任务中各索引任务的进度。在此 API 中，批量任务来自 [重新索引文档](/zh/api-reference/documents-and-chunks/re-index-documents)，并且只有启动它的 API 密钥才能读取。",
       "title": "获取批量任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/获取文档的索引任务.md": {
-      "content_hash": "sha256:23429075900011b96993fe69d171e711edb9e5582e7d2ecde4985c78b1a458ee",
+      "content_hash": "sha256:a2f19478ae69ace114f7e560e9431845d597428e13f07c1f7d5d6e362ceecc8d",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6684,10 +6741,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/get-document-indexing-task",
       "summary": "返回文档的一个索引任务及其进度。轮询直到 `state` 为 `succeeded`、`failed`、`canceled` 或 `superseded`。",
       "title": "获取文档的索引任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/获取文档的索引任务列表.md": {
-      "content_hash": "sha256:ce9dd754e9dfeee5a5d253f6e8da2b87491431c7230cc05fa600adb3a8aa00f5",
+      "content_hash": "sha256:72279a51bbee8f73db688cd07ccca7b5bb6c39482ebbbf1363e5d4afa3d4343f",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6701,10 +6758,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/list-document-indexing-tasks",
       "summary": "列出文档因上传和同步产生的索引任务，最早的在前，每个任务都带有其结果。失败和已取消的任务也包括在内。",
       "title": "获取文档的索引任务列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/获取索引任务.md": {
-      "content_hash": "sha256:2a60204d783dc317d2c9f29d94cb6f52f4319d05c3a25de23d21deeddf1e6337",
+      "content_hash": "sha256:2eebaa0269f391084a883c3ca745448f51174343f4c0856ca8437bf7a429f624",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6718,10 +6775,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/get-indexing-task",
       "summary": "返回一个索引任务的状态。索引任务负责把文档文件的某个版本变成生效的修订版本。",
       "title": "获取索引任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/索引任务/重试索引任务.md": {
-      "content_hash": "sha256:e1a2cffed9a356d426d3675b6966c51141d1cee39a0de2245e841edb3029a048",
+      "content_hash": "sha256:0349167f30edcd33615b787d922127fe325fc69d3360b8c76ba27341076faa90",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6735,10 +6792,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/indexing-tasks/retry-indexing-task",
       "summary": "以同一个任务 ID 重新启动 `run_state` 为 `failed` 或 `canceled` 的索引任务，并返回更新后的任务。之后用同一个 ID 轮询 [获取索引任务](/zh/api-reference/indexing-tasks/get-indexing-task)。",
       "title": "重试索引任务",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/设置/更新知识库设置.md": {
-      "content_hash": "sha256:3adcfdf770c5bb90bc8c3b33090cd2f6e217e94dbde56b7734d44bf13b7752e1",
+      "content_hash": "sha256:000d73314a49dffcb24c5556cc29a631e1b04d249377b8827e38a6f75c7b51da",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6752,10 +6809,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/settings/update-knowledge-base-settings",
       "summary": "更改知识库的嵌入模型或检索设置。在内容索引前后如何设置模型，详见 [更换模型或检索设置](/zh/api-reference/guides/knowledge-base#change-models-or-retrieval-settings)。",
       "title": "更新知识库设置",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/设置/获取知识库设置.md": {
-      "content_hash": "sha256:7d7f6751922d6d7e02586751d8d730c823321020b667ab146bba4c45ec7e664c",
+      "content_hash": "sha256:43af7c6b822753c5d6747bc0b6d87ad3685c28b896ecafa2a1c03481311d2cd3",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6769,10 +6826,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/settings/get-knowledge-base-settings",
       "summary": "返回知识库的嵌入模型、检索设置、就绪状态，以及调用 [更新知识库设置](/zh/api-reference/settings/update-knowledge-base-settings) 时需要发送的 `revision`。",
       "title": "获取知识库设置",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/Agent 知识库/设置/获取设置迁移.md": {
-      "content_hash": "sha256:9198dd9f4b1fb71137e49c908c5023ca598de6f18b134ddc448921dd86c93584",
+      "content_hash": "sha256:cd24aa06fc9f83a1355451565ccfa28aef85c019603d550b48594a905f8f9e27",
       "keywords": [
         "API",
         "Agent 知识库",
@@ -6786,10 +6843,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/settings/get-settings-migration",
       "summary": "返回迁移的进度。该迁移由 [更新知识库设置](/zh/api-reference/settings/update-knowledge-base-settings) 在返回 `202` 时启动。轮询直到 `run_state` 为 `succeeded`、`failed` 或 `canceled`。",
       "title": "获取设置迁移",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/创建元数据字段.md": {
-      "content_hash": "sha256:7f26934ee999d283501be4ae5e49fe5fef44cd9b2e23e5d89591f8d43cb67e3a",
+      "content_hash": "sha256:341acea9c0fe70517b72aa917b4ad79d4dbabbf621e7b38c4f9d57d9a06cf032",
       "keywords": [
         "API",
         "create-metadata-field",
@@ -6803,10 +6860,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/create-metadata-field",
       "summary": "为知识库创建自定义元数据字段，用于给文档标注结构化信息。",
       "title": "创建元数据字段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/删除元数据字段.md": {
-      "content_hash": "sha256:66c008f3d5ea98bda9361a46a769b5128da69b7e016333cb2d7cbe5a0d222bf4",
+      "content_hash": "sha256:d8696fdd94c6a904a059563877ff0ac69a9040bb6c2d8b22ea4ff70d488d9920",
       "keywords": [
         "API",
         "delete-metadata-field",
@@ -6820,10 +6877,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/delete-metadata-field",
       "summary": "永久删除自定义元数据字段。使用过该字段的文档将丢失其对应的值。",
       "title": "删除元数据字段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/批量更新文档元数据.md": {
-      "content_hash": "sha256:4db93ded8b9844c34d5bd189e870822219a3d477761e521224bb06820a9acbf2",
+      "content_hash": "sha256:4edef72539ea6ed5f976472f609ade45ed02fa3f42f9ff01cddd7f8819de0d66",
       "keywords": [
         "API",
         "update-document-metadata-in-batch",
@@ -6837,10 +6894,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/update-document-metadata-in-batch",
       "summary": "在一次请求中批量更新多个文档的元数据值。",
       "title": "批量更新文档元数据",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/更新元数据字段.md": {
-      "content_hash": "sha256:03df00ed951010a94d0b141d373553a8ab5d8c5d6e39fb15c527d8dad6c9bbbe",
+      "content_hash": "sha256:815affe15f816efe15b1dedfb12af208448a05670cd2ecb5ca5d6d97a9b15b11",
       "keywords": [
         "API",
         "update-metadata-field",
@@ -6854,10 +6911,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/update-metadata-field",
       "summary": "重命名自定义元数据字段。",
       "title": "更新元数据字段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/更新内置元数据字段.md": {
-      "content_hash": "sha256:fb0f571bc6118401efb63e25673e92c5e1909d0a0eaaaab4483b1b88d5d2675d",
+      "content_hash": "sha256:9cc3ae116ac895c031c42775ba454132dcfdd823e73a5188da9952d73fe678ac",
       "keywords": [
         "API",
         "update-built-in-metadata-field",
@@ -6871,10 +6928,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/update-built-in-metadata-field",
       "summary": "启用或禁用知识库的内置元数据字段。",
       "title": "更新内置元数据字段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/获取元数据字段列表.md": {
-      "content_hash": "sha256:b6722b4b28d84352d734bf8a91dd8ea38ed572d6027b09bc519e5469b08e0699",
+      "content_hash": "sha256:7396ab3451968c4c1ace37615514adc5542693c1ca7f2c47db358d78f5d7d43b",
       "keywords": [
         "API",
         "list-metadata-fields",
@@ -6888,10 +6945,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/list-metadata-fields",
       "summary": "返回知识库的所有元数据字段（包括自定义和内置字段），以及使用每个字段的文档数量。",
       "title": "获取元数据字段列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/元数据/获取内置元数据字段.md": {
-      "content_hash": "sha256:0a52a11a338c304f9aa5f7c6b21b252056f0012131b9de0870444ca8b0823349",
+      "content_hash": "sha256:ab306cd00e80fc46a79284072d96cebcb71376828cde8acd14c8eae6b590dc23",
       "keywords": [
         "API",
         "get-built-in-metadata-fields",
@@ -6905,10 +6962,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/metadata/get-built-in-metadata-fields",
       "summary": "返回系统提供的内置元数据字段。",
       "title": "获取内置元数据字段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/从文档获取分段.md": {
-      "content_hash": "sha256:6414a5f1a39732a6b54639df222a4996b6f4eb1ee4203f36e1d028310403bb71",
+      "content_hash": "sha256:ab7c847d3e044eb4c42a7f66fd5c94337c3ea539f3da45365f5cf699d8472ae2",
       "keywords": [
         "API",
         "list-chunks",
@@ -6922,10 +6979,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/list-chunks",
       "summary": "返回文档内分段的分页列表，可按关键词或索引状态筛选。",
       "title": "从文档获取分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/创建子分段.md": {
-      "content_hash": "sha256:d44231b70fb60181d600b824c11be745d280e52bde24fc2c79bd9d925b4d5da0",
+      "content_hash": "sha256:64af1df2c995611617b1334e2ebfb4fa3c3e92286f7b106966326e8f25e5f9a2",
       "keywords": [
         "API",
         "create-child-chunk",
@@ -6939,10 +6996,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/create-child-chunk",
       "summary": "在父分段下创建子分段。适用于使用父子（`hierarchical_model`）分块模式的文档。",
       "title": "创建子分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/删除子分段.md": {
-      "content_hash": "sha256:4a0f7eaf8897cbc55719ce1b11ce4809c909b1ce6ba20482237e1821c5d7638f",
+      "content_hash": "sha256:fe540e613f942c3df10dd32e7293d8b0f2b97ce761b3c828f66af52d68bfb75f",
       "keywords": [
         "API",
         "delete-child-chunk",
@@ -6956,10 +7013,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/delete-child-chunk",
       "summary": "从父分段中永久删除一个子分段。",
       "title": "删除子分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/删除文档中的分段.md": {
-      "content_hash": "sha256:eb8843f676810f83648169f3b01a517968a24824475e17d62a6d6abc7f855c4c",
+      "content_hash": "sha256:5c3bac8258ffd9199e4814f9bdd35dbd4cdb174f06d0fe491effd9e383b72391",
       "keywords": [
         "API",
         "delete-chunk",
@@ -6973,10 +7030,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/delete-chunk",
       "summary": "从文档中永久删除一个分段。",
       "title": "删除文档中的分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/向文档添加分段.md": {
-      "content_hash": "sha256:81ff3608ad4035fd3793f3af76d859e2b0922b6d5490614495283cc699e4a31d",
+      "content_hash": "sha256:b391b292b1dde45a5689556f6543e3e6716b6695693eee3f9f4cca774ac53e07",
       "keywords": [
         "API",
         "create-chunks",
@@ -6990,10 +7047,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/create-chunks",
       "summary": "在文档中创建一个或多个分段。",
       "title": "向文档添加分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/更新子分段.md": {
-      "content_hash": "sha256:e6eb98549870ac79b8ee00e55795d251ed903db37ef128ef8f116c4c237c7108",
+      "content_hash": "sha256:13ac356f8bd832bd39c41bf6a440399ff7560ccf148c1634a5fd464752a1ac67",
       "keywords": [
         "API",
         "update-child-chunk",
@@ -7007,10 +7064,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/update-child-chunk",
       "summary": "更新现有子分段的内容。",
       "title": "更新子分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/更新文档中的分段.md": {
-      "content_hash": "sha256:74a1cd5e1a435618a00e2d662a668e6b4a636c86c6a8aece91928c2fdbff68e6",
+      "content_hash": "sha256:e30256cd172f20826e61f94ead91a15419132f4509f24d4d5dc18c3700daf45e",
       "keywords": [
         "API",
         "update-chunk",
@@ -7024,10 +7081,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/update-chunk",
       "summary": "更新分段的字段。更新会为该分段重新触发索引。",
       "title": "更新文档中的分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/获取子分段.md": {
-      "content_hash": "sha256:c646a43e9a90a865dda00a6beee2f7cac9e2436ea611edc8637de3e351fafad6",
+      "content_hash": "sha256:15133de1de6647f95f301653ce158a5910adbd3799fcaf84f654be961b2a388d",
       "keywords": [
         "API",
         "list-child-chunks",
@@ -7041,10 +7098,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/list-child-chunks",
       "summary": "返回特定父分段下子分段的分页列表。",
       "title": "获取子分段",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/分段/获取文档中的分段详情.md": {
-      "content_hash": "sha256:15692ca88792d9299905f61b0cce0d95c6fd5d98792f863ecc8b21a3365918ac",
+      "content_hash": "sha256:675c1287d2460fa5e21a065c3829402c2769e74ab1dbd7725e19d6b3d5225152",
       "keywords": [
         "API",
         "get-chunk",
@@ -7058,10 +7115,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/chunks/get-chunk",
       "summary": "获取单个分段的完整详情。",
       "title": "获取文档中的分段详情",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/下载文档.md": {
-      "content_hash": "sha256:add771daec05c81153c4ab243bc127e7b8cca902dfc41d97bb4b5491ac089c3c",
+      "content_hash": "sha256:5dc1fb0a9e5708d295acc3ae766229d4e184a3acde3da1087eb63637539c3d7f",
       "keywords": [
         "API",
         "download-document",
@@ -7075,10 +7132,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/download-document",
       "summary": "返回用于下载文档原始上传文件的签名 URL。",
       "title": "下载文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/从文件创建文档.md": {
-      "content_hash": "sha256:fd3976ba4130c498c8fd719c87059666d21772707b4449d2556a5a5023ebec7b",
+      "content_hash": "sha256:82244fa915894010c8a7bee8de15f5369c90701ec0079d18d4f90e3bdf6f1f27",
       "keywords": [
         "API",
         "create-document-by-file",
@@ -7092,10 +7149,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/create-document-by-file",
       "summary": "在知识库中通过上传文件创建文档。支持 PDF、TXT、DOCX 等常见格式。索引异步进行；使用返回的 `batch` ID 通过 [获取文档嵌入状态（进度）](/zh/api-reference/documents/get-document-indexing-status) 跟踪。",
       "title": "从文件创建文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/从文本创建文档.md": {
-      "content_hash": "sha256:6ed0ac2f678fc997a9cf92fdb5fb36be5145a8491bd69d708703437c71bb9978",
+      "content_hash": "sha256:00774f164728b02e3091d769e0769ef9406b3d83d6791fb874b7ec9efd13913b",
       "keywords": [
         "API",
         "create-document-by-text",
@@ -7109,10 +7166,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/create-document-by-text",
       "summary": "在知识库中通过纯文本创建文档。索引异步进行；使用返回的 `batch` ID 通过 [获取文档嵌入状态（进度）](/zh/api-reference/documents/get-document-indexing-status) 跟踪。",
       "title": "从文本创建文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/删除文档.md": {
-      "content_hash": "sha256:359e3a5029a5e23c79d64e9601ee83ac1668df99bbaf2884e38b18220cd76034",
+      "content_hash": "sha256:1468fefc1c2dbfb1b02b516845b91a188359c31ad1d7915d3c099a11ebcfae3b",
       "keywords": [
         "API",
         "delete-document",
@@ -7126,10 +7183,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/delete-document",
       "summary": "从知识库中永久删除文档及其所有分段。",
       "title": "删除文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/批量下载文档（ZIP）.md": {
-      "content_hash": "sha256:1c6595fb37a62848b35c59c70abd893f971a145b16cc1f29bdf9fda00fcdb55e",
+      "content_hash": "sha256:ab378437612f30101f4e4c303e92aa0ec0054b32d68791b6db893e347c8d7fa2",
       "keywords": [
         "API",
         "download-documents-as-zip",
@@ -7143,10 +7200,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/download-documents-as-zip",
       "summary": "将一个或多个文档下载为单个 ZIP 压缩包。仅可包含以文件形式上传的文档。",
       "title": "批量下载文档（ZIP）",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/批量更新文档状态.md": {
-      "content_hash": "sha256:b3f74ea2310a43d00822b1e7fa3fce5831a9b7a324875562db61577a7a347876",
+      "content_hash": "sha256:8a0683b65809a6b34775c57c3aeb75aa7b57e3409ea79daf82c4426c17a06337",
       "keywords": [
         "API",
         "update-document-status-in-batch",
@@ -7160,10 +7217,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/update-document-status-in-batch",
       "summary": "在一次请求中批量启用、禁用、归档或取消归档多个文档。",
       "title": "批量更新文档状态",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/更新文档.md": {
-      "content_hash": "sha256:c69f1812c352784caa1a62228b6a4e216e3bd2a22f9aa4ba4b47e61aeefae5b4",
+      "content_hash": "sha256:a5634b317d795b12369765368e2406e7a75df8b29da96c8a4cb7878b671ff0e6",
       "keywords": [
         "API",
         "update-document",
@@ -7177,10 +7234,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/update-document",
       "summary": "通过上传新文件更新文档，然后重新索引。这是基于文件更新文档的规范端点。使用返回的 `batch` ID 通过 [获取文档嵌入状态（进度）](/zh/api-reference/documents/get-document-indexing-status) 跟踪进度。",
       "title": "更新文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/用文件更新文档.md": {
-      "content_hash": "sha256:fd7812f4305399f423edf713d36833ef7fe8a8823d695322ff6f42f0dd9213cf",
+      "content_hash": "sha256:e8dd940b20760974f568b273aded04c6900bcfaa1628aa1325652307930596e9",
       "keywords": [
         "API",
         "update-document-by-file",
@@ -7194,10 +7251,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/update-document-by-file",
       "summary": "已弃用。改用 [更新文档](/zh/api-reference/documents/update-document)。通过上传新文件更新文档，然后重新索引。",
       "title": "用文件更新文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/用文本更新文档.md": {
-      "content_hash": "sha256:a47b4df1f56d1b03b2fde7b855ca07d8dfe83e79462b1db97f45d3e70eb0692a",
+      "content_hash": "sha256:664829eb09e51ac5b7d9d01bedf4573523709379d6a5a01d4256d6f35c7bb9d6",
       "keywords": [
         "API",
         "update-document-by-text",
@@ -7211,10 +7268,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/update-document-by-text",
       "summary": "更新文档的文本内容、名称或处理配置。文本变更时会重新索引文档。",
       "title": "用文本更新文档",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/获取文档嵌入状态（进度）.md": {
-      "content_hash": "sha256:feeb96b94c52714e9d372c128a456b65e8f91074132b1a147c8171c0b49bf76a",
+      "content_hash": "sha256:aa58818f6b68efbc90ff1c213d2e2fa17a954fdb1f9420a21a29d321fed95caf",
       "keywords": [
         "API",
         "get-document-indexing-status",
@@ -7228,10 +7285,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/get-document-indexing-status",
       "summary": "返回批次中每个文档的索引进度：当前阶段和分段完成计数。轮询直到每个 `indexing_status` 变为 `completed` 或 `error`。状态按 `waiting` → `parsing` → `cleaning` → `splitting` → `indexing` → `completed` 推进。",
       "title": "获取文档嵌入状态（进度）",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/获取文档详情.md": {
-      "content_hash": "sha256:6921a4dc2b213110ee1f567d1b4a3b6acaa48df33a210409f4258357f7589e0e",
+      "content_hash": "sha256:5258bd60497163412df34d1a5d7d935b96dec3a3f357fe7381a1bb731422ff6f",
       "keywords": [
         "API",
         "get-document",
@@ -7245,10 +7302,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/get-document",
       "summary": "返回单个文档的详细信息。",
       "title": "获取文档详情",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/文档/获取知识库的文档列表.md": {
-      "content_hash": "sha256:09914399edf18c11ab22d984b0c9c42702854f476d30e0c0dd358bc76ee5c17c",
+      "content_hash": "sha256:77999941c5012e75e4d963be4235925efddfdaeaa9490561bc8b8bf81e0ada01",
       "keywords": [
         "API",
         "list-documents",
@@ -7262,10 +7319,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/documents/list-documents",
       "summary": "返回知识库中文档的分页列表。",
       "title": "获取知识库的文档列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/修改知识库标签.md": {
-      "content_hash": "sha256:3e40b5f017dabf63dd4b1a3d595084418d7d4f01fabd3fa9865141428260cf7b",
+      "content_hash": "sha256:0e5ddc869626dc2964f8cc8ecfc21a28de3d4735fa2173078791ba1a0dfffef5",
       "keywords": [
         "API",
         "update-knowledge-tag",
@@ -7279,10 +7336,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/update-knowledge-tag",
       "summary": "重命名知识库标签。",
       "title": "修改知识库标签",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/创建知识库标签.md": {
-      "content_hash": "sha256:a40c429d44310a76d1218c2d88bcbf24a9087c5e9912a4737ead7d48599f11f2",
+      "content_hash": "sha256:796de88072f3a09ca7614e63890875328d95f7a2c393a61fdfee107bfdd0ac43",
       "keywords": [
         "API",
         "create-knowledge-tag",
@@ -7296,10 +7353,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/create-knowledge-tag",
       "summary": "创建用于组织知识库的标签。",
       "title": "创建知识库标签",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/删除知识库标签.md": {
-      "content_hash": "sha256:3ceb7bcae123c40c2d72d1b20ceb8a950ffb15e108ca7c6fbdb5a33f051a0f12",
+      "content_hash": "sha256:804c19ddf181ec3e09b8d1ab5daf2fb785540aa9a88112daacc65d92e68340bc",
       "keywords": [
         "API",
         "delete-knowledge-tag",
@@ -7313,10 +7370,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/delete-knowledge-tag",
       "summary": "永久删除知识库标签。不会删除已被标记的知识库。",
       "title": "删除知识库标签",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/绑定标签到知识库.md": {
-      "content_hash": "sha256:0069a5f986c1188265395a2b6b5e8f2c8d3cfd51caad9d8fe4d846774d225952",
+      "content_hash": "sha256:a1f423258688001ba2192d46f45ec4b3416f6a027fe35281e8dea63085ef6010",
       "keywords": [
         "API",
         "create-tag-binding",
@@ -7330,10 +7387,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/create-tag-binding",
       "summary": "将一个或多个标签绑定到知识库。一个知识库可以有多个标签。",
       "title": "绑定标签到知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/获取知识库标签列表.md": {
-      "content_hash": "sha256:ae7912fde0181d1ce7c1f044c3e2af8ab2d7086e40effee39d41c337a0f7f9a5",
+      "content_hash": "sha256:eec2fc26c312bd3a41669e73ee57a14e528bf08557c16dc6916e3b12daf2bc64",
       "keywords": [
         "API",
         "list-knowledge-tags",
@@ -7347,10 +7404,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/list-knowledge-tags",
       "summary": "返回工作空间中所有的知识库标签。",
       "title": "获取知识库标签列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/获取知识库绑定的标签.md": {
-      "content_hash": "sha256:0105a469f8db107c131a089a3b56cb4253fd7eb0788564f595963906e65fa8dc",
+      "content_hash": "sha256:f2d20c455f196349c2c5b7a3384e4d28b6a7e22d8b1ff3ff9b11c2602a133668",
       "keywords": [
         "API",
         "get-knowledge-base-tags",
@@ -7364,10 +7421,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/get-knowledge-base-tags",
       "summary": "返回绑定到知识库的标签。",
       "title": "获取知识库绑定的标签",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/标签/解除标签与知识库的绑定.md": {
-      "content_hash": "sha256:16e195493ef698c498bee691e595d8d4be4b919111f1af746fd32db00e763ad6",
+      "content_hash": "sha256:ff6ca6eb8eab72371a4f246c012ad5d7a05df79b9f9177cfffccb0a37517dcff",
       "keywords": [
         "API",
         "delete-tag-binding",
@@ -7381,10 +7438,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/tags/delete-tag-binding",
       "summary": "从知识库中移除一个或多个标签。",
       "title": "解除标签与知识库的绑定",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/模型/获取可用模型.md": {
-      "content_hash": "sha256:f70815d776cfb6613abcf2257c3131f32b9c078e0018331d5bec6876339abc02",
+      "content_hash": "sha256:df1ffe668a9149c34347ea78dcc33b88882cd263b01b1e8cf094dc30d8901bdb",
       "keywords": [
         "API",
         "get-available-models",
@@ -7398,10 +7455,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/models/get-available-models",
       "summary": "返回指定类型的可用模型。用它查找可配置到知识库的 `text-embedding` 和 `rerank` 模型。",
       "title": "获取可用模型",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识库/从知识库检索分段 测试检索.md": {
-      "content_hash": "sha256:f37e1479e18330271e4868c75d11d157280f3275df032f5198cf1aa777d3e44e",
+      "content_hash": "sha256:07b4d0c094479da2161eced9b0c1ffff3ac4e91ced338d165f2ec604db320615",
       "keywords": [
         "API",
         "retrieve-chunks-from-a-knowledge-base-test-retrieval",
@@ -7415,10 +7472,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-bases/retrieve-chunks-from-a-knowledge-base-test-retrieval",
       "summary": "搜索知识库，返回与查询最相关的分段，可用于生产环境检索和测试检索。",
       "title": "从知识库检索分段 / 测试检索",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识库/创建空知识库.md": {
-      "content_hash": "sha256:00ae7c5175b486c555f79abb46c21d2adab0e5e58f244ae4d464d85af0b21b00",
+      "content_hash": "sha256:74288c7d1e6949ae567a08e3b323e341906ee6109c1d80fad370f4249f8e8d39",
       "keywords": [
         "API",
         "create-an-empty-knowledge-base",
@@ -7432,10 +7489,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-bases/create-an-empty-knowledge-base",
       "summary": "创建一个空知识库。之后用 [从文本创建文档](/zh/api-reference/documents/create-document-by-text) 或 [从文件创建文档](/zh/api-reference/documents/create-document-by-file) 向其中添加文档。",
       "title": "创建空知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识库/删除知识库.md": {
-      "content_hash": "sha256:f525ebc539fe5073fff101fd2c4f65376d43e1b73c6fbbade6eb08c7442b1a5f",
+      "content_hash": "sha256:ef4b8a0fe7e15c752e02f3b2b5576dffd812a3186cb9c5ba9f33950bc1395274",
       "keywords": [
         "API",
         "delete-knowledge-base",
@@ -7449,10 +7506,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-bases/delete-knowledge-base",
       "summary": "永久删除知识库、其中的所有文档，以及只绑定了该知识库的 API 密钥。同时绑定了其他知识库的密钥仍可继续访问那些知识库。",
       "title": "删除知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识库/更新知识库.md": {
-      "content_hash": "sha256:eb93362ab2a173a5cf62f77c7a3089ad433729b7d09a37d4fdd11c4061a3d4db",
+      "content_hash": "sha256:558b60fac643dc9c7d6be2f6d799bafec339ba21632b791bc0d4f3b767d6ca6d",
       "keywords": [
         "API",
         "update-knowledge-base",
@@ -7466,10 +7523,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-bases/update-knowledge-base",
       "summary": "更新知识库。仅更改请求体中包含的字段。",
       "title": "更新知识库",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识库/获取知识库列表.md": {
-      "content_hash": "sha256:af000b06fa7478c278226eae417ddc2377c326e742fb07f1f8a2bf281ee4eb90",
+      "content_hash": "sha256:8b31c4c29b189e1a9e8be235d62f7cf57d3b292fd451df66c93da18ccd2c2f40",
       "keywords": [
         "API",
         "list-knowledge-bases",
@@ -7483,10 +7540,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-bases/list-knowledge-bases",
       "summary": "返回工作空间中知识库的分页列表，不按知识库的权限设置过滤，可按关键词或标签筛选。",
       "title": "获取知识库列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识库/获取知识库详情.md": {
-      "content_hash": "sha256:7e2cd93e71eb3b612991215301925894d3fb131748826055c9535928fbde3050",
+      "content_hash": "sha256:aee4468eeeb4c0fa23e4aa6dada10b3955d89a2fcd97b7c386fcf16d2d019a84",
       "keywords": [
         "API",
         "get-knowledge-base",
@@ -7500,10 +7557,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-bases/get-knowledge-base",
       "summary": "返回知识库的详细信息，包括嵌入模型、检索配置和文档统计信息。",
       "title": "获取知识库详情",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识流水线/上传流水线文件.md": {
-      "content_hash": "sha256:31c574580538f63dc176688453eec4ab5cdc51b913fa5113fa37e3415d04a217",
+      "content_hash": "sha256:60cfb6c76c8a2152c7edeac819d66d1155f483f921be63d67c494e7e152d7003",
       "keywords": [
         "API",
         "upload-pipeline-file",
@@ -7517,10 +7574,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-pipeline/upload-pipeline-file",
       "summary": "上传文件以在知识流水线中使用。将返回的 `id` 用作 [运行流水线](/zh/api-reference/knowledge-pipeline/run-pipeline) 中 `local_file` 项的 `reference`。",
       "title": "上传流水线文件",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识流水线/执行数据源节点.md": {
-      "content_hash": "sha256:2093f4c12b66417eb7e8b257a623e5001d64f6cd31c1a0202aabead83d1059cb",
+      "content_hash": "sha256:adc169afc0135584839af168294081cc8832d1f4e4038e09376bbc74d0a7d077",
       "keywords": [
         "API",
         "run-datasource-node",
@@ -7534,10 +7591,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-pipeline/run-datasource-node",
       "summary": "运行知识流水线中的单个数据源节点，并流式返回其执行事件。",
       "title": "执行数据源节点",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识流水线/获取数据源插件列表.md": {
-      "content_hash": "sha256:060567e0c5103899235d41438f16928fa261b8b36b40b72923c53760d9746c05",
+      "content_hash": "sha256:3e61e905819868fe64b05bbec3073e38f991bf2ff7c8aa46e307a207873650ab",
       "keywords": [
         "API",
         "list-datasource-plugins",
@@ -7551,10 +7608,10 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-pipeline/list-datasource-plugins",
       "summary": "返回知识流水线中已配置的数据源节点，每个节点包含其使用的插件，以及运行该节点所需的元数据。",
       "title": "获取数据源插件列表",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/API/知识库 API/经典知识库/知识流水线/运行流水线.md": {
-      "content_hash": "sha256:402b77cc1a11ee64733cee31e8f482581bc7b78ba9d14646bb623e1c9e9a029b",
+      "content_hash": "sha256:8dfac5dcce2fafbe5fa1abf1e0d9b426679364d64c46e2bf9ca08032dffd6efb",
       "keywords": [
         "API",
         "run-pipeline",
@@ -7568,7 +7625,7 @@
       "source_url": "https://docs.dify.ai/zh/api-reference/knowledge-pipeline/run-pipeline",
       "summary": "对一个或多个数据源运行完整的知识流水线。`response_mode` 选择流式或阻塞响应。",
       "title": "运行流水线",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/参考/命令索引.md": {
       "content_hash": "sha256:7a2fc8531cee9286f48778218aa1b228b4c68e3d3aa6cba9291031c685401e90",
@@ -7586,7 +7643,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/CLI/参考/结果、错误与退出码.md": {
-      "content_hash": "sha256:93ba7806b3f46e2c609d7cfd24a11f941201fd76694f9f30ba5f12e9f79eee22",
+      "content_hash": "sha256:46efdc334441e7f5df043852f46a272a9d866a5a9364d2c98eadb86c18922e83",
       "keywords": [
         "CLI",
         "results-errors-and-exit-codes",
@@ -7598,10 +7655,10 @@
       "source_url": "https://docs.dify.ai/zh/cli/reference/results-errors-and-exit-codes",
       "summary": "看懂 difyctl 命令输出的内容，判断一次运行是怎样结束的，并处理错误、退出码、重试与限流",
       "title": "结果、错误与退出码",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/参考/配置.md": {
-      "content_hash": "sha256:bc9f46531abbd32cc4cf6409021f104f83f977d556bcd31d79dfdff50a32c5fd",
+      "content_hash": "sha256:57fccbbb281b511260c310b635f79b4295fe34728693289a8776f48375e419f5",
       "keywords": [
         "CLI",
         "configuration",
@@ -7613,22 +7670,7 @@
       "source_url": "https://docs.dify.ai/zh/cli/reference/configuration",
       "summary": "调整 difyctl 的安装方式，设置它读取的环境变量，修改超时时长，并查看它保存的文件",
       "title": "配置",
-      "updated_at": "2026-11-07T14:46:13Z"
-    },
-    "开发者资源/CLI/应用操作/在 CI 和自动化中使用 `difyctl`.md": {
-      "content_hash": "sha256:dd1c6b3232ee7467e60c898fa403ae087d4059b0570745b3730f35680d109454",
-      "keywords": [
-        "CLI",
-        "scripts-and-ci",
-        "应用操作",
-        "开发者资源"
-      ],
-      "local_path": "开发者资源/CLI/应用操作/在 CI 和自动化中使用 `difyctl`.md",
-      "source_path": "/zh/cli/scripts-and-ci",
-      "source_url": "https://docs.dify.ai/zh/cli/scripts-and-ci",
-      "summary": "在 CI 任务中安装 difyctl、配置登录，并让任务在该停下时停下，另附合并时更新应用的示例",
-      "title": "在 CI 和自动化中使用 `difyctl`",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/应用操作/构建应用.md": {
       "content_hash": "sha256:a07c55b902c3f77324b9719502f7400f9d3ab01eab1976bd7a2a3ca42440ccbe",
@@ -7646,7 +7688,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/CLI/应用操作/运行应用.md": {
-      "content_hash": "sha256:56d88c745f4d3ccadf52bef1084c36f76d473590d420946aa341e9375ea0c63e",
+      "content_hash": "sha256:6909a2d88f0f45a555743c63840bbacd1e71e8343dfee845b220f308a99355f5",
       "keywords": [
         "CLI",
         "run-apps",
@@ -7658,10 +7700,10 @@
       "source_url": "https://docs.dify.ai/zh/cli/run-apps",
       "summary": "用 difyctl 运行 Dify 应用，传入变量和文件，流式查看或停止耗时较长的运行，填写人工介入表单，并排查运行失败的原因",
       "title": "运行应用",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/应用操作/通过 DSL 文件创建和更新应用.md": {
-      "content_hash": "sha256:ddd30e322022a152984893545de8cb7c832d0e94d7701ddd5bed58c64cdfbfa7",
+      "content_hash": "sha256:590f249adb1d425b06b84c167ebae203d3acd09b9a2f5a384ecdcc98c40981d2",
       "keywords": [
         "CLI",
         "create-and-update-apps-from-dsl-files",
@@ -7673,10 +7715,10 @@
       "source_url": "https://docs.dify.ai/zh/cli/create-and-update-apps-from-dsl-files",
       "summary": "用 difyctl 通过 DSL 文件更新 Dify 应用，再发布或回滚，从文件或应用包创建应用，并修改 Web 应用设置",
       "title": "通过 DSL 文件创建和更新应用",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/快速开始.md": {
-      "content_hash": "sha256:d4e66e8831a2ad2677698b8c6bc1da7509d188d5652ddd16f462c108cf02df24",
+      "content_hash": "sha256:645b0db51ea67ba8f546ea59af2364a980f29fd9187ecbf8696b0b8e313c3099",
       "keywords": [
         "CLI",
         "get-started",
@@ -7687,7 +7729,7 @@
       "source_url": "https://docs.dify.ai/zh/cli/get-started",
       "summary": "安装 difyctl 并登录，用 difyctl Skill 配置编码 Agent，再查找你自己要运行的命令",
       "title": "快速开始",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/查找并运行命令.md": {
       "content_hash": "sha256:893740e72dcc3d5377681bfe679589aea29fdb799c7304028dfcb60f1f17503c",
@@ -7704,7 +7746,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/CLI/概述.md": {
-      "content_hash": "sha256:195a6951400517e4578d0f9f99ce92a3a17ac0faa6a522e5d8fa0b1481dc0921",
+      "content_hash": "sha256:cd5c2fb72cd39425a4b1ab5d448906a8938773138e53794db77d618678b020ef",
       "keywords": [
         "CLI",
         "overview",
@@ -7715,7 +7757,7 @@
       "source_url": "https://docs.dify.ai/zh/cli/overview",
       "summary": "你和编码 Agent 都能用 difyctl 在终端中操作 Dify 应用",
       "title": "概述",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/CLI/管理 difyctl/Dify 1.18.0 升级指南.md": {
       "content_hash": "sha256:51d9c4beb22365fd45fd0af902198209d2a4e28fedcb59c77eb2b092e6cd628b",
@@ -7748,7 +7790,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     },
     "开发者资源/CLI/管理 difyctl/管理登录.md": {
-      "content_hash": "sha256:36c6bcd658d00a805874816c15383097526d00621188a8dee0caf69358a2d8af",
+      "content_hash": "sha256:34d35027982229acd70a1d50c57df72319f0daf1b0b8d62031d2cdc374997c6c",
       "keywords": [
         "CLI",
         "manage-sign-in",
@@ -7760,7 +7802,37 @@
       "source_url": "https://docs.dify.ai/zh/cli/manage-sign-in",
       "summary": "续期过期的登录，使用多个服务器或账户，切换工作空间，查看令牌的存储位置，并结束不再使用的会话",
       "title": "管理登录",
-      "updated_at": "2026-11-07T14:46:13Z"
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "开发者资源/CLI/自动化/使用个人访问令牌.md": {
+      "content_hash": "sha256:506987acca1598f896af836d7160d119e69a9c196505a6418358b98fd46a5c6b",
+      "keywords": [
+        "CLI",
+        "personal-access-tokens",
+        "开发者资源",
+        "自动化"
+      ],
+      "local_path": "开发者资源/CLI/自动化/使用个人访问令牌.md",
+      "source_path": "/zh/cli/personal-access-tokens",
+      "source_url": "https://docs.dify.ai/zh/cli/personal-access-tokens",
+      "summary": "让 CI 任务或编码 Agent 通过 difyctl 运行你的应用、配置集成，无需有人续期登录",
+      "title": "使用个人访问令牌",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "开发者资源/CLI/自动化/在 CI 和自动化中使用 `difyctl`.md": {
+      "content_hash": "sha256:1b75bb7a4d8cc6f2f4101c90bc0565932c627d951c375123c80bf4916faba6d1",
+      "keywords": [
+        "CLI",
+        "scripts-and-ci",
+        "开发者资源",
+        "自动化"
+      ],
+      "local_path": "开发者资源/CLI/自动化/在 CI 和自动化中使用 `difyctl`.md",
+      "source_path": "/zh/cli/scripts-and-ci",
+      "source_url": "https://docs.dify.ai/zh/cli/scripts-and-ci",
+      "summary": "在 CI 任务中安装 difyctl、配置登录，并让任务在该停下时停下，另附合并时更新应用的示例",
+      "title": "在 CI 和自动化中使用 `difyctl`",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开发者资源/插件开发/发布/GitHub 仓库/发布到个人 GitHub 仓库.md": {
       "content_hash": "sha256:8eb1c3d02e692201cbdd99120eb5734f22993343d6d487f2ac13579394f46cb8",
@@ -8387,7 +8459,7 @@
       "updated_at": "2026-11-07T14:46:13Z"
     }
   },
-  "last_sync_at": "2026-11-07T14:46:13Z",
+  "last_sync_at": "2026-11-30T16:08:38Z",
   "schema_version": 1,
   "wiki": {
     "language": "中文；Cloud 当前在线文档，含共享中文开发者与教程页面",

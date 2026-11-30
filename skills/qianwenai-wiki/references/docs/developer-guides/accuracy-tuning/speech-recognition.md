@@ -75,7 +75,7 @@ Qwen-Omni 不是传统的 ASR，而是一个能理解音频的大语言模型。
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
@@ -116,7 +116,7 @@ Qwen-Omni 不是传统的 ASR，而是一个能理解音频的大语言模型。
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     });
 
     const completion = await openai.chat.completions.create({
@@ -155,7 +155,7 @@ Qwen-Omni 不是传统的 ASR，而是一个能理解音频的大语言模型。
 
   <Tab title="curl">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -217,7 +217,7 @@ Qwen-Omni 不是传统的 ASR，而是一个能理解音频的大语言模型。
     import os
     import dashscope
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+    dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
     messages = [
       {
@@ -304,8 +304,8 @@ Qwen-Omni 不是传统的 ASR，而是一个能理解音频的大语言模型。
     from dashscope.audio.asr import *
     import os
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-    dashscope.base_websocket_api_url = 'wss://dashscope.aliyuncs.com/api-ws/v1/inference'
+    dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
+    dashscope.base_websocket_api_url = 'wss://maas.qianwenaiapi.com/api-ws/v1/inference'
     dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY')
 
     target_model = "fun-asr-realtime"
@@ -349,8 +349,8 @@ Qwen-Omni 不是传统的 ASR，而是一个能理解音频的大语言模型。
     public class HotwordExample {
       public static void main(String[] args) throws Exception {
         String apiKey = System.getenv("DASHSCOPE_API_KEY");
-        Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
-        Constants.baseWebsocketApiUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/inference";
+        Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
+        Constants.baseWebsocketApiUrl = "wss://maas.qianwenaiapi.com/api-ws/v1/inference";
 
         String targetModel = "fun-asr-realtime";
 
@@ -530,11 +530,11 @@ try {
 
 ## 支持的模型
 
-| 方法             | 支持的模型                                                                                                                                                   |
-| -------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| **Prompt 上下文** | `qwen3.5-omni-plus`, `qwen3.5-omni-flash`, `qwen3.5-omni-plus-realtime`, `qwen3.5-omni-flash-realtime`, `qwen3-omni-flash`, `qwen3-omni-flash-realtime` |
-| **上下文增强**      | `qwen3-asr-flash`, `qwen3-asr-flash-realtime`, `qwen3-asr-plus`, `qwen3-asr-plus-realtime`                                                              |
-| **热词**         | `fun-asr-realtime`, `fun-asr`（及带日期的变体）                                                                                                                  |
+| 方法             | 支持的模型                                                                                                                      |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------- |
+| **Prompt 上下文** | `qwen3.5-omni-plus`, `qwen3.5-omni-flash`, `qwen3.5-omni-plus-realtime`, `qwen3.5-omni-flash-realtime`, `qwen3-omni-flash` |
+| **上下文增强**      | `qwen3-asr-flash`, `qwen3-asr-flash-realtime`, `qwen3-asr-plus`, `qwen3-asr-plus-realtime`                                 |
+| **热词**         | `fun-asr-realtime`, `fun-asr`（及带日期的变体）                                                                                     |
 
 完整模型列表参见[语音转文字模型](/developer-guides/speech/speech-to-text-models)。
 

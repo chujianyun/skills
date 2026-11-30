@@ -8,7 +8,7 @@
 
 ## 服务开通
 
-1. 前往[千问AI平台控制台](https://www.qianwenai.com/models)，搜索 Kimi，找到 Kimi 模型卡片，单击立即开通；
+1. 前往[模型市场](https://www.qianwenai.com/models)，搜索 Kimi，找到 Kimi 模型卡片，单击立即开通；
 2. 在弹窗内确认开通及授权。
 
 完成以上步骤即可调用月之暗面提供的 Kimi 模型服务。
@@ -23,12 +23,12 @@
 kimi 系列模型均支持输入文本、图像或视频：
 
 1. kimi/kimi-k2.7-code-highspeed 与 kimi/kimi-k2.7-code 功能完全一致，速度提升5\~6倍。
-2. kimi/kimi-k3、kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code 为仅思考模型。
-3. kimi/kimi-k2.6、kimi/kimi-k2.5 可通过 `enable_thinking` 参数控制思考模式，默认开启思考模式：
-   - **思考模式**（`enable_thinking: true`）：模型会输出详细的推理过程（`reasoning_content`）
+2. kimi/kimi-k3、kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed、kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code 为仅思考模型。
+3. kimi/kimi-k2.6 可通过 `enable_thinking` 参数控制思考模式，默认开启思考模式：
+   - **思考模式**（`reasoning_effort: "max"`）：模型会输出详细的推理过程（`reasoning_content`）
    - **非思考模式**（`enable_thinking: false` 或不设置）：直接输出结果，不包含推理过程
 
-除 kimi/kimi-k2.5 外，其他模型均支持通过 `preserve_thinking` 参数在多轮对话中传递思考过程，详情请参见[多轮对话中传递思考过程](/developer-guides/text-generation/thinking#多轮对话中传递思考过程)。
+以上模型均支持通过 `preserve_thinking` 参数在多轮对话中传递思考过程，详情请参见[多轮对话中传递思考过程](/developer-guides/text-generation/thinking#多轮对话中传递思考过程)。
 
 以下示例演示如何调用思考模式的 kimi/kimi-k3 模型进行文本生成。
 
@@ -46,14 +46,14 @@ kimi 系列模型均支持输入文本、图像或视频：
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
           model="kimi/kimi-k3",
           messages=[{"role": "user", "content": "1+1等于多少？"}],
-          # 通过 extra_body 设置 reasoning_effort 开启思考模式
-          extra_body={"reasoning_effort": "max"}
+            # 通过 reasoning_effort 设置思考强度
+            reasoning_effort="max"
         )
 
         msg = completion.choices[0].message
@@ -97,7 +97,7 @@ kimi 系列模型均支持输入文本、图像或视频：
 
         const client = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
         });
 
         const messages = [
@@ -108,7 +108,7 @@ kimi 系列模型均支持输入文本、图像或视频：
         const response = await client.chat.completions.create({
           model: "kimi/kimi-k3",
           messages,
-          extra_body: { reasoning_effort: "max" },
+          reasoning_effort: "max",
         });
 
         const msg = response.choices[0].message;
@@ -147,7 +147,7 @@ kimi 系列模型均支持输入文本、图像或视频：
 
       <Tab title="curl">
         ```bash
-        curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+        curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
         --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
         --header 'Content-Type: application/json' \
         --data '{
@@ -192,7 +192,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         # 单图传入示例（开启思考模式）
@@ -212,7 +212,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
               ]
             }
           ],
-          extra_body={"enable_thinking":True}  # 开启思考模式
+            reasoning_effort="max"  # 开启思考模式
         )
 
         # 输出思考过程
@@ -243,7 +243,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
         #             ]
         #         }
         #     ],
-        #     extra_body={"enable_thinking":True}
+        #     reasoning_effort="max"
         # )
         #
         # # 输出思考过程和回复
@@ -260,7 +260,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         // 单图传入示例（开启思考模式）
@@ -280,7 +280,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
               ]
             }
           ],
-          enable_thinking: true  // 开启思考模式
+          reasoning_effort: "max"  // 开启思考模式
         });
 
         // 输出思考过程
@@ -295,7 +295,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
         // 多图传入示例（开启思考模式，取消注释使用）
         // const multiCompletion = await openai.chat.completions.create({
-        //     model: 'kimi-k2.5',
+        //     model: 'kimi/kimi-k3',
         //     messages: [
         //         {
         //             role: 'user',
@@ -312,7 +312,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
         //             ]
         //         }
         //     ],
-        //     enable_thinking: true
+        //     reasoning_effort: "max"
         // });
         //
         // // 输出思考过程和回复
@@ -325,7 +325,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -347,11 +347,11 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
                     ]
                 }
             ],
-            "enable_thinking": true
+            "reasoning_effort": "max"
         }'
 
         # 多图输入示例（取消注释使用）
-        # curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        # curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         # -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         # -H "Content-Type: application/json" \
         # -d '{
@@ -379,7 +379,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
         #             ]
         #         }
         #     ],
-        #     "enable_thinking": true
+        #     "reasoning_effort": "max"
         # }'
         ```
       </Tab>
@@ -401,7 +401,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
@@ -436,7 +436,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
         });
 
         async function main() {
@@ -471,7 +471,7 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
           -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
@@ -522,37 +522,40 @@ Kimi 系列模型不仅支持纯文本对话，还具备强大的多模态理解
 
 | 模型                            | 流式输出 | Function Call | 思考模式 | 联网搜索 | 上下文缓存 | 工具调用 |
 | ----------------------------- | ---- | ------------- | ---- | ---- | ----- | ---- |
+| kimi/kimi-k3.1-pro            | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
+| kimi/kimi-k3.1-pro-highspeed  | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
 | kimi/kimi-k3                  | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
 | kimi/kimi-k2.7-code-highspeed | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
 | kimi/kimi-k2.7-code           | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
 | kimi/kimi-k2.6                | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
-| kimi/kimi-k2.5                | ✓    | ✓             | ✓    | —    | ✓     | ✓    |
 
 以上模型支持上下文缓存（隐式缓存，自动开启）：
 
-- kimi/kimi-k3 命中缓存的输入Token按输入价格的10%计费
+- kimi/kimi-k3、kimi/kimi-k3.1-pro 命中缓存的输入Token按输入价格的10%计费
+- kimi/kimi-k3.1-pro-highspeed 命中缓存的输入Token按输入价格的5%计费
 - kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code 命中缓存的输入Token按输入价格的20.0%计费
 - kimi/kimi-k2.6 命中缓存的输入Token按输入价格的16.9%计费
-- kimi/kimi-k2.5 命中缓存的输入Token按输入价格的17.5%计费
 
 ## 参数默认值
 
 | 模型                            | tool\_choice    | preserve\_thinking | reasoning\_effort | temperature        | top\_p | repetition\_penalty | presence\_penalty | stream\_options |
 | ----------------------------- | --------------- | ------------------ | ----------------- | ------------------ | ------ | ------------------- | ----------------- | --------------- |
+| kimi/kimi-k3.1-pro            | auto            | 默认关闭               | max               | 1                  | 0.95   | 0.0                 | -                 | 仅支持设置为`true`    |
+| kimi/kimi-k3.1-pro-highspeed  | auto            | 默认关闭               | max               | 1                  | 0.95   | 0.0                 | -                 | 仅支持设置为`true`    |
 | kimi/kimi-k3                  | auto            | 默认关闭               | max               | 1                  | 0.95   | 0.0                 | -                 | 仅支持设置为`true`    |
 | kimi/kimi-k2.7-code-highspeed | auto            | 默认开启               | -                 | 1.0                | 0.95   | 0.0                 | 0.0               | 仅支持设置为`true`    |
 | kimi/kimi-k2.7-code           | auto            | 默认开启               | -                 | 1.0                | 0.95   | 0.0                 | 0.0               | 仅支持设置为`true`    |
 | kimi/kimi-k2.6                | 思考模式/非思考模式：auto | 默认关闭               | -                 | 思考模式：1.0；非思考模式：0.6 | 0.95   | 0.0                 | 思考模式/非思考模式：0.0    | 仅支持设置为`true`    |
-| kimi/kimi-k2.5                | 思考模式/非思考模式：auto | 默认关闭               | -                 | 思考模式：1.0；非思考模式：0.6 | 0.95   | 0.0                 | 思考模式/非思考模式：0.0    | 仅支持设置为`true`    |
 
 - `stream_options` 仅支持设置为 `true`，`temperature`、`top_p`、`repetition_penalty`、`presence_penalty` 不支持设置为其他值；
-- kimi/kimi-k3 支持 `reasoning_effort` 参数，唯一支持值为 `max`。
-- 在思考模式下，使用 Kimi 模型进行工具调用时：必须在每轮 assistant 消息中保留 `reasoning_content` 字段；对于 `tool_choice` 参数，`kimi/kimi-k3` 支持 `auto`/`none`/`required` 三档，其他模型不支持 `required`，传入会报错。`kimi/kimi-k3` 支持动态加载工具，详细用法请参见[动态加载工具](https://platform.kimi.com/docs/guide/use-dynamic-tool-loading)。
+- kimi/kimi-k3、kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed 支持 `reasoning_effort` 参数，唯一支持值为 `max`。
+- kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed 不支持 `parallel_tool_calls` 和 `n` 参数。
+- 在思考模式下，使用 Kimi 模型进行工具调用时：必须在每轮 assistant 消息中保留 `reasoning_content` 字段；对于 `tool_choice` 参数，`kimi/kimi-k3`、`kimi/kimi-k3.1-pro`、`kimi/kimi-k3.1-pro-highspeed` 支持 `auto`/`none`/`required` 三档，其他模型不支持 `required`，传入会报错。以上三个模型支持动态加载工具，详细用法请参见[动态加载工具](https://platform.kimi.com/docs/guide/use-dynamic-tool-loading)。
 - "-"表示没有默认值，也不支持设置。
 
 ## 模型列表与计费
 
-模型上下文长度与价格信息请参见[千问AI平台控制台](https://www.qianwenai.com/models)。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 计费。
 

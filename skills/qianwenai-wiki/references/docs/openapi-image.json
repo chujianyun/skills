@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "DashScope API"
     }
   ],
@@ -92,17 +92,17 @@
           {
             "lang": "curl",
             "label": "cURL (Text-to-Image)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with elegant windows, a beautiful wooden door, filled with flowers\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"negative_prompt\": \"\",\n    \"size\": \"1280*1280\"\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with elegant windows, a beautiful wooden door, filled with flowers\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"negative_prompt\": \"\",\n    \"size\": \"1280*1280\"\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL (Image Editing)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"wan2.6-image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"Using the style of image 1 and the background of image 2, generate scrambled eggs with tomatoes\"\n          },\n          {\n            \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n          },\n          {\n            \"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"enable_interleave\": false,\n    \"size\": \"1280*1280\"\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"wan2.6-image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"Using the style of image 1 and the background of image 2, generate scrambled eggs with tomatoes\"\n          },\n          {\n            \"image\": \"https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png\"\n          },\n          {\n            \"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"enable_interleave\": false,\n    \"size\": \"1280*1280\"\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL (Interleaved Streaming)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'X-DashScope-Sse: enable' \\\n--data '{\n  \"model\": \"wan2.6-image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"Give me a 3-image tutorial for stir-fried pork with chili peppers\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"max_images\": 3,\n    \"size\": \"1280*1280\",\n    \"stream\": true,\n    \"enable_interleave\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'X-DashScope-Sse: enable' \\\n--data '{\n  \"model\": \"wan2.6-image\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"Give me a 3-image tutorial for stir-fried pork with chili peppers\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"max_images\": 3,\n    \"size\": \"1280*1280\",\n    \"stream\": true,\n    \"enable_interleave\": true\n  }\n}'"
           }
         ]
       }
@@ -182,7 +182,7 @@
           {
             "lang": "curl",
             "label": "cURL (Wan 2.6)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'X-DashScope-Async: enable' \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with elegant windows, a beautiful wooden door, filled with flowers\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"size\": \"1280*1280\"\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'X-DashScope-Async: enable' \\\n--data '{\n  \"model\": \"wan2.6-t2i\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A flower shop with elegant windows, a beautiful wooden door, filled with flowers\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": true,\n    \"watermark\": false,\n    \"n\": 1,\n    \"size\": \"1280*1280\"\n  }\n}'"
           }
         ]
       }
@@ -191,7 +191,7 @@
       "post": {
         "operationId": "createImageSpecialized",
         "summary": "创建专项图像",
-        "description": "以异步方式执行专项图像任务。通过 `model` 参数指定具体操作类型，接口立即返回 `task_id`，后续通过轮询任务状态接口获取结果。\n\n支持的功能：人像风格重绘、背景生成、图像扩展、创意海报、图像修复、人像分割、线稿生图、虚拟试穿、虚拟模特、鞋品模特。\n\n## 可用模型\n\n| 模型 | 说明 |\n|-------|-------------|\n| wanx-style-repaint-v1 | 在保留人物身份的前提下，将人像以指定艺术风格重新绘制。 |\n| wanx-background-generation-v2 | 为产品或主体图像生成或替换背景。 |\n| image-expansion | 扩展图像画布，用 AI 生成内容填充新增区域。 |\n| wanx-poster-generation-v1 | 根据产品图像、文案和版式要求生成宣传海报。 |\n| image-inpainting | 擦除图像中选定区域并用符合上下文的内容填充。 |\n| person-segmentation | 从图像中分割出单个人物。 |\n| wanx-sketch-to-image-v1 | 将草图或手绘稿转换为精细图像。 |\n| aitryon-v1 | 基础版虚拟试穿，输入人物图和服装图进行合成。 |\n| aitryon-v2 | 增强版虚拟试穿，试穿效果更逼真。 |\n| virtual-model | 生成穿着指定服装的虚拟模特图像。 |\n| shoe-model | 在虚拟模特或背景上生成鞋品商品图。 |\n| facechain-generation | 通过少量自拍照训练后生成 AI 人像写真。 |\n\n## 注意事项\n\n- 请求时必须携带 `X-DashScope-Async: enable` 请求头。\n- 提交后，使用 `GET /tasks/{task_id}` 轮询结果。\n- 任务结果 **24 小时**后失效，请及时下载输出图像。\n- 请求体结构因模型而异，详见下方各模型参数说明。\n\n## 虚拟试穿参数\n\n| 参数 | 类型 | 必填 | 说明 |\n|-----------|------|----------|-------------|\n| model | string | 是 | `aitryon-v1`（基础版）或 `aitryon-v2`（增强版）。 |\n| input.person_image_url | string | 是 | 人物图像 URL。 |\n| input.garment_image_url | string | 是 | 服装图像 URL。 |\n| parameters.resolution | integer | 否 | 输出分辨率（短边像素数），默认值：768。 |\n\n## 背景生成参数\n\n| 参数 | 类型 | 必填 | 说明 |\n|-----------|------|----------|-------------|\n| model | string | 是 | `wanx-background-generation-v2`。 |\n| input.base_image_url | string | 是 | 前景/产品图像 URL。 |\n| input.prompt | string | 否 | 期望背景的描述文字。 |\n| parameters.n | integer | 否 | 生成图像数量（1-4），默认值：1。 |",
+        "description": "以异步方式执行专项图像任务。通过 `model` 参数指定具体操作类型，接口立即返回 `task_id`，后续通过轮询任务状态接口获取结果。\n\n支持的功能：人像风格重绘、图像扩展、创意海报、图像修复、人像分割、线稿生图、虚拟试穿、虚拟模特、鞋品模特。\n\n## 可用模型\n\n| 模型 | 说明 |\n|-------|-------------|\n| wanx-style-repaint-v1 | 在保留人物身份的前提下，将人像以指定艺术风格重新绘制。 |\n| image-expansion | 扩展图像画布，用 AI 生成内容填充新增区域。 |\n| wanx-poster-generation-v1 | 根据产品图像、文案和版式要求生成宣传海报。 |\n| image-inpainting | 擦除图像中选定区域并用符合上下文的内容填充。 |\n| person-segmentation | 从图像中分割出单个人物。 |\n| wanx-sketch-to-image-v1 | 将草图或手绘稿转换为精细图像。 |\n| aitryon-v1 | 基础版虚拟试穿，输入人物图和服装图进行合成。 |\n| aitryon-v2 | 增强版虚拟试穿，试穿效果更逼真。 |\n| virtual-model | 生成穿着指定服装的虚拟模特图像。 |\n| shoe-model | 在虚拟模特或背景上生成鞋品商品图。 |\n\n## 注意事项\n\n- 请求时必须携带 `X-DashScope-Async: enable` 请求头。\n- 提交后，使用 `GET /tasks/{task_id}` 轮询结果。\n- 任务结果 **24 小时**后失效，请及时下载输出图像。\n- 请求体结构因模型而异，详见下方各模型参数说明。\n\n## 虚拟试穿参数\n\n| 参数 | 类型 | 必填 | 说明 |\n|-----------|------|----------|-------------|\n| model | string | 是 | `aitryon-v1`（基础版）或 `aitryon-v2`（增强版）。 |\n| input.person_image_url | string | 是 | 人物图像 URL。 |\n| input.garment_image_url | string | 是 | 服装图像 URL。 |\n| parameters.resolution | integer | 否 | 输出分辨率（短边像素数），默认值：768。 |",
         "parameters": [
           {
             "name": "X-DashScope-Async",
@@ -262,12 +262,12 @@
           {
             "lang": "curl",
             "label": "cURL (Virtual Try-On)",
-            "source": "curl -X POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"aitryon-v2\",\n  \"input\": {\n    \"person_image_url\": \"https://example.com/person.jpg\",\n    \"garment_image_url\": \"https://example.com/garment.jpg\"\n  },\n  \"parameters\": {\n    \"resolution\": 768\n  }\n}'"
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"aitryon-v2\",\n  \"input\": {\n    \"person_image_url\": \"https://example.com/person.jpg\",\n    \"garment_image_url\": \"https://example.com/garment.jpg\"\n  },\n  \"parameters\": {\n    \"resolution\": 768\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL (Background Generation)",
-            "source": "curl -X POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"wanx-background-generation-v2\",\n  \"input\": {\n    \"base_image_url\": \"https://example.com/product.jpg\",\n    \"prompt\": \"On a marble countertop in a modern kitchen, warm lighting\"\n  },\n  \"parameters\": {\n    \"n\": 1\n  }\n}'"
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"wanx-style-repaint-v1\",\n  \"input\": {\n    \"url\": \"https://example.com/person.jpg\",\n    \"style_index\": 1\n  }\n}'"
           }
         ]
       }
@@ -347,7 +347,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/wordart/texture' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"wordart-texture\",\n  \"input\": {\n    \"text\": {\n      \"text_content\": \"AI\",\n      \"font_name\": \"dongfangdakai\"\n    },\n    \"prompt\": \"Flames and fire, burning effect\"\n  },\n  \"parameters\": {\n    \"n\": 2\n  }\n}'"
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/wordart/texture' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"wordart-deformation-v1\",\n  \"input\": {\n    \"text\": {\n      \"text_content\": \"AI\",\n      \"font_name\": \"dongfangdakai\"\n    },\n    \"prompt\": \"Flames and fire, burning effect\"\n  },\n  \"parameters\": {\n    \"n\": 2\n  }\n}'"
           }
         ]
       }
@@ -414,7 +414,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\nhttps://dashscope.aliyuncs.com/api/v1/tasks/{task_id}"
+            "source": "curl -X GET \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\nhttps://maas.qianwenaiapi.com/api/v1/tasks/{task_id}"
           }
         ]
       }
@@ -480,12 +480,12 @@
           {
             "lang": "curl",
             "label": "cURL (Independent Vectors)",
-            "source": "curl --location --request POST \\\n  'https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"tongyi-embedding-vision-plus\",\n    \"input\": {\n        \"contents\": [\n            {\"text\": \"Multimodal embedding model\"},\n            {\"image\": \"https://example.com/image.jpg\"},\n            {\"video\": \"https://example.com/video.mp4\"}\n        ]\n    }\n}'"
+            "source": "curl --location --request POST \\\n  'https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"tongyi-embedding-vision-plus\",\n    \"input\": {\n        \"contents\": [\n            {\"text\": \"Multimodal embedding model\"},\n            {\"image\": \"https://example.com/image.jpg\"},\n            {\"video\": \"https://example.com/video.mp4\"}\n        ]\n    }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL (Fused Vector)",
-            "source": "curl --location --request POST \\\n  'https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"tongyi-embedding-vision-plus\",\n    \"input\": {\n        \"contents\": [\n            {\n                \"text\": \"Test text for generating a fused multimodal vector\",\n                \"image\": \"https://example.com/image.png\",\n                \"video\": \"https://example.com/video.mp4\"\n            }\n        ]\n    },\n    \"parameters\": {\n        \"dimension\": 1024\n    }\n}'"
+            "source": "curl --location --request POST \\\n  'https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"qwen3-vl-embedding\",\n    \"input\": {\n        \"contents\": [\n            {\"text\": \"Test text for generating a fused multimodal vector\"},\n            {\"image\": \"https://example.com/image.png\"},\n            {\"video\": \"https://example.com/video.mp4\"}\n        ]\n    },\n    \"parameters\": {\n        \"enable_fusion\": true\n    }\n}'"
           }
         ]
       }
@@ -717,7 +717,6 @@
             "description": "专项图像任务的模型名称。",
             "enum": [
               "wanx-style-repaint-v1",
-              "wanx-background-generation-v2",
               "image-expansion",
               "wanx-poster-generation-v1",
               "image-inpainting",
@@ -726,8 +725,7 @@
               "aitryon-v1",
               "aitryon-v2",
               "virtual-model",
-              "shoe-model",
-              "facechain-generation"
+              "shoe-model"
             ],
             "example": "aitryon-v2"
           },
@@ -745,11 +743,11 @@
               },
               "base_image_url": {
                 "type": "string",
-                "description": "前景/产品图像 URL，适用于 `wanx-background-generation-v2`。"
+                "description": "前景/产品图像 URL。"
               },
               "prompt": {
                 "type": "string",
-                "description": "描述期望输出效果的文本提示词，适用于 `wanx-background-generation-v2` 及其他模型。"
+                "description": "描述期望输出效果的文本提示词。"
               }
             }
           },
@@ -786,10 +784,9 @@
             "type": "string",
             "description": "艺术字生成的模型名称。",
             "enum": [
-              "wordart-texture",
               "wordart-deformation-v1"
             ],
-            "example": "wordart-texture"
+            "example": "wordart-deformation-v1"
           },
           "input": {
             "type": "object",
@@ -851,8 +848,13 @@
             "type": "string",
             "description": "多模态向量嵌入的模型名称。",
             "enum": [
+              "qwen3-vl-embedding",
+              "qwen2.5-vl-embedding",
               "tongyi-embedding-vision-plus",
-              "tongyi-embedding-vision-flash"
+              "tongyi-embedding-vision-flash",
+              "tongyi-embedding-vision-plus-2026-03-06",
+              "tongyi-embedding-vision-flash-2026-03-06",
+              "multimodal-embedding-v1"
             ],
             "example": "tongyi-embedding-vision-plus"
           },
@@ -909,7 +911,7 @@
         "properties": {
           "output_type": {
             "type": "string",
-            "description": "输出格式，目前仅支持 `dense`。",
+            "description": "输出格式，目前仅支持 `dense`。传入其他取值时不报错，该参数被忽略，按 `dense` 返回。",
             "enum": [
               "dense"
             ],
@@ -921,7 +923,7 @@
           },
           "fps": {
             "type": "number",
-            "description": "视频帧采样率，范围 [0, 1]，默认值：1.0。",
+            "description": "视频帧采样率，范围 [0, 1]，默认值：1.0。取值超出该范围时不报错。",
             "minimum": 0,
             "maximum": 1,
             "default": 1.0
@@ -929,6 +931,28 @@
           "instruct": {
             "type": "string",
             "description": "自定义任务指令，建议使用英文，通常可使检索任务效果提升 1-5%。"
+          },
+          "enable_fusion": {
+            "type": "boolean",
+            "description": "是否生成融合向量。仅 `qwen3-vl-embedding` 模型支持。设置为 `true` 时将 contents 中的所有多模态内容融合为 1 个向量；默认为 `false`，各模态独立生成向量。",
+            "default": false
+          },
+          "res_level": {
+            "type": "integer",
+            "description": "输入分辨率档位（0/1/2/3），对应单图 token 为 127/402/578/1026，默认值 1。仅 `tongyi-embedding-vision-plus-2026-03-06` 和 `tongyi-embedding-vision-flash-2026-03-06` 支持。",
+            "enum": [
+              0,
+              1,
+              2,
+              3
+            ],
+            "default": 1
+          },
+          "max_video_frames": {
+            "type": "integer",
+            "description": "视频最大采样帧数上限，最大不超过 64，默认值 8。仅 `tongyi-embedding-vision-plus-2026-03-06` 和 `tongyi-embedding-vision-flash-2026-03-06` 支持。",
+            "maximum": 64,
+            "default": 8
           }
         }
       },

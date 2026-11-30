@@ -15,7 +15,7 @@ info:
   description: 通过 OpenAI 兼容接口或 DashScope 原生接口调用 Qwen-MT 翻译模型。支持基础翻译、术语干预、翻译记忆和领域提示。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: DashScope
 security:
   - BearerAuth: []
@@ -27,9 +27,9 @@ paths:
       description: |-
         通过 DashScope 原生接口使用 Qwen-MT 模型翻译文本。支持基础翻译、术语干预、翻译记忆和领域提示。
 
-        支持的模型：`qwen-mt-plus`、`qwen-mt-turbo`、`qwen-mt-flash`、`qwen-mt-lite`。
+        支持的模型：`qwen-mt-plus`、`qwen-mt-flash`、`qwen-mt-lite`。
 
-        > **流式输出行为**：`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出。`qwen-mt-plus` 和 `qwen-mt-turbo` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
+        > **流式输出行为**：`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出。`qwen-mt-plus` 和 `qwen-mt-flash` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
       requestBody:
         required: true
         content:
@@ -96,7 +96,7 @@ paths:
             import os
             import dashscope
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
             messages = [
               {
                 "role": "user",
@@ -135,7 +135,7 @@ paths:
 
             public class Main {
               public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
                 Message userMsg = Message.builder()
                     .role(Role.USER.getValue())
                     .content("No me reí después de ver este video")
@@ -169,7 +169,7 @@ paths:
         - lang: curl
           label: 基础用法
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
             -H "Authorization: $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -195,7 +195,7 @@ paths:
             import os
             import dashscope
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
             messages = [
               {
                 "role": "user",
@@ -254,7 +254,7 @@ paths:
 
             public class Main {
               public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
                 Message userMsg = Message.builder()
                     .role(Role.USER.getValue())
                     .content("Este conjunto de biosensores utiliza grafeno, un material novedoso. Su objetivo son los elementos químicos. Su agudo «sentido del olfato» le permite reflejar el estado de salud del cuerpo de forma más profunda y precisa.")
@@ -302,7 +302,7 @@ paths:
         - lang: curl
           label: 术语干预
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
             -H "Authorization: $DASHSCOPE_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
@@ -345,7 +345,7 @@ paths:
             import os
             import dashscope
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
             messages = [
               {
                 "role": "user",
@@ -399,7 +399,7 @@ paths:
 
             public class Main {
               public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
                 Message userMsg = Message.builder()
                     .role(Role.USER.getValue())
                     .content("El siguiente comando muestra la información de la versión de Thrift instalada.")
@@ -443,7 +443,7 @@ paths:
         - lang: curl
           label: 翻译记忆
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
             -H "Authorization: $DASHSCOPE_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
@@ -473,7 +473,7 @@ paths:
             import os
             import dashscope
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
             messages = [
               {
                 "role": "user",
@@ -513,7 +513,7 @@ paths:
 
             public class Main {
               public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+                Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
                 Message userMsg = Message.builder()
                     .role(Role.USER.getValue())
                     .content("La segunda instrucción SELECT devuelve un número que indica la cantidad de filas que habría devuelto la primera instrucción SELECT si no se hubiera utilizado la cláusula LIMIT.")
@@ -546,7 +546,7 @@ paths:
         - lang: curl
           label: 领域提示
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
             -H "Authorization: $DASHSCOPE_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
@@ -584,7 +584,6 @@ components:
           type: string
           enum:
             - qwen-mt-plus
-            - qwen-mt-turbo
             - qwen-mt-flash
             - qwen-mt-lite
           description: 模型名称。
@@ -597,7 +596,7 @@ components:
         stream:
           type: boolean
           default: false
-          description: 是否以流式模式返回响应。为 `true` 时，以服务器发送事件（SSE）数据块形式返回响应。`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出；`qwen-mt-plus` 和 `qwen-mt-turbo` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
+          description: 是否以流式模式返回响应。为 `true` 时，以服务器发送事件（SSE）数据块形式返回响应。`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出；`qwen-mt-plus` 和 `qwen-mt-flash` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
         stream_options:
           type: object
           description: 流式输出配置。仅在 `stream` 为 `true` 时生效。
@@ -641,7 +640,6 @@ components:
           type: string
           enum:
             - qwen-mt-plus
-            - qwen-mt-turbo
             - qwen-mt-flash
             - qwen-mt-lite
           description: 模型名称。
@@ -694,11 +692,11 @@ components:
       properties:
         source_lang:
           type: string
-          description: 源语言的完整英文名称（如 `Spanish`、`Chinese`、`Japanese`）。设为 `auto` 可自动检测语言。完整列表请参阅[支持的语言](#)。
+          description: 源语言的完整英文名称（如 `Spanish`、`Chinese`、`Japanese`）。设为 `auto` 可自动检测语言。完整列表请参阅[支持的语言](/developer-guides/text-generation/qwen-mt#supported-languages)。
           example: auto
         target_lang:
           type: string
-          description: 目标语言的完整英文名称（如 `English`、`Chinese`、`French`）。完整列表请参阅[支持的语言](#)。
+          description: 目标语言的完整英文名称（如 `English`、`Chinese`、`French`）。完整列表请参阅[支持的语言](/developer-guides/text-generation/qwen-mt#supported-languages)。
           example: English
         terms:
           type: array
@@ -857,7 +855,7 @@ components:
               description: 当前固定为 `null`。
     OpenAIChatChunkResponse:
       type: object
-      description: 对话补全数据块（流式）。`qwen-mt-flash`/`qwen-mt-lite` 返回增量内容；`qwen-mt-plus`/`qwen-mt-turbo` 返回非增量内容（截至当前已生成的完整内容）。
+      description: 对话补全数据块（流式）。`qwen-mt-flash`/`qwen-mt-lite` 返回增量内容；`qwen-mt-plus`/`qwen-mt-flash` 返回非增量内容（截至当前已生成的完整内容）。
       properties:
         id:
           type: string

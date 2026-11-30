@@ -14,7 +14,7 @@
 
 ## 前提条件
 
-鞋靴模特为免费试用服务。免费额度详情请参见[免费额度](/resources/free-quota)，限流信息请在[控制台](https://platform.qianwenai.com/home/benefits)查看。
+鞋靴模特为免费试用服务。
 
 ## OpenAPI
 
@@ -25,8 +25,8 @@ info:
   description: AI 鞋靴模特上脚效果图生成。上传模特模板图和鞋靴商品图，自动生成模特上脚效果图。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 华北2（北京）
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -75,9 +75,9 @@ paths:
                 request_id: fb53c4ec-1c12-4fc4-a580-cdb7c3261fc1
       x-codeSamples:
         - lang: curl
-          label: curl
+          label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \

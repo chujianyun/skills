@@ -28,7 +28,7 @@ info:
   description: 使用 wan2.2-animate-move 模型，将参考视频中的人物动作与表情迁移到输入图片，生成动画视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -95,7 +95,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交响应中返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -153,7 +153,7 @@ components:
               example: https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250919/kaakcn/move_input_video.mp4
             watermark:
               type: boolean
-              description: 是否在视频右下角添加"由通义 AI 生成"水印。
+              description: 是否在视频右下角添加"千问AI生成"水印。
               default: false
               example: true
         parameters:

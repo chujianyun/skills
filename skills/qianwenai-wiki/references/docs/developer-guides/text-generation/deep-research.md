@@ -225,7 +225,7 @@
 
   ```bash curl
   echo "第一步：模型反问确认"
-  curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation' \
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
   --header 'X-DashScope-SSE: enable' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header 'Content-Type: application/json' \
@@ -243,7 +243,7 @@
 
   echo -e "\n\n"
   echo "第二步：深入研究"
-  curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation' \
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
   --header 'X-DashScope-SSE: enable' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header 'Content-Type: application/json' \
@@ -361,7 +361,7 @@
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation' \
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
   --header 'X-DashScope-SSE: enable' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header 'Content-Type: application/json' \
@@ -436,7 +436,7 @@
   ```
 
   ```bash curl
-  curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation' \
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation' \
   --header 'X-DashScope-SSE: enable' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header 'Content-Type: application/json' \

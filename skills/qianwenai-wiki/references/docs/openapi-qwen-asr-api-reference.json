@@ -1,0 +1,1247 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "非实时语音识别（Qwen-ASR）API参考",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/compatible-mode/v1/chat/completions": {
+      "post": {
+        "summary": "非实时语音识别（Qwen-ASR）API参考",
+        "operationId": "qwen_asr_api_reference_post__compatible_mode_v1_chat_completions",
+        "parameters": [
+          {
+            "name": "X-DashScope-SSE",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "仅流式输出时设置为 enable。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "choices": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "finish_reason": {
+                            "type": "string",
+                            "description": "有三种情况： \n- 正在生成时为null；\n- 因模型输出自然结束，或触发输入参数中的stop条件而结束时为stop；\n- 因生成长度过长而结束为length。\n\n有三种情况：\n\n- 正在生成时为null；\n- 因模型输出自然结束，或触发输入参数中的stop条件而结束时为stop；\n- 因生成长度过长而结束为length。"
+                          },
+                          "index": {
+                            "type": "integer",
+                            "description": "当前对象在`choices`数组中的索引。"
+                          },
+                          "message": {
+                            "type": "object",
+                            "description": "模型输出的消息对象。",
+                            "properties": {
+                              "role": {
+                                "type": "string",
+                                "description": "输出消息的角色，固定为assistant。"
+                              },
+                              "content": {
+                                "type": "array",
+                                "items": {},
+                                "description": "语音识别结果。"
+                              },
+                              "annotations": {
+                                "type": "array",
+                                "items": {
+                                  "type": "object",
+                                  "properties": {
+                                    "language": {
+                                      "type": "string",
+                                      "description": "被识别音频的语种。当请求参数`language`已指定语种时，该值与所指定的参数一致。 \n- zh：中文（普通话、四川话、闽南语、吴语）\n- yue：粤语\n- en：英文\n- ja：日语\n- de：德语\n- ko：韩语\n- ru：俄语\n- fr：法语\n- pt：葡萄牙语\n- ar：阿拉伯语\n- it：意大利语\n- es：西班牙语\n- hi：印地语\n- id：印尼语\n- th：泰语\n- tr：土耳其语\n- uk：乌克兰语\n- vi：越南语\n- cs：捷克语\n- da：丹麦语\n- fil：菲律宾语\n- fi：芬兰语\n- is：冰岛语\n- ms：马来语\n- no：挪威语\n- pl：波兰语\n- sv：瑞典语"
+                                    },
+                                    "type": {
+                                      "type": "string",
+                                      "description": "固定为`audio_info`，表示音频信息。",
+                                      "enum": [
+                                        "audio_info"
+                                      ]
+                                    },
+                                    "emotion": {
+                                      "type": "string",
+                                      "description": "被识别音频的情感。支持的情感如下： \n- `surprised`：惊讶\n- `neutral`：平静\n- `happy`：愉快\n- `sad`：悲伤\n- `disgusted`：厌恶\n- `angry`：愤怒\n- `fearful`：恐惧\n\n被识别音频的情感。支持的情感如下：\n\n- `surprised`：惊讶\n- `neutral`：平静\n- `happy`：愉快\n- `sad`：悲伤\n- `disgusted`：厌恶\n- `angry`：愤怒\n- `fearful`：恐惧"
+                                    }
+                                  }
+                                },
+                                "description": "输出标注信息（如语种）"
+                              }
+                            }
+                          }
+                        }
+                      },
+                      "description": "模型的输出信息。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "description": "本次请求的Token消耗信息。",
+                      "properties": {
+                        "completion_tokens": {
+                          "type": "integer",
+                          "description": "模型输出的 Token 数。"
+                        },
+                        "completion_tokens_details": {
+                          "type": "object",
+                          "description": "模型输出的 Token 细粒度详情。",
+                          "properties": {
+                            "text_tokens": {
+                              "type": "integer",
+                              "description": "模型输出文本的Token数。"
+                            }
+                          }
+                        },
+                        "prompt_tokens": {
+                          "type": "object",
+                          "description": "输入的Token数。"
+                        },
+                        "prompt_tokens_details": {
+                          "type": "object",
+                          "description": "输入的 Token 细粒度详情。",
+                          "properties": {
+                            "audio_tokens": {
+                              "type": "integer",
+                              "description": "输入音频长度（Token）。音频转换Token规则：每秒音频转换为25个Token，不足1秒按1秒计算。"
+                            },
+                            "text_tokens": {
+                              "type": "integer",
+                              "description": "无需关注该参数。"
+                            }
+                          }
+                        },
+                        "seconds": {
+                          "type": "integer",
+                          "description": "音频时长（秒）。"
+                        },
+                        "total_tokens": {
+                          "type": "integer",
+                          "description": "输入和输出总Token数（`total_tokens = completion_tokens + prompt_tokens`）。"
+                        }
+                      }
+                    },
+                    "id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    },
+                    "created": {
+                      "type": "integer",
+                      "description": "请求创建时的 Unix 时间戳（秒）。"
+                    },
+                    "model": {
+                      "type": "string",
+                      "description": "本次请求使用的模型。"
+                    },
+                    "object": {
+                      "type": "string",
+                      "description": "始终为`chat.completion`。"
+                    }
+                  }
+                },
+                "examples": {}
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "SSE 流式响应。事件顺序、中间结果和最终结果见本页完整调用参考。"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "**（必选）** [模型](/developer-guides/speech/asr)名称。仅适用于千问3-ASR-Flash模型。\n\n**（必选）**\n\n\n[模型](/developer-guides/speech/asr)名称。仅适用于千问3-ASR-Flash模型。"
+                  },
+                  "messages": {
+                    "type": "array",
+                    "items": {
+                      "oneOf": [
+                        {
+                          "title": "System Message",
+                          "type": "object",
+                          "required": [
+                            "role",
+                            "content"
+                          ],
+                          "properties": {
+                            "role": {
+                              "type": "string",
+                              "enum": [
+                                "system"
+                              ]
+                            },
+                            "content": {
+                              "type": "string",
+                              "description": "语音识别上下文，例如背景文本和实体词表。放在消息列表第一位，不支持设置模型角色。"
+                            }
+                          }
+                        },
+                        {
+                          "type": "object",
+                          "properties": {
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "description": "**（必选）** 固定为`input_audio`，代表输入的是音频。",
+                                    "enum": [
+                                      "input_audio"
+                                    ]
+                                  },
+                                  "input_audio": {
+                                    "type": "object",
+                                    "properties": {
+                                      "data": {
+                                        "type": "string",
+                                        "description": "**（必选）** 待识别音频。具体用法请参见[调用示例](/api-reference/speech-recognition/qwen-asr/api-reference#调用示例)。 千问3-ASR-Flash模型在OpenAI兼容模式下支持两种输入形式：Base64编码的文件和公网可访问的待识别文件URL。 使用SDK时，若录音文件存储在阿里云OSS，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在阿里云OSS，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用阿里云OSS 等稳定存储，确保文件长期可用并规避限流问题。"
+                                      }
+                                    },
+                                    "description": "**（必选）** 待识别音频对象。\n\n**（必选）** 待识别音频。具体用法请参见[调用示例](/developer-guides/speech/asr)。 千问3-ASR-Flash模型在OpenAI兼容模式下支持两种输入形式：Base64编码的文件和公网可访问的待识别文件URL。 使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。",
+                                    "required": [
+                                      "data"
+                                    ]
+                                  }
+                                },
+                                "required": [
+                                  "type",
+                                  "input_audio"
+                                ]
+                              },
+                              "description": "**（必选）** 用户消息的内容。仅允许设置一组消息。"
+                            },
+                            "role": {
+                              "type": "string",
+                              "description": "**（必选）** 固定为`system`。\n\n**（必选）** 用户消息的角色，固定为`user`。\n\n**（必选）**\n\n\n固定为`system`。",
+                              "enum": [
+                                "user"
+                              ]
+                            }
+                          },
+                          "required": [
+                            "role",
+                            "content"
+                          ],
+                          "title": "User Message"
+                        }
+                      ]
+                    },
+                    "description": "**（必选）** 消息列表。 \n**System Message**（object）\n（可选） 用于为语音识别提供上下文（Context），如背景文本和实体词表等参考信息，不支持设置模型角色等传统系统提示词。如果设置系统消息，请放在messages列表的第一位。 \n**User Message**（object）\n**（必选）** 用户发送给模型的消息。\n\n**（必选）**\n\n\n消息列表。"
+                  },
+                  "stream": {
+                    "type": "boolean",
+                    "description": "（可选）默认值为`false` 是否以流式输出方式回复。相关文档：[流式输出](/developer-guides/run-and-scale/streaming) 可选值： \n- `false`：模型生成全部内容后一次性返回；\n- `true`：边生成边输出，每生成一部分内容即返回一个数据块（chunk）。需实时逐个读取这些块以拼接完整回复。 推荐设置为`true`，可提升阅读体验并降低超时风险。\n\n（可选）默认值为`false`\n\n\n是否以流式输出方式回复。相关文档：[流式输出](/developer-guides/run-and-scale/streaming)\n\n可选值：\n\n- `false`：模型生成全部内容后一次性返回；\n- `true`：边生成边输出，每生成一部分内容即返回一个数据块（chunk）。需实时逐个读取这些块以拼接完整回复。\n\n推荐设置为`true`，可提升阅读体验并降低超时风险。"
+                  },
+                  "asr_options": {
+                    "type": "object",
+                    "properties": {
+                      "enable_itn": {
+                        "type": "boolean",
+                        "description": "（可选）默认值为`false` 是否启用ITN（Inverse Text Normalization，逆文本标准化）。该功能仅适用于中文和英文音频。 开启后，语音识别结果中的中文数字（如\"一百二十三\"）或英文数字（如\"one hundred\"）将自动转换为阿拉伯数字（如\"123\"）。 参数值： \n- true：开启；\n- false：关闭。\n\n（可选）默认值为`false`\n\n\n是否启用ITN（Inverse Text Normalization，逆文本标准化）。该功能仅适用于中文和英文音频。\n\n开启后，语音识别结果中的中文数字（如\"一百二十三\"）或英文数字（如\"one hundred\"）将自动转换为阿拉伯数字（如\"123\"）。\n\n参数值：\n\n- true：开启；\n- false：关闭。"
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "（可选）无默认值 若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率。 只能指定一个语种。 若音频语种不确定，或包含多种语种（例如中英日韩混合），请勿指定该参数。 \n- zh：中文（普通话、四川话、闽南语、吴语）\n- yue：粤语\n- en：英文\n- ja：日语\n- de：德语\n- ko：韩语\n- ru：俄语\n- fr：法语\n- pt：葡萄牙语\n- ar：阿拉伯语\n- it：意大利语\n- es：西班牙语\n- hi：印地语\n- id：印尼语\n- th：泰语\n- tr：土耳其语\n- uk：乌克兰语\n- vi：越南语\n- cs：捷克语\n- da：丹麦语\n- fil：菲律宾语\n- fi：芬兰语\n- is：冰岛语\n- ms：马来语\n- no：挪威语\n- pl：波兰语\n- sv：瑞典语"
+                      }
+                    },
+                    "description": "（可选） 用来指定某些功能是否启用。 > `asr_options`非OpenAI标准参数，若使用OpenAI SDK，请通过`extra_body`传入。\n\n（可选）\n\n\n用来指定某些功能是否启用。\n\n> `asr_options`非OpenAI标准参数，若使用OpenAI SDK，请通过`extra_body`传入。"
+                  },
+                  "stream_options": {
+                    "type": "object",
+                    "description": "（可选） 流式输出的配置项，仅在 `stream` 为 `true` 时生效。\n\n（可选）\n\n\n流式输出的配置项，仅在 `stream` 为 `true` 时生效。",
+                    "properties": {
+                      "include_usage": {
+                        "type": "boolean",
+                        "description": "（可选）默认值为`false` 是否在响应的最后一个数据块包含Token消耗信息。 可选值： \n- `true`：包含；\n- `false`：不包含。 > 流式输出时，Token 消耗信息仅可出现在响应的最后一个数据块。\n\n（可选）默认值为`false`\n\n\n是否在响应的最后一个数据块包含Token消耗信息。\n\n可选值：\n\n- `true`：包含；\n- `false`：不包含。\n\n> 流式输出时，Token 消耗信息仅可出现在响应的最后一个数据块。"
+                      }
+                    }
+                  }
+                },
+                "title": "OpenAI 兼容",
+                "required": [
+                  "model",
+                  "messages"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "请求参数 / 调用示例 / cURL",
+                  "value": {
+                    "model": "qwen3-asr-flash",
+                    "messages": [
+                      {
+                        "content": [
+                          {
+                            "type": "input_audio",
+                            "input_audio": {
+                              "data": "{YOUR_AUDIO_URL}"
+                            }
+                          }
+                        ],
+                        "role": "user"
+                      }
+                    ],
+                    "stream": false,
+                    "asr_options": {
+                      "enable_itn": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "from openai import OpenAI\nimport os\n\ntry:\n    client = OpenAI(\n        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key = \"sk-xxx\",\n        api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n        base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n    )\n\n    stream_enabled = False  # 是否开启流式输出\n    completion = client.chat.completions.create(\n        model=\"qwen3-asr-flash\",\n        messages=[\n            {\n                \"content\": [\n                    {\n                        \"type\": \"input_audio\",\n                        \"input_audio\": {\n                            \"data\": \"{YOUR_AUDIO_URL}\"\n                        }\n                    }\n                ],\n                \"role\": \"user\"\n            }\n        ],\n        stream=stream_enabled,\n        # stream设为False时，不能设置stream_options参数\n        # stream_options={\"include_usage\": True},\n        extra_body={\n            \"asr_options\": {\n                # \"language\": \"zh\",\n                \"enable_itn\": False\n            }\n        }\n    )\n    if stream_enabled:\n        full_content = \"\"\n        print(\"流式输出内容为：\")\n        for chunk in completion:\n            # 如果stream_options.include_usage为True，则最后一个chunk的choices字段为空列表，需要跳过（可以通过chunk.usage获取 Token 使用量）\n            print(chunk)\n            if chunk.choices and chunk.choices[0].delta.content:\n                full_content += chunk.choices[0].delta.content\n        print(f\"完整内容为：{full_content}\")\n    else:\n        print(f\"非流式输出内容为：{completion.choices[0].message.content}\")\nexcept Exception as e:\n    print(f\"错误信息：{e}\")"
+          },
+          {
+            "lang": "javascript",
+            "label": "Node.js SDK",
+            "source": "// 运行前的准备工作:\n// Windows/Mac/Linux 通用:\n// 1. 确保已安装 Node.js (建议版本 >= 14)\n// 2. 运行以下命令安装必要的依赖: npm install openai\n\nimport OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：apiKey: \"sk-xxx\",\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nasync function main() {\n  try {\n    const streamEnabled = false; // 是否开启流式输出\n    const completion = await client.chat.completions.create({\n      model: \"qwen3-asr-flash\",\n      messages: [\n        {\n          role: \"user\",\n          content: [\n            {\n              type: \"input_audio\",\n              input_audio: {\n                data: \"{YOUR_AUDIO_URL}\"\n              }\n            }\n          ]\n        }\n      ],\n      stream: streamEnabled,\n      // stream设为False时，不能设置stream_options参数\n      // stream_options: {\n      //   \"include_usage\": true\n      // },\n      asr_options: {\n        // language: \"zh\",\n        enable_itn: false\n      }\n    });\n\n    if (streamEnabled) {\n      let fullContent = \"\";\n      console.log(\"流式输出内容为：\");\n      for await (const chunk of completion) {\n        console.log(JSON.stringify(chunk));\n        if (chunk.choices && chunk.choices.length > 0) {\n          const delta = chunk.choices[0].delta;\n          if (delta && delta.content) {\n            fullContent += delta.content;\n          }\n        }\n      }\n      console.log(`完整内容为：${fullContent}`);\n    } else {\n      console.log(`非流式输出内容为：${completion.choices[0].message.content}`);\n    }\n  } catch (err) {\n    console.error(`错误信息：${err}`);\n  }\n}\n\nmain();"
+          },
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl -X POST 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-d '{\n    \"model\": \"qwen3-asr-flash\",\n    \"messages\": [\n        {\n            \"content\": [\n                {\n                    \"type\": \"input_audio\",\n                    \"input_audio\": {\n                        \"data\": \"{YOUR_AUDIO_URL}\"\n                    }\n                }\n            ],\n            \"role\": \"user\"\n        }\n    ],\n    \"stream\":false,\n    \"asr_options\": {\n        \"enable_itn\": false\n    }\n}'"
+          },
+          {
+            "lang": "python",
+            "label": "输入内容：Base64编码的音频文件",
+            "source": "import base64\nfrom openai import OpenAI\nimport os\nimport pathlib\n\ntry:\n    # 请替换为实际的音频文件路径\n    file_path = \"{YOUR_AUDIO_FILE}\"\n    # 请替换为实际的音频文件MIME类型\n    audio_mime_type = \"audio/mpeg\"\n\n    file_path_obj = pathlib.Path(file_path)\n    if not file_path_obj.exists():\n        raise FileNotFoundError(f\"音频文件不存在: {file_path}\")\n\n    base64_str = base64.b64encode(file_path_obj.read_bytes()).decode()\n    data_uri = f\"data:{audio_mime_type};base64,{base64_str}\"\n\n    client = OpenAI(\n        # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key = \"sk-xxx\",\n        api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n        base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n    )\n\n    stream_enabled = False  # 是否开启流式输出\n    completion = client.chat.completions.create(\n        model=\"qwen3-asr-flash\",\n        messages=[\n            {\n                \"content\": [\n                    {\n                        \"type\": \"input_audio\",\n                        \"input_audio\": {\n                            \"data\": data_uri\n                        }\n                    }\n                ],\n                \"role\": \"user\"\n            }\n        ],\n        stream=stream_enabled,\n        # stream设为False时，不能设置stream_options参数\n        # stream_options={\"include_usage\": True},\n        extra_body={\n            \"asr_options\": {\n                # \"language\": \"zh\",\n                \"enable_itn\": False\n            }\n        }\n    )\n    if stream_enabled:\n        full_content = \"\"\n        print(\"流式输出内容为：\")\n        for chunk in completion:\n            # 如果stream_options.include_usage为True，则最后一个chunk的choices字段为空列表，需要跳过（可以通过chunk.usage获取 Token 使用量）\n            print(chunk)\n            if chunk.choices and chunk.choices[0].delta.content:\n                full_content += chunk.choices[0].delta.content\n        print(f\"完整内容为：{full_content}\")\n    else:\n        print(f\"非流式输出内容为：{completion.choices[0].message.content}\")\nexcept Exception as e:\n    print(f\"错误信息：{e}\")"
+          },
+          {
+            "lang": "javascript",
+            "label": "输入内容：Base64编码的音频文件",
+            "source": "// 运行前的准备工作:\n// Windows/Mac/Linux 通用:\n// 1. 确保已安装 Node.js (建议版本 >= 14)\n// 2. 运行以下命令安装必要的依赖: npm install openai\n\nimport OpenAI from \"openai\";\nimport { readFileSync } from 'fs';\n\nconst client = new OpenAI({\n  // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：apiKey: \"sk-xxx\",\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst encodeAudioFile = (audioFilePath) => {\n    const audioFile = readFileSync(audioFilePath);\n    return audioFile.toString('base64');\n};\n\n// 请替换为实际的音频文件路径\nconst dataUri = `data:audio/mpeg;base64,${encodeAudioFile(\"{YOUR_AUDIO_FILE}\")}`;\n\nasync function main() {\n  try {\n    const streamEnabled = false; // 是否开启流式输出\n    const completion = await client.chat.completions.create({\n      model: \"qwen3-asr-flash\",\n      messages: [\n        {\n          role: \"user\",\n          content: [\n            {\n              type: \"input_audio\",\n              input_audio: {\n                data: dataUri\n              }\n            }\n          ]\n        }\n      ],\n      stream: streamEnabled,\n      // stream设为False时，不能设置stream_options参数\n      // stream_options: {\n      //   \"include_usage\": true\n      // },\n      asr_options: {\n        // language: \"zh\",\n        enable_itn: false\n      }\n    });\n\n    if (streamEnabled) {\n      let fullContent = \"\";\n      console.log(\"流式输出内容为：\");\n      for await (const chunk of completion) {\n        console.log(JSON.stringify(chunk));\n        if (chunk.choices && chunk.choices.length > 0) {\n          const delta = chunk.choices[0].delta;\n          if (delta && delta.content) {\n            fullContent += delta.content;\n          }\n        }\n      }\n      console.log(`完整内容为：${fullContent}`);\n    } else {\n      console.log(`非流式输出内容为：${completion.choices[0].message.content}`);\n    }\n  } catch (err) {\n    console.error(`错误信息：${err}`);\n  }\n}\n\nmain();"
+          },
+          {
+            "lang": "python",
+            "label": "输入内容：音频文件URL",
+            "source": "import os\n\nimport dashscope\n\nclient = dashscope.Client(\n    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key=\"sk-xxx\"\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\nmessages = [\n    {\"role\": \"user\", \"content\": [{\"audio\": \"{YOUR_AUDIO_URL}\"}]}\n]\n\nresponse = client.multimodal.chat.create(\n    model=\"qwen3-asr-flash\",\n    messages=messages,\n    parameters={\n        \"asr_options\": {\n            # \"language\": \"zh\", # 可选，若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率\n            \"enable_itn\": False\n        }\n    }\n)\nprint(response)"
+          },
+          {
+            "lang": "java",
+            "label": "Java",
+            "source": "import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\nimport java.util.*;\n\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;\nimport com.alibaba.dashscope.common.MultiModalMessage;\nimport com.alibaba.dashscope.common.Role;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\npublic class Main {\n    // 请替换为实际的音频文件路径\n    private static final String AUDIO_FILE = \"{YOUR_AUDIO_FILE}\";\n    // 请替换为实际的音频文件MIME类型\n    private static final String AUDIO_MIME_TYPE = \"audio/mpeg\";\n\n    public static void simpleMultiModalConversationCall()\n            throws ApiException, NoApiKeyException, UploadFileException, IOException {\n        MultiModalConversation conv = new MultiModalConversation();\n        MultiModalMessage userMessage = MultiModalMessage.builder()\n                .role(Role.USER.getValue())\n                .content(Arrays.asList(\n                        Collections.singletonMap(\"audio\", toDataUrl())))\n                .build();\n\n        Map<String, Object> asrOptions = new HashMap<>();\n        asrOptions.put(\"enable_itn\", false);\n        // asrOptions.put(\"language\", \"zh\"); // 可选，若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率\n        MultiModalConversationParam param = MultiModalConversationParam.builder()\n                // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey(\"sk-xxx\")\n                .apiKey(System.getenv(\"DASHSCOPE_API_KEY\"))\n                .model(\"qwen3-asr-flash\")\n                .message(userMessage)\n                .parameter(\"asr_options\", asrOptions)\n                .build();\n        MultiModalConversationResult result = conv.call(param);\n        System.out.println(JsonUtils.toJson(result));\n    }\n\n    public static void main(String[] args) {\n        try {\n            Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n            simpleMultiModalConversationCall();\n        } catch (ApiException | NoApiKeyException | UploadFileException | IOException e) {\n            System.out.println(e.getMessage());\n        }\n        System.exit(0);\n    }\n\n    // 生成 data URI\n    public static String toDataUrl() throws IOException {\n        byte[] bytes = Files.readAllBytes(Paths.get(AUDIO_FILE));\n        String encoded = Base64.getEncoder().encodeToString(bytes);\n        return \"data:\" + AUDIO_MIME_TYPE + \";base64,\" + encoded;\n    }\n}"
+          },
+          {
+            "lang": "python",
+            "label": "输入内容：本地音频文件绝对路径",
+            "source": "import os\n\nimport dashscope\n\nclient = dashscope.Client(\n    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key=\"sk-xxx\"\n    api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n    base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\n# 请用您的本地音频的绝对路径替换 ABSOLUTE_PATH/{YOUR_AUDIO_FILE}\naudio_file_path = \"file://ABSOLUTE_PATH/{YOUR_AUDIO_FILE}\"\n\nmessages = [\n    {\"role\": \"user\", \"content\": [{\"audio\": audio_file_path}]}\n]\nresponse = client.multimodal.chat.create(\n    model=\"qwen3-asr-flash\",\n    messages=messages,\n    parameters={\n        \"asr_options\": {\n            # \"language\": \"zh\", # 可选，若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率\n            \"enable_itn\": False\n        }\n    }\n)\nprint(response.output_text)"
+          },
+          {
+            "lang": "java",
+            "label": "输入内容：本地音频文件绝对路径",
+            "source": "import java.util.Arrays;\nimport java.util.Collections;\nimport java.util.HashMap;\nimport java.util.Map;\n\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;\nimport com.alibaba.dashscope.common.MultiModalMessage;\nimport com.alibaba.dashscope.common.Role;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\npublic class Main {\n    public static void simpleMultiModalConversationCall()\n            throws ApiException, NoApiKeyException, UploadFileException {\n        // 请用您本地文件的绝对路径替换掉ABSOLUTE_PATH/{YOUR_AUDIO_FILE}\n        String localFilePath = \"file://ABSOLUTE_PATH/{YOUR_AUDIO_FILE}\";\n        MultiModalConversation conv = new MultiModalConversation();\n        MultiModalMessage userMessage = MultiModalMessage.builder()\n                .role(Role.USER.getValue())\n                .content(Arrays.asList(\n                        Collections.singletonMap(\"audio\", localFilePath)))\n                .build();\n\n        Map<String, Object> asrOptions = new HashMap<>();\n        asrOptions.put(\"enable_itn\", false);\n        // asrOptions.put(\"language\", \"zh\"); // 可选，若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率\n        MultiModalConversationParam param = MultiModalConversationParam.builder()\n                // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey(\"sk-xxx\")\n                .apiKey(System.getenv(\"DASHSCOPE_API_KEY\"))\n                .model(\"qwen3-asr-flash\")\n                .message(userMessage)\n                .parameter(\"asr_options\", asrOptions)\n                .build();\n        MultiModalConversationResult result = conv.call(param);\n        System.out.println(JsonUtils.toJson(result));\n    }\n    public static void main(String[] args) {\n        try {\n            Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n            simpleMultiModalConversationCall();\n        } catch (ApiException | NoApiKeyException | UploadFileException e) {\n            System.out.println(e.getMessage());\n        }\n        System.exit(0);\n    }\n}"
+          },
+          {
+            "lang": "java",
+            "label": "Java SDK",
+            "source": "import java.util.Arrays;\nimport java.util.Collections;\nimport java.util.HashMap;\nimport java.util.Map;\n\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;\nimport com.alibaba.dashscope.common.MultiModalMessage;\nimport com.alibaba.dashscope.common.Role;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport io.reactivex.Flowable;\n\npublic class Main {\n    public static void simpleMultiModalConversationCall()\n            throws ApiException, NoApiKeyException, UploadFileException {\n        MultiModalConversation conv = new MultiModalConversation();\n        MultiModalMessage userMessage = MultiModalMessage.builder()\n                .role(Role.USER.getValue())\n                .content(Arrays.asList(\n                        Collections.singletonMap(\"audio\", \"{YOUR_AUDIO_URL}\")))\n                .build();\n\n        Map<String, Object> asrOptions = new HashMap<>();\n        asrOptions.put(\"enable_itn\", false);\n        // asrOptions.put(\"language\", \"zh\"); // 可选，若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率\n        MultiModalConversationParam param = MultiModalConversationParam.builder()\n                // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey(\"sk-xxx\")\n                .apiKey(System.getenv(\"DASHSCOPE_API_KEY\"))\n                .model(\"qwen3-asr-flash\")\n                .message(userMessage)\n                .parameter(\"asr_options\", asrOptions)\n                .build();\n        Flowable<MultiModalConversationResult> resultFlowable = conv.streamCall(param);\n        resultFlowable.blockingForEach(item -> {\n            try {\n                System.out.println(item.getOutput().getChoices().get(0).getMessage().getContent().get(0).get(\"text\"));\n            } catch (Exception e){\n                System.out.println(\"解析响应失败：\" + e.getMessage());\n                System.exit(1);\n            }\n        });\n    }\n\n    public static void main(String[] args) {\n        try {\n            Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n            simpleMultiModalConversationCall();\n        } catch (ApiException | NoApiKeyException | UploadFileException e) {\n            System.out.println(e.getMessage());\n        }\n        System.exit(0);\n    }\n}"
+          },
+          {
+            "lang": "bash",
+            "label": "下载识别结果",
+            "source": "# 将 {transcription_url} 替换为查询接口返回的 transcription_url 值\ncurl -sS '{transcription_url}' -o transcription.json\ncat transcription.json | jq ."
+          },
+          {
+            "lang": "java",
+            "label": "输入内容：Base64编码的音频文件",
+            "source": "import java.io.IOException;\nimport java.nio.file.Files;\nimport java.nio.file.Paths;\nimport java.util.*;\n\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversation;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationParam;\nimport com.alibaba.dashscope.aigc.multimodalconversation.MultiModalConversationResult;\nimport com.alibaba.dashscope.common.MultiModalMessage;\nimport com.alibaba.dashscope.common.Role;\nimport com.alibaba.dashscope.exception.ApiException;\nimport com.alibaba.dashscope.exception.NoApiKeyException;\nimport com.alibaba.dashscope.exception.UploadFileException;\nimport com.alibaba.dashscope.utils.Constants;\nimport com.alibaba.dashscope.utils.JsonUtils;\n\npublic class Main {\n    // 请替换为实际的音频文件路径\n    private static final String AUDIO_FILE = \"{YOUR_AUDIO_FILE}\";\n    // 请替换为实际的音频文件MIME类型\n    private static final String AUDIO_MIME_TYPE = \"audio/mpeg\";\n\n    public static void simpleMultiModalConversationCall()\n            throws ApiException, NoApiKeyException, UploadFileException, IOException {\n        MultiModalConversation conv = new MultiModalConversation();\n        MultiModalMessage userMessage = MultiModalMessage.builder()\n                .role(Role.USER.getValue())\n                .content(Arrays.asList(\n                        Collections.singletonMap(\"audio\", toDataUrl())))\n                .build();\n\n        Map<String, Object> asrOptions = new HashMap<>();\n        asrOptions.put(\"enable_itn\", false);\n        // asrOptions.put(\"language\", \"zh\"); // 可选，若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率\n        MultiModalConversationParam param = MultiModalConversationParam.builder()\n                // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey(\"sk-xxx\")\n                .apiKey(System.getenv(\"DASHSCOPE_API_KEY\"))\n                .model(\"qwen3-asr-flash\")\n                .message(userMessage)\n                .parameter(\"asr_options\", asrOptions)\n                .build();\n        MultiModalConversationResult result = conv.call(param);\n        System.out.println(JsonUtils.toJson(result));\n    }\n\n    public static void main(String[] args) {\n        try {\n            Constants.baseHttpApiUrl = \"https://maas.qianwenaiapi.com/api/v1\";\n            simpleMultiModalConversationCall();\n        } catch (ApiException | NoApiKeyException | UploadFileException | IOException e) {\n            System.out.println(e.getMessage());\n        }\n        System.exit(0);\n    }\n\n    // 生成 data URI\n    public static String toDataUrl() throws IOException {\n        byte[] bytes = Files.readAllBytes(Paths.get(AUDIO_FILE));\n        String encoded = Base64.getEncoder().encodeToString(bytes);\n        return \"data:\" + AUDIO_MIME_TYPE + \";base64,\" + encoded;\n    }\n}"
+          }
+        ],
+        "description": "\n### OpenAI 兼容\n\n**`messages.content.input_audio`**\n\n**（必选）** 待识别音频。具体用法请参见[调用示例](/developer-guides/speech/asr)。 千问3-ASR-Flash模型在OpenAI兼容模式下支持两种输入形式：Base64编码的文件和公网可访问的待识别文件URL。 使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n### DashScope同步调用\n\n**`messages`**\n\n**（必选）** 消息列表。 > 通过HTTP调用时，请将**messages**放入 **input** 对象中。 \n**System Message**（object）\n（可选） 用于为语音识别提供上下文（Context），如背景文本和实体词表等参考信息，不支持设置模型角色等传统系统提示词。如果设置系统消息，请放在messages列表的第一位。 仅千问3-ASR-Flash支持该参数。 \n**User Message**（object）\n**（必选）** 用户发送给模型的消息。\n\n**`messages.content.audio`**\n\n**（必选）** 待识别音频。具体用法请参见[调用示例](/developer-guides/speech/asr)。 千问3-ASR-Flash模型在DashScope调用方式下支持三种输入形式：Base64编码的文件、本地文件绝对路径、公网可访问的待识别文件URL。 使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n### DashScope异步调用\n\n**`input.file_url`**\n\n**（必选）** 待识别音频文件URL，URL必须公网可访问。 使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n**`task_id`**\n\n**（必选）** 任务ID。将[提交任务](/developer-guides/speech/asr)返回结果中的task_id作为参数传入，查询语音识别结果。\n\n**`output.result.transcription_url`**\n\n识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n 详情参见[异步调用识别结果说明](/developer-guides/speech/asr)。\n\n### OpenAI 兼容\n\n**`role.content.input_audio`**\n\n**（必选）**\n\n\n待识别音频。具体用法请参见[调用示例](/developer-guides/speech/asr)。\n\n千问3-ASR-Flash模型在OpenAI兼容模式下支持两种输入形式：Base64编码的文件和公网可访问的待识别文件URL。\n\n使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。\n\n使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意：\n\n\n\n\n- 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。**\n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n### DashScope同步调用\n\n**`role.content.audio`**\n\n**（必选）**\n\n\n待识别音频。具体用法请参见[调用示例](/developer-guides/speech/asr)。\n\n千问3-ASR-Flash模型在DashScope调用方式下支持三种输入形式：Base64编码的文件、本地文件绝对路径、公网可访问的待识别文件URL。\n\n使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。\n\n使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意：\n\n\n\n\n- 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。**\n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n### DashScope异步调用\n\n**`input.file_url`**\n\n**（必选）**\n\n\n待识别音频文件URL，URL必须公网可访问。\n\n使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。\n\n使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意：\n\n\n\n\n- 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。**\n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n**`channel_id`**\n\n（可选）默认值为`[0]`\n\n\n指定在多音轨音频文件中需要识别的音轨索引，索引从 0 开始。例如，[0] 表示识别第一个音轨，[0, 1] 表示同时识别第一和第二个音轨。如果省略此参数，则默认处理第一个音轨。\n\n\n\n\n指定的每一个音轨都将独立计费。例如，为单个文件请求 [0, 1] 会产生两笔独立的费用。\n\n**`task_id`**\n\n**（必选）**\n\n\n任务ID。将[提交任务](/developer-guides/speech/asr)返回结果中的task_id作为参数传入，查询语音识别结果。\n\n**`output.result.transcription_url`**\n\n识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n\n\n详情参见[异步调用识别结果说明](/developer-guides/speech/asr)。"
+      }
+    },
+    "/api/v1/services/aigc/multimodal-generation/generation": {
+      "post": {
+        "summary": "DashScope 同步调用",
+        "operationId": "qwen_asr_api_reference_post__api_v1_services_aigc_multimodal_generation_generation",
+        "parameters": [
+          {
+            "name": "X-DashScope-SSE",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "仅流式输出时设置为 enable。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "choices": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "finish_reason": {
+                                "type": "string",
+                                "description": "有三种情况： \n- 正在生成时为null；\n- 因模型输出自然结束，或触发输入参数中的stop条件而结束时为stop；\n- 因生成长度过长而结束为length。\n\n有三种情况：\n\n- 正在生成时为null；\n- 因模型输出自然结束，或触发输入参数中的stop条件而结束时为stop；\n- 因生成长度过长而结束为length。"
+                              },
+                              "message": {
+                                "type": "object",
+                                "properties": {
+                                  "annotations": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "language": {
+                                          "type": "string",
+                                          "description": "被识别音频的语种。当请求参数`language`已指定语种时，该值与所指定的参数一致。 \n- zh：中文（普通话、四川话、闽南语、吴语）\n- yue：粤语\n- en：英文\n- ja：日语\n- de：德语\n- ko：韩语\n- ru：俄语\n- fr：法语\n- pt：葡萄牙语\n- ar：阿拉伯语\n- it：意大利语\n- es：西班牙语\n- hi：印地语\n- id：印尼语\n- th：泰语\n- tr：土耳其语\n- uk：乌克兰语\n- vi：越南语\n- cs：捷克语\n- da：丹麦语\n- fil：菲律宾语\n- fi：芬兰语\n- is：冰岛语\n- ms：马来语\n- no：挪威语\n- pl：波兰语\n- sv：瑞典语"
+                                        },
+                                        "type": {
+                                          "type": "string",
+                                          "description": "固定为`audio_info`，表示音频信息。",
+                                          "enum": [
+                                            "audio_info"
+                                          ]
+                                        },
+                                        "emotion": {
+                                          "type": "string",
+                                          "description": "被识别音频的情感。支持的情感如下： \n- `surprised`：惊讶\n- `neutral`：平静\n- `happy`：愉快\n- `sad`：悲伤\n- `disgusted`：厌恶\n- `angry`：愤怒\n- `fearful`：恐惧\n\n被识别音频的情感。支持的情感如下：\n\n- `surprised`：惊讶\n- `neutral`：平静\n- `happy`：愉快\n- `sad`：悲伤\n- `disgusted`：厌恶\n- `angry`：愤怒\n- `fearful`：恐惧"
+                                        }
+                                      }
+                                    },
+                                    "description": "输出标注信息（如语种）"
+                                  },
+                                  "content": {
+                                    "type": "array",
+                                    "items": {
+                                      "type": "object",
+                                      "properties": {
+                                        "text": {
+                                          "type": "string",
+                                          "description": "语音识别结果。"
+                                        }
+                                      }
+                                    },
+                                    "description": "输出消息的内容。"
+                                  },
+                                  "role": {
+                                    "type": "string",
+                                    "description": "输出消息的角色，固定为assistant。"
+                                  }
+                                },
+                                "description": "模型输出的消息对象。"
+                              }
+                            }
+                          },
+                          "description": "模型的输出信息。当result_format为message时返回choices参数。"
+                        }
+                      },
+                      "description": "调用结果信息。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "input_tokens_details": {
+                          "type": "object",
+                          "properties": {
+                            "text_tokens": {
+                              "type": "integer",
+                              "description": "无需关注该参数。"
+                            }
+                          },
+                          "description": "千问3-ASR-Flash输入内容长度（Token）。"
+                        },
+                        "output_tokens_details": {
+                          "type": "object",
+                          "properties": {
+                            "text_tokens": {
+                              "type": "integer",
+                              "description": "千问3-ASR-Flash输出的识别结果文本长度（Token）。"
+                            }
+                          },
+                          "description": "千问3-ASR-Flash输出内容长度（Token）。"
+                        },
+                        "seconds": {
+                          "type": "integer",
+                          "description": "千问3-ASR-Flash音频时长（秒）。"
+                        }
+                      },
+                      "description": "本次请求的Token消耗信息。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。 > Java SDK返回参数为**requestId。**\n\n本次调用的唯一标识符。\n\n> Java SDK返回参数为**requestId。**"
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "output": {
+                        "choices": [
+                          {
+                            "finish_reason": "stop",
+                            "message": {
+                              "annotations": [
+                                {
+                                  "language": "zh",
+                                  "type": "audio_info",
+                                  "emotion": "neutral"
+                                }
+                              ],
+                              "content": [
+                                {
+                                  "text": "欢迎使用阿里云。"
+                                }
+                              ],
+                              "role": "assistant"
+                            }
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "input_tokens_details": {
+                          "text_tokens": 0
+                        },
+                        "output_tokens_details": {
+                          "text_tokens": 6
+                        },
+                        "seconds": 1
+                      },
+                      "request_id": "568e2bf0-d6f2-97f8-9f15-a57b11dc6977"
+                    }
+                  }
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "SSE 流式响应。事件顺序、中间结果和最终结果见本页完整调用参考。"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "anyOf": [
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n[模型](/developer-guides/speech/asr)名称。仅适用于千问3-ASR-Flash模型。"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "messages": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "content": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "audio": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                },
+                                "role": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "description": "**（必选）**\n\n\n消息列表。\n\n> 通过HTTP调用时，请将**messages**放入 **input** 对象中。"
+                          }
+                        },
+                        "required": [
+                          "messages"
+                        ]
+                      },
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "asr_options": {
+                            "type": "object",
+                            "properties": {
+                              "enable_itn": {
+                                "type": "boolean",
+                                "description": "（可选）默认值为`false`\n\n\n是否启用ITN（Inverse Text Normalization，逆文本标准化）。该功能仅适用于中文和英文音频。\n\n开启后，语音识别结果中的中文数字（如\"一百二十三\"）或英文数字（如\"one hundred\"）将自动转换为阿拉伯数字（如\"123\"）。\n\n参数值：\n\n- true：开启；\n- false：关闭。"
+                              }
+                            },
+                            "description": "（可选）\n\n\n用来指定某些功能是否启用。\n\n仅千问3-ASR-Flash支持该参数。"
+                          }
+                        }
+                      }
+                    },
+                    "title": "DashScope同步调用",
+                    "required": [
+                      "model"
+                    ]
+                  },
+                  {
+                    "type": "object",
+                    "properties": {
+                      "model": {
+                        "type": "string",
+                        "description": "**（必选）**\n\n\n[模型](/developer-guides/speech/asr)名称。仅适用于千问3-ASR-Flash模型。"
+                      },
+                      "input": {
+                        "type": "object",
+                        "properties": {
+                          "messages": {
+                            "type": "array",
+                            "items": {
+                              "type": "object",
+                              "properties": {
+                                "content": {
+                                  "type": "array",
+                                  "items": {
+                                    "type": "object",
+                                    "properties": {
+                                      "audio": {
+                                        "type": "string"
+                                      }
+                                    }
+                                  }
+                                },
+                                "role": {
+                                  "type": "string"
+                                }
+                              }
+                            },
+                            "description": "**（必选）**\n\n\n消息列表。\n\n> 通过HTTP调用时，请将**messages**放入 **input** 对象中。"
+                          }
+                        },
+                        "required": [
+                          "messages"
+                        ]
+                      },
+                      "parameters": {
+                        "type": "object",
+                        "properties": {
+                          "incremental_output": {
+                            "type": "boolean"
+                          },
+                          "asr_options": {
+                            "type": "object",
+                            "properties": {
+                              "enable_itn": {
+                                "type": "boolean",
+                                "description": "（可选）默认值为`false`\n\n\n是否启用ITN（Inverse Text Normalization，逆文本标准化）。该功能仅适用于中文和英文音频。\n\n开启后，语音识别结果中的中文数字（如\"一百二十三\"）或英文数字（如\"one hundred\"）将自动转换为阿拉伯数字（如\"123\"）。\n\n参数值：\n\n- true：开启；\n- false：关闭。"
+                              }
+                            },
+                            "description": "（可选）\n\n\n用来指定某些功能是否启用。\n\n仅千问3-ASR-Flash支持该参数。"
+                          }
+                        }
+                      }
+                    },
+                    "title": "DashScope同步调用",
+                    "required": [
+                      "model"
+                    ]
+                  }
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "请求参数 / 调用示例 / 输入内容：音频文件URL",
+                  "value": {
+                    "model": "qwen3-asr-flash",
+                    "input": {
+                      "messages": [
+                        {
+                          "content": [
+                            {
+                              "audio": "{YOUR_AUDIO_URL}"
+                            }
+                          ],
+                          "role": "user"
+                        }
+                      ]
+                    },
+                    "parameters": {
+                      "asr_options": {
+                        "enable_itn": false
+                      }
+                    }
+                  }
+                },
+                "example2": {
+                  "summary": "请求参数 / 调用示例 / cURL",
+                  "value": {
+                    "model": "qwen3-asr-flash",
+                    "input": {
+                      "messages": [
+                        {
+                          "content": [
+                            {
+                              "audio": "{YOUR_AUDIO_URL}"
+                            }
+                          ],
+                          "role": "user"
+                        }
+                      ]
+                    },
+                    "parameters": {
+                      "incremental_output": true,
+                      "asr_options": {
+                        "enable_itn": false
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation\" \\\n-H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n-H \"Content-Type: application/json\" \\\n-H \"X-DashScope-SSE: enable\" \\\n-d '{\n    \"model\": \"qwen3-asr-flash\",\n    \"input\": {\n        \"messages\": [\n            {\n                \"content\": [\n                    {\n                        \"audio\": \"{YOUR_AUDIO_URL}\"\n                    }\n                ],\n                \"role\": \"user\"\n            }\n        ]\n    },\n    \"parameters\": {\n        \"incremental_output\": true,\n        \"asr_options\": {\n            \"enable_itn\": false\n        }\n    }\n}'"
+          }
+        ]
+      }
+    },
+    "/api/v1/services/audio/asr/transcription": {
+      "post": {
+        "summary": "DashScope 异步调用",
+        "operationId": "qwen_asr_api_reference_post__api_v1_services_audio_asr_transcription",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "异步处理，必须设置为 enable。"
+          },
+          {
+            "name": "X-DashScope-SSE",
+            "in": "header",
+            "required": false,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "仅流式输出时设置为 enable。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。该ID在查询语音识别任务接口中作为请求参数传入。"
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态： \n- PENDING：任务排队中\n- RUNNING：任务处理中\n- SUCCEEDED：任务执行成功\n- FAILED：任务执行失败\n- UNKNOWN：任务不存在或状态未知\n\n任务状态：\n\n- PENDING：任务排队中\n- RUNNING：任务处理中\n- SUCCEEDED：任务执行成功\n- FAILED：任务执行失败\n- UNKNOWN：任务不存在或状态未知"
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。"
+                        },
+                        "scheduled_time": {
+                          "type": "string"
+                        },
+                        "task_metrics": {
+                          "type": "object",
+                          "properties": {
+                            "TOTAL": {
+                              "type": "integer",
+                              "description": "子任务总数。"
+                            },
+                            "SUCCEEDED": {
+                              "type": "integer",
+                              "description": "子任务成功数。"
+                            },
+                            "FAILED": {
+                              "type": "integer",
+                              "description": "子任务失败数。"
+                            }
+                          },
+                          "description": "任务指标，包含子任务状态的统计信息。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务结束时间。"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "transcription_url": {
+                              "type": "string",
+                              "description": "识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n 详情参见[异步调用识别结果说明](/api-reference/speech-recognition/qwen-asr/api-reference#异步调用识别结果说明)。\n\n识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n 详情参见[异步调用识别结果说明](/developer-guides/speech/asr)。\n\n识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n\n\n详情参见[异步调用识别结果说明](/developer-guides/speech/asr)。"
+                            }
+                          },
+                          "description": "语音识别结果。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "错误码，仅在任务失败时返回。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息，仅任务失败时返回。"
+                        },
+                        "schedule_time": {
+                          "type": "string",
+                          "description": "任务调度时间，即开始执行时间。"
+                        },
+                        "usage": {
+                          "type": "object",
+                          "description": "本次请求的Token消耗信息。",
+                          "properties": {
+                            "seconds": {
+                              "type": "integer",
+                              "description": "千问3-ASR-Flash音频时长（秒）。"
+                            }
+                          }
+                        }
+                      },
+                      "description": "调用结果信息。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "seconds": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "request_id": "92e3decd-0c69-47a8-************",
+                      "output": {
+                        "task_id": "8fab76d0-0eed-4d20-************",
+                        "task_status": "PENDING"
+                      }
+                    }
+                  },
+                  "example2": {
+                    "value": {
+                      "request_id": "6769df07-2768-4fb0-ad59-************",
+                      "output": {
+                        "task_id": "9be1700a-0f8e-4778-be74-************",
+                        "task_status": "RUNNING",
+                        "submit_time": "2025-10-27 14:19:31.150",
+                        "scheduled_time": "2025-10-27 14:19:31.233",
+                        "task_metrics": {
+                          "TOTAL": 1,
+                          "SUCCEEDED": 0,
+                          "FAILED": 0
+                        }
+                      }
+                    }
+                  },
+                  "example3": {
+                    "value": {
+                      "request_id": "1dca6c0a-0ed1-4662-aa39-************",
+                      "output": {
+                        "task_id": "8fab76d0-0eed-4d20-929f-************",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2025-10-27 13:57:45.948",
+                        "scheduled_time": "2025-10-27 13:57:46.018",
+                        "end_time": "2025-10-27 13:57:47.079",
+                        "result": {
+                          "transcription_url": "http://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/pre/pre-funasr-mlt-v1/20251027/13%3A57/7a3a8236-ffd1-4099-a280-0299686ac7da.json?Expires=1761631066&OSSAccessKeyId=YOUR_ACCESS_KEY_ID&Signature=YOUR_SIGNATURE&response-content-disposition=attachment%3Bfilename%3D7a3a8236-ffd1-4099-a280-0299686ac7da.json"
+                        }
+                      },
+                      "usage": {
+                        "seconds": 3
+                      }
+                    }
+                  },
+                  "example4": {
+                    "value": {
+                      "request_id": "3d141841-858a-466a-9ff9-************",
+                      "output": {
+                        "task_id": "c58c7951-7789-4557-9ea3-************",
+                        "task_status": "FAILED",
+                        "submit_time": "2025-10-27 15:06:06.915",
+                        "scheduled_time": "2025-10-27 15:06:06.967",
+                        "end_time": "2025-10-27 15:06:07.584",
+                        "code": "FILE_403_FORBIDDEN",
+                        "message": "FILE_403_FORBIDDEN"
+                      }
+                    }
+                  }
+                }
+              },
+              "text/event-stream": {
+                "schema": {
+                  "type": "string",
+                  "description": "SSE 流式响应。事件顺序、中间结果和最终结果见本页完整调用参考。"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "**（必选）** [模型](/developer-guides/speech/asr)名称。仅适用于千问3-ASR-Flash-Filetrans模型。\n\n**（必选）**\n\n\n[模型](/developer-guides/speech/asr)名称。仅适用于千问3-ASR-Flash-Filetrans模型。"
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "file_url": {
+                        "type": "string",
+                        "description": "**（必选）** 待识别音频文件URL，URL必须公网可访问。 使用SDK时，若录音文件存储在阿里云OSS，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在阿里云OSS，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用阿里云OSS 等稳定存储，确保文件长期可用并规避限流问题。\n\n**（必选）** 待识别音频文件URL，URL必须公网可访问。 使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。 使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意： **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。\n\n**（必选）**\n\n\n待识别音频文件URL，URL必须公网可访问。\n\n使用SDK时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，不支持使用以 `oss://`为前缀的临时 URL。\n\n使用RESTful API时，若录音文件存储在[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/simple-upload#a632b50f190j8)，支持使用以 `oss://`为前缀的临时 URL。但需注意：\n\n\n\n\n- 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。**\n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用[阿里云OSS](https://help.aliyun.com/zh/oss/user-guide/what-is-oss) 等稳定存储，确保文件长期可用并规避限流问题。"
+                      }
+                    },
+                    "description": "**（必选）**",
+                    "required": [
+                      "file_url"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "channel_id": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        },
+                        "description": "（可选）默认值为`[0]` 指定在多音轨音频文件中需要识别的音轨索引，索引从 0 开始。例如，[0] 表示识别第一个音轨，[0, 1] 表示同时识别第一和第二个音轨。如果省略此参数，则默认处理第一个音轨。 **提示：** 指定的每一个音轨都将独立计费。例如，为单个文件请求 [0, 1] 会产生两笔独立的费用。\n\n（可选）默认值为`[0]`\n\n\n指定在多音轨音频文件中需要识别的音轨索引，索引从 0 开始。例如，[0] 表示识别第一个音轨，[0, 1] 表示同时识别第一和第二个音轨。如果省略此参数，则默认处理第一个音轨。\n\n\n\n\n指定的每一个音轨都将独立计费。例如，为单个文件请求 [0, 1] 会产生两笔独立的费用。"
+                      },
+                      "enable_itn": {
+                        "type": "boolean",
+                        "description": "（可选）默认值为`false` 是否启用ITN（Inverse Text Normalization，逆文本标准化）。该功能仅适用于中文和英文音频。 开启后，语音识别结果中的中文数字（如\"一百二十三\"）或英文数字（如\"one hundred\"）将自动转换为阿拉伯数字（如\"123\"）。 参数值： \n- true：开启；\n- false：关闭。\n\n（可选）默认值为`false`\n\n\n是否启用ITN（Inverse Text Normalization，逆文本标准化）。该功能仅适用于中文和英文音频。\n\n开启后，语音识别结果中的中文数字（如\"一百二十三\"）或英文数字（如\"one hundred\"）将自动转换为阿拉伯数字（如\"123\"）。\n\n参数值：\n\n- true：开启；\n- false：关闭。"
+                      },
+                      "language": {
+                        "type": "string",
+                        "description": "（可选）无默认值 若已知音频的语种，可通过该参数指定待识别语种，以提升识别准确率。 只能指定一个语种。 若音频语种不确定，或包含多种语种（例如中英日韩混合），请勿指定该参数。 \n- zh：中文（普通话、四川话、闽南语、吴语）\n- yue：粤语\n- en：英文\n- ja：日语\n- de：德语\n- ko：韩语\n- ru：俄语\n- fr：法语\n- pt：葡萄牙语\n- ar：阿拉伯语\n- it：意大利语\n- es：西班牙语\n- hi：印地语\n- id：印尼语\n- th：泰语\n- tr：土耳其语\n- uk：乌克兰语\n- vi：越南语\n- cs：捷克语\n- da：丹麦语\n- fil：菲律宾语\n- fi：芬兰语\n- is：冰岛语\n- ms：马来语\n- no：挪威语\n- pl：波兰语\n- sv：瑞典语"
+                      },
+                      "enable_words": {
+                        "type": "boolean",
+                        "description": "（可选）默认值为`false` 控制是否返回字级别时间戳： \n- `false`：返回句级时间戳\n- `true`：返回字级时间戳 字级别时间戳仅支持以下语种：中文、英语、日语、韩语、德语、法语、西班牙语、意大利语、葡萄牙语、俄语，其他语种可能无法保证准确性 同时，该参数还影响断句规则： \n- `false`：基于 VAD（语音活动检测）断句\n- `true`：基于 VAD + 标点符号断句\n\n（可选）默认值为`false`\n\n\n控制是否返回字级别时间戳：\n\n- `false`：返回句级时间戳\n- `true`：返回字级时间戳\n\n  字级别时间戳仅支持以下语种：中文、英语、日语、韩语、德语、法语、西班牙语、意大利语、葡萄牙语、俄语，其他语种可能无法保证准确性\n\n同时，该参数还影响断句规则：\n\n- `false`：基于 VAD（语音活动检测）断句\n- `true`：基于 VAD + 标点符号断句"
+                      }
+                    },
+                    "description": "（可选）"
+                  }
+                },
+                "title": "DashScope异步调用",
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "URL / 请求参数 / cURL",
+                  "value": {
+                    "model": "qwen3-asr-flash-filetrans",
+                    "input": {
+                      "file_url": "{YOUR_AUDIO_URL}"
+                    },
+                    "parameters": {
+                      "channel_id": [
+                        0
+                      ],
+                      "enable_itn": false
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "java",
+            "label": "Java",
+            "source": "import com.google.gson.Gson;\nimport com.google.gson.annotations.SerializedName;\nimport okhttp3.*;\n\nimport java.io.IOException;\nimport java.util.concurrent.TimeUnit;\n\npublic class Main {\n    private static final String API_URL_SUBMIT = \"https://maas.qianwenaiapi.com/api/v1/services/audio/asr/transcription\";\n    private static final String API_URL_QUERY = \"https://maas.qianwenaiapi.com/api/v1/tasks/\";\n    private static final Gson gson = new Gson();\n\n    public static void main(String[] args) {\n        // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：String apiKey = \"sk-xxx\"\n        String apiKey = System.getenv(\"DASHSCOPE_API_KEY\");\n\n        OkHttpClient client = new OkHttpClient();\n\n        // 1. 提交任务\n        String payloadJson = \"\"\"\n                {\n                    \"model\": \"qwen3-asr-flash-filetrans\",\n                    \"input\": {\n                        \"file_url\": \"{YOUR_AUDIO_URL}\"\n                    },\n                    \"parameters\": {\n                        \"channel_id\": [0],\n                        \"enable_itn\": false,\n                        \"enable_words\": true\n                    }\n                }\n                \"\"\";\n\n        RequestBody body = RequestBody.create(payloadJson, MediaType.get(\"application/json; charset=utf-8\"));\n        Request submitRequest = new Request.Builder()\n                .url(API_URL_SUBMIT)\n                .addHeader(\"Authorization\", \"Bearer \" + apiKey)\n                .addHeader(\"Content-Type\", \"application/json\")\n                .addHeader(\"X-DashScope-Async\", \"enable\")\n                .post(body)\n                .build();\n\n        String taskId = null;\n\n        try (Response response = client.newCall(submitRequest).execute()) {\n            if (response.isSuccessful() && response.body() != null) {\n                String respBody = response.body().string();\n                ApiResponse apiResp = gson.fromJson(respBody, ApiResponse.class);\n                if (apiResp.output != null) {\n                    taskId = apiResp.output.taskId;\n                    System.out.println(\"任务已提交，task_id: \" + taskId);\n                } else {\n                    System.out.println(\"提交返回内容: \" + respBody);\n                    return;\n                }\n            } else {\n                System.out.println(\"任务提交失败! HTTP code: \" + response.code());\n                if (response.body() != null) {\n                    System.out.println(response.body().string());\n                }\n                return;\n            }\n        } catch (IOException e) {\n            e.printStackTrace();\n            return;\n        }\n\n        // 2. 轮询任务状态\n        boolean finished = false;\n        while (!finished) {\n            try {\n                TimeUnit.SECONDS.sleep(2);  // 等待 2 秒再查询\n            } catch (InterruptedException e) {\n                Thread.currentThread().interrupt();\n                return;\n            }\n\n            String queryUrl = API_URL_QUERY + taskId;\n            Request queryRequest = new Request.Builder()\n                    .url(queryUrl)\n                    .addHeader(\"Authorization\", \"Bearer \" + apiKey)\n                    .addHeader(\"Content-Type\", \"application/json\")\n                    .get()\n                    .build();\n\n            try (Response response = client.newCall(queryRequest).execute()) {\n                if (response.body() != null) {\n                    String queryResponse = response.body().string();\n                    ApiResponse apiResp = gson.fromJson(queryResponse, ApiResponse.class);\n\n                    if (apiResp.output != null && apiResp.output.taskStatus != null) {\n                        String status = apiResp.output.taskStatus;\n                        System.out.println(\"当前任务状态: \" + status);\n                        if (\"SUCCEEDED\".equalsIgnoreCase(status)\n                                || \"FAILED\".equalsIgnoreCase(status)\n                                || \"UNKNOWN\".equalsIgnoreCase(status)) {\n                            finished = true;\n                            System.out.println(\"任务完成，最终结果: \");\n                            System.out.println(queryResponse);\n                        }\n                    } else {\n                        System.out.println(\"查询返回内容: \" + queryResponse);\n                    }\n                }\n            } catch (IOException e) {\n                e.printStackTrace();\n                return;\n            }\n        }\n    }\n\n    static class ApiResponse {\n        @SerializedName(\"request_id\")\n        String requestId;\n        Output output;\n    }\n\n    static class Output {\n        @SerializedName(\"task_id\")\n        String taskId;\n        @SerializedName(\"task_status\")\n        String taskStatus;\n    }\n}"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nimport time\nimport requests\nimport json\n\nAPI_URL_SUBMIT = \"https://maas.qianwenaiapi.com/api/v1/services/audio/asr/transcription\"\nAPI_URL_QUERY_BASE = \"https://maas.qianwenaiapi.com/api/v1/tasks/\"\n\ndef main():\n    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key = \"sk-xxx\"\n    api_key = os.getenv(\"DASHSCOPE_API_KEY\")\n\n    headers = {\n        \"Authorization\": f\"Bearer {api_key}\",\n        \"Content-Type\": \"application/json\",\n        \"X-DashScope-Async\": \"enable\"\n    }\n\n    # 1. 提交任务\n    payload = {\n        \"model\": \"qwen3-asr-flash-filetrans\",\n        \"input\": {\n            \"file_url\": \"{YOUR_AUDIO_URL}\"\n        },\n        \"parameters\": {\n            \"channel_id\": [0],\n            # \"language\": \"zh\",\n            \"enable_itn\": False,\n            \"enable_words\": True\n        }\n    }\n\n    print(\"提交 ASR 转写任务...\")\n    try:\n        submit_resp = requests.post(API_URL_SUBMIT, headers=headers, data=json.dumps(payload))\n    except requests.RequestException as e:\n        print(f\"请求提交任务失败: {e}\")\n        return\n\n    if submit_resp.status_code != 200:\n        print(f\"任务提交失败! HTTP code: {submit_resp.status_code}\")\n        print(submit_resp.text)\n        return\n\n    resp_data = submit_resp.json()\n    output = resp_data.get(\"output\")\n    if not output or \"task_id\" not in output:\n        print(\"提交返回内容异常:\", resp_data)\n        return\n\n    task_id = output[\"task_id\"]\n    print(f\"任务已提交，task_id: {task_id}\")\n\n    # 2. 轮询任务状态\n    finished = False\n    while not finished:\n        time.sleep(2)  # 等待 2 秒再查询\n\n        query_url = API_URL_QUERY_BASE + task_id\n        try:\n            query_resp = requests.get(query_url, headers={\"Authorization\": f\"Bearer {api_key}\"})\n        except requests.RequestException as e:\n            print(f\"请求查询任务失败: {e}\")\n            return\n\n        if query_resp.status_code != 200:\n            print(f\"查询任务失败! HTTP code: {query_resp.status_code}\")\n            print(query_resp.text)\n            return\n\n        query_data = query_resp.json()\n        output = query_data.get(\"output\")\n        if output and \"task_status\" in output:\n            status = output[\"task_status\"]\n            print(f\"当前任务状态: {status}\")\n\n            if status.upper() in (\"SUCCEEDED\", \"FAILED\", \"UNKNOWN\"):\n                finished = True\n                print(\"任务完成，最终结果如下：\")\n                print(json.dumps(query_data, indent=2, ensure_ascii=False))\n        else:\n            print(\"查询返回内容:\", query_data)\n\nif __name__ == \"__main__\":\n    main()"
+          },
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/asr/transcription' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header \"Content-Type: application/json\" \\\n--header \"X-DashScope-Async: enable\" \\\n--data '{\n    \"model\": \"qwen3-asr-flash-filetrans\",\n    \"input\": {\n        \"file_url\": \"{YOUR_AUDIO_URL}\"\n    },\n    \"parameters\": {\n        \"channel_id\":[\n            0\n        ],\n        \"enable_itn\": false\n    }\n}'"
+          }
+        ]
+      }
+    },
+    "/api/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "查询任务结果",
+        "operationId": "qwen_asr_api_reference_get__api_v1_tasks__task_id_",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "**（必选）** 任务ID。将[提交任务](/developer-guides/speech/asr)返回结果中的task_id作为参数传入，查询语音识别结果。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    },
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。该ID在查询语音识别任务接口中作为请求参数传入。"
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态： \n- PENDING：任务排队中\n- RUNNING：任务处理中\n- SUCCEEDED：任务执行成功\n- FAILED：任务执行失败\n- UNKNOWN：任务不存在或状态未知\n\n任务状态：\n\n- PENDING：任务排队中\n- RUNNING：任务处理中\n- SUCCEEDED：任务执行成功\n- FAILED：任务执行失败\n- UNKNOWN：任务不存在或状态未知"
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。"
+                        },
+                        "scheduled_time": {
+                          "type": "string"
+                        },
+                        "task_metrics": {
+                          "type": "object",
+                          "properties": {
+                            "TOTAL": {
+                              "type": "integer",
+                              "description": "子任务总数。"
+                            },
+                            "SUCCEEDED": {
+                              "type": "integer",
+                              "description": "子任务成功数。"
+                            },
+                            "FAILED": {
+                              "type": "integer",
+                              "description": "子任务失败数。"
+                            }
+                          },
+                          "description": "任务指标，包含子任务状态的统计信息。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务结束时间。"
+                        },
+                        "result": {
+                          "type": "object",
+                          "properties": {
+                            "transcription_url": {
+                              "type": "string",
+                              "description": "识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n 详情参见[异步调用识别结果说明](/api-reference/speech-recognition/qwen-asr/api-reference#异步调用识别结果说明)。\n\n识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n 详情参见[异步调用识别结果说明](/developer-guides/speech/asr)。\n\n识别结果文件的下载 URL，链接有效期为 24 小时。过期后无法查询任务，也无法通过先前的 URL 下载结果。\n识别结果以 JSON 文件保存，可通过该链接下载文件，或直接使用 HTTP 请求读取文件内容。\n\n\n详情参见[异步调用识别结果说明](/developer-guides/speech/asr)。"
+                            }
+                          },
+                          "description": "语音识别结果。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "错误码，仅在任务失败时返回。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "错误信息，仅任务失败时返回。"
+                        },
+                        "schedule_time": {
+                          "type": "string",
+                          "description": "任务调度时间，即开始执行时间。"
+                        },
+                        "usage": {
+                          "type": "object",
+                          "description": "本次请求的Token消耗信息。",
+                          "properties": {
+                            "seconds": {
+                              "type": "integer",
+                              "description": "千问3-ASR-Flash音频时长（秒）。"
+                            }
+                          }
+                        }
+                      },
+                      "description": "调用结果信息。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "seconds": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "request_id": "92e3decd-0c69-47a8-************",
+                      "output": {
+                        "task_id": "8fab76d0-0eed-4d20-************",
+                        "task_status": "PENDING"
+                      }
+                    }
+                  },
+                  "example2": {
+                    "value": {
+                      "request_id": "6769df07-2768-4fb0-ad59-************",
+                      "output": {
+                        "task_id": "9be1700a-0f8e-4778-be74-************",
+                        "task_status": "RUNNING",
+                        "submit_time": "2025-10-27 14:19:31.150",
+                        "scheduled_time": "2025-10-27 14:19:31.233",
+                        "task_metrics": {
+                          "TOTAL": 1,
+                          "SUCCEEDED": 0,
+                          "FAILED": 0
+                        }
+                      }
+                    }
+                  },
+                  "example3": {
+                    "value": {
+                      "request_id": "1dca6c0a-0ed1-4662-aa39-************",
+                      "output": {
+                        "task_id": "8fab76d0-0eed-4d20-929f-************",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2025-10-27 13:57:45.948",
+                        "scheduled_time": "2025-10-27 13:57:46.018",
+                        "end_time": "2025-10-27 13:57:47.079",
+                        "result": {
+                          "transcription_url": "http://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/pre/pre-funasr-mlt-v1/20251027/13%3A57/7a3a8236-ffd1-4099-a280-0299686ac7da.json?Expires=1761631066&OSSAccessKeyId=YOUR_ACCESS_KEY_ID&Signature=YOUR_SIGNATURE&response-content-disposition=attachment%3Bfilename%3D7a3a8236-ffd1-4099-a280-0299686ac7da.json"
+                        }
+                      },
+                      "usage": {
+                        "seconds": 3
+                      }
+                    }
+                  },
+                  "example4": {
+                    "value": {
+                      "request_id": "3d141841-858a-466a-9ff9-************",
+                      "output": {
+                        "task_id": "c58c7951-7789-4557-9ea3-************",
+                        "task_status": "FAILED",
+                        "submit_time": "2025-10-27 15:06:06.915",
+                        "scheduled_time": "2025-10-27 15:06:06.967",
+                        "end_time": "2025-10-27 15:06:07.584",
+                        "code": "FILE_403_FORBIDDEN",
+                        "message": "FILE_403_FORBIDDEN"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "cURL",
+            "source": "curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header \"Content-Type: application/json\""
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nimport requests\n\n# 若没有配置环境变量，请用千问AI平台API Key将下行替换为：DASHSCOPE_API_KEY = \"sk-xxx\"\nDASHSCOPE_API_KEY = os.getenv(\"DASHSCOPE_API_KEY\")\n\n# 替换为实际的task_id\ntask_id = \"xxx\"\nurl = f\"https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}\"\n\nheaders = {\n    \"Authorization\": f\"Bearer {DASHSCOPE_API_KEY}\",\n    \"Content-Type\": \"application/json\"\n}\n\nresponse = requests.get(url, headers=headers)\nprint(response.json())"
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

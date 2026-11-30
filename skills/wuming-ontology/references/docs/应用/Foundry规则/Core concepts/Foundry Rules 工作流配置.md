@@ -26,7 +26,7 @@
 
 ## 规则执行
 
-Foundry Rules 工作流配置还生成一个变换管道以应用规则。变换管道是规则生效的地方；例如，通过创建警报或分类/标记数据。下面的[数据沿袭](https://www.palantir.com/docs/foundry/data-lineage/overview/)图表概述了一个示例 Foundry Rules 管道；管道的确切结构取决于应用案例，并可能根据需求和情况显著变化。
+Foundry Rules 工作流配置还生成一个变换管道以应用规则。变换管道是规则生效的地方；例如，通过创建警报或分类/标记数据。下面的[数据沿袭](https://www.palantir.com/docs/zh/foundry/data-lineage/overview/)图表概述了一个示例 Foundry Rules 管道；管道的确切结构取决于应用案例，并可能根据需求和情况显著变化。
 
 ![显示支持 & 数据输出数据集、规则应用的数据集及规则输出的数据沿袭图](../../../../assets/foundry/foundry-rules/foundry_rules_data_lineage.png)
 

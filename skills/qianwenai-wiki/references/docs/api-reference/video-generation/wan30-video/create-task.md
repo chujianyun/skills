@@ -4,7 +4,306 @@
 
 # wan3.0-video 视频生成
 
-> wan3.0-video 全能参考视频生成模型。支持文生视频、首帧/首尾帧生视频、全能参考生视频、有声视频等能力。邀测中。
+> wan3.0-video 全能参考视频生成模型。支持文生视频、首帧/首尾帧生视频、全能参考生视频、有声视频等能力。
+
+## 素材组合 <span id="w30media_combo_t" />
+
+通过 `media` 数组传入素材，每个元素需指定 `type` 和 `url`。组合规则：
+
+- `first_frame`/`last_frame` 与 `reference_image`/`reference_video`/`reference_audio`/`file`/`link` 类型互斥，不能在同一请求中混用。
+- `file` 和 `link` 二选一，但均可与 `reference_image`/`reference_video`/`reference_audio` 组合使用。
+- `reference_image`/`reference_video`/`reference_audio` 之间可自由组合。
+
+<Note>
+  仅支持以下特定的素材组合，传入其他组合将报错。
+</Note>
+
+<CodeGroup>
+  ```json 首帧生视频
+  // 仅首帧
+  {
+    "media": [
+      { "type": "first_frame", "url": "..." }
+    ]
+  }
+  ```
+
+  ```json 首尾帧生视频
+  // 仅首帧+尾帧
+  {
+    "media": [
+      { "type": "first_frame", "url": "..." },
+      { "type": "last_frame", "url": "..." }
+    ]
+  }
+  ```
+
+  ```json 参考生视频
+  // reference_image、reference_video、reference_audio 可自由组合
+
+  // 仅参考图片
+  {
+    "media": [
+      { "type": "reference_image", "url": "..." }
+    ]
+  }
+
+  // 仅参考视频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." }
+    ]
+  }
+
+  // 仅参考音频
+  {
+    "media": [
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 图片+视频
+  {
+    "media": [
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_video", "url": "..." }
+    ]
+  }
+
+  // 图片+音频
+  {
+    "media": [
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 视频+音频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 图片+视频+音频
+  {
+    "media": [
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+  ```
+
+  ```json 文件/网页生视频
+  // 必须包含 file 或 link（二选一），可与 reference_image/reference_video/reference_audio 自由组合
+
+  // 仅文件
+  {
+    "media": [
+      { "type": "file", "url": "..." }
+    ]
+  }
+
+  // 文件+图片
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_image", "url": "..." }
+    ]
+  }
+
+  // 文件+视频
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_video", "url": "..." }
+    ]
+  }
+
+  // 文件+音频
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 文件+图片+视频
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_video", "url": "..." }
+    ]
+  }
+
+  // 文件+图片+音频
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 文件+视频+音频
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 文件+图片+视频+音频
+  {
+    "media": [
+      { "type": "file", "url": "..." },
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+  ```
+
+  ```json 视频编辑
+  // 必须包含 reference_video，可与 reference_image/reference_audio 组合
+  // 提示词含编辑意图
+
+  // 仅参考视频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." }
+    ]
+  }
+
+  // 视频+图片
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_image", "url": "..." }
+    ]
+  }
+
+  // 视频+音频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 视频+图片+音频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+  ```
+
+  ```json 视频延长
+  // 必须包含 reference_video，可与 reference_image/reference_audio 组合
+  // 提示词含延长意图
+
+  // 仅参考视频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." }
+    ]
+  }
+
+  // 视频+图片
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_image", "url": "..." }
+    ]
+  }
+
+  // 视频+音频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+
+  // 视频+图片+音频
+  {
+    "media": [
+      { "type": "reference_video", "url": "..." },
+      { "type": "reference_image", "url": "..." },
+      { "type": "reference_audio", "url": "..." }
+    ]
+  }
+  ```
+</CodeGroup>
+
+## 常见问题 <span id="w30faq01t" />
+
+### 首尾帧模式下为什么不能同时传入音频等其他媒体素材？ <span id="w30faq02t" />
+
+万相3.0 的首帧/首尾帧模式仅支持传入 `first_frame` 和 `last_frame`，不可同时传入音频等其他类型（详见[素材组合](#w30media_combo_t)）。
+
+与[万相2.7图生视频系列](/developer-guides/video-generation/image-to-video)的区别：wan2.7 首帧/首尾帧模式支持同时传入 `driving_audio` 驱动音频；万相3.0 首帧/首尾帧模式不支持，如需音频驱动，请使用全模态参考模式（`reference_image` + `reference_audio` 组合）替代首尾帧模式。具体用法请参见[万相3.0-视频生成使用指南](/developer-guides/video-generation/wan30-video)。
+
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    from http import HTTPStatus
+    from dashscope import VideoSynthesis
+    import dashscope
+    import os
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    api_key = os.getenv("DASHSCOPE_API_KEY")
+
+    media = [{'type': 'file', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260806/ebapmr/glass.pptx'}]
+
+    def sample_async_call():
+        # 异步提交视频生成任务
+        rsp = VideoSynthesis.async_call(api_key=api_key,
+                                    model='wan3.0-video',
+                                    prompt='一支高端智能眼镜产品广告，整体风格极简、未来感、时尚高级，光影克制，画面以黑色、银灰色、冰蓝色为主色调，局部点缀柔和白光与参数UI图形。开场在纯黑背景中，一副智能眼镜从黑暗中缓缓浮现，镜腿边缘掠过精致高光，镜框轮廓在冷冽边缘光下被勾勒出来，镜头超近距离掠过镜片、鼻托、转轴、镜腿与材质细节，展现金属与高性能复合材料的细腻质感，表面处理高级克制，线条轻薄流畅。随后产品在空中缓慢旋转，画面以极简动态图形同步展示核心参数信息。随后镜头快速收拢，所有零件精准回归组装成完整产品，切换到年轻模特佩戴展示，模特五官立体、气质自信，穿着简洁高级的都市时尚服装，在极简空间和城市光影环境中自然转头、抬手、行走、微笑，镜头从正面、侧面、斜后方展示眼镜佩戴状态，突出轻薄贴合、时尚轮廓与日常百搭属性。结尾在纯色背景中，产品悬浮定格，镜头缓慢推进到品牌logo和核心slogan，整体音乐极简电子氛围配合精准鼓点，节奏干净有力，画面质感高级、克制、纯粹，具有强烈品牌记忆点和国际化科技审美。',
+                                    media=media,
+                                    resolution='480P',
+                                    ratio='adaptive',
+                                    duration=10,
+                                    prompt_extend=True)
+        print(rsp)
+        if rsp.status_code == HTTPStatus.OK:
+            print("task_id: %s" % rsp.output.task_id)
+        else:
+            print('Failed, status_code: %s, code: %s, message: %s' %
+                  (rsp.status_code, rsp.code, rsp.message))
+
+        # 查询任务状态
+        status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
+        if status.status_code == HTTPStatus.OK:
+            print(status.output.task_status)
+        else:
+            print('Failed, status_code: %s, code: %s, message: %s' %
+                  (status.status_code, status.code, status.message))
+
+        # 等待任务完成
+        rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
+        print(rsp)
+        if rsp.status_code == HTTPStatus.OK:
+            print(rsp.output.video_url)
+        else:
+            print('Failed, status_code: %s, code: %s, message: %s' %
+                  (rsp.status_code, rsp.code, rsp.message))
+
+    if __name__ == '__main__':
+        sample_async_call()
+    ```
+  </Tab>
+</Tabs>
 
 ## OpenAPI
 
@@ -12,10 +311,10 @@
 openapi: 3.1.0
 info:
   title: 万相 3.0 视频生成 API
-  description: 万相 3.0 是全能参考视频生成模型（All-in-One），统一支持文生视频、图生视频（首帧/首尾帧）、参考生视频和参考文件生视频等多种用法，最长可生成30秒视频。提交异步任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
+  description: 万相 3.0 是全能参考视频生成模型（All-in-One），统一支持文生视频、图生视频（首帧/首尾帧）、参考生视频和参考文件生视频等多种用法，最长可生成30秒视频，输出帧率为30fps。提交异步任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -57,7 +356,7 @@ paths:
         - lang: curl
           label: 参考文件生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
                 -H 'X-DashScope-Async: enable' \
                 -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
                 -H 'Content-Type: application/json' \
@@ -75,13 +374,14 @@ paths:
                 "parameters": {
                     "resolution": "480P",
                     "ratio": "adaptive",
-                    "duration": 10
+                    "duration": 10,
+                    "prompt_extend": true
                 }
             }'
         - lang: curl
           label: 参考生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
                 -H 'X-DashScope-Async: enable' \
                 -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
                 -H 'Content-Type: application/json' \
@@ -115,13 +415,14 @@ paths:
                 "parameters": {
                     "resolution": "480P",
                     "ratio": "adaptive",
-                    "duration": 5
+                    "duration": 5,
+                    "prompt_extend": true
                 }
             }'
         - lang: curl
           label: 文生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
                 -H 'X-DashScope-Async: enable' \
                 -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
                 -H 'Content-Type: application/json' \
@@ -133,13 +434,14 @@ paths:
                 "parameters": {
                     "resolution": "480P",
                     "ratio": "adaptive",
-                    "duration": 5
+                    "duration": 5,
+                    "prompt_extend": true
                 }
             }'
         - lang: curl
           label: 首帧生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
                 -H 'X-DashScope-Async: enable' \
                 -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
                 -H 'Content-Type: application/json' \
@@ -157,13 +459,14 @@ paths:
                 "parameters": {
                     "resolution": "480P",
                     "ratio": "adaptive",
-                    "duration": 5
+                    "duration": 5,
+                    "prompt_extend": true
                 }
             }'
         - lang: curl
           label: 首尾帧生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
                 -H 'X-DashScope-Async: enable' \
                 -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
                 -H 'Content-Type: application/json' \
@@ -185,7 +488,55 @@ paths:
                 "parameters": {
                     "resolution": "480P",
                     "ratio": "adaptive",
-                    "duration": 5
+                    "duration": 5,
+                    "prompt_extend": true
+                }
+            }'
+        - lang: curl
+          label: 视频编辑
+          source: |-
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
+                -H 'X-DashScope-Async: enable' \
+                -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+                -H 'Content-Type: application/json' \
+                -d '{
+                "model": "wan3.0-video",
+                "input": {
+                    "prompt": "将整个画面转换为黏土风格",
+                    "media": [
+                        {
+                            "type": "reference_video",
+                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"
+                        }
+                    ]
+                },
+                "parameters": {
+                    "resolution": "720P",
+                    "prompt_extend": true
+                }
+            }'
+        - lang: curl
+          label: 视频延长
+          source: |-
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
+                -H 'X-DashScope-Async: enable' \
+                -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+                -H 'Content-Type: application/json' \
+                -d '{
+                "model": "wan3.0-video",
+                "input": {
+                    "prompt": "将视频1向后延长，面包师端上刷好的面包，将刷子放到一旁，镜头跟随面包师，去斜后方的烤炉进行烤制",
+                    "media": [
+                        {
+                            "type": "reference_video",
+                            "url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260402/ldnfdf/wan2.7-videoedit-style-change.mp4"
+                        }
+                    ]
+                },
+                "parameters": {
+                    "resolution": "720P",
+                    "ratio": "adaptive",
+                    "prompt_extend": true
                 }
             }'
 components:
@@ -193,7 +544,7 @@ components:
     BearerAuth:
       type: http
       scheme: bearer
-      description: 千问AI平台 API Key。详见[获取 API Key](/api-reference/preparation/api-key)。
+      description: 千问AI平台 API Key。详见[获取与配置 API Key](/api-reference/preparation/api-key)。
   schemas:
     Wan30VideoRequest:
       type: object
@@ -203,9 +554,10 @@ components:
       properties:
         model:
           type: string
-          description: 模型名称。固定值：`wan3.0-video`。
+          description: 模型名称。可选值：`wan3.0-video`、`wan3.0-video-prime`。
           enum:
             - wan3.0-video
+            - wan3.0-video-prime
           example: wan3.0-video
         input:
           type: object
@@ -213,7 +565,7 @@ components:
           properties:
             prompt:
               type: string
-              description: 文本提示词，用来描述期望生成的视频内容。和 `media` 必填其一。支持中英文，每个汉字/字母占一个字符，不超过 20000 个字符，超过部分会自动截断。在全能参考模式下，prompt 中可以用"图1""视频1"等指代 media 数组中对应顺序的媒体素材。
+              description: 文本提示词，用来描述期望生成的视频内容。和 `media` 必填其一。支持中英文，每个汉字/字母占一个字符，不超过 20000 个字符，超过部分会自动截断。在全能参考模式下，prompt 中可以用"图1""视频1""音频1"等指代 media 数组中对应顺序的媒体素材。
               maxLength: 20000
               example: 一只小猫在月光下的屋顶上奔跑，城市的霓虹灯在远处闪烁，电影级画质，流畅运镜。
             media:
@@ -260,6 +612,7 @@ components:
           description: 生成视频的宽高比。`adaptive` 表示根据输入媒体比例和意图自动推荐合适的长宽比。
           enum:
             - adaptive
+            - 21:9
             - 16:9
             - 4:3
             - 1:1
@@ -276,9 +629,13 @@ components:
           default: true
         seed:
           type: integer
-          description: 随机种子，用于复现生成结果。
-          minimum: 0
+          description: 随机种子，用于复现生成结果。取值范围：-1或[0, 2147483647]。传入-1或未指定时，系统自动生成随机种子。即使使用相同seed，也不能保证每次生成结果完全一致。
+          minimum: -1
           maximum: 2147483647
+        prompt_extend:
+          type: boolean
+          description: 是否开启 prompt 智能改写。开启后使用大模型对输入 prompt 进行智能改写，对于较短的 prompt 生成效果提升明显，但会增加耗时。当传入文档（`file`）或网页（`link`）素材时，`prompt_extend` 取值必须为 `true`。
+          default: true
         watermark:
           type: boolean
           description: 是否添加水印标识。
@@ -351,7 +708,7 @@ components:
             video_url:
               type: string
               format: uri
-              description: 生成视频的 URL 地址。仅在 `task_status` 为 `SUCCEEDED` 时返回。视频 URL 仅保留 24 小时，请及时保存。
+              description: 生成视频的 URL 地址。仅在 `task_status` 为 `SUCCEEDED` 时返回。视频格式为 MP4（H.264 编码）。视频 URL 仅保留 24 小时，请及时保存。
               example: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/xxx/video.mp4
             code:
               type: string
@@ -363,24 +720,27 @@ components:
           type: object
           description: 输出信息统计。只对成功的结果计数。
           properties:
+            served_model:
+              type: string
+              description: 实际提供服务的模型，用于计量计费，计费按该字段返回的模型计算。请求的模型为 Prime 模型时返回此字段且必有值：未降级时为 wan3.0-video-prime，降级时为 wan3.0-video。
             video_count:
               type: integer
               description: 生成视频的数量。固定为 1。
             duration:
               type: number
-              description: 生成视频的时长，单位为秒。
-            input_video_duration:
-              type: number
-              description: 输入视频的时长，单位为秒。无视频输入时为 0.0。
-            output_video_duration:
-              type: number
-              description: 输出视频的时长，单位为秒。
-            fps:
-              type: integer
-              description: 生成视频的帧率。
+              description: 总视频时长，单位为秒。无输入参考视频时，等于输出视频的时长；有输入参考视频时，等于输入视频时长与输出视频时长之和。
             SR:
               type: integer
               description: 生成视频的分辨率。示例值：720。
+            output_video_duration:
+              type: number
+              description: 输出视频的时长，单位为秒。
+            input_video_duration:
+              type: number
+              description: 输入视频的时长，单位为秒。无视频输入时为 0.0。
+            fps:
+              type: integer
+              description: 生成视频的帧率。默认值为30。
             ratio:
               type: string
               description: 生成视频的宽高比。示例值：16:9。

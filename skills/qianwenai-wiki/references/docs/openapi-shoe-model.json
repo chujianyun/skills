@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
-      "description": "华北2（北京）"
+      "url": "https://maas.qianwenaiapi.com/api/v1",
+      "description": "千问AI平台 API 端点"
     }
   ],
   "security": [
@@ -84,8 +84,8 @@
         "x-codeSamples": [
           {
             "lang": "curl",
-            "label": "curl",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"shoemodel-v1\",\n  \"input\": {\n    \"template_image_url\": \"https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8268778171/p809310.webp\",\n    \"shoe_image_url\": [\"https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8268778171/p809301.webp\"]\n  },\n  \"parameters\": {\n    \"n\": 1\n  }\n}'"
+            "label": "cURL",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"shoemodel-v1\",\n  \"input\": {\n    \"template_image_url\": \"https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8268778171/p809310.webp\",\n    \"shoe_image_url\": [\"https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8268778171/p809301.webp\"]\n  },\n  \"parameters\": {\n    \"n\": 1\n  }\n}'"
           }
         ]
       }
@@ -182,8 +182,8 @@
         "x-codeSamples": [
           {
             "lang": "curl",
-            "label": "curl",
-            "source": "curl --location --request GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "label": "cURL",
+            "source": "curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

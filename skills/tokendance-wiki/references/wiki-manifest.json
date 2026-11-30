@@ -306,17 +306,17 @@
       "source_url": "https://tokendance.space/feishu.png",
       "updated_at": "2026-11-13T08:45:49Z"
     },
-    "tos.watcha.cn/public/images/TokenBD.png": {
-      "content_hash": "sha256:fd35969e5448f9b4146042ca5d01e3485fb4156a897ee7f1b6e64844ca1b66c6",
-      "local_path": "tos.watcha.cn/public/images/TokenBD.png",
-      "source_url": "https://tos.watcha.cn/public/images/TokenBD.png",
-      "updated_at": "2026-11-13T08:45:49Z"
+    "tos.watcha.cn/public/images/tokendance-business-wechat-20261120.png": {
+      "content_hash": "sha256:f20c76a064f8963bf33273c38740f32b5617a3ed94aa52202868f472f8cb648a",
+      "local_path": "tos.watcha.cn/public/images/tokendance-business-wechat-20261120.png",
+      "source_url": "https://tos.watcha.cn/public/images/tokendance-business-wechat-20261120.png",
+      "updated_at": "2026-11-30T16:08:38Z"
     }
   },
   "coverage": {
-    "captured": 91,
+    "captured": 108,
     "complete": true,
-    "discovered": 91,
+    "discovered": 108,
     "excluded": [
       {
         "reason": "hidden draft in browser registry; absent from public index and export",
@@ -412,14 +412,14 @@
       "updated_at": "2026-11-13T08:46:33Z"
     },
     "开始使用/访问与认证/OAuth 式 API Key 授权.md": {
-      "content_hash": "sha256:7522addc0e40ac6e06c7ae806259d599718cc9f7a607c992ab387cfaca7c0c32",
+      "content_hash": "sha256:f2656c04ac714c79ae0429b2192f66d111475a22e47a30860262d7003f161f68",
       "keywords": [],
       "local_path": "开始使用/访问与认证/OAuth 式 API Key 授权.md",
       "source_path": "/docs/api-key-oauth.md",
       "source_url": "https://tokendance.space/docs/api-key-oauth.md",
       "summary": "通过 Authorization Code + S256 PKCE 让应用获得新 Key",
       "title": "OAuth 式 API Key 授权",
-      "updated_at": "2026-11-13T08:45:49Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "开始使用/路由与可用性/会话粘滞.md": {
       "content_hash": "sha256:70e7fc7f28de720749c460d5af9ef0acf4a43773ae251f43cdad75fefcecd1c5",
@@ -492,14 +492,14 @@
       "updated_at": "2026-11-13T08:45:49Z"
     },
     "更新与支持/帮助与支持/联系我们.md": {
-      "content_hash": "sha256:ef6ebdda2562d18911211db3d244d034083ba0c4ca29e077f80e7d3ae3c63342",
+      "content_hash": "sha256:90b72c9602225dcb6dc9eda93766d3f4ac8ff9d713951111aabf5363ab4f7664",
       "keywords": [],
       "local_path": "更新与支持/帮助与支持/联系我们.md",
       "source_path": "/docs/contact.md",
       "source_url": "https://tokendance.space/docs/contact.md",
       "summary": "如有任何问题或建议，欢迎加入交流群",
       "title": "联系我们",
-      "updated_at": "2026-11-13T08:45:49Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/厂商与模型实践/Kimi/Kimi 使用指南.md": {
       "content_hash": "sha256:aa03405c5f6f57234538580ad640b4b370b553b92296b6311b4fb7033bab9c43",
@@ -522,14 +522,14 @@
       "updated_at": "2026-11-13T08:46:33Z"
     },
     "模型与协议/厂商与模型实践/可灵/Kling 使用指南.md": {
-      "content_hash": "sha256:1fef497bbe81a953459976a65e541c399738275756b58ba8ae827cd293aa1a4e",
+      "content_hash": "sha256:5d4478ccce14709eedddb723e9c0c8c6d12baf77e0a1462dba72cb759c70d4f9",
       "keywords": [],
       "local_path": "模型与协议/厂商与模型实践/可灵/Kling 使用指南.md",
       "source_path": "/docs/kling.md",
       "source_url": "https://tokendance.space/docs/kling.md",
       "summary": "模型选择、调用差异与官方资料",
       "title": "Kling 使用指南",
-      "updated_at": "2026-11-13T08:45:49Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/厂商与模型实践/字节/Seedance 使用指南.md": {
       "content_hash": "sha256:2eecccdbf2ae24dfe2c5f46189de7890e05c35db5c269f2a133289100f2e854f",
@@ -542,14 +542,54 @@
       "updated_at": "2026-11-13T08:46:33Z"
     },
     "模型与协议/厂商与模型实践/字节/Seedream 使用指南.md": {
-      "content_hash": "sha256:7bf19c17943d8f0bd8eba4f6312dc9439ed652097527e2711d72c65ff2252955",
+      "content_hash": "sha256:a770e344e40c60711219f98d00df4552c2ef1141cc65fb15152c84e3e050135c",
       "keywords": [],
       "local_path": "模型与协议/厂商与模型实践/字节/Seedream 使用指南.md",
       "source_path": "/docs/ark-image-generations.md",
       "source_url": "https://tokendance.space/docs/ark-image-generations.md",
       "summary": "调用 Seedream 系列图像生成模型",
       "title": "Seedream 使用指南",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/3D 模型/HY-3D 3.1 模型生成.md": {
+      "content_hash": "sha256:3a7c5195563361c5725035e99e849dfe0dfdf8926be140e6d565cab69f100f92",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/3D 模型/HY-3D 3.1 模型生成.md",
+      "source_path": "/docs/protocol-tencent-hy-3d-31.md",
+      "source_url": "https://tokendance.space/docs/protocol-tencent-hy-3d-31.md",
+      "summary": "从文字或单张图片生成 3D 模型，查询任务并获取模型文件",
+      "title": "HY-3D 3.1 模型生成",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/3D 模型/HY-3D Express 模型生成.md": {
+      "content_hash": "sha256:69aa366adc6872148206208264299d44a45afa73b1282c88c0dcca4c1fa2d9e3",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/3D 模型/HY-3D Express 模型生成.md",
+      "source_path": "/docs/protocol-tencent-hy-3d-express.md",
+      "source_url": "https://tokendance.space/docs/protocol-tencent-hy-3d-express.md",
+      "summary": "从文字或单张图片生成 3D 模型，查询任务并获取模型文件",
+      "title": "HY-3D Express 模型生成",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/3D 模型/Hi3D 3.0 模型生成.md": {
+      "content_hash": "sha256:ecbdcf06d6058a7e97a1a63de8cd82c03b93974c190b7c795a3c457323cc0816",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/3D 模型/Hi3D 3.0 模型生成.md",
+      "source_path": "/docs/protocol-tencent-hi3d.md",
+      "source_url": "https://tokendance.space/docs/protocol-tencent-hi3d.md",
+      "summary": "单图生成三维模型及文件下载",
+      "title": "Hi3D 3.0 模型生成",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/3D 模型/Tripo 3.1 模型生成.md": {
+      "content_hash": "sha256:1ceba7407fd753829efea879e13a694fcfa79f88ae89c7e4893566271e7a45bc",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/3D 模型/Tripo 3.1 模型生成.md",
+      "source_path": "/docs/protocol-tencent-tripo.md",
+      "source_url": "https://tokendance.space/docs/protocol-tencent-tripo.md",
+      "summary": "文字或单图生成三维模型及文件下载",
+      "title": "Tripo 3.1 模型生成",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/Grok 视频生成.md": {
       "content_hash": "sha256:d8dc3e9b5aef6ec88173e124791cfc809e127827cfedc75dbc3a6cdf64e7a793",
@@ -581,6 +621,16 @@
       "title": "HappyHorse 视频合成",
       "updated_at": "2026-11-13T08:46:33Z"
     },
+    "模型与协议/多模态协议/图像与视频/Midjourney 图片.md": {
+      "content_hash": "sha256:f2a424c8892d9144ca379b835134baec3a42276d242998088f613c99ed9a1b3b",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/图像与视频/Midjourney 图片.md",
+      "source_path": "/docs/protocol-midjourney-images.md",
+      "source_url": "https://tokendance.space/docs/protocol-midjourney-images.md",
+      "summary": "海外站生成父任务、加工图片与查询产物",
+      "title": "Midjourney 图片",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "模型与协议/多模态协议/图像与视频/MiniMax 视频生成 v2.md": {
       "content_hash": "sha256:bbd44d1ab012736677498829df363d7788c6fcf3d20ee4c1d8d31b4818a3ddca",
       "keywords": [],
@@ -610,6 +660,16 @@
       "summary": "使用 OpenAI 图像生成协议创建图片",
       "title": "OpenAI Image Generations",
       "updated_at": "2026-11-13T08:46:33Z"
+    },
+    "模型与协议/多模态协议/图像与视频/Sand MAGI-2 视频生成.md": {
+      "content_hash": "sha256:78db767837baf9128d75dda7d7650f4c7520e0454cf6e3069c497d27a11e409f",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/图像与视频/Sand MAGI-2 视频生成.md",
+      "source_path": "/docs/protocol-sand-generations.md",
+      "source_url": "https://tokendance.space/docs/protocol-sand-generations.md",
+      "summary": "文生视频、多模态参考与素材管理",
+      "title": "Sand MAGI-2 视频生成",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/Vidu 参考生视频.md": {
       "content_hash": "sha256:eb11d428bc4101c1adbb5dd5b0ac16807358d0e14b23c74b649a7817e35888d0",
@@ -652,54 +712,64 @@
       "updated_at": "2026-11-13T08:46:33Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵 Omni Video.md": {
-      "content_hash": "sha256:33d2b0d83bbfcef613c1a9b8d77502d37665dee9ce0ee1cc68f45109dbbf562e",
+      "content_hash": "sha256:faf6d1f94cc10edfb876fe5c277c33402b542ca14252b69a97e46286288245d4",
       "keywords": [],
       "local_path": "模型与协议/多模态协议/图像与视频/可灵 Omni Video.md",
       "source_path": "/docs/protocol-kling-omni-video.md",
       "source_url": "https://tokendance.space/docs/protocol-kling-omni-video.md",
       "summary": "可灵多模态视频生成协议",
       "title": "可灵 Omni Video",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵Omni V2.md": {
-      "content_hash": "sha256:25a83b86a1a6d3b34bcb57ac1ce2e1316b3b9a3dcbee314e6cb4d05bf003d7c1",
+      "content_hash": "sha256:cdc72c95734ad6df4c79b5d3daa44e1fd689a8512dd5c965352ec900b86c7e4a",
       "keywords": [],
       "local_path": "模型与协议/多模态协议/图像与视频/可灵Omni V2.md",
       "source_path": "/docs/protocol-kling-omni-video-v2.md",
       "source_url": "https://tokendance.space/docs/protocol-kling-omni-video-v2.md",
       "summary": "Kling 4.0 Omni与输入视频计费",
       "title": "可灵Omni V2",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵动作控制.md": {
-      "content_hash": "sha256:d90d950b0b737540daa592c281a457dcdc20f7899aa35e316168664ec85efb33",
+      "content_hash": "sha256:b837abb1428f1cf53a8dcf5e77d259b452611c72d5644a0ae7e99ba21d653e2a",
       "keywords": [],
       "local_path": "模型与协议/多模态协议/图像与视频/可灵动作控制.md",
       "source_path": "/docs/protocol-kling-motion-control.md",
       "source_url": "https://tokendance.space/docs/protocol-kling-motion-control.md",
       "summary": "把动作参考视频中的人物动作与表情迁移到参考图片",
       "title": "可灵动作控制",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/图像与视频/可灵图片生成.md": {
+      "content_hash": "sha256:230e32da1d38c31c97abb287e1e84cad546df9780e8b6abf575a98b1d00eb4da",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/图像与视频/可灵图片生成.md",
+      "source_path": "/docs/protocol-kling-image-generation.md",
+      "source_url": "https://tokendance.space/docs/protocol-kling-image-generation.md",
+      "summary": "文生图、参考图和关联组图",
+      "title": "可灵图片生成",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵图生视频 V2.md": {
-      "content_hash": "sha256:5d783f29cece8908309179d6e3ac240096bd5082eefd812a2d3728c19fc6083e",
+      "content_hash": "sha256:27bb2445d140b98f53b7093651bee1ba2d7977d2efb1e5f4e47c20f79b0b4b62",
       "keywords": [],
       "local_path": "模型与协议/多模态协议/图像与视频/可灵图生视频 V2.md",
       "source_path": "/docs/protocol-kling-image2video-v2.md",
       "source_url": "https://tokendance.space/docs/protocol-kling-image2video-v2.md",
       "summary": "Kling 4.0 图生视频与输入视频计费",
       "title": "可灵图生视频 V2",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵图生视频.md": {
-      "content_hash": "sha256:0d4b6b6490010b326f5e7e131120f087d25090d8449470b50bdd715d22dc1a33",
+      "content_hash": "sha256:1e547886e1da0dca76eb475486d569209b07c599b0e08f37a3f7fb6dcdb995a4",
       "keywords": [],
       "local_path": "模型与协议/多模态协议/图像与视频/可灵图生视频.md",
       "source_path": "/docs/protocol-kling-image2video.md",
       "source_url": "https://tokendance.space/docs/protocol-kling-image2video.md",
       "summary": "通过图片创建可灵视频任务",
       "title": "可灵图生视频",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵数字人.md": {
       "content_hash": "sha256:fee09354199166be3020740f0fbab19f26312479ed9ae91edf31dcaef7c1c2ed",
@@ -712,14 +782,14 @@
       "updated_at": "2026-11-13T08:46:33Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵文生视频 V2.md": {
-      "content_hash": "sha256:62cb5c0d65e34d332fc7f33d56ab926c6dbebceecd2370feb69c5ad54392ffd1",
+      "content_hash": "sha256:ca96f2b06463734053e50ddae0abed3bfd32e8f0fa28b4d5d7d9aa17fc2db597",
       "keywords": [],
       "local_path": "模型与协议/多模态协议/图像与视频/可灵文生视频 V2.md",
       "source_path": "/docs/protocol-kling-text2video-v2.md",
       "source_url": "https://tokendance.space/docs/protocol-kling-text2video-v2.md",
       "summary": "Kling 4.0 文生视频与输入视频计费",
       "title": "可灵文生视频 V2",
-      "updated_at": "2026-11-13T08:46:33Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/可灵文生视频.md": {
       "content_hash": "sha256:c0912393ab6b59bef7783c1f8e22111a7f322c36ddf724f5a5e7f93ddcd63649",
@@ -741,6 +811,16 @@
       "title": "可灵视频特效",
       "updated_at": "2026-11-13T08:46:33Z"
     },
+    "模型与协议/多模态协议/图像与视频/可灵长图生成.md": {
+      "content_hash": "sha256:03e762db5a31de855649b9634523608c939f57afb2b48a0077442fd6cefcdaae",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/图像与视频/可灵长图生成.md",
+      "source_path": "/docs/protocol-kling-long-image-generation.md",
+      "source_url": "https://tokendance.space/docs/protocol-kling-long-image-generation.md",
+      "summary": "电商详情页和网页设计长图",
+      "title": "可灵长图生成",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "模型与协议/多模态协议/图像与视频/字节 Ark Image Generations.md": {
       "content_hash": "sha256:9d3ed383f2b36abf16c767796b2b6c247f69710bbe80ec1561d6ec4ab3d39c83",
       "keywords": [],
@@ -761,6 +841,16 @@
       "title": "字节 Seedance Generations",
       "updated_at": "2026-11-13T08:46:33Z"
     },
+    "模型与协议/多模态协议/图像与视频/生图协议兼容性.md": {
+      "content_hash": "sha256:5a4c8a89b277857a4c5dfb5d3b84dc6f31709598aee31eb99eac6115bb0980d1",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/图像与视频/生图协议兼容性.md",
+      "source_path": "/docs/image-protocol-compatibility.md",
+      "source_url": "https://tokendance.space/docs/image-protocol-compatibility.md",
+      "summary": "千问和 Seedream 的 OpenAI 兼容与原生协议参数对照",
+      "title": "生图协议兼容性",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "模型与协议/多模态协议/图像与视频/百炼多模态生成.md": {
       "content_hash": "sha256:699aa2216e68ed740df4dd6d751853f4537d8c9a8bd1a0a850a0847364d40550",
       "keywords": [],
@@ -770,6 +860,16 @@
       "summary": "Qwen/Wan 图像生成、参考图编辑与短音频识别",
       "title": "百炼多模态生成",
       "updated_at": "2026-11-13T08:46:33Z"
+    },
+    "模型与协议/多模态协议/图像与视频/腾讯 Hy-Image 生图与编辑.md": {
+      "content_hash": "sha256:4f19fc71d60f159ef2bba193ba39d61c96fd56393ab2b089746e1f02de76a3c2",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/图像与视频/腾讯 Hy-Image 生图与编辑.md",
+      "source_path": "/docs/protocol-tencent-hy-image-generations.md",
+      "source_url": "https://tokendance.space/docs/protocol-tencent-hy-image-generations.md",
+      "summary": "同步文生图、参考图与多轮历史编辑",
+      "title": "腾讯 Hy-Image 生图与编辑",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/图像与视频/视频超分.md": {
       "content_hash": "sha256:b882a9742f82d3ea8767fb4055e1ad280ed6c0e59207de629192b4eca397801a",
@@ -800,6 +900,36 @@
       "summary": "文生、图生、多模态参考和视频编辑",
       "title": "阿里云 Wan3.0 视频生成",
       "updated_at": "2026-11-13T08:46:33Z"
+    },
+    "模型与协议/多模态协议/语音/DeepSeek ASR.md": {
+      "content_hash": "sha256:e92253d168bceae5eaadf881e82e3b0b15f0801e7da248e0c6403b0e14bf80d2",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/语音/DeepSeek ASR.md",
+      "source_path": "/docs/protocol-deepseek-asr.md",
+      "source_url": "https://tokendance.space/docs/protocol-deepseek-asr.md",
+      "summary": "完整音频转写",
+      "title": "DeepSeek ASR",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/语音/DeepSeek TTS WebSocket.md": {
+      "content_hash": "sha256:b42e829a395e960631be2372a5b5273a954228e777df34a70d85137b32fda5ca",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/语音/DeepSeek TTS WebSocket.md",
+      "source_path": "/docs/protocol-deepseek-tts-ws.md",
+      "source_url": "https://tokendance.space/docs/protocol-deepseek-tts-ws.md",
+      "summary": "分段文本合成二进制音频",
+      "title": "DeepSeek TTS WebSocket",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
+    "模型与协议/多模态协议/语音/DeepSeek TTS.md": {
+      "content_hash": "sha256:0c997bacf289e8be484598c89950e3af7cfefaecb6d97cf7f765bdcbcb00940c",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/语音/DeepSeek TTS.md",
+      "source_path": "/docs/protocol-deepseek-tts.md",
+      "source_url": "https://tokendance.space/docs/protocol-deepseek-tts.md",
+      "summary": "HTTP 原始音频流",
+      "title": "DeepSeek TTS",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/语音/MiniMax T2A WebSocket.md": {
       "content_hash": "sha256:7e48f48c3d70b4e399293b6e29861a12e4e9757b83dcf9b215c45ffffc555903",
@@ -841,6 +971,16 @@
       "title": "Qwen-Audio-3.0-ASR-Flash-Streaming",
       "updated_at": "2026-11-13T08:46:33Z"
     },
+    "模型与协议/多模态协议/语音/Qwen-Audio-3.1-TTS.md": {
+      "content_hash": "sha256:e5ab4d6f2430fbbf0b7f27076c7605c6238831b4f2adae88f9d5e82f4686c871",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/语音/Qwen-Audio-3.1-TTS.md",
+      "source_path": "/docs/protocol-qwen-audio-tts.md",
+      "source_url": "https://tokendance.space/docs/protocol-qwen-audio-tts.md",
+      "summary": "通过 WebSocket 分段合成语音",
+      "title": "Qwen-Audio-3.1-TTS",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "模型与协议/多模态协议/语音/Qwen3-ASR-Flash-Realtime.md": {
       "content_hash": "sha256:5c4ca032cc7bd226d7f7283959d78ec571c5e28f19923d45052557bddaf46d6c",
       "keywords": [],
@@ -871,6 +1011,16 @@
       "title": "可灵语音合成",
       "updated_at": "2026-11-13T08:46:33Z"
     },
+    "模型与协议/多模态协议/语音/百炼音色克隆.md": {
+      "content_hash": "sha256:7c04c258fb03bd1c4bf325c6a4cf31eae857aa83543ac21c2c950ab636aa3c0a",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/语音/百炼音色克隆.md",
+      "source_path": "/docs/protocol-dashscope-voice-enrollment.md",
+      "source_url": "https://tokendance.space/docs/protocol-dashscope-voice-enrollment.md",
+      "summary": "为 Qwen 语音合成创建和管理个人音色",
+      "title": "百炼音色克隆",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "模型与协议/多模态协议/语音/豆包语音合成 WebSocket.md": {
       "content_hash": "sha256:e67389a48ea92bc5c3aa9d07276eabe2d333ca0dc3f2bd320570754172330962",
       "keywords": [],
@@ -890,6 +1040,16 @@
       "summary": "单向流式语音合成，SSE 音频流",
       "title": "豆包语音合成",
       "updated_at": "2026-11-13T08:46:33Z"
+    },
+    "模型与协议/多模态协议/音乐/Suno 音乐.md": {
+      "content_hash": "sha256:a1c91b48c78f60f4aeb31dbc24382035ac33cc672fa5012b84dee6aeeed3ab44",
+      "keywords": [],
+      "local_path": "模型与协议/多模态协议/音乐/Suno 音乐.md",
+      "source_path": "/docs/protocol-suno-music.md",
+      "source_url": "https://tokendance.space/docs/protocol-suno-music.md",
+      "summary": "使用海外站生成歌曲、查询任务并获取音频",
+      "title": "Suno 音乐",
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/多模态协议/音乐/音潮歌曲生成.md": {
       "content_hash": "sha256:eb233f19a3d3043b1478f25c57fab8f33db5af85e0ad3f0c7f9c7d71f47b4b11",
@@ -971,6 +1131,16 @@
       "title": "阿里云 Qwen 文本重排",
       "updated_at": "2026-11-13T08:46:33Z"
     },
+    "模型与协议/检索与内容处理/文档解析/DeepSeek OCR.md": {
+      "content_hash": "sha256:a96b00fa88b4107533e369f458c24fcce5b1c0b7d7e291a1b3edd2d065af528c",
+      "keywords": [],
+      "local_path": "模型与协议/检索与内容处理/文档解析/DeepSeek OCR.md",
+      "source_path": "/docs/protocol-deepseek-ocr.md",
+      "source_url": "https://tokendance.space/docs/protocol-deepseek-ocr.md",
+      "summary": "文档及图片文字识别",
+      "title": "DeepSeek OCR",
+      "updated_at": "2026-11-30T16:08:38Z"
+    },
     "模型与协议/检索与内容处理/文档解析/智谱文档解析.md": {
       "content_hash": "sha256:fc76e642dd89436837c8d9e6a3d73fcfe4fc6dfb517e3a7773fe97dc4a92e73d",
       "keywords": [],
@@ -992,14 +1162,14 @@
       "updated_at": "2026-11-13T08:46:33Z"
     },
     "模型与协议/选择模型与协议/协议总览.md": {
-      "content_hash": "sha256:1f31e50b07cdd8d9f6b9280933a2e51f1d5de72b7831293062623e6777dae79b",
+      "content_hash": "sha256:1296822b010d4762318f23c348a948b6f5199823a037c3ba3b39db961c5a51c4",
       "keywords": [],
       "local_path": "模型与协议/选择模型与协议/协议总览.md",
       "source_path": "/docs/multi-protocol.md",
       "source_url": "https://tokendance.space/docs/multi-protocol.md",
       "summary": "选择协议并查看全部独立调用文档",
       "title": "协议总览",
-      "updated_at": "2026-11-13T08:45:49Z"
+      "updated_at": "2026-11-30T16:08:38Z"
     },
     "模型与协议/选择模型与协议/模型与协议概览.md": {
       "content_hash": "sha256:2225606b313c6c70f08c4bb914b4494169ee070d2dc4d460a8d3e28a47ac5807",
@@ -1242,7 +1412,7 @@
       "updated_at": "2026-11-13T08:45:49Z"
     }
   },
-  "last_sync_at": "2026-11-13T08:46:33Z",
+  "last_sync_at": "2026-11-30T16:08:38Z",
   "schema_version": 1,
   "wiki": {
     "language": "中文；官方当前公开文档，无固定版本号",

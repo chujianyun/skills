@@ -3,13 +3,13 @@
 本文件由 `scripts/sync_wiki_docs.py` 生成。日常问答优先运行 `scripts/search_docs.py`，需要浏览主题结构时再读取本索引。
 
 - 来源：<https://docs.dify.ai/zh/cloud>
-- 文档数：332
+- 文档数：336
 
 ## 顶层目录
 
-- `使用`：108 篇
+- `使用`：111 篇
 - `学习`：17 篇
-- `开发者资源`：207 篇
+- `开发者资源`：208 篇
 
 ## 目录树
 
@@ -37,6 +37,7 @@ docs/
 │   │   │   ├── 集成 Arize.md
 │   │   │   ├── 集成 Langfuse.md
 │   │   │   ├── 集成 LangSmith.md
+│   │   │   ├── 集成 OpenTelemetry.md
 │   │   │   ├── 集成 Opik.md
 │   │   │   ├── 集成 Phoenix.md
 │   │   │   ├── 集成 W&B Weave.md
@@ -55,6 +56,9 @@ docs/
 │   │   │   ├── 检索设置.md
 │   │   │   ├── 测试并调优检索.md
 │   │   │   └── 维护 Agent 知识库.md
+│   │   ├── 文件安全扫描
+│   │   │   ├── 扫描上传文件中的恶意软件.md
+│   │   │   └── 自定义端点扫描服务 API.md
 │   │   ├── 经典知识库
 │   │   │   ├── 创建即用型知识库
 │   │   │   │   ├── 创建即用型知识库.md
@@ -90,8 +94,6 @@ docs/
 │   │   │   ├── Agent.md
 │   │   │   └── 构建 Agent.md
 │   │   ├── Workflow 与 Chatflow
-│   │   │   ├── 人工介入
-│   │   │   │   └── 人工介入.md
 │   │   │   ├── 开始
 │   │   │   │   ├── 开始节点.md
 │   │   │   │   └── 用户输入.md
@@ -100,6 +102,7 @@ docs/
 │   │   │   │   ├── Agent.md
 │   │   │   │   ├── HTTP 请求.md
 │   │   │   │   ├── If-Else.md
+│   │   │   │   ├── 人工介入.md
 │   │   │   │   ├── 代码.md
 │   │   │   │   ├── 列表操作符.md
 │   │   │   │   ├── 参数提取器.md
@@ -182,7 +185,7 @@ docs/
     │   │   │   ├── 获取会话变量.md
     │   │   │   └── 重命名会话.md
     │   │   ├── 对话消息
-    │   │   │   ├── 停止响应.md
+    │   │   │   ├── 停止对话消息生成.md
     │   │   │   ├── 发送对话消息.md
     │   │   │   └── 获取下一轮建议问题列表.md
     │   │   ├── 工作流运行
@@ -201,7 +204,7 @@ docs/
     │   │   │   ├── 上传文件.md
     │   │   │   └── 下载文件.md
     │   │   ├── 文本生成消息
-    │   │   │   ├── 停止响应.md
+    │   │   │   ├── 停止消息生成.md
     │   │   │   └── 发送消息.md
     │   │   ├── 标注管理
     │   │   │   ├── 创建标注.md
@@ -365,7 +368,6 @@ docs/
     │   │   ├── 结果、错误与退出码.md
     │   │   └── 配置.md
     │   ├── 应用操作
-    │   │   ├── 在 CI 和自动化中使用 `difyctl`.md
     │   │   ├── 构建应用.md
     │   │   ├── 运行应用.md
     │   │   └── 通过 DSL 文件创建和更新应用.md
@@ -373,6 +375,9 @@ docs/
     │   │   ├── Dify 1.18.0 升级指南.md
     │   │   ├── 更新或卸载 difyctl.md
     │   │   └── 管理登录.md
+    │   ├── 自动化
+    │   │   ├── 使用个人访问令牌.md
+    │   │   └── 在 CI 和自动化中使用 `difyctl`.md
     │   ├── 快速开始.md
     │   ├── 查找并运行命令.md
     │   └── 概述.md
@@ -455,6 +460,7 @@ docs/
 | `使用/监控/集成/集成 Arize.md` | 集成 Arize | integrate-arize, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-arize>) |
 | `使用/监控/集成/集成 LangSmith.md` | 集成 LangSmith | integrate-langsmith, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-langsmith>) |
 | `使用/监控/集成/集成 Langfuse.md` | 集成 Langfuse | integrate-langfuse, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-langfuse>) |
+| `使用/监控/集成/集成 OpenTelemetry.md` | 集成 OpenTelemetry | 将应用和 Agent 的追踪发送到你自己的 OpenTelemetry 后端，确认追踪已送达，并在后端查找运行；integrate-opentelemetry, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-opentelemetry>) |
 | `使用/监控/集成/集成 Opik.md` | 集成 Opik | integrate-opik, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-opik>) |
 | `使用/监控/集成/集成 Phoenix.md` | 集成 Phoenix | integrate-phoenix, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-phoenix>) |
 | `使用/监控/集成/集成 W&B Weave.md` | 集成 W&B Weave | 通过 W&B Weave 实现 Dify 应用的 LLM 可观测性，将追踪数据发送至 W&B Weave；integrate-weave, 使用, 监控, 集成 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/monitor/integrations/integrate-weave>) |
@@ -468,6 +474,8 @@ docs/
 | `使用/知识库/Agent 知识库/检索设置.md` | 检索设置 | 控制知识库在检索时如何查找分段、如何为分段排序；Agent 知识库, retrieval-settings, 使用, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge-base/retrieval-settings>) |
 | `使用/知识库/Agent 知识库/测试并调优检索.md` | 测试并调优检索 | 用真实问题测试知识库，用参考问题衡量检索效果，并在结果不理想时调优检索；Agent 知识库, test-and-tune, 使用, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge-base/test-and-tune>) |
 | `使用/知识库/Agent 知识库/维护 Agent 知识库.md` | 维护 Agent 知识库 | 知识库上线后，处理概览页面提示的问题，保持数据源同步，并及时更新文档；Agent 知识库, maintain-knowledge-base, 使用, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge-base/maintain-knowledge-base>) |
+| `使用/知识库/文件安全扫描/扫描上传文件中的恶意软件.md` | 扫描上传文件中的恶意软件 | 借助托管扫描服务或公司自有的扫描服务检查上传至经典知识库和 Agent 知识库的文件，拦截其中的恶意软件；file-security-scan, 使用, 文件安全扫描, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge/file-security-scan>) |
+| `使用/知识库/文件安全扫描/自定义端点扫描服务 API.md` | 自定义端点扫描服务 API | 搭建供 Dify 通过公网调用的扫描服务，逐一检查上传至知识库的文件；file-security-scan-custom-endpoint, 使用, 文件安全扫描, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge/file-security-scan-custom-endpoint>) |
 | `使用/知识库/知识库.md` | 知识库 | 让应用依据你自己的内容作答，并选定要使用哪一类知识库；overview, 使用, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge/overview>) |
 | `使用/知识库/知识库存储与文档配额.md` | 知识库存储与文档配额 | 工作空间的知识库最多能容纳多少文档、存储多少索引数据，哪些内容计入各项配额，以及达到上限后如何处理；knowledge-storage-limit, 使用, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge/knowledge-storage-limit>) |
 | `使用/知识库/知识库请求频率限制.md` | 知识库请求频率限制 | 工作空间每分钟可发起多少次知识库请求、两类知识库各有哪些操作计入，以及达到上限后如何处理；knowledge-request-rate-limit, 使用, 知识库 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/knowledge/knowledge-request-rate-limit>) |
@@ -496,7 +504,6 @@ docs/
 | `使用/编排/Agent/构建 Agent.md` | 构建 Agent | 创建 Agent 并塑造它的能力，可逐项手动配置，也可通过描述需求来构建；Agent, build, 使用, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/build/new-agent/build>) |
 | `使用/编排/Workflow 与 Chatflow/Snippets.md` | Snippets | 在多个工作流中复用和共享节点组合；Workflow 与 Chatflow, snippet, 使用, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/build/snippet>) |
 | `使用/编排/Workflow 与 Chatflow/Workflow 与 Chatflow.md` | Workflow 与 Chatflow | 构建将 AI 模型、工具和逻辑组合为可靠、可重复流程的 Agentic 工作流；Workflow 与 Chatflow, workflow-chatflow, 使用, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/build/workflow-chatflow>) |
-| `使用/编排/Workflow 与 Chatflow/人工介入/人工介入.md` | 人工介入 | 暂停工作流以请求人工输入；Workflow 与 Chatflow, human-input, 人工介入, 使用, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/human-input>) |
 | `使用/编排/Workflow 与 Chatflow/开始/开始节点.md` | 开始节点 | 选择工作流的启动方式：按需启动或自动运行；Workflow 与 Chatflow, start, 使用, 开始, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/start>) |
 | `使用/编排/Workflow 与 Chatflow/开始/用户输入.md` | 用户输入 | 收集用户输入以启动 Workflow 和 Chatflow 应用；Workflow 与 Chatflow, user-input, 使用, 开始, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/user-input>) |
 | `使用/编排/Workflow 与 Chatflow/快捷键.md` | 快捷键 | 使用键盘快捷键更快地构建 Dify 工作流；Workflow 与 Chatflow, shortcut-key, 使用, 编排 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/build/shortcut-key>) |
@@ -506,6 +513,7 @@ docs/
 | `使用/编排/Workflow 与 Chatflow/节点/Agent.md` | Agent | 将 Agent 作为工作流中的一步运行，通过推理和调用工具完成任务；Workflow 与 Chatflow, agent, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/agent>) |
 | `使用/编排/Workflow 与 Chatflow/节点/HTTP 请求.md` | HTTP 请求 | Workflow 与 Chatflow, http-request, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/http-request>) |
 | `使用/编排/Workflow 与 Chatflow/节点/If-Else.md` | If-Else | 为工作流添加条件逻辑和分支；Workflow 与 Chatflow, ifelse, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/ifelse>) |
+| `使用/编排/Workflow 与 Chatflow/节点/人工介入.md` | 人工介入 | 暂停工作流以请求人工输入；Workflow 与 Chatflow, human-input, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/human-input>) |
 | `使用/编排/Workflow 与 Chatflow/节点/代码.md` | 代码 | Workflow 与 Chatflow, code, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/code>) |
 | `使用/编排/Workflow 与 Chatflow/节点/列表操作符.md` | 列表操作符 | 筛选、排序和选择数组中的元素；Workflow 与 Chatflow, list-operator, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/list-operator>) |
 | `使用/编排/Workflow 与 Chatflow/节点/参数提取器.md` | 参数提取器 | Workflow 与 Chatflow, parameter-extractor, 使用, 编排, 节点 | [原文](<https://docs.dify.ai/zh/cloud/use-dify/nodes/parameter-extractor>) |
@@ -567,7 +575,7 @@ docs/
 | `开发者资源/API/应用 API/会话管理/获取会话历史消息.md` | 获取会话历史消息 | **适用于**：Chatflow、Agent、聊天助手、旧版 Agent。；API, list-conversation-messages, 会话管理, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/conversations/list-conversation-messages>) |
 | `开发者资源/API/应用 API/会话管理/获取会话变量.md` | 获取会话变量 | **适用于**：Chatflow、聊天助手、旧版 Agent。；API, list-conversation-variables, 会话管理, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/conversations/list-conversation-variables>) |
 | `开发者资源/API/应用 API/会话管理/重命名会话.md` | 重命名会话 | **适用于**：Chatflow、Agent、聊天助手、旧版 Agent。；API, rename-conversation, 会话管理, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/conversations/rename-conversation>) |
-| `开发者资源/API/应用 API/对话消息/停止响应.md` | 停止响应 | **适用于**：Chatflow、Agent、聊天助手、旧版 Agent。；API, stop-chat-message-generation, 对话消息, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/chat-messages/stop-chat-message-generation>) |
+| `开发者资源/API/应用 API/对话消息/停止对话消息生成.md` | 停止对话消息生成 | **适用于**：Chatflow、Agent、聊天助手、旧版 Agent。；API, stop-chat-message-generation, 对话消息, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/chat-messages/stop-chat-message-generation>) |
 | `开发者资源/API/应用 API/对话消息/发送对话消息.md` | 发送对话消息 | **适用于**：Chatflow、Agent、聊天助手、旧版 Agent。；API, send-chat-message, 对话消息, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/chat-messages/send-chat-message>) |
 | `开发者资源/API/应用 API/对话消息/获取下一轮建议问题列表.md` | 获取下一轮建议问题列表 | **适用于**：Chatflow、Agent、聊天助手、旧版 Agent。；API, get-next-suggested-questions, 对话消息, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/chat-messages/get-next-suggested-questions>) |
 | `开发者资源/API/应用 API/工作流运行/停止工作流任务.md` | 停止工作流任务 | **适用于**：Workflow。；API, stop-workflow-task, 工作流运行, 应用 API, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/workflow-runs/stop-workflow-task>) |
@@ -582,7 +590,7 @@ docs/
 | `开发者资源/API/应用 API/应用配置/获取应用基本信息.md` | 获取应用基本信息 | **适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。；API, get-app-info, 应用 API, 应用配置, 开发者资源 | [原文](<https://docs.dify.ai/zh/api-reference/applications/get-app-info>) |
 | `开发者资源/API/应用 API/文件操作/上传文件.md` | 上传文件 | **适用于**：Chatflow、Workflow、Agent、聊天助手、旧版 Agent、文本生成应用。；API, upload-file, 应用 API, 开发者资源, 文件操作 | [原文](<https://docs.dify.ai/zh/api-reference/files/upload-file>) |
 | `开发者资源/API/应用 API/文件操作/下载文件.md` | 下载文件 | **适用于**：Chatflow、聊天助手、旧版 Agent、文本生成应用。；API, download-file, 应用 API, 开发者资源, 文件操作 | [原文](<https://docs.dify.ai/zh/api-reference/files/download-file>) |
-| `开发者资源/API/应用 API/文本生成消息/停止响应.md` | 停止响应 | **适用于**：文本生成应用。；API, stop-completion-message-generation, 应用 API, 开发者资源, 文本生成消息 | [原文](<https://docs.dify.ai/zh/api-reference/completion-messages/stop-completion-message-generation>) |
+| `开发者资源/API/应用 API/文本生成消息/停止消息生成.md` | 停止消息生成 | **适用于**：文本生成应用。；API, stop-completion-message-generation, 应用 API, 开发者资源, 文本生成消息 | [原文](<https://docs.dify.ai/zh/api-reference/completion-messages/stop-completion-message-generation>) |
 | `开发者资源/API/应用 API/文本生成消息/发送消息.md` | 发送消息 | **适用于**：文本生成应用。；API, send-completion-message, 应用 API, 开发者资源, 文本生成消息 | [原文](<https://docs.dify.ai/zh/api-reference/completion-messages/send-completion-message>) |
 | `开发者资源/API/应用 API/标注管理/创建标注.md` | 创建标注 | **适用于**：Chatflow、聊天助手、旧版 Agent。；API, create-annotation, 应用 API, 开发者资源, 标注管理 | [原文](<https://docs.dify.ai/zh/api-reference/annotations/create-annotation>) |
 | `开发者资源/API/应用 API/标注管理/删除标注.md` | 删除标注 | **适用于**：Chatflow、聊天助手、旧版 Agent。；API, delete-annotation, 应用 API, 开发者资源, 标注管理 | [原文](<https://docs.dify.ai/zh/api-reference/annotations/delete-annotation>) |
@@ -717,7 +725,6 @@ docs/
 | `开发者资源/CLI/参考/命令索引.md` | 命令索引 | 按用途分组列出 difyctl 命令，说明每条命令的作用和使用条件；CLI, command-index, 参考, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/reference/command-index>) |
 | `开发者资源/CLI/参考/结果、错误与退出码.md` | 结果、错误与退出码 | 看懂 difyctl 命令输出的内容，判断一次运行是怎样结束的，并处理错误、退出码、重试与限流；CLI, results-errors-and-exit-codes, 参考, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/reference/results-errors-and-exit-codes>) |
 | `开发者资源/CLI/参考/配置.md` | 配置 | 调整 difyctl 的安装方式，设置它读取的环境变量，修改超时时长，并查看它保存的文件；CLI, configuration, 参考, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/reference/configuration>) |
-| `开发者资源/CLI/应用操作/在 CI 和自动化中使用 \`difyctl\`.md` | 在 CI 和自动化中使用 `difyctl` | 在 CI 任务中安装 difyctl、配置登录，并让任务在该停下时停下，另附合并时更新应用的示例；CLI, scripts-and-ci, 应用操作, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/scripts-and-ci>) |
 | `开发者资源/CLI/应用操作/构建应用.md` | 构建应用 | 让编码 Agent 构建、修改、测试并发布你的 Workflow 和 Chatflow 应用；CLI, build-apps, 应用操作, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/build-apps>) |
 | `开发者资源/CLI/应用操作/运行应用.md` | 运行应用 | 用 difyctl 运行 Dify 应用，传入变量和文件，流式查看或停止耗时较长的运行，填写人工介入表单，并排查运行失败的原因；CLI, run-apps, 应用操作, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/run-apps>) |
 | `开发者资源/CLI/应用操作/通过 DSL 文件创建和更新应用.md` | 通过 DSL 文件创建和更新应用 | 用 difyctl 通过 DSL 文件更新 Dify 应用，再发布或回滚，从文件或应用包创建应用，并修改 Web 应用设置；CLI, create-and-update-apps-from-dsl-files, 应用操作, 开发者资源 | [原文](<https://docs.dify.ai/zh/cli/create-and-update-apps-from-dsl-files>) |
@@ -727,6 +734,8 @@ docs/
 | `开发者资源/CLI/管理 difyctl/Dify 1.18.0 升级指南.md` | Dify 1.18.0 升级指南 | Dify 服务器从 1.17.x 或更早版本升级到 1.18.0 或更高版本时，重新登录、清理旧版残留，并逐一更新命令、脚本和编码 Agent；CLI, upgrade-across-1-18, 开发者资源, 管理 difyctl | [原文](<https://docs.dify.ai/zh/cli/upgrade-across-1-18>) |
 | `开发者资源/CLI/管理 difyctl/更新或卸载 difyctl.md` | 更新或卸载 difyctl | Dify 服务器升级到新版本时更新 difyctl，或从机器上卸载 difyctl；CLI, update-or-uninstall, 开发者资源, 管理 difyctl | [原文](<https://docs.dify.ai/zh/cli/update-or-uninstall>) |
 | `开发者资源/CLI/管理 difyctl/管理登录.md` | 管理登录 | 续期过期的登录，使用多个服务器或账户，切换工作空间，查看令牌的存储位置，并结束不再使用的会话；CLI, manage-sign-in, 开发者资源, 管理 difyctl | [原文](<https://docs.dify.ai/zh/cli/manage-sign-in>) |
+| `开发者资源/CLI/自动化/使用个人访问令牌.md` | 使用个人访问令牌 | 让 CI 任务或编码 Agent 通过 difyctl 运行你的应用、配置集成，无需有人续期登录；CLI, personal-access-tokens, 开发者资源, 自动化 | [原文](<https://docs.dify.ai/zh/cli/personal-access-tokens>) |
+| `开发者资源/CLI/自动化/在 CI 和自动化中使用 \`difyctl\`.md` | 在 CI 和自动化中使用 `difyctl` | 在 CI 任务中安装 difyctl、配置登录，并让任务在该停下时停下，另附合并时更新应用的示例；CLI, scripts-and-ci, 开发者资源, 自动化 | [原文](<https://docs.dify.ai/zh/cli/scripts-and-ci>) |
 | `开发者资源/插件开发/发布/GitHub 仓库/发布到个人 GitHub 仓库.md` | 发布到个人 GitHub 仓库 | 从自己的 GitHub 仓库分发 Dify 插件，用户通过仓库 URL 直接安装，无需 Marketplace 审核；GitHub 仓库, release-to-individual-github-repo, 发布, 开发者资源, 插件开发 | [原文](<https://docs.dify.ai/zh/develop-plugin/publishing/marketplace-listing/release-to-individual-github-repo>) |
 | `开发者资源/插件开发/发布/发布插件.md` | 发布插件 | 分发 Dify 插件的三种方式（Marketplace、GitHub 仓库或本地文件）以及如何选择合适的方式；release-overview, 发布, 开发者资源, 插件开发 | [原文](<https://docs.dify.ai/zh/develop-plugin/publishing/marketplace-listing/release-overview>) |
 | `开发者资源/插件开发/发布/发布插件到 Marketplace.md` | 发布插件到 Marketplace | 准备并验证 .difypkg，提交 Marketplace 审核，处理 Pull Request，并在创作者中心查看已发布插件的表现和反馈；submit-plugin-to-marketplace, 发布, 开发者资源, 插件开发 | [原文](<https://docs.dify.ai/zh/develop-plugin/publishing/marketplace-listing/submit-plugin-to-marketplace>) |

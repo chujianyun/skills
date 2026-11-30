@@ -23,7 +23,7 @@ Ontology 角色尚未在所有 Foundry 注册中普遍可用，但将在 2024 �
 Ontology 角色允许您直接在每个 Ontology 资源上授予角色，例如对象类型、链接类型和操作类型以及它们的元数据。
 此功能将 Ontology 资源与这些资源的数据分离，如[对象实例](../../%E5%AE%9A%E4%B9%89%E6%9C%AC%E4%BD%93/%E5%AF%B9%E8%B1%A1%E9%93%BE%E6%8E%A5%E7%B1%BB%E5%9E%8B/Object%20types/%E6%A6%82%E8%A7%88.md#overview)和链接实例本身，这些仍由输入数据源权限管理。
 
-每个 Ontology 都链接到一个或多个[Foundry 组织](https://www.palantir.com/docs/foundry/security/orgs-and-spaces/#organizations)。
+每个 Ontology 都链接到一个或多个[Foundry 组织](https://www.palantir.com/docs/zh/foundry/security/orgs-and-spaces/#organizations)。
 
 角色权限在[Ontology 角色文档](../../%E5%AE%9A%E4%B9%89%E6%9C%AC%E4%BD%93/%E6%9C%AC%E4%BD%93/%E6%9D%83%E9%99%90.md#ontology-roles)中有详细说明。
 
@@ -66,7 +66,7 @@ Ontology 角色尚未在所有 Foundry 注册中可用。如果您无法访问 O
 
 ### 迁移通知
 
-Ontology 角色的迁移通过[升级助手](https://www.palantir.com/docs/foundry/upgrade-assistant/overview/)进行管理。专用的升级助手任务显示必须迁移的 Ontology 资源列表，以及有权限执行迁移的指派人。从升级助手打开资源会将用户引导到资源的**安全性**选项卡，以便在 Ontology Manager 应用程序中进行迁移。
+Ontology 角色的迁移通过[升级助手](https://www.palantir.com/docs/zh/foundry/upgrade-assistant/overview/)进行管理。专用的升级助手任务显示必须迁移的 Ontology 资源列表，以及有权限执行迁移的指派人。从升级助手打开资源会将用户引导到资源的**安全性**选项卡，以便在 Ontology Manager 应用程序中进行迁移。
 
 如果用户有权设置 Ontology 角色，则尚未迁移的 Ontology 资源将出现在迁移界面的**安全性**选项卡中，以首次设置 Ontology 角色。Ontology 资源迁移后，Ontology 角色选择器将显示在**安全性**选项卡下，并可由`Ontology 所有者`更新。
 
@@ -84,7 +84,7 @@ Ontology 角色的迁移通过[升级助手](https://www.palantir.com/docs/found
 
 1. **选择资源：** 选择您希望应用相同角色的所有对象类型、链接类型或操作类型。下图显示了迁移向导中选择资源的界面：
 
-![批量迁移](../../../assets/foundry/ontology-manager/oma-migration-wizard-choose-resources.png)
+![批量迁移](../../../assets/zh/foundry/ontology-manager/oma-migration-wizard-choose-resources.png)
 
 1. **相关资源：** 仅当有可以迁移的相关资源（链接类型或操作类型）时才会显示此步骤。
 2. **指派角色：** 您可以手动设置要指派给这些 Object 类型的组/用户和默认角色。目前，角色迁移工具无法建议批量角色。我们强烈建议在授予角色时使用**用户组**而不是**用户**。
@@ -123,13 +123,13 @@ Ontology 角色的迁移通过[升级助手](https://www.palantir.com/docs/found
 
 下图显示了迁移向导中的角色建议：
 
-![迁移一个资源角色建议](../../../assets/foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png)
+![迁移一个资源角色建议](../../../assets/zh/foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png)
 
 选择所需的角色建议，查看建议的[Ontology 角色](../../%E5%AE%9A%E4%B9%89%E6%9C%AC%E4%BD%93/%E6%9C%AC%E4%BD%93/%E6%9D%83%E9%99%90.md#overview-of-ontology-roles)和对象类型的默认角色，然后根据需要进行修改。接下来，查看总结，确认影响，并完成迁移以应用角色。
 
 下图显示了如何在迁移向导中指派角色：
 
-![迁移一个资源指派角色](../../../assets/foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png)
+![迁移一个资源指派角色](../../../assets/zh/foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png)
 
 ##### 例外情况
 
@@ -162,6 +162,6 @@ Ontology 角色的迁移通过[升级助手](https://www.palantir.com/docs/found
 
 如果 Foundry 未能自动检测到 Ontology 编辑函数正在编辑的对象类型，操作将在提交后失败并显示以下错误。
 
-![函数来源错误](../../../assets/foundry/ontology-manager/functions-provenance-error.png)
+![函数来源错误](../../../assets/zh/foundry/ontology-manager/functions-provenance-error.png)
 
 要解决此错误，请按照[函数文档](../../%E5%AE%9A%E4%B9%89%E6%9C%AC%E4%BD%93/%E5%87%BD%E6%95%B0/Ontology%20edits/%E6%A6%82%E8%BF%B0.md#manually-specifying-the-edited-object-type)中解释的步骤进行操作。

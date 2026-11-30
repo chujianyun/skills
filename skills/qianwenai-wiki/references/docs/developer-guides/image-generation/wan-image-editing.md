@@ -40,7 +40,7 @@
 
 <Tabs>
   <Tab title="同步调用">
-    <Note>请确保 DashScope Python SDK 版本不低于 `1.25.15`，DashScope Java SDK 版本不低于 `2.22.13`。</Note>
+    <Note>请确保 DashScope Python SDK 版本不低于 `2.0.1`，DashScope Java SDK 版本不低于 `2.22.13`。</Note>
 
     <CodeGroup>
       ```python
@@ -49,7 +49,7 @@
       from dashscope.aigc.image_generation import ImageGeneration
       from dashscope.api_entities.dashscope_response import Message
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
       # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx"
       api_key = os.getenv("DASHSCOPE_API_KEY")
@@ -136,7 +136,7 @@
       public class Main {
 
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
 
         // 如果未配置环境变量，请将下行替换为：apiKey="sk-xxx"
@@ -217,7 +217,7 @@
       ```
 
       ```bash
-      curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+      curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
       --header 'Content-Type: application/json' \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --data '{
@@ -275,104 +275,72 @@
   </Tab>
 
   <Tab title="异步调用">
-    <Note>请确保 DashScope Python SDK 版本不低于 `1.25.15`，DashScope Java SDK 版本不低于 `2.22.13`。</Note>
+    <Note>请确保 DashScope Python SDK 版本不低于 `2.0.1`，DashScope Java SDK 版本不低于 `2.22.13`。</Note>
 
     <CodeGroup>
       ```python
       import os
+      import requests
       import dashscope
-      from dashscope.aigc.image_generation import ImageGeneration
-      from dashscope.api_entities.dashscope_response import Message
-      from http import HTTPStatus
+      from dashscope import DashScopeError
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
-      # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx"
-      api_key = os.getenv("DASHSCOPE_API_KEY")
+      image_1 = "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251229/pjeqdf/car.webp"
+      image_2 = "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251229/xsunlm/paint.webp"
 
       # 创建异步任务
       def create_async_task():
         print("正在创建异步任务...")
-        message = Message(
-          role="user",
-          content=[
-            {'text': '把图2的涂鸦喷绘在图1的汽车上'},
-            {'image': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251229/pjeqdf/car.webp'},
-            {'image': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251229/xsunlm/paint.webp'}
-          ]
-        )
-        response = ImageGeneration.async_call(
+        job = client.images.jobs.create(
           model="wan2.7-image-pro",
-          api_key=api_key,
-          messages=[message],
+          prompt="把图2的涂鸦喷绘在图1的汽车上",
+          extra_input={'images': [image_1, image_2]},
           watermark=False,
           n=1,
           size="2K"
         )
+        print("任务创建成功:", job.task_id, job.status)
+        return job
 
-        if response.status_code == 200:
-          print("任务创建成功:", response)
-          return response
-        else:
-          raise Exception(f"任务创建失败: {response.code} - {response.message}")
-
-      # 等待任务完成
-      def wait_for_completion(task_response):
+      # 等待任务完成（指数退避轮询，默认总预算24小时；任务失败会抛出 DashScopeError）
+      def wait_for_completion(job):
         print("等待任务完成...")
-        status = ImageGeneration.wait(task=task_response, api_key=api_key)
-
-        if status.output.task_status == "SUCCEEDED":
-          print("任务成功!")
-          print("响应:", status)
-        else:
-          raise Exception(f"任务失败，状态: {status.output.task_status}")
+        done = client.images.jobs.wait(job)
+        print("任务成功!")
+        for i, image_url in enumerate(done.image_urls):
+          file_name = f"output_{i}.png"
+          # 结果URL有效期为24小时，请及时下载
+          with open(file_name, "wb") as f:
+            f.write(requests.get(image_url).content)
+          print(f"Image saved to {file_name}")
 
       # 查询异步任务状态
-      def fetch_task_status(task):
+      def fetch_task_status(task_id):
         print("查询任务状态...")
-        status = ImageGeneration.fetch(task=task, api_key=api_key)
+        snapshot = client.images.jobs.fetch(task_id)
+        print("任务状态:", snapshot.status)
 
-        if status.status_code == HTTPStatus.OK:
-          print("任务状态:", status.output.task_status)
-          print("响应详情:", status)
-        else:
-          print(f"查询失败: {status.code} - {status.message}")
-
-      # 取消异步任务
-      def cancel_task(task):
+      # 取消异步任务，只有处于PENDING状态的任务才可以取消
+      def cancel_task(task_id):
         print("取消任务...")
-        response = ImageGeneration.cancel(task=task, api_key=api_key)
-
-        if response.status_code == HTTPStatus.OK:
-          print("任务已取消:", response.output.task_status)
-        else:
-          print(f"取消失败: {response.code} - {response.message}")
+        client.images.jobs.cancel(task_id)
 
       # 主流程
       if __name__ == "__main__":
-        task = create_async_task()
-        wait_for_completion(task)
+        job = create_async_task()
+        wait_for_completion(job)
       ```
 
       ```json
       {
-        "status_code": 200,
-        "request_id": "4fb3050f-de57-4a24-84ff-e37ee5xxxxxx",
-        "code": "",
-        "message": "",
-        "output": {
-          "text": null,
-          "finish_reason": null,
-          "choices": null,
-          "audio": null,
+          "request_id": "4fb3050f-de57-4a24-84ff-e37ee5xxxxxx",
           "task_id": "127ec645-118f-4884-955d-0eba8dxxxxxx",
-          "task_status": "PENDING"
-        },
-        "usage": {
-          "input_tokens": 0,
-          "output_tokens": 0,
-          "characters": 0
-        }
+          "status": "PENDING"
       }
       ```
 
@@ -393,7 +361,7 @@
       public class Main {
 
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
 
         // 如果未配置环境变量，请将下行替换为：apiKey="sk-xxx"
@@ -463,7 +431,7 @@
       ```
 
       ```bash
-      curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+      curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
       --header 'Content-Type: application/json' \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header 'X-DashScope-Async: enable' \
@@ -507,25 +475,25 @@
 
   ### 同步调用（wan2.5）
 
-  <Note>请确保 DashScope Python SDK 版本不低于 `1.25.2`，DashScope Java SDK 版本不低于 `2.22.2`。</Note>
+  <Note>请确保 DashScope Python SDK 版本不低于 `2.0.1`，DashScope Java SDK 版本不低于 `2.22.2`。</Note>
 
   <CodeGroup>
     ```python
     import base64
     import mimetypes
-    from http import HTTPStatus
     from urllib.parse import urlparse, unquote
     from pathlib import PurePosixPath
 
     import dashscope
     import requests
-    from dashscope import ImageSynthesis
+    from dashscope import DashScopeError
     import os
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-    # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx"
-    api_key = os.getenv("DASHSCOPE_API_KEY")
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
     # --- 输入图片：Base64编码 ---
     # Base64格式：data:{MIME_type};base64,{base64_data}
@@ -564,52 +532,46 @@
     # image_url_2 = encode_file("./image_2.png")
 
     print('----同步调用，请稍候----')
-    rsp = ImageSynthesis.call(api_key=api_key,
-                              model="wan2.5-i2i-preview",
-                              prompt="将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
-                              images=[image_url_1, image_url_2],
-                              negative_prompt="",
-                              n=1,
-                              # size="1280*1280",
-                              prompt_extend=True,
-                              watermark=False,
-                              seed=12345)
-    print('response: %s' % rsp)
-    if rsp.status_code == HTTPStatus.OK:
+    try:
+      # generate 为一步式调用（提交+等待），直接返回已完成的任务结果
+      job = client.images.generate(model="wan2.5-i2i-preview",
+                                   prompt="将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
+                                   extra_input={'images': [image_url_1, image_url_2]},
+                                   negative_prompt="",
+                                   n=1,
+                                   # size="1280*1280",
+                                   prompt_extend=True,
+                                   watermark=False,
+                                   seed=12345)
+      print('response: %s' % job)
       # 保存图片到当前目录
-      for result in rsp.output.results:
+      for result in job.results:
         file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
         with open('./%s' % file_name, 'wb+') as f:
           f.write(requests.get(result.url).content)
-    else:
-      print('同步调用失败, status_code: %s, code: %s, message: %s' %
-            (rsp.status_code, rsp.code, rsp.message))
+    except DashScopeError as e:
+      print(f"HTTP返回码：{e.status_code}")
+      print(f"错误码：{e.code}")
+      print(f"错误信息：{e.message}")
+      print("请参考文档：/api-reference/preparation/error-messages")
     ```
 
     ```json
     {
-        "status_code": 200,
         "request_id": "8ad45834-4321-44ed-adf5-xxxxxx",
-        "code": null,
-        "message": "",
-        "output": {
-            "task_id": "3aff9ebd-35fc-4339-98a3-xxxxxx",
-            "task_status": "SUCCEEDED",
-            "results": [
-                {
-                    "url": "https://dashscope-result-sh.oss-cn-shanghai.aliyuncs.com/xxx.png?Expires=xxx",
-                    "orig_prompt": "将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
-                    "actual_prompt": "将蓝色闹钟从图1放到图2餐桌花瓶右侧，靠近桌布边缘。保持闹钟面向镜头，平行于桌面，带自然投影。"
-                }
-            ],
-            "submit_time": "2025-10-23 16:18:16.009",
-            "scheduled_time": "2025-10-23 16:18:16.040",
-            "end_time": "2025-10-23 16:19:09.591",
-            "task_metrics": {
-                "TOTAL": 1,
-                "FAILED": 0,
-                "SUCCEEDED": 1
+        "task_id": "3aff9ebd-35fc-4339-98a3-xxxxxx",
+        "status": "SUCCEEDED",
+        "results": [
+            {
+                "url": "https://dashscope-result-sh.oss-cn-shanghai.aliyuncs.com/xxx.png?Expires=xxx",
+                "orig_prompt": "将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
+                "actual_prompt": "将蓝色闹钟从图1放到图2餐桌花瓶右侧，靠近桌布边缘。保持闹钟面向镜头，平行于桌面，带自然投影。"
             }
+        ],
+        "task_metrics": {
+            "TOTAL": 1,
+            "FAILED": 0,
+            "SUCCEEDED": 1
         },
         "usage": {
             "image_count": 1
@@ -637,7 +599,7 @@
     public class Image2Image {
 
       static {
-        Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+        Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
       }
 
       // 如果未配置环境变量，请将下行替换为：apiKey="sk-xxx"
@@ -766,22 +728,22 @@
 
   ### 异步调用（wan2.5）
 
-  <Note>请确保 DashScope Python SDK 版本不低于 `1.25.2`，DashScope Java SDK 版本不低于 `2.22.2`。</Note>
+  <Note>请确保 DashScope Python SDK 版本不低于 `2.0.1`，DashScope Java SDK 版本不低于 `2.22.2`。</Note>
 
   <CodeGroup>
     ```python
     import os
-    from http import HTTPStatus
     from urllib.parse import urlparse, unquote
     from pathlib import PurePosixPath
     import dashscope
     import requests
-    from dashscope import ImageSynthesis
+    from dashscope import DashScopeError
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-    # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx"
-    api_key = os.getenv("DASHSCOPE_API_KEY")
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
     # 公网图片URL
     image_url_1 = "https://img.alicdn.com/imgextra/i3/O1CN0157XGE51l6iL9441yX_!!6000000004770-49-tps-1104-1472.webp"
@@ -795,102 +757,75 @@
 
     # 创建异步任务
     def create_async_task():
-      rsp = ImageSynthesis.async_call(api_key=api_key,
-                                      model="wan2.5-i2i-preview",
+      job = client.images.jobs.create(model="wan2.5-i2i-preview",
                                       prompt="将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
-                                      images=[image_url_1, image_url_2],
+                                      extra_input={'images': [image_url_1, image_url_2]},
                                       negative_prompt="",
                                       n=1,
                                       # size="1280*1280",
                                       prompt_extend=True,
                                       watermark=False,
                                       seed=12345)
-      print(rsp)
-      if rsp.status_code == HTTPStatus.OK:
-        print(rsp.output)
-      else:
-        print('失败, status_code: %s, code: %s, message: %s' %
-              (rsp.status_code, rsp.code, rsp.message))
-      return rsp
+      print(job)
+      print(job.task_id, job.status)
+      return job
 
-    # 等待异步任务完成
+    # 等待异步任务完成（指数退避轮询，默认总预算24小时；任务失败会抛出 DashScopeError）
     def wait_async_task(task):
-      rsp = ImageSynthesis.wait(task=task, api_key=api_key)
-      print(rsp)
-      if rsp.status_code == HTTPStatus.OK:
-        print(rsp.output)
-        # 保存文件到当前目录
-        for result in rsp.output.results:
-          file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
-          with open('./%s' % file_name, 'wb+') as f:
-            f.write(requests.get(result.url).content)
-      else:
-        print('失败, status_code: %s, code: %s, message: %s' %
-              (rsp.status_code, rsp.code, rsp.message))
+      done = client.images.jobs.wait(task)
+      print(done)
+      print(done.status)
+      # 保存文件到当前目录
+      for result in done.results:
+        file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
+        with open('./%s' % file_name, 'wb+') as f:
+          f.write(requests.get(result.url).content)
 
     # 查询异步任务状态
     def fetch_task_status(task):
-      status = ImageSynthesis.fetch(task=task, api_key=api_key)
-      print(status)
-      if status.status_code == HTTPStatus.OK:
-        print(status.output.task_status)
-      else:
-        print('失败, status_code: %s, code: %s, message: %s' %
-              (status.status_code, status.code, status.message))
+      snapshot = client.images.jobs.fetch(task)
+      print(snapshot)
+      print(snapshot.status)
 
     # 取消异步任务，仅PENDING状态的任务可以取消
     def cancel_task(task):
-      rsp = ImageSynthesis.cancel(task=task, api_key=api_key)
-      print(rsp)
-      if rsp.status_code == HTTPStatus.OK:
-        print(rsp.output.task_status)
-      else:
-        print('失败, status_code: %s, code: %s, message: %s' %
-              (rsp.status_code, rsp.code, rsp.message))
+      job = client.images.jobs.cancel(task)
+      print(job)
 
     if __name__ == '__main__':
-      async_call()
+      try:
+        async_call()
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
     ```
 
     ```json
     {
-        "status_code": 200,
         "request_id": "31b04171-011c-96bd-ac00-f0383b669cc7",
-        "code": "",
-        "message": "",
-        "output": {
-            "task_id": "4f90cf14-a34e-4eae-xxxxxxxx",
-            "task_status": "PENDING",
-            "results": []
-        },
-        "usage": null
+        "task_id": "4f90cf14-a34e-4eae-xxxxxxxx",
+        "status": "PENDING"
     }
     ```
 
     ```json
     {
-        "status_code": 200,
         "request_id": "8ad45834-4321-44ed-adf5-xxxxxx",
-        "code": null,
-        "message": "",
-        "output": {
-            "task_id": "3aff9ebd-35fc-4339-98a3-xxxxxx",
-            "task_status": "SUCCEEDED",
-            "results": [
-                {
-                    "url": "https://dashscope-result-sh.oss-cn-shanghai.aliyuncs.com/xxx.png?Expires=xxx",
-                    "orig_prompt": "将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
-                    "actual_prompt": "将蓝色闹钟从图1放到图2餐桌花瓶右侧，靠近桌布边缘。保持闹钟面向镜头，平行于桌面，带自然投影。"
-                }
-            ],
-            "submit_time": "2025-10-23 16:18:16.009",
-            "scheduled_time": "2025-10-23 16:18:16.040",
-            "end_time": "2025-10-23 16:19:09.591",
-            "task_metrics": {
-                "TOTAL": 1,
-                "FAILED": 0,
-                "SUCCEEDED": 1
+        "task_id": "3aff9ebd-35fc-4339-98a3-xxxxxx",
+        "status": "SUCCEEDED",
+        "results": [
+            {
+                "url": "https://dashscope-result-sh.oss-cn-shanghai.aliyuncs.com/xxx.png?Expires=xxx",
+                "orig_prompt": "将图1中的闹钟放置到图2的餐桌的花瓶旁边位置",
+                "actual_prompt": "将蓝色闹钟从图1放到图2餐桌花瓶右侧，靠近桌布边缘。保持闹钟面向镜头，平行于桌面，带自然投影。"
             }
+        ],
+        "task_metrics": {
+            "TOTAL": 1,
+            "FAILED": 0,
+            "SUCCEEDED": 1
         },
         "usage": {
             "image_count": 1
@@ -919,7 +854,7 @@
     public class Image2Image {
 
       static {
-        Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+        Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
       }
 
       // 如果未配置环境变量，请将下行替换为：apiKey="sk-xxx"
@@ -1466,18 +1401,30 @@
 
 ### 3. 设置输出图像分辨率
 
-参数：`parameters.size`（string），格式为`"宽*高"`。
+参数：`parameters.size`（string）。支持两种方式：指定分辨率档位（`1K`、`2K`），或直接指定宽高像素值（格式为 `"宽*高"`）。各模型支持的取值方式如下。
 
-| **参数** | **wan2.7-image-pro、wan2.7-image**                                                                                                                                                                                                                        | **wan2.6-image**                                                                                                                                                                                                                                           | **wan2.5-i2i-preview**                                                                                                        |
-| ------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
-| size   | **方式一：指定输出图片的分辨率（推荐）** 编辑模式（传入至少一张图片），可选的输出分辨率档位：`1K`、`2K`（默认）。`1K`：输出总像素接近 1024\*1024，宽高比与最后一张输入图像一致。`2K`：输出总像素接近 2048\*2048，宽高比与最后一张输入图像一致。**方式二：指定生成图像的宽高像素值** 总像素在 \[768\*768, 2048\*2048] 之间，宽高比范围为 \[1:8, 8:1]。仅文生图场景的 wan2.7-image-pro 支持 4K 分辨率。 | **方式一：参考输入图比例（推荐）** 编辑模式（`enable_interleave=false`），可选的输出分辨率档位：`1K`（默认）、`2K`。`1K`：输出总像素接近 1280\*1280，宽高比与最后一张输入图像一致。`2K`：输出总像素接近 2048\*2048，宽高比与最后一张输入图像一致。**方式二：指定生成图像的宽高像素值** 总像素在 \[768\*768, 2048\*2048] 之间，宽高比范围为 \[1:4, 4:1]。实际输出图像的像素值为接近指定值的16的倍数。 | **仅支持指定生成图像的宽高像素值** 总像素在 \[768\*768, 1280\*1280] 之间，宽高比范围为 \[1:4, 4:1]。若未指定`size`，系统将默认生成总像素为 `1280*1280` 的图像，宽高比与最后一张输入图像一致。 |
+<Tip>同名档位 `1K` 在不同模型中的定义不同：wan2.7 系列输出总像素接近 1024\*1024，wan2.6-image 接近 1280\*1280。切换模型时请注意输出分辨率的差异。</Tip>
+
+**wan2.7-image-pro、wan2.7-image**
+
+- **方式一：指定输出图片的分辨率（推荐）**：编辑模式（传入至少一张图片）下可选 `1K`、`2K`（默认）。`1K` 输出总像素接近 1024\*1024，`2K` 输出总像素接近 2048\*2048，宽高比均与最后一张输入图像一致。
+- **方式二：指定生成图像的宽高像素值**：总像素在 \[768\*768, 2048\*2048] 之间，宽高比范围为 \[1:8, 8:1]。仅文生图场景的 wan2.7-image-pro 支持 4K 分辨率。
+
+**wan2.6-image**
+
+- **方式一：参考输入图比例（推荐）**：编辑模式（`enable_interleave=false`）下可选 `1K`（默认）、`2K`。`1K` 输出总像素接近 1280\*1280，`2K` 输出总像素接近 2048\*2048，宽高比均与最后一张输入图像一致。
+- **方式二：指定生成图像的宽高像素值**：总像素在 \[768\*768, 2048\*2048] 之间，宽高比范围为 \[1:4, 4:1]。实际输出图像的像素值为接近指定值的 16 的倍数。
+
+**wan2.5-i2i-preview**
+
+- 仅支持指定生成图像的宽高像素值：总像素在 \[768\*768, 1280\*1280] 之间，宽高比范围为 \[1:4, 4:1]。若未指定 `size`，系统将默认生成总像素为 `1280*1280` 的图像，宽高比与最后一张输入图像一致。
 
 ### 4. 交互式精准编辑
 
 通过 `parameters.bbox_list` 参数框选图中需要编辑的物品或位置，实现更准确的编辑效果。**仅 wan2.7-image-pro、wan2.7-image 支持此功能。**
 
 - 对应关系：列表长度必须与输入图片数量一致。若某张图片无需编辑，需要在对应位置传入空列表 `[]`。
-- 坐标格式：`[x1, y1, x2, y2]`（左上角 x, 左上角 y, 右下角 x, 右下角 y），使用原图绝对像素坐标，左上角对应（0，0），x 轴向右，y 轴向下。
+- 坐标格式：`[x1, y1, x2, y2]`（左上角 x, 左上角 y, 右下角 x, 右下角 y），使用原图绝对像素坐标，左上角对应（0，0），x 轴向右，y 轴向下。若使用视觉模型（如 qwen3.6-plus）定位目标区域，其返回的是归一化坐标 \[0, 999]，请先按下文辅助代码换算为绝对像素坐标后再传入。
 - 数量限制：单张图片最多支持 2 个边界框。
 
 示例：输入 3 张图片，其中第 2 张无框选，第 1 张有两个框选：
@@ -1489,6 +1436,35 @@
   [[10, 10, 50, 50]]
 ]
 ```
+
+<Accordion title="点击查看调用示例">
+  ```bash
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
+  --header 'Content-Type: application/json' \
+  --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+  --data '{
+      "model": "wan2.7-image-pro",
+      "input": {
+          "messages": [
+              {
+                  "role": "user",
+                  "content": [
+                      {"image": "https://img.alicdn.com/imgextra/i3/O1CN0157XGE51l6iL9441yX_!!6000000004770-49-tps-1104-1472.webp"},
+                      {"image": "https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp"},
+                      {"text": "把图1的闹钟放在图2的框选的位置，保持场景和光线融合自然"}
+                  ]
+              }
+          ]
+      },
+      "parameters": {
+          "bbox_list": [[],[[989, 515, 1138, 681]]],
+          "size": "2K",
+          "n": 1,
+          "watermark": false
+      }
+  }'
+  ```
+</Accordion>
 
 <Accordion title="如何确定编辑区域坐标">
   **方法一：OpenCV 画框**
@@ -1517,22 +1493,25 @@
 
   **方法二：视觉理解模型**
 
-  通过 qwen3.7-plus 自动识别目标区域坐标，用自然语言描述目标即可获取坐标：
+  通过 qwen3.6-plus 自动识别目标区域坐标，用自然语言描述目标即可获取坐标：
 
   ````python
   # 安装依赖：pip install dashscope pillow
   import os
   import json
-  from dashscope import MultiModalConversation
   import dashscope
   from PIL import Image
   import urllib.request
 
-  dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+  # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+  client = dashscope.Client(
+    api_key=os.getenv('DASHSCOPE_API_KEY'),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
 
   def get_bbox_list(image, prompt):
     """
-    通过 qwen3.7-plus 识别图片中的目标区域，返回绝对像素坐标列表。
+    通过 qwen3.6-plus 识别图片中的目标区域，返回绝对像素坐标列表。
     """
     full_prompt = (
       prompt + "\n"
@@ -1540,7 +1519,7 @@
       "最多返回2个区域，优先返回最匹配的目标。\n"
       "严格按照JSON二维列表格式返回：[[x1, y1, x2, y2], ...]\n"
       "每组坐标：[左上角x, 左上角y, 右下角x, 右下角y]\n"
-      "使用原图绝对像素坐标，左上角为(0,0)，x轴向右，y轴向下。\n"
+      "坐标系以图片左上角为(0,0)，x轴向右，y轴向下。\n"
       "如果只有一个区域，也必须使用二维列表：[[x1, y1, x2, y2]]\n"
       "只返回JSON列表，不要返回其他任何内容。"
     )
@@ -1553,13 +1532,12 @@
        ]}
     ]
 
-    response = MultiModalConversation.call(
-      api_key=os.getenv('DASHSCOPE_API_KEY'),
-      model='qwen3.7-plus',
+    response = client.multimodal.chat.create(
+      model='qwen3.6-plus',
       messages=messages,
     )
 
-    text = response.output.choices[0].message.content[0]["text"]
+    text = response.output_text
     text = text.replace("```json", "").replace("```", "").strip()
     coords = json.loads(text)
 
@@ -1576,7 +1554,7 @@
       img = Image.open(tmp_path)
     width, height = img.size
 
-    # 模型返回归一化坐标 [0, 999]，转换为绝对像素坐标
+    # qwen3.6-plus 等 Qwen3-VL 系列模型返回归一化坐标 [0, 999]，此处转换为绝对像素坐标
     bbox_list = []
     for box in coords:
       bbox_list.append([
@@ -1613,10 +1591,10 @@
 
 各模型使用不同的端点和请求结构：
 
-| **模型**                                           | **端点**                                                                                                                                                                                            |
-| ------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `wan2.7-image`、`wan2.7-image-pro`、`wan2.6-image` | 同步接口：`POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation`<br />异步接口：`POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation` |
-| `wan2.5-i2i-preview`                             | 异步接口：`POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis`                                                                                                       |
+| **模型**                                           | **端点**                                                                                                                                                                                          |
+| ------------------------------------------------ | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `wan2.7-image`、`wan2.7-image-pro`、`wan2.6-image` | 同步接口：`POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation`<br />异步接口：`POST https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation` |
+| `wan2.5-i2i-preview`                             | 异步接口：`POST https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis`                                                                                                      |
 
 - `wan2.7` / `wan2.6`：`messages` 格式，在 `messages[].content` 数组中，通过 `image` 传入图像，通过 `text` 传入提示词。
 - `wan2.5`：通过 `input.images` 数组传入图像，通过 `input.prompt` 传入提示词。

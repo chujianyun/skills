@@ -2,168 +2,96 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# 可灵-主体ID列表
+# 可灵-官方主体与音色库
 
-> 可灵（Kling）图像生成和视频生成API支持的主体ID（element_id）完整列表及参考图。
+> 可灵官方主体库与音色库清单，含主体 ID、参考类型、官方参考图预览链接与音色试听。
 
-可灵主体ID仅支持在以下API中调用：
+可灵主体ID和音色ID仅支持在以下API中调用：
 
 - [可灵-图像生成API](/api-reference/image-generation/kling-image-generation/create-task)
 - [可灵-视频生成API](/api-reference/video-generation/kling-video-generation/create-task)
 
-## 主体ID列表
+本页汇总可灵官方主体库与音色库。主体 ID 仅可来自下方官方主体库，不支持主体创建接口；音色 ID 仅可来自下方官方音色库，不支持音色定制接口。点击主体 ID 可跳转查看官方参考图预览。
 
-<Note>
-  一个主体ID对应多个参考图。
-</Note>
+## 官方主体库 <span id="entity-library" />
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <thead>
-    <tr>
-      <th style={{textAlign: "center", width: "12%", paddingBottom: "8px"}}>主体ID（`element_id`）</th>
-      <th style={{textAlign: "center", width: "10%", paddingBottom: "8px"}}>主体名称</th>
-      <th style={{textAlign: "center", width: "40%", paddingBottom: "8px"}}>参考图</th>
-      <th style={{textAlign: "left", width: "38%", paddingBottom: "8px"}}>参考图描述</th>
-    </tr>
-  </thead>
+| 主体 ID（`element_id`）                                                                                                                                                                                | 名称      | 分类    | 参考类型                                                                                                                                  |
+| -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ------- | ----- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| [173](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E7%81%B5%E5%B0%8F%E5%85%B0-%E5%B0%81%E9%9D%A2.png?x-kcdn-pid=113274)                                                       | 灵小兰     | 人物    | 视频参考（[查看参考视频](https://v4-kling.kechuangai.com/bs2/upload-ylab-stunt/kling/element/%E7%81%B5%E5%B0%8F%E5%85%B0.mp4?x-kcdn-pid=113274)） |
+| [172](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/armerman_1-0130.png?x-kcdn-pid=113274)                                                                                      | 装甲青年    | 人物    | 图片参考                                                                                                                                  |
+| [171](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%A4%A9%E5%8F%B0-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                             | 天台      | 场景    | 图片参考                                                                                                                                  |
+| [170](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%9B%AA%E5%9C%B0-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                             | 雪地      | 场景    | 图片参考                                                                                                                                  |
+| [169](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%AE%8B%E4%BB%A3%E5%9B%AD%E6%9E%97-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                           | 宋代园林    | 场景    | 图片参考                                                                                                                                  |
+| [168](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%92%96%E5%95%A1%E5%BA%97-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                    | 咖啡店     | 场景    | 图片参考                                                                                                                                  |
+| [167](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%9B%AA%E5%B1%B1-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 雪山      | 场景    | 图片参考                                                                                                                                  |
+| [166](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E4%B8%9C%E6%96%B9%E6%98%8E%E7%8F%A0-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 东方明珠    | 场景    | 图片参考                                                                                                                                  |
+| [165](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%97%A7%E6%B8%B8%E6%88%8F%E5%8E%85-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 旧游戏厅    | 场景    | 图片参考                                                                                                                                  |
+| [164](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%A4%96%E6%98%9F%E5%9C%B0%E8%A1%A8-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 外星地表    | 场景    | 图片参考                                                                                                                                  |
+| [163](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%9F%8E%E5%B8%82%E9%9B%A8%E5%A4%9C%E8%A1%97%E9%81%93-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)          | 城市雨夜街道  | 场景    | 图片参考                                                                                                                                  |
+| [162](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E7%AB%A5%E5%B9%B4%E5%8D%A7%E5%AE%A4-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 童年卧室    | 场景    | 图片参考                                                                                                                                  |
+| [161](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%A6%99%E6%B8%AF%E9%83%BD%E5%B8%82%E8%A1%97%E5%B7%B7-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)          | 香港都市街巷  | 场景    | 图片参考                                                                                                                                  |
+| [160](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E7%BE%8E%E5%9B%BD%E5%85%AC%E8%B7%AF%E5%8A%A0%E6%B2%B9%E7%AB%99-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274) | 美国公路加油站 | 场景    | 图片参考                                                                                                                                  |
+| [159](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%AF%92%E7%A9%B9%E5%A0%A1%E5%9E%92-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 寒穹堡垒    | 场景    | 图片参考                                                                                                                                  |
+| [158](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%8A%9E%E5%85%AC%E5%AE%A4-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                    | 办公室     | 场景    | 图片参考                                                                                                                                  |
+| [157](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%B1%A0%E6%A0%B8%E5%88%97%E8%BD%A6-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 池核列车    | 场景    | 图片参考                                                                                                                                  |
+| [156](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%88%88%E5%A3%81-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 戈壁      | 场景    | 图片参考                                                                                                                                  |
+| [155](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%B2%99%E6%BC%A0%E8%90%BD%E5%9C%B0%E7%AA%97%E5%AE%A4%E5%86%85-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274) | 沙漠落地窗室内 | 场景    | 图片参考                                                                                                                                  |
+| [153](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E8%8A%B1%E5%9B%AD-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                             | 花园      | 场景    | 图片参考                                                                                                                                  |
+| [152](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%A4%A9%E5%9D%9B-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 天坛      | 场景    | 图片参考                                                                                                                                  |
+| [151](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E8%A5%BF%E6%96%BD-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                              | 西施      | 人物    | 图片参考                                                                                                                                  |
+| [150](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%9E%97%E9%BB%9B%E7%8E%89-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                     | 林黛玉     | 人物    | 图片参考                                                                                                                                  |
+| [149](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%9B%B9%E6%93%8D-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 曹操      | 人物    | 图片参考                                                                                                                                  |
+| [148](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%B2%81%E8%BF%85-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 鲁迅      | 人物    | 图片参考                                                                                                                                  |
+| [147](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%A5%B3%E5%AD%90%E9%AB%98%E4%B8%AD%E7%94%9F-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                   | 女子高中生   | 人物    | 图片参考                                                                                                                                  |
+| [146](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%98%BB%E5%93%88%E8%80%81%E5%A4%B4-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                           | 嘻哈老太    | 人物/热梗 | 图片参考                                                                                                                                  |
+| [145](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%9D%9E%E6%B4%B2%E7%94%9C%E5%BF%83-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                           | 非洲甜心    | 人物/热梗 | 图片参考                                                                                                                                  |
+| [144](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%86%B7%E9%85%B7%E9%9D%92%E5%B9%B4-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 冷酷青年    | 人物    | 图片参考                                                                                                                                  |
+| [143](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%9A%B4%E8%BA%81%E5%B0%8F%E5%AD%A9-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                           | 暴躁小孩    | 人物/热梗 | 图片参考                                                                                                                                  |
+| [142](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%88%BA%E5%AE%A2-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                              | 刺客      | 人物    | 图片参考                                                                                                                                  |
+| [140](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%81%B6%E9%AD%94%E4%B9%8B%E7%BF%BC-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 恶魔之翼    | 道具    | 图片参考                                                                                                                                  |
+| [139](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%89%8B%E6%9C%BA-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                             | 手机      | 道具    | 图片参考                                                                                                                                  |
+| [138](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%A9%AC%E6%A1%B6%E6%90%8B%E5%AD%90-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                           | 马桶搋子    | 道具    | 图片参考                                                                                                                                  |
+| [137](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%8C%97%E6%9E%81%E7%86%8A-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                     | 北极熊     | 道具/热梗 | 图片参考                                                                                                                                  |
+| [136](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%89%8B%E6%8D%A7%E8%8A%B1-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                                    | 手捧花     | 道具    | 图片参考                                                                                                                                  |
+| [135](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%AE%9D%E5%89%91-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 宝剑      | 道具    | 图片参考                                                                                                                                  |
+| [134](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%91%A9%E6%89%98%E8%BD%A6-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                     | 摩托车     | 道具    | 图片参考                                                                                                                                  |
+| [133](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%A4%A9%E4%BD%BF%E4%B9%8B%E7%BF%BC-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 天使之翼    | 道具    | 图片参考                                                                                                                                  |
+| [131](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%A3%9E%E5%89%91-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                              | 飞剑      | 道具    | 图片参考                                                                                                                                  |
+| [130](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%A3%9E%E9%BE%99-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 飞龙      | 道具    | 图片参考                                                                                                                                  |
+| [129](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%89%B3%E6%89%8B-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 扳手      | 道具    | 图片参考                                                                                                                                  |
+| [128](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E4%BB%99%E5%A5%B3%E8%B1%9A%E9%BC%A0-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 仙女豚鼠    | 动物/热梗 | 图片参考                                                                                                                                  |
+| [127](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%B0%8F%E7%8C%AB-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                              | 小猫      | 动物    | 图片参考                                                                                                                                  |
+| [126](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%9D%BE%E9%BC%A0-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 松鼠      | 动物    | 图片参考                                                                                                                                  |
+| [125](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%B0%B4%E8%B1%9A-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 水豚      | 动物    | 图片参考                                                                                                                                  |
+| [124](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%A6%99%E8%95%89%E7%8C%AB-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                     | 香蕉猫     | 动物/热梗 | 图片参考                                                                                                                                  |
+| [122](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%AE%89%E5%8D%93%E7%8C%AB-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                     | 安卓猫     | 动物/热梗 | 图片参考                                                                                                                                  |
+| [121](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E8%9C%98%E8%9B%9B%E8%80%84%E8%80%8B-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 蜘蛛耄耋    | 动物/热梗 | 图片参考                                                                                                                                  |
+| [120](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E7%99%BD%E8%89%B2%E5%A9%9A%E7%BA%B1-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 白色婚纱    | 服饰    | 图片参考                                                                                                                                  |
+| [119](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%B0%8F%E7%94%9F%E5%8F%A4%E8%A3%85-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 小生古装    | 服饰/热梗 | 图片参考                                                                                                                                  |
+| [118](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E7%95%99%E6%B4%8B%E7%99%BD%E6%9C%88%E5%85%89-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                   | 留洋白月光   | 服饰    | 图片参考                                                                                                                                  |
+| [117](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E5%B0%8F%E4%B8%91%E7%8E%A9%E5%81%B6%E6%9C%8D-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                   | 小丑玩偶服   | 服饰/热梗 | 图片参考                                                                                                                                  |
+| [116](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%AD%94%E6%B3%95%E8%A2%8D-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                     | 魔法袍     | 服饰    | 图片参考                                                                                                                                  |
+| [115](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%B0%91%E5%9B%BD%E7%BB%85%E5%A3%AB%E8%A5%BF%E8%A3%85-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)          | 民国绅士西装  | 服饰    | 图片参考                                                                                                                                  |
+| [114](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E7%BA%A2%E8%A5%BF%E8%A3%85%E7%A4%BC%E6%9C%8D-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                   | 红西装礼服   | 服饰    | 图片参考                                                                                                                                  |
+| [113](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%A9%AC%E9%9D%A2%E8%A3%99-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                     | 马面裙     | 服饰    | 图片参考                                                                                                                                  |
+| [112](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%9C%AA%E6%9D%A5%E6%84%9F%E7%9C%BC%E9%95%9C-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                   | 未来感眼镜   | 服饰    | 图片参考                                                                                                                                  |
+| [111](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%80%80%E6%97%A7%E5%A9%9A%E7%BA%B1-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                            | 怀旧婚纱    | 服饰    | 图片参考                                                                                                                                  |
+| [109](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E8%99%AB%E6%B4%9E-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 虫洞      | 特效    | 图片参考                                                                                                                                  |
+| [108](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%9B%AA%E8%8A%B1-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 雪花      | 特效    | 图片参考                                                                                                                                  |
+| [107](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E8%8A%B1%E7%93%A3-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 花瓣      | 特效    | 图片参考                                                                                                                                  |
+| [106](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E6%97%B6%E7%A9%BA%E4%BC%A0%E9%80%81%E9%97%A8-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpeg?x-kcdn-pid=113274)                  | 时空传送门   | 特效    | 图片参考                                                                                                                                  |
+| [105](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E8%90%BD%E5%8F%B6-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 落叶      | 特效    | 图片参考                                                                                                                                  |
+| [104](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%AD%94%E6%B3%95%E6%B3%95%E9%98%B5-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                            | 魔法法阵    | 特效    | 图片参考                                                                                                                                  |
+| [103](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E9%9B%B7%E7%94%B5-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.png?x-kcdn-pid=113274)                                              | 雷电      | 特效    | 图片参考                                                                                                                                  |
+| [101](https://p4-kling.klingai.com/bs2/upload-ylab-stunt/kling/element/%E4%BB%A3%E7%A0%81%E9%9B%A8-%E4%B8%BB%E8%A6%81%E5%8F%82%E8%80%83.jpg?x-kcdn-pid=113274)                                     | 代码雨     | 特效    | 图片参考                                                                                                                                  |
 
-  <tbody>
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>101</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>代码雨</td>
+## 官方音色库 <span id="voice-library" />
 
-      <td style={{verticalAlign: "top"}}>
-        <img alt="代码雨-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063156.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="代码雨-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063158.jpeg" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>密集的绿色代码从上向下流动，形成垂直的光流线，字符由数字与字母组成，发出柔和的荧光。整体呈现数字雨般的流动效果，光线有深浅变化，部分字符闪烁或模糊。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>103</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>雷电</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="雷电-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063159.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="雷电-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063160.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>蓝色电弧雷电，闪电状光线交织，电流明亮炽烈，边缘伴随发光与能量辉光效果。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>104</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>魔法法阵</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="魔法法阵-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063162.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="魔法法阵-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063161.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>魔法法阵，整体由复杂的几何图形组成，包括同心圆、六芒星与多层符号环。法阵内部刻有神秘符文与象征文字，中间燃烧着光焰状的能量符号。整体发出炽热的金色光芒，边缘有微微流动的能量波纹与火花效果。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>105</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>落叶</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="落叶-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063163.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="落叶-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063164.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="落叶-3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063165.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>多片金黄色枫叶在空中飘落，叶片呈掌状分裂结构，边缘略带不规则曲线。叶柄细长，叶脉分布清晰，各叶片均为黄色调。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>106</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>时空传送门</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="时空传送门-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063182.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="时空传送门-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063183.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>能量传送门，形状为横向长方形，边缘由燃烧的金色火花与电弧组成，光流沿边缘快速流动，产生粒子飞溅与能量扭曲效果。传送门中央略带淡淡的光雾与空间折射感，内部呈现微弱的光线波动。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>107</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>花瓣</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="花瓣-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063167.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="花瓣-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063168.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="花瓣-3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063169.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>多片处于下落状态的红色花瓣，形状呈不规则曲面结构，边缘略微卷曲。花瓣表面纹理细密，颜色由中心向边缘分布为红色调。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>108</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>雪花</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="雪花-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063170.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="雪花-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063171.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>飘落的雪花，雪花主要呈六角对称结构，枝状分叉清晰，部分晶体展示板状或星形轮廓。雪花之间大小存在差异，边缘纹理细密，部分呈现冻结水分形成的透明结构。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>109</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>虫洞</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="虫洞-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063172.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="虫洞-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063178.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="虫洞-3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063177.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>一个呈旋涡状结构的宇宙洞口，外围由环形发光带包围，洞口周围分布紫色与蓝色的气体状物质，背景为深色星空并点缀少量星体。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>111</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>怀旧婚纱</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="怀旧婚纱-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063179.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="怀旧婚纱-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063180.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="怀旧婚纱-3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063181.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>一套粉色复古婚纱服饰，婚纱为柔和浅粉色缎面材质，光泽细腻，上身为复古宫廷风设计，带蓬松泡泡袖与浅透纱拼接，饰以精致蕾丝与刺绣花纹。腰线略高，裙身宽大丰盈，布料自然形成柔和的波浪褶皱。裙摆两侧带荷叶边装饰。</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>171</td>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>天台</td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="天台-1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063187.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-
-        <img alt="天台-2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8655364771/p1063186.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
-      </td>
-
-      <td style={{verticalAlign: "top"}}>一处带栏杆的露天平台，平台上有多根造型一致的路灯立柱，灯头发出黄色光线，地面因降雨而形成大面积积水，远处可见城市建筑的发光，天空中在下着雨。</td>
-    </tr>
-  </tbody>
-</table>
+| 音色 ID（`voice_id`）  | 名称   | 来源    | 试听                                                                                                                                                                                                     |
+| ------------------ | ---- | ----- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| 829824295735410756 | 钓系女友 | kling | [试听](https://v2-kling.kechuangai.com/bs2/upload-ylab-stunt/muse/740716864409964585/AUDIO/20251216/025ff2750c32f78bc8e52bc60cb236ed-bf7eb2e6-928b-4495-a6cd-9e2c3d83b446.quality.wav?x-kcdn-pid=112452) |
+| 829826751244537879 | 温柔女声 | kling | [试听](https://v2-kling.kechuangai.com/bs2/upload-ylab-stunt/muse/740716864409964585/AUDIO/20251216/e42c61214d7373fb45db62ef837d98aa-85273c3a-d9c0-45e7-b590-635201bc16cd.quality.wav?x-kcdn-pid=112452) |
+| 829826792415842333 | 播报男声 | kling | [试听](https://v2-kling.kechuangai.com/bs2/upload-ylab-stunt/muse/740716864409964585/AUDIO/20251216/3052fac5c1458a414bd8d8268c6bac7d-bfbcfbe4-74ab-4be5-9f89-168506e5c227.quality.wav?x-kcdn-pid=112452) |
+| 829826834144964676 | 盐系少年 | kling | [试听](https://v2-kling.kechuangai.com/bs2/upload-ylab-stunt/muse/740716864409964585/AUDIO/20251216/151cb52309c474e20600d5c435bf6a46-4097a66c-79e3-45f8-894e-f4b6317115fb.quality.wav?x-kcdn-pid=112452) |
+| 829826884271091753 | 撒娇女友 | kling | [试听](https://v2-kling.kechuangai.com/bs2/upload-ylab-stunt/muse/740716864409964585/AUDIO/20251216/80101b158ab5afcb77a72612acdfd5fe-0f3dabd6-7dff-4f94-b7f4-01d635d50ad2.quality.wav?x-kcdn-pid=112452) |
+| 891487937987624987 | 视频原声 | kling | [试听](https://v4-kling.kechuangai.com/bs2/upload-ylab-stunt/muse/740716864409964585/AUDIO/20260604/83c96e92f9e5d337f4059d7b81c53567-f1198a4d-2fe9-4d63-b632-818a20892cfc.quality.wav?x-kcdn-pid=112452) |

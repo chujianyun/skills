@@ -142,7 +142,7 @@ Wan 2.6 支持生成多镜头连贯叙事的视频。可通过提示词精确控
     client = OpenAI(
       # 如果未配置环境变量，请将下行替换为你的 API Key：api_key="sk-xxx",
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(

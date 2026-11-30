@@ -26,8 +26,8 @@ info:
   description: Wan2.6 图像生成与编辑 API，支持多图输入、图像编辑及图文交织输出。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -68,7 +68,7 @@ paths:
         - lang: curl
           label: cURL (image editing, async)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Async: enable' \
@@ -103,7 +103,7 @@ paths:
         - lang: curl
           label: cURL (interleaved text-image, async)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Async: enable' \
@@ -133,143 +133,120 @@ paths:
           source: |-
             import os
             import dashscope
-            from dashscope.aigc.image_generation import ImageGeneration
-            from dashscope.api_entities.dashscope_response import Message
-            from http import HTTPStatus
+            from dashscope import DashScopeError
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # 创建异步任务
             def create_async_task():
               print("Creating async task...")
-              message = Message(
-                role="user",
-                content=[
-                  {'text': 'Generate a tomato and egg stir-fry based on the style of image 1 and the background of image 2'},
-                  {'image': 'https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png'},
-                  {'image': 'https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp'}
-                ]
-              )
-              response = ImageGeneration.async_call(
+              job = client.images.jobs.create(
                 model="wan2.6-image",
-                api_key=api_key,
-                messages=[message],
+                prompt='Generate a tomato and egg stir-fry based on the style of image 1 and the background of image 2',
+                # 参考图列表，支持本地文件，例如 "file://umbrella1.png"
+                image_urls=[
+                  'https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png',
+                  'https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp'
+                ],
                 negative_prompt="",
                 prompt_extend=True,
                 watermark=False,
                 n=1,
-                enable_interleave=False,
+                parameters={"enable_interleave": False},
                 size="1K"
               )
-
-              if response.status_code == 200:
-                print("Task created successfully:", response)
-                return response
-              else:
-                raise Exception(f"Failed to create task: {response.code} - {response.message}")
+              print("Task created successfully:", job)
+              return job
 
             # 等待任务完成
             def wait_for_completion(task_response):
               print("Waiting for task completion...")
-              status = ImageGeneration.wait(task=task_response, api_key=api_key)
-
-              if status.output.task_status == "SUCCEEDED":
+              done = client.images.jobs.wait(task_response)
+              if done.succeeded:
                 print("Task succeeded!")
-                print("Response:", status)
+                print("Response:", done)
+                print("Image URLs:", done.image_urls)
               else:
-                raise Exception(f"Task failed with status: {status.output.task_status}")
+                raise Exception(f"Task failed with status: {done.status}")
 
-            # 查询异步任务状态
-            def fetch_task_status(task):
+            # 获取异步任务信息
+            def fetch_task_status(task_id):
               print("Fetching task status...")
-              status = ImageGeneration.fetch(task=task, api_key=api_key)
-
-              if status.status_code == HTTPStatus.OK:
-                print("Task status:", status.output.task_status)
-                print("Response details:", status)
-              else:
-                print(f"Failed to fetch status: {status.code} - {status.message}")
+              snapshot = client.images.jobs.fetch(task_id)
+              print("Task status:", snapshot.status)
+              print("Response details:", snapshot)
 
             # 取消异步任务
-            def cancel_task(task):
+            def cancel_task(task_id):
               print("Canceling task...")
-              response = ImageGeneration.cancel(task=task, api_key=api_key)
-
-              if response.status_code == HTTPStatus.OK:
-                print("Task canceled successfully:", response.output.task_status)
-              else:
-                print(f"Failed to cancel task: {response.code} - {response.message}")
+              response = client.images.jobs.cancel(task_id)
+              print("Task canceled successfully:", response.status)
 
             # 主执行流程
             if __name__ == "__main__":
-              task = create_async_task()
-              wait_for_completion(task)
+              try:
+                task = create_async_task()
+                wait_for_completion(task)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
         - lang: python
           label: Python - interleaved text-image (async)
           source: |-
             import os
             import dashscope
-            from dashscope.aigc.image_generation import ImageGeneration
-            from dashscope.api_entities.dashscope_response import Message
-            from http import HTTPStatus
+            from dashscope import DashScopeError
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             def main():
               """Asynchronous call - Text-image output"""
               print("========== wan2.6-image Asynchronous call - Text-image output ==========")
 
-              image_message = Message(
-                role="user",
-                content=[
-                  {
-                    "text": "Give me a three-image tutorial for stir-fried pork with chili peppers"
-                  }
-                ]
-              )
-
               # 创建异步任务
               print("---async call, creating task----")
-              response = ImageGeneration.async_call(
+              job = client.images.jobs.create(
                 model="wan2.6-image",
-                api_key=api_key,
-                messages=[image_message],
+                prompt="Give me a three-image tutorial for stir-fried pork with chili peppers",
                 # 异步调用无需 stream 参数
                 negative_prompt="",
                 n=1,
-                enable_interleave=True,
-                max_images=3,
+                parameters={"enable_interleave": True, "max_images": 3},
                 size="1280*1280"
               )
 
-              if response.status_code == HTTPStatus.OK:
-                print(f"Task created successfully:")
-                print(response)
+              print(f"任务创建成功:")
+              print(job)
 
-                # 等待任务完成
-                print("\n---waiting for task completion----")
-                status = ImageGeneration.wait(task=response, api_key=api_key)
+              # 等待任务完成
+              print("\n---waiting for task completion----")
+              done = client.images.jobs.wait(job)
 
-                if status.output.task_status == "SUCCEEDED":
-                  print("Task completed!")
-                  print(f"Results:")
-                  print(status)
-                else:
-                  print(f"Task failed, status: {status.output.task_status}")
+              if done.succeeded:
+                print("任务完成!")
+                print(f"结果:")
+                print(f"图片URL: {done.image_urls}")
               else:
-                print(f"Task creation failed: {response.code} - {response.message}")
+                print(f"任务失败，状态: {done.status}")
 
-            if __name__ == "__main__":
+            if __name__ == '__main__':
               try:
                 main()
-              except Exception as e:
-                print(f"Execution error: {str(e)}")
-                import traceback
-                traceback.print_exc()
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
         - lang: java
           label: Java - image editing (async)
           source: |-
@@ -289,7 +266,7 @@ paths:
             public class Main {
 
                 static {
-                    Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
 
                 static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -363,7 +340,7 @@ paths:
             public class Main {
 
                 static {
-                    Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
 
                 static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -558,7 +535,7 @@ components:
           default: false
         watermark:
           type: boolean
-          description: 在图像右下角添加固定文本「AI Generated」的水印标识。
+          description: 在图像右下角添加固定文字水印"AI生成"。
           default: false
         seed:
           type: integer

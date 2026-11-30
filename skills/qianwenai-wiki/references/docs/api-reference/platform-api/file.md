@@ -54,7 +54,7 @@ File ID 可用于：
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     # test.txt 是本地示例文件。
@@ -71,7 +71,7 @@ File ID 可用于：
 
     const client = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
     });
 
     const fileObject = await client.files.create({
@@ -84,7 +84,7 @@ File ID 可用于：
 
   <Tab title="cURL">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/files \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/files \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -F 'file=@"test.txt"' \
       -F 'purpose="file-extract"'
@@ -126,7 +126,7 @@ File ID 可用于：
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     # test.jsonl 是本地示例文件。
@@ -143,7 +143,7 @@ File ID 可用于：
 
     const client = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
     });
 
     const fileObject = await client.files.create({
@@ -156,7 +156,7 @@ File ID 可用于：
 
   <Tab title="cURL">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/files \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/files \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -F 'file=@"test.jsonl"' \
       -F 'purpose="batch"'

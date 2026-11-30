@@ -2,12 +2,12 @@
   "openapi": "3.0.0",
   "info": {
     "title": "千问-图像翻译 API 参考",
-    "description": "千问-图像翻译模型（Qwen-MT-Image）可精准翻译图像中的文字，并保留原始排版。该模型还支持领域提示、敏感词过滤、术语干预等自定义功能。\n\nHTTP API 采用异步模式，调用流程分两步：\n1. **创建任务获取任务 ID**：发送 POST 请求创建任务，返回 task_id。\n2. **根据任务 ID 查询结果**：使用 task_id 轮询任务状态，直到任务完成并获得图像 URL。",
+    "description": "千问-图像翻译模型（Qwen-MT-Image）可精准翻译图像中的文字，并保留原始排版。该模型还支持领域提示、敏感词过滤、术语干预等自定义功能。\n\n`qwen-mt-image-2.0` 和 `qwen-mt-image` 均支持同步调用和异步调用两种模式。同步调用详见[同步调用](/api-reference/image-translation/qwen-mt-image/synchronous)。\n\n异步调用流程分两步：\n1. **创建任务获取任务 ID**：发送 POST 请求创建任务，返回 task_id。\n2. **根据任务 ID 查询结果**：使用 task_id 轮询任务状态，直到任务完成并获得图像 URL。",
     "version": "1.0.0"
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "DashScope API"
     }
   ],
@@ -27,7 +27,7 @@
             "name": "X-DashScope-Async",
             "in": "header",
             "required": true,
-            "description": "异步处理配置参数。HTTP 请求只支持异步，必须设置为 `enable`。\n\n缺少此请求头将报错：\"current user api does not support synchronous calls\"。",
+            "description": "异步调用时必须设置为 `enable`。两个模型均支持不设置此请求头的同步调用，参见[同步调用](/api-reference/image-translation/qwen-mt-image/synchronous)。",
             "schema": {
               "type": "string",
               "enum": [
@@ -72,7 +72,12 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"qwen-mt-image\",\n    \"input\": {\n        \"image_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250916/ordhsk/1.webp\",\n        \"source_lang\": \"zh\",\n        \"target_lang\": \"en\",\n        \"ext\": {\n            \"config\": {\n                \"imageSegment\": false\n            }\n        }\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n    \"model\": \"qwen-mt-image-2.0\",\n    \"input\": {\n        \"image_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250916/ordhsk/1.webp\",\n        \"source_lang\": \"zh\",\n        \"target_lang\": \"en\",\n        \"ext\": {\n            \"config\": {\n                \"imageSegment\": false\n            }\n        }\n    }\n}'"
+          },
+          {
+            "lang": "python",
+            "label": "Python",
+            "source": "import os\nimport requests\n\nurl = \"https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis\"\n\nheaders = {\n  \"X-DashScope-Async\": \"enable\",\n  \"Authorization\": f\"Bearer {os.getenv('DASHSCOPE_API_KEY')}\",\n  \"Content-Type\": \"application/json\"\n}\n\npayload = {\n  \"model\": \"qwen-mt-image-2.0\",\n  \"input\": {\n    \"image_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250916/ordhsk/1.webp\",\n    \"source_lang\": \"zh\",\n    \"target_lang\": \"en\",\n    \"ext\": {\n      \"config\": {\n        \"imageSegment\": False\n      }\n    }\n  }\n}\n\nresponse = requests.post(url, headers=headers, json=payload)\nresult = response.json()\nprint(result)\n# 保存 task_id，用于查询结果\ntask_id = result[\"output\"][\"task_id\"]"
           }
         ]
       }
@@ -191,7 +196,7 @@
           {
             "lang": "curl",
             "label": "cURL - 查询任务结果",
-            "source": "# 将 86ecf553-d340-4e21-xxxxxxxxx 替换为真实的 task_id\ncurl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 86ecf553-d340-4e21-xxxxxxxxx 替换为真实的 task_id\ncurl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -208,7 +213,7 @@
     "schemas": {
       "ImageTranslationRequest": {
         "type": "object",
-        "description": "图像翻译请求体。使用 qwen-mt-image 模型进行图像翻译。",
+        "description": "图像翻译请求体。",
         "required": [
           "model",
           "input"
@@ -217,9 +222,10 @@
           "model": {
             "type": "string",
             "enum": [
+              "qwen-mt-image-2.0",
               "qwen-mt-image"
             ],
-            "description": "模型名称，必须设置为 `qwen-mt-image`。"
+            "description": "模型名称：`qwen-mt-image-2.0` 或 `qwen-mt-image`。"
           },
           "input": {
             "type": "object",
@@ -236,11 +242,11 @@
               },
               "source_lang": {
                 "type": "string",
-                "description": "源语种。支持语种全称、语种编码或 `auto`（自动检测），对大小写不敏感。\n\n与 `target_lang` 不同，且至少有一项为中文或英文。\n\n支持的源语种：`zh`（简体中文）、`en`（英文）、`ko`（韩语）、`ja`（日语）、`ru`（俄语）、`es`（西班牙语）、`fr`（法语）、`pt`（葡萄牙语）、`it`（意大利语）、`vi`（越南语）、`de`（德语）。\n\n示例：`Chinese`、`en`、`auto`"
+                "description": "源语种。支持语种全称、语种编码或 `auto`（自动检测），对大小写不敏感。\n\n**qwen-mt-image-2.0**：支持 55 种语言任意组合互译，无语种限制。详见[支持的语种](/api-reference/image-translation/qwen-mt-image/synchronous#支持的语种)。\n\n**qwen-mt-image**（旧版）：与 `target_lang` 不同，且至少有一项为中文或英文。支持的源语种：`zh`、`en`、`ko`、`ja`、`ru`、`es`、`fr`、`pt`、`it`、`vi`、`de`。\n\n示例：`Chinese`、`en`、`auto`"
               },
               "target_lang": {
                 "type": "string",
-                "description": "目标语种。支持语种全称或语种编码，对大小写不敏感。\n\n与 `source_lang` 不同，且至少有一项为中文或英文。\n\n支持的目标语种：`zh`（简体中文）、`en`（英文）、`ko`（韩语）、`ja`（日语）、`ru`（俄语）、`es`（西班牙语）、`fr`（法语）、`pt`（葡萄牙语）、`it`（意大利语）、`vi`（越南语）、`ms`（马来语）、`th`（泰语）、`id`（印尼语）、`ar`（阿拉伯语）。\n\n注意：德语（`de`）仅支持作为源语种，不支持作为目标语种。\n\n示例：`Chinese`、`en`"
+                "description": "目标语种。支持语种全称或语种编码，对大小写不敏感。\n\n**qwen-mt-image-2.0**：支持 55 种语言任意组合互译，无语种限制。详见[支持的语种](/api-reference/image-translation/qwen-mt-image/synchronous#支持的语种)。\n\n**qwen-mt-image**（旧版）：与 `source_lang` 不同，且至少有一项为中文或英文。支持的目标语种：`zh`、`en`、`ko`、`ja`、`ru`、`es`、`fr`、`pt`、`it`、`vi`、`ms`、`th`、`id`、`ar`。注意：德语（`de`）仅支持作为源语种。\n\n示例：`Chinese`、`en`"
               },
               "ext": {
                 "type": "object",

@@ -56,7 +56,7 @@
   ```bash curl
   # 1、创建涂鸦作画任务
   # 接口返回任务ID，可根据任务ID查询图像生成的结果。
-  curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+  curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
   --header 'X-DashScope-Async: enable' \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
   --header 'Content-Type: application/json' \
@@ -77,20 +77,25 @@
   # 2、根据任务ID查询结果
   curl -X GET \
   --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
-  https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}
+  https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}
   ```
 
   ```python Python
-  from http import HTTPStatus
   from urllib.parse import urlparse, unquote
   from pathlib import PurePosixPath
   import requests
-  from dashscope import ImageSynthesis
+  import os
+  import dashscope
+  from dashscope import DashScopeError
+
+  client = dashscope.Client(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
 
   prompt = "一棵参天大树"
   sketch_image_url = "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/6609471071/p743851.jpg"
   model = "wanx-sketch-to-image-lite"
-  task = "image2image"
 
   # 异步调用
   def async_call():
@@ -101,38 +106,37 @@
 
   # 创建异步任务
   def create_async_task():
-    rsp = ImageSynthesis.async_call(model=model,
+    job = client.images.jobs.create(
+      model=model,
       prompt=prompt,
       n=1,
       style='<watercolor>',
       size='768*768',
-      sketch_image_url=sketch_image_url,
-      task=task)
-    print(rsp)
-    if rsp.status_code == HTTPStatus.OK:
-      print(rsp.output)
-    else:
-      print('create_async_task Failed, status_code: %s, code: %s, message: %s' %
-        (rsp.status_code, rsp.code, rsp.message))
-    return rsp
+      # 模型专属输入字段（sketch_image_url）经 extra_input 并入请求 input 段
+      extra_input={'sketch_image_url': sketch_image_url})
+    print(job)
+    print(job.task_id, job.status)
+    return job
 
   # 等待异步任务结束
-  def wait_async_task(task):
-    rsp = ImageSynthesis.wait(task)
-    print(rsp)
-    if rsp.status_code == HTTPStatus.OK:
-      print(rsp.output.task_status)
-      # save file to current directory
-      for result in rsp.output.results:
-        file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
-        with open('./%s' % file_name, 'wb+') as f:
-          f.write(requests.get(result.url).content)
-    else:
-      print('Failed, status_code: %s, code: %s, message: %s' %
-        (rsp.status_code, rsp.code, rsp.message))
+  def wait_async_task(job):
+    done = client.images.jobs.wait(job)
+    print(done)
+    print(done.status)
+    # save file to current directory
+    for url in done.image_urls:
+      file_name = PurePosixPath(unquote(urlparse(url).path)).parts[-1]
+      with open('./%s' % file_name, 'wb+') as f:
+        f.write(requests.get(url).content)
 
   if __name__ == '__main__':
-    async_call()
+    try:
+      async_call()
+    except DashScopeError as e:
+      print(f"HTTP返回码：{e.status_code}")
+      print(f"错误码：{e.code}")
+      print(f"错误信息：{e.message}")
+      print("请参考文档：/api-reference/preparation/error-messages")
   ```
 
   ```java Java

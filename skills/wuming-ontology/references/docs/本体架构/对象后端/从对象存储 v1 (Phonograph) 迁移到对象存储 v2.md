@@ -94,7 +94,7 @@ Ontology 元数据服务跟踪由对象存储 V1 (Phonograph) 支持的对象类
 
 ### 迁移数据输出数据集
 
-在对象存储 V1 (Phonograph) 中，[数据输出数据集](https://www.palantir.com/docs/foundry/slate/references-writeback/)是启用对象类型或具有合并表的多对多链接类型的用户编辑所必需的。对象存储 V2 用[物化数据集](../%E5%AF%B9%E8%B1%A1%E7%BC%96%E8%BE%91/%E7%89%A9%E5%8C%96.md#comparison-of-writeback-datasets-and-materialized-datasets)替代了数据输出数据集。对象存储 V2 不需要物化数据集来启用用户编辑。在 OSv2 中的非必填物化数据集中，您仅在下游使用需要时才需要创建物化。
+在对象存储 V1 (Phonograph) 中，[数据输出数据集](https://www.palantir.com/docs/zh/foundry/slate/references-writeback/)是启用对象类型或具有合并表的多对多链接类型的用户编辑所必需的。对象存储 V2 用[物化数据集](../%E5%AF%B9%E8%B1%A1%E7%BC%96%E8%BE%91/%E7%89%A9%E5%8C%96.md#comparison-of-writeback-datasets-and-materialized-datasets)替代了数据输出数据集。对象存储 V2 不需要物化数据集来启用用户编辑。在 OSv2 中的非必填物化数据集中，您仅在下游使用需要时才需要创建物化。
 
 对象和链接类型的数据输出数据集可以作为 OSv2 中的物化数据集进行迁移。物化数据集将保留相同的列，与现有下游管道保持兼容。此切换仅在您在其他应用程序中使用当前数据输出数据集时相关。用户编辑仍将迁移到 OSv2。
 

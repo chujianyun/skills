@@ -16,7 +16,7 @@ AIP Logic现在可以实现自动化，以便Ontology编辑可以自动应用或
 
 ![自动化配置屏幕](../../../assets/foundry/logic/logic-integration-3.png)
 
-您设置的条件将监控一个对象集，并在每个新对象添加时触发Logic效果或自动运行编辑。了解如何[设置自动化](https://www.palantir.com/docs/foundry/automate/getting-started/)。
+您设置的条件将监控一个对象集，并在每个新对象添加时触发Logic效果或自动运行编辑。了解如何[设置自动化](https://www.palantir.com/docs/zh/foundry/automate/getting-started/)。
 
 确认新自动化的名称和设置后，选择**保存自动化**。
 

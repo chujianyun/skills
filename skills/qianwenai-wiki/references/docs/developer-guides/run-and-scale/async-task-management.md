@@ -8,15 +8,15 @@
 
 千问AI平台提供两种异步处理机制，根据场景选择：
 
-|            | Task API                               | Batch API                                           |
-| ---------- | -------------------------------------- | --------------------------------------------------- |
-| **适用场景**   | 图像生成、视频生成、文件转写                         | 大规模文本生成、向量化                                         |
-| **工作方式**   | 提交请求 → 获取 task ID → 轮询结果               | 上传 JSONL 请求文件 → 轮询完成状态 → 下载结果                       |
-| **端点**     | `dashscope.aliyuncs.com/api/v1/tasks/` | `dashscope.aliyuncs.com/compatible-mode/v1/batches` |
-| **费用**     | 标准价格                                   | **5 折优惠**                                           |
-| **完成时间**   | 数秒到数分钟                                 | 最长 24 小时（可配置至 336 小时）                               |
-| **结果保留时间** | 24 小时                                  | 30 天                                                |
-| **单次请求上限** | 1 个任务（支持多输出，如 `n=4`）                   | 单文件最多 50,000 条请求，500 MB                             |
+|            | Task API                              | Batch API                                          |
+| ---------- | ------------------------------------- | -------------------------------------------------- |
+| **适用场景**   | 图像生成、视频生成、文件转写                        | 大规模文本生成、向量化                                        |
+| **工作方式**   | 提交请求 → 获取 task ID → 轮询结果              | 上传 JSONL 请求文件 → 轮询完成状态 → 下载结果                      |
+| **端点**     | `maas.qianwenaiapi.com/api/v1/tasks/` | `maas.qianwenaiapi.com/compatible-mode/v1/batches` |
+| **费用**     | 标准价格                                  | **5 折优惠**                                          |
+| **完成时间**   | 数秒到数分钟                                | 最长 24 小时（可配置至 336 小时）                              |
+| **结果保留时间** | 24 小时                                 | 30 天                                               |
+| **单次请求上限** | 1 个任务（支持多输出，如 `n=4`）                  | 单文件最多 50,000 条请求，500 MB                            |
 
 ## Task API
 
@@ -60,7 +60,7 @@ POST（创建）──→ task_id
 部分 API（如图像生成）同时支持同步和异步模式。添加 `X-DashScope-Async` 请求头可强制使用异步模式：
 
 ```bash
-curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation \
+curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "X-DashScope-Async: enable" \
@@ -102,7 +102,7 @@ curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generatio
 <Tabs>
   <Tab title="curl">
     ```bash
-    curl -X GET "https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-xxx" \
+    curl -X GET "https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-xxx" \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY"
     ```
   </Tab>
@@ -113,7 +113,7 @@ curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generatio
     import os
 
     task_id = "86ecf553-d340-xxx"
-    url = f"https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}"
+    url = f"https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}"
     headers = {"Authorization": f"Bearer {os.getenv('DASHSCOPE_API_KEY')}"}
 
     response = requests.get(url, headers=headers)
@@ -196,7 +196,7 @@ curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generatio
 
     def poll_task(task_id, initial_interval=3, max_interval=15, timeout=120):
       """使用指数退避策略轮询任务。"""
-      url = f"https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}"
+      url = f"https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}"
       headers = {"Authorization": f"Bearer {os.getenv('DASHSCOPE_API_KEY')}"}
 
       interval = initial_interval
@@ -232,7 +232,7 @@ curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generatio
   <Tab title="Node.js">
     ```javascript
     async function pollTask(taskId, { initialInterval = 3000, maxInterval = 15000, timeout = 120000 } = {}) {
-      const url = `https://dashscope.aliyuncs.com/api/v1/tasks/${taskId}`;
+      const url = `https://maas.qianwenaiapi.com/api/v1/tasks/${taskId}`;
       const headers = { Authorization: `Bearer ${process.env.DASHSCOPE_API_KEY}` };
 
       let interval = initialInterval;
@@ -264,7 +264,7 @@ DashScope Python SDK 已封装轮询逻辑。使用 `call()` 可同步等待结�
 import dashscope
 from dashscope.aigc.image_generation import ImageGeneration
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
 message = {"role": "user", "content": [{"text": "A cat sitting on a windowsill at sunset"}]}
 
@@ -303,7 +303,7 @@ result = VideoSynthesis.wait(task)
 按时间范围、状态或模型筛选任务：
 
 ```bash
-curl -X GET "https://dashscope.aliyuncs.com/api/v1/tasks/?start_time=20250115100000&end_time=20250115120000&status=FAILED&model_name=wan2.6-t2i&page_no=1&page_size=20" \
+curl -X GET "https://maas.qianwenaiapi.com/api/v1/tasks/?start_time=20250115100000&end_time=20250115120000&status=FAILED&model_name=wan2.6-t2i&page_no=1&page_size=20" \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -327,7 +327,7 @@ curl -X GET "https://dashscope.aliyuncs.com/api/v1/tasks/?start_time=20250115100
 取消处于 `PENDING` 状态的任务：
 
 ```bash
-curl -X POST "https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-xxx/cancel" \
+curl -X POST "https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-xxx/cancel" \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 

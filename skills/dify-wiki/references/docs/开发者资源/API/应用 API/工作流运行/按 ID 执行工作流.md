@@ -156,26 +156,40 @@ paths:
                     "Hello"}, "created_at": 1705407629, "reason": "initial"}}
 
 
-                    data: {"event": "human_input_required", "task_id":
-                    "c3800678-a077-43df-a102-53f23ed20b88", "workflow_run_id":
-                    "fb47b2e6-5e43-4f90-be01-d5c5a088d156", "data": {"form_id":
-                    "a1b2c3d4-e5f6-7890-abcd-ef1234567890", "form_token":
-                    "tok_abc123", "approval_channels": [], "node_id":
+                    data: {"event": "human_input_required", "workflow_run_id":
+                    "fb47b2e6-5e43-4f90-be01-d5c5a088d156", "task_id":
+                    "c3800678-a077-43df-a102-53f23ed20b88", "data":
+                    {"form_version": "2", "form_id":
+                    "a1b2c3d4-e5f6-7890-abcd-ef1234567890", "node_id":
                     "approval_node", "node_title": "Approval", "form_content":
-                    "请审阅草稿。", "inputs": [{"type": "paragraph",
-                    "output_variable_name": "comment", "default": null}],
-                    "actions": [{"id": "approve", "title": "批准", "button_style":
-                    "primary"}], "display_in_ui": false,
-                    "resolved_default_values": {"comment": ""},
+                    "请审阅草稿。\n\n{{#$output.comment#}}", "inputs":
+                    [{"output_variable_name": "comment", "type": "paragraph",
+                    "default": {"type": "constant", "selector": [], "value":
+                    ""}}], "actions": [{"id": "approve", "title": "批准",
+                    "button_style": "primary"}], "display_in_ui": true,
+                    "form_token": "pX3v9QeL2mZr8TnB4yWc6Hk1sD5fJ7gA0uRtYbNq2Ve",
+                    "approval_channels": [], "resolved_default_values": {},
                     "expiration_time": 1705494029}}
 
 
-                    data: {"event": "workflow_paused", "task_id":
-                    "c3800678-a077-43df-a102-53f23ed20b88", "workflow_run_id":
-                    "fb47b2e6-5e43-4f90-be01-d5c5a088d156", "data":
+                    data: {"event": "workflow_paused", "workflow_run_id":
+                    "fb47b2e6-5e43-4f90-be01-d5c5a088d156", "task_id":
+                    "c3800678-a077-43df-a102-53f23ed20b88", "data":
                     {"workflow_run_id": "fb47b2e6-5e43-4f90-be01-d5c5a088d156",
+                    "paused_nodes": ["approval_node"], "outputs": {}, "reasons":
+                    [{"form_version": "2", "TYPE": "human_input_required",
+                    "form_id": "a1b2c3d4-e5f6-7890-abcd-ef1234567890",
+                    "form_content": "请审阅草稿。\n\n{{#$output.comment#}}", "inputs":
+                    [{"output_variable_name": "comment", "type": "paragraph",
+                    "default": {"type": "constant", "selector": [], "value":
+                    ""}}], "actions": [{"id": "approve", "title": "批准",
+                    "button_style": "primary"}], "node_id": "approval_node",
+                    "node_title": "Approval", "resolved_default_values": {},
+                    "display_in_ui": true, "form_token":
+                    "pX3v9QeL2mZr8TnB4yWc6Hk1sD5fJ7gA0uRtYbNq2Ve",
+                    "approval_channels": [], "expiration_time": 1705494029}],
                     "status": "paused", "created_at": 1705407629,
-                    "elapsed_time": 0.5}}
+                    "elapsed_time": 0.5, "total_tokens": 0, "total_steps": 2}}
                 streamingResponse:
                   summary: 响应示例 - 流式返回
                   value: >-
@@ -584,7 +598,7 @@ components:
           description: 所有节点消耗的总令牌数。
           type: integer
         workflow_id:
-          description: 工作流 ID.
+          description: 工作流 ID。
           format: uuid
           type: string
       type: object
@@ -592,11 +606,11 @@ components:
     ApiKeyAuth:
       bearerFormat: API_KEY
       description: >-
-        每个请求都通过 API Key 认证：`Authorization: Bearer {API_KEY}`。应用接口使用应用 API
-        Key，知识库接口使用知识库 API Key（[快速开始](/zh/api-reference/guides/get-started)）。
+        每个请求都通过 API 密钥认证：`Authorization: Bearer {API_KEY}`。应用接口使用应用 API
+        密钥，知识库接口使用知识库 API 密钥（[快速开始](/zh/api-reference/guides/get-started)）。
 
 
-        API Key 应保存在服务端，切勿嵌入客户端代码。缺失或无效的 Key 会返回 HTTP `401`（`unauthorized`）。
+        API 密钥应保存在服务端，切勿嵌入客户端代码。缺失或无效的密钥会返回 HTTP `401`（`unauthorized`）。
       scheme: bearer
       type: http
 

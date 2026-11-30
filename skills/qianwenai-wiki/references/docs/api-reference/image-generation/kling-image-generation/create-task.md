@@ -15,7 +15,7 @@ info:
   description: 可灵图像生成模型支持文生图、参考图生图两种任务。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
 paths:
   /services/aigc/image-generation/generation:
     post:
@@ -65,7 +65,7 @@ paths:
         - lang: curl
           label: 文生图
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -92,7 +92,7 @@ paths:
         - lang: curl
           label: 图生图（组图模式）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \

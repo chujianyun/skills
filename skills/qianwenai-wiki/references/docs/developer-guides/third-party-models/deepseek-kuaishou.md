@@ -8,7 +8,7 @@
 
 ## 服务开通
 
-1. 前往[千问AI平台控制台](https://www.qianwenai.com/models)，搜索 vanchin/deepseek，找到 DeepSeek 模型卡片，单击立即开通；
+1. 前往[模型市场](https://www.qianwenai.com/models)，搜索 vanchin/deepseek，找到 DeepSeek 模型卡片，单击立即开通；
 2. 在弹窗内确认开通及授权。
 
 完成以上步骤即可调用快手万擎提供的 DeepSeek 模型服务。
@@ -29,7 +29,7 @@ API 使用前提：已开通服务并完成 API Key 配置。如果通过 SDK �
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
@@ -90,7 +90,7 @@ API 使用前提：已开通服务并完成 API Key 配置。如果通过 SDK �
     const openai = new OpenAI({
       // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+      baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
     });
 
     let reasoningContent = ''; // 完整思考过程
@@ -157,7 +157,7 @@ API 使用前提：已开通服务并完成 API Key 配置。如果通过 SDK �
     ### 示例代码
 
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -206,7 +206,9 @@ API 使用前提：已开通服务并完成 API Key 配置。如果通过 SDK �
 
 ## 推理强度（reasoning\_effort）
 
-deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoning_effort` 参数可以调整推理强度，可选值为 `high` 和 `max`，默认为 `high`。
+deepseek-v4-pro 和 deepseek-v4-flash-0731 默认开启思考模式。通过 `reasoning_effort` 参数可以调整推理强度，可选值为 `high` 和 `max`，默认为 `high`。
+
+vanchin/deepseek-v4.1-flash 默认开启思考模式，`reasoning_effort` 可选值为 `low`、`high` 和 `max`，默认为 `high`。
 
 <Note>
   设为 `low` 或 `medium` 时会映射为 `high`，设为 `xhigh` 时会映射为 `max`。
@@ -220,7 +222,7 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
@@ -239,7 +241,7 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
     });
 
     const completion = await openai.chat.completions.create({
@@ -254,7 +256,7 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
   <Tab title="HTTP">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -280,7 +282,7 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
@@ -324,7 +326,7 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+      baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
     });
 
     async function main() {
@@ -367,7 +369,7 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
   <Tab title="HTTP">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -433,20 +435,18 @@ deepseek-v4-pro 和 deepseek-v4-flash 默认开启思考模式。通过 `reasoni
 
 ## 其它功能
 
-| 模型                             | 流式输出 | 异步调用 | Function Call | 联网搜索 | 系统消息 | 思考模式 | 上下文缓存 |
-| ------------------------------ | ---- | ---- | ------------- | ---- | ---- | ---- | ----- |
-| vanchin/deepseek-v4-pro        | -    | -    | -             | -    | -    | -    | -     |
-| vanchin/deepseek-v3.2-think    | -    | -    | -             | -    | -    | -    | -     |
-| vanchin/deepseek-v3.1-terminus | -    | -    | -             | -    | -    | -    | -     |
-| vanchin/deepseek-r1            | -    | -    | -             | -    | -    | -    | -     |
-| vanchin/deepseek-v3            | -    | -    | -             | -    | -    | -    | -     |
-| vanchin/deepseek-ocr           | -    | -    | -             | -    | -    | -    | -     |
+| 模型                             | 多轮对话 | 深度思考 | Function Calling | 结构化输出 | 联网搜索 | 前缀续写 | 上下文缓存 |
+| ------------------------------ | ---- | ---- | ---------------- | ----- | ---- | ---- | ----- |
+| vanchin/deepseek-v4.1-flash    | ✓    | ✓    | ✓                | ✓     | ✗    | ✗    | ✓     |
+| vanchin/deepseek-v4-pro-0813   | ✓    | ✓    | ✓                | ✓     | ✗    | ✓    | ✓     |
+| vanchin/deepseek-v4-pro        | ✓    | ✓    | ✓                | ✓     | ✗    | ✓    | ✓     |
+| vanchin/deepseek-v3.2-think    | ✓    | ✓    | ✓                | ✓     | ✗    | ✓    | ✓     |
+| vanchin/deepseek-v3.1-terminus | ✓    | ✓    | ✓                | ✗     | ✗    | ✗    | ✓     |
+| vanchin/deepseek-r1            | ✓    | ✓    | ✓                | ✗     | ✗    | ✓    | ✓     |
+| vanchin/deepseek-v3            | ✓    | ✗    | ✓                | ✓     | ✗    | ✓    | ✓     |
+| vanchin/deepseek-ocr           | ✗    | ✗    | ✗                | ✓     | ✗    | ✗    | ✗     |
 
-<Note>
-  由于功能支持情况依赖于 conref 引用内容（无法本地解析），请参考千问AI平台控制台获取各模型的具体功能支持详情。
-</Note>
-
-vanchin/deepseek-v4-pro 不支持以下参数：`repetition_penalty`、`preserve_thinking`、`thinking_budget`、`tool_stream`、`enable_code_interpreter`、`seed`、`logprobs`、`top_logprobs`、`enable_search`、`search_options`、`skill`。
+vanchin/deepseek-v4-pro、vanchin/deepseek-v4-pro-0813 不支持以下参数：`repetition_penalty`、`preserve_thinking`、`thinking_budget`、`tool_stream`、`enable_code_interpreter`、`seed`、`logprobs`、`top_logprobs`、`enable_search`、`search_options`、`skill`。
 
 支持的参数中，部分参数取值范围与千问AI平台部署版本不一致：
 
@@ -455,7 +455,8 @@ vanchin/deepseek-v4-pro 不支持以下参数：`repetition_penalty`、`preserve
 | `n` | 取值范围 1-4 | 思考模式下仅支持取值为 1   |
 
 - 除 vanchin/deepseek-ocr 外，其他模型均支持上下文缓存（隐式缓存，自动开启），缓存命中时的输入价格折扣为：
-  - vanchin/deepseek-v4-pro：按输入价格的 8.33% 计费
+  - vanchin/deepseek-v4.1-flash：按输入价格的 2% 计费
+  - vanchin/deepseek-v4-pro、vanchin/deepseek-v4-pro-0813：按输入价格的 8.33% 计费
   - vanchin/deepseek-v3.2-think：按输入价格的 10% 计费
   - vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3：按输入价格的 40% 计费
 
@@ -463,6 +464,8 @@ vanchin/deepseek-v4-pro 不支持以下参数：`repetition_penalty`、`preserve
 
 | 模型                             | temperature | top\_p | enable\_thinking | detail                   |
 | ------------------------------ | ----------- | ------ | ---------------- | ------------------------ |
+| vanchin/deepseek-v4.1-flash    | 0.6         | 0.95   | true             | -                        |
+| vanchin/deepseek-v4-pro-0813   | 0.6         | 0.95   | true             | -                        |
 | vanchin/deepseek-v4-pro        | 0.6         | 0.95   | true             | -                        |
 | vanchin/deepseek-v3.2-think    | 0.6         | 0.95   | false            | -                        |
 | vanchin/deepseek-v3.1-terminus | 0.7         | 0.95   | false            | -                        |
@@ -472,9 +475,9 @@ vanchin/deepseek-v4-pro 不支持以下参数：`repetition_penalty`、`preserve
 
 ## 模型列表与计费
 
-vanchin/deepseek-v4-pro 模型兼顾高计算效率与卓越推理能力，推荐使用。若用于文字识别任务，可使用快手万擎提供的deepseek-ocr 模型。
+vanchin/deepseek-v4-pro、vanchin/deepseek-v4-pro-0813 模型兼顾高计算效率与卓越推理能力，推荐使用。若用于文字识别任务，可使用快手万擎提供的deepseek-ocr 模型。
 
-模型上下文长度与价格信息请参见[千问AI平台控制台](https://www.qianwenai.com/models)。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 数量计费。
 

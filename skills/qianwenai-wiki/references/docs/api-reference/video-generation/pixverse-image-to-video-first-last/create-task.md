@@ -14,6 +14,67 @@
 - **pixverse/pixverse-v6-kf2v**：通用模型。
 - **pixverse/pixverse-v5.6-kf2v**：旧版模型，建议升级至 v6。
 
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    media = [{'type': 'first_frame', 'url': 'https://wanx.alicdn.com/material/20250318/first_frame.png'}, {'type': 'last_frame', 'url': 'https://wanx.alicdn.com/material/20250318/last_frame.png'}]
+
+    def sample_async_call():
+      # 异步提交视频生成任务
+      try:
+        job = client.videos.jobs.create(model='pixverse/pixverse-c1-kf2v',
+                        media=media,
+                        prompt='一只小猫从窗台向下跳跃，轻盈地落在沙发上，然后好奇地环顾四周。',
+                        resolution='720P',
+                        duration=5,
+                        watermark=True)
+        print(job)
+        print("task_id: %s" % job.task_id)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+        return
+
+      # 查询任务状态
+      try:
+        snapshot = client.videos.jobs.fetch(job.task_id)
+        print(snapshot.status)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+      # 等待任务完成
+      try:
+        done = client.videos.jobs.wait(job)
+        print(done)
+        print(done.video_url)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+      sample_async_call()
+    ```
+  </Tab>
+</Tabs>
+
 ## OpenAPI
 
 ````yaml post /services/aigc/video-generation/video-synthesis
@@ -23,7 +84,7 @@ info:
   description: 爱诗-首尾帧生视频模型基于首帧图像、尾帧图像和文本提示词，生成一段平滑过渡的视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -65,7 +126,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \

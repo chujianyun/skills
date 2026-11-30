@@ -26,7 +26,7 @@ info:
   description: 基于 Wan 2.7 模型，从图片、音频和视频片段生成视频。以异步方式提交任务，然后通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -68,7 +68,7 @@ paths:
         - lang: curl
           label: cURL - 首帧 + 音频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -97,7 +97,7 @@ paths:
         - lang: curl
           label: cURL - 首帧与尾帧
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -126,7 +126,7 @@ paths:
         - lang: curl
           label: cURL - 视频续生
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -152,13 +152,14 @@ paths:
           label: Python - 同步调用
           source: |-
             # -*- coding: utf-8 -*-
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
             import os
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
             # 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             media = [
                 {
                     "type": "first_frame",
@@ -171,33 +172,36 @@ paths:
             ]
             def sample_sync_call():
                 print('----sync call, please wait a moment----')
-                rsp = VideoSynthesis.call(
-                    api_key=api_key,
-                    model="wan2.7-i2v-2026-04-25",
-                    media=media,
-                    resolution="720P",
-                    duration=10,
-                    watermark=True,
-                    prompt="一幅都市奇幻艺术的场景。一个充满动感的涂鸦艺术角色。一个由喷漆所画成的少年，正从一面混凝土墙上活过来。他一边用极快的语速演唱一首英文rap，一边摆着一个经典的、充满活力的说唱歌手姿势。场景设定在夜晚一个充满都市感的铁路桥下。灯光来自一盏孤零零的街灯，营造出电影般的氛围，充满高能量和惊人的细节。视频的音频部分完全由rap构成，没有其他对话或杂音。",
-                )
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.video_url)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+                    job = client.videos.generate(
+                        model="wan2.7-i2v-2026-04-25",
+                        media=media,
+                        resolution="720P",
+                        duration=10,
+                        watermark=True,
+                        prompt="一幅都市奇幻艺术的场景。一个充满动感的涂鸦艺术角色。一个由喷漆所画成的少年，正从一面混凝土墙上活过来。他一边用极快的语速演唱一首英文rap，一边摆着一个经典的、充满活力的说唱歌手姿势。场景设定在夜晚一个充满都市感的铁路桥下。灯光来自一盏孤零零的街灯，营造出电影般的氛围，充满高能量和惊人的细节。视频的音频部分完全由rap构成，没有其他对话或杂音。")
+                    print(job)
+                    print(job.video_url)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
             if __name__ == '__main__':
                 sample_sync_call()
         - lang: python
           label: Python - 异步调用
           source: |-
             # -*- coding: utf-8 -*-
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
             import os
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
             # 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             media = [
                 {
                     "type": "first_frame",
@@ -210,36 +214,41 @@ paths:
             ]
             def sample_async_call():
                 # 提交异步任务，立即返回任务信息
-                rsp = VideoSynthesis.async_call(
-                    api_key=api_key,
-                    model="wan2.7-i2v-2026-04-25",
-                    media=media,
-                    resolution="720P",
-                    duration=10,
-                    watermark=True,
-                    prompt="一幅都市奇幻艺术的场景。一个充满动感的涂鸦艺术角色。一个由喷漆所画成的少年，正从一面混凝土墙上活过来。他一边用极快的语速演唱一首英文rap，一边摆着一个经典的、充满活力的说唱歌手姿势。场景设定在夜晚一个充满都市感的铁路桥下。灯光来自一盏孤零零的街灯，营造出电影般的氛围，充满高能量和惊人的细节。视频的音频部分完全由rap构成，没有其他对话或杂音。",
-                )
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print("task_id: %s" % rsp.output.task_id)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    job = client.videos.jobs.create(
+                        model="wan2.7-i2v-2026-04-25",
+                        media=media,
+                        resolution="720P",
+                        duration=10,
+                        watermark=True,
+                        prompt="一幅都市奇幻艺术的场景。一个充满动感的涂鸦艺术角色。一个由喷漆所画成的少年，正从一面混凝土墙上活过来。他一边用极快的语速演唱一首英文rap，一边摆着一个经典的、充满活力的说唱歌手姿势。场景设定在夜晚一个充满都市感的铁路桥下。灯光来自一盏孤零零的街灯，营造出电影般的氛围，充满高能量和惊人的细节。视频的音频部分完全由rap构成，没有其他对话或杂音。")
+                    print(job)
+                    print("task_id: %s" % job.task_id)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
+                    return
                 # 查询任务状态
-                status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
-                if status.status_code == HTTPStatus.OK:
-                    print(status.output.task_status)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (status.status_code, status.code, status.message))
-                # 等待任务完成
-                rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.video_url)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    snapshot = client.videos.jobs.fetch(job.task_id)
+                    print(snapshot.status)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
+                # 等待任务完成（指数退避轮询，默认总预算24小时）
+                try:
+                    done = client.videos.jobs.wait(job)
+                    print(done)
+                    print(done.video_url)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
             if __name__ == '__main__':
                 sample_async_call()
         - lang: java
@@ -258,7 +267,7 @@ paths:
             import java.util.List;
             public class Image2Video {
                 static {
-                            Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                            Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
                 // 若没有配置环境变量，请用API Key将下行替换为：apiKey="sk-xxx"
                     static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -316,7 +325,7 @@ paths:
             import java.util.List;
             public class Image2Video {
                 static {
-                            Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                            Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
                 // 若没有配置环境变量，请用API Key将下行替换为：apiKey="sk-xxx"
                     static String apiKey = System.getenv("DASHSCOPE_API_KEY");

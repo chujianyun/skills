@@ -15,12 +15,14 @@ info:
   description: |-
     千问-图像翻译模型（Qwen-MT-Image）可精准翻译图像中的文字，并保留原始排版。该模型还支持领域提示、敏感词过滤、术语干预等自定义功能。
 
-    HTTP API 采用异步模式，调用流程分两步：
+    `qwen-mt-image-2.0` 和 `qwen-mt-image` 均支持同步调用和异步调用两种模式。同步调用详见[同步调用](/api-reference/image-translation/qwen-mt-image/synchronous)。
+
+    异步调用流程分两步：
     1. **创建任务获取任务 ID**：发送 POST 请求创建任务，返回 task_id。
     2. **根据任务 ID 查询结果**：使用 task_id 轮询任务状态，直到任务完成并获得图像 URL。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -114,7 +116,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 86ecf553-d340-4e21-xxxxxxxxx 替换为真实的 task_id
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -125,7 +127,7 @@ components:
   schemas:
     ImageTranslationRequest:
       type: object
-      description: 图像翻译请求体。使用 qwen-mt-image 模型进行图像翻译。
+      description: 图像翻译请求体。
       required:
         - model
         - input
@@ -133,8 +135,9 @@ components:
         model:
           type: string
           enum:
+            - qwen-mt-image-2.0
             - qwen-mt-image
-          description: 模型名称，必须设置为 `qwen-mt-image`。
+          description: 模型名称：`qwen-mt-image-2.0` 或 `qwen-mt-image`。
         input:
           type: object
           description: 输入参数对象。
@@ -157,9 +160,9 @@ components:
               description: |-
                 源语种。支持语种全称、语种编码或 `auto`（自动检测），对大小写不敏感。
 
-                与 `target_lang` 不同，且至少有一项为中文或英文。
+                **qwen-mt-image-2.0**：支持 55 种语言任意组合互译，无语种限制。详见[支持的语种](/api-reference/image-translation/qwen-mt-image/synchronous#支持的语种)。
 
-                支持的源语种：`zh`（简体中文）、`en`（英文）、`ko`（韩语）、`ja`（日语）、`ru`（俄语）、`es`（西班牙语）、`fr`（法语）、`pt`（葡萄牙语）、`it`（意大利语）、`vi`（越南语）、`de`（德语）。
+                **qwen-mt-image**（旧版）：与 `target_lang` 不同，且至少有一项为中文或英文。支持的源语种：`zh`、`en`、`ko`、`ja`、`ru`、`es`、`fr`、`pt`、`it`、`vi`、`de`。
 
                 示例：`Chinese`、`en`、`auto`
             target_lang:
@@ -167,11 +170,9 @@ components:
               description: |-
                 目标语种。支持语种全称或语种编码，对大小写不敏感。
 
-                与 `source_lang` 不同，且至少有一项为中文或英文。
+                **qwen-mt-image-2.0**：支持 55 种语言任意组合互译，无语种限制。详见[支持的语种](/api-reference/image-translation/qwen-mt-image/synchronous#支持的语种)。
 
-                支持的目标语种：`zh`（简体中文）、`en`（英文）、`ko`（韩语）、`ja`（日语）、`ru`（俄语）、`es`（西班牙语）、`fr`（法语）、`pt`（葡萄牙语）、`it`（意大利语）、`vi`（越南语）、`ms`（马来语）、`th`（泰语）、`id`（印尼语）、`ar`（阿拉伯语）。
-
-                注意：德语（`de`）仅支持作为源语种，不支持作为目标语种。
+                **qwen-mt-image**（旧版）：与 `source_lang` 不同，且至少有一项为中文或英文。支持的目标语种：`zh`、`en`、`ko`、`ja`、`ru`、`es`、`fr`、`pt`、`it`、`vi`、`ms`、`th`、`id`、`ar`。注意：德语（`de`）仅支持作为源语种。
 
                 示例：`Chinese`、`en`
             ext:

@@ -8,7 +8,7 @@
 
 如需用于实验或单容器自部署的开源方案，可改用 [Phoenix 集成](%E9%9B%86%E6%88%90%20Phoenix.md)。
 
-追踪数据接入后，可参考 Arize 的 [Agent 评估指南](https://arize.com/guides/ai-agent-handbook/agent-evaluation/) 和 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，了解如何用追踪数据调试故障、评估 Agent 行为、监控模型质量。
+追踪数据接入后，可参考 Arize 的 [Agent 评估指南](https://arize.com/ai-agents/agent-evaluation/) 和 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，了解如何用追踪数据调试故障、评估 Agent 行为、监控模型质量。
 
 ### 配置 Arize
 
@@ -28,7 +28,7 @@
 
 ![](../../../../assets/images/543b1ae3e42470d75b25b774.png)
 
-点击配置后，将在 Arize 中创建的 **API Key**, **Space ID** 和 **项目名称**粘贴到配置中并保存。
+点击配置后，将 **API Key**、**Space ID** 和 **项目** 名称粘贴到配置中并保存。**Endpoint** 默认为 `https://otlp.arize.com`，必须指向 OTLP/gRPC 收集器。URL 中的路径不会使用，不要填写 HTTP `/v1/traces` 地址。
 
 ![](../../../../assets/images/0db72a47b2eb8526843a6105.png)
 
@@ -36,7 +36,21 @@
 
 ![](../../../../assets/images/8584d5d4174d65b43d0bb82b.png)
 
+> [!NOTE]
+>
+> 保存配置并启用追踪后，重新运行应用，在监控服务中确认是否出现新的追踪记录。追踪数据会异步发送，仅保存配置不能确认追踪数据已送达。
+>
+> 新版 Agent 应用和使用 [新版 Agent 节点](../../%E7%BC%96%E6%8E%92/Workflow%20%E4%B8%8E%20Chatflow/%E8%8A%82%E7%82%B9/Agent.md#new-agent) 的工作流默认关闭 **采集内容**：整个工作流的输入、输出和大部分元数据会被移除，错误文本也会被脱敏。开启该设置后才会发送这些内容。经典 `agent-chat` 应用和仅使用经典 Agent 节点的工作流仍使用常规追踪。
+
 ## 监控数据列表
+
+以下数据说明适用于常规追踪。新版 Agent 应用或包含新版 Agent 节点的工作流的追踪会使用新的 UUIDv7 追踪 ID，源 ID 和追踪运行 ID 则保留在 `dify.source.id` 和 `dify.tracing.run_id` 属性中。对于新版 Agent 应用，开启 **采集 Agent 内部过程** 后，包含内部模型和工具调用的 `Agent attempt` span 会替代常规 `llm` span。通过此方式采集的运行不会单独导出审核、建议问题和命名记录。
+
+Dify 会按父子层级导出执行操作：消息包含 `llm` 调用，Chatflow 消息包含工作流及其节点操作。对于消息 ID、工作流运行 ID 或调用方传入的 ID，追踪 ID 会保留非零 UUID 或 32 位十六进制 ID 的值，其他值则通过哈希转换。span ID 通过派生生成。提供的 `X-Trace-Id` 优先于消息 ID 或工作流运行 ID。只有模型调用会填充监控服务的原生 token 用量字段。
+
+每个 span 的 `user.id` 优先使用 `end_user_session_id`，不可用时使用 `user_id`。独立的 `metadata.user_id` 字段仍保留 Dify 用户记录的 ID。
+
+以下明细列出 Dify 的源记录和元数据。实际导出时仅发送相关且可用的值，不会完整发送原始记录。
 
 ### **Workflow/Chatflow 追踪信息**
 
@@ -44,18 +58,17 @@
 
 | 工作流 | Arize 追踪 |
 | - | - |
-| workflow\_app\_log\_id/workflow\_run\_id | id |
-| user\_session\_id | - 放置在元数据中 |
-| `workflow_{id}` | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
-| Model token consumption | usage\_metadata |
+| workflow\_run\_id | metadata.workflow\_run\_id |
+| user\_id | user.id（回退值）；metadata.user\_id |
+| workflow | name |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| outputs | output.value |
+| 模型 token 消耗（LLM 调用） | llm.token\_count.prompt / completion / total |
 | metadata | metadata |
-| error | error |
-| \[workflow] | tags |
-| conversation\_id/none for workflow | conversation\_id in metadata |
+| error | status.code / status.message |
+| 会话 ID | session.id |
 
 **工作流追踪信息**
 
@@ -94,25 +107,24 @@
 
 **用于追踪 LLM 相关对话**
 
-| 聊天 | Arize LLM |
+| 聊天 | Arize Trace |
 | - | - |
-| message\_id | id |
-| user\_session\_id | - 放置在元数据中 |
-| "llm" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
-| Model token consumption | usage\_metadata |
+| message\_id（提供 X-Trace-Id 时除外） | trace\_id |
+| end\_user\_session\_id | user.id；metadata.end\_user\_session\_id |
+| message | name |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| outputs | output.value |
+| 模型 token 消耗（LLM 调用） | llm.token\_count.prompt / completion / total |
 | metadata | metadata |
-| \["message", conversation\_mode] | tags |
-| conversation\_id | conversation\_id in metadata |
+| 会话 ID | session.id |
 
 **消息追踪信息**
 
 * message\_id - 消息 ID
 * message\_data - 消息数据
-* user\_session\_id - 用户会话 ID
+* end\_user\_session\_id - 用户会话 ID
 * conversation\_model - 对话模式
 * message\_tokens - 消息中的令牌数
 * answer\_tokens - 答案中的令牌数
@@ -123,7 +135,6 @@
 * file\_list - 处理的文件列表
 * start\_time - 开始时间
 * end\_time - 结束时间
-* message\_file\_data - 与消息关联的文件数据
 * conversation\_mode - 对话模式
 * 元数据
   * conversation\_id - 对话 ID
@@ -142,14 +153,13 @@
 
 | 审核 | Arize Tool |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | "moderation" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| action, flagged | output.value |
 | metadata | metadata |
-| \["moderation"] | tags |
 
 **审核追踪信息**
 
@@ -172,16 +182,17 @@
 
 **用于追踪建议问题**
 
-| 建议问题 | Arize LLM |
+以工具 span 的形式发送到消息的追踪中。
+
+| 建议问题 | Arize 工具 span |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | "suggested\_question" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| suggested\_question | output.value |
 | metadata | metadata |
-| \["suggested\_question"] | tags |
 
 **消息追踪信息**
 
@@ -218,15 +229,14 @@
 
 | 数据集检索 | Arize Retriever |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | "dataset\_retrieval" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| documents | output.value |
 | metadata | metadata |
-| \["dataset\_retrieval"] | tags |
-| message\_id | parent\_run\_id |
+| 由 message\_id 派生的 ID | parent\_span\_id |
 
 **数据集检索追踪信息**
 
@@ -253,14 +263,13 @@
 
 | 工具 | Arize Tool |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | tool\_name | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| tool\_inputs | input.value |
+| tool\_outputs | output.value |
 | metadata | metadata |
-| \["tool", tool\_name] | tags |
 
 #### **工具追踪信息**
 
@@ -297,14 +306,13 @@
 
 | 生成名称 | Arize Tool |
 | - | - |
-| user\_id | - 放置在元数据中 |
-| "generate\_conversation\_name" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| user\_id | user.id（回退值）；metadata.user\_id |
+| generate\_name | name |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| outputs | output.value |
 | metadata | metadata |
-| \["generate\_name"] | tags |
 
 **生成名称追踪信息**
 

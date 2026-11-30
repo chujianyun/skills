@@ -61,11 +61,11 @@
         client = OpenAI(
           # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         response = client.responses.create(
-          model="qwen3.7-plus",
+          model="qwen4-max",
           input="用三个要点概括太阳能的优势。"
         )
 
@@ -81,13 +81,13 @@
       const openai = new OpenAI({
         // 如果未设置环境变量，请将下行替换为：apiKey: "sk-xxx",
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function main() {
         try {
           const response = await openai.responses.create({
-            model: "qwen3.7-plus",
+            model: "qwen4-max",
             input: "用三个要点概括太阳能的优势。"
           });
 
@@ -102,11 +102,11 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen4-max",
         "input": "用三个要点概括太阳能的优势。",
         "enable_thinking": true
       }'
@@ -135,12 +135,14 @@
     - 运行过程中几乎不产生排放。
     ```
 
+    以下为 qwen3.8-max 的历史响应示例。
+
     <Accordion title="完整 JSON 响应">
       ```json
       {
         "created_at": 1772249518,
         "id": "7ad48c6b-3cc4-904f-9284-5f419c6c5xxx",
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "object": "response",
         "output": [
           {
@@ -208,11 +210,11 @@
         client = OpenAI(
           # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
-          model="qwen3.7-plus",
+          model="qwen3.8-max",
           messages=[
             {"role": "system", "content": "You are a helpful assistant."},
             {"role": "user", "content": "用三个要点概括太阳能的优势。"},
@@ -238,12 +240,12 @@
             OpenAIClient client = OpenAIOkHttpClient.builder()
                 // 如果未设置环境变量，请将下行替换为：.apiKey("sk-xxx")
                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+                .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
                 .build();
 
             // 创建 ChatCompletion 参数
             ChatCompletionCreateParams params = ChatCompletionCreateParams.builder()
-                .model("qwen3.7-plus")
+                .model("qwen3.8-max")
                 .addSystemMessage("You are a helpful assistant.")
                 .addUserMessage("用三个要点概括太阳能的优势。")
                 .build();
@@ -268,12 +270,12 @@
         {
           // 如果未设置环境变量，请将下行替换为：apiKey: "sk-xxx",
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
 
         }
       );
       const completion = await openai.chat.completions.create({
-        model: "qwen3.7-plus",
+        model: "qwen3.8-max",
         messages: [
           { role: "system", content: "You are a helpful assistant." },
           { role: "user", content: "用三个要点概括太阳能的优势。" }
@@ -304,7 +306,7 @@
         apiKey := os.Getenv("DASHSCOPE_API_KEY")
         client := openai.NewClient(
           option.WithAPIKey(apiKey),
-          option.WithBaseURL("https://dashscope.aliyuncs.com/compatible-mode/v1"),
+          option.WithBaseURL("https://maas.qianwenaiapi.com/compatible-mode/v1"),
         )
         chatCompletion, err := client.Chat.Completions.New(
           context.TODO(), openai.ChatCompletionNewParams{
@@ -312,7 +314,7 @@
               openai.SystemMessage("You are a helpful assistant."),
               openai.UserMessage("用三个要点概括太阳能的优势。"),
             },
-            Model: "qwen3.7-plus",
+            Model: "qwen3.8-max",
           },
         )
 
@@ -344,9 +346,9 @@
         {
           // 如果未设置环境变量，请将下行替换为：string? apiKey = "sk-xxx";
           string? apiKey = Environment.GetEnvironmentVariable("DASHSCOPE_API_KEY");
-          string url = "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions";
+          string url = "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions";
           string jsonContent = @"{
-            ""model"": ""qwen3.7-plus"",
+            ""model"": ""qwen3.8-max"",
             ""messages"": [
               {
                 ""role"": ""system"",
@@ -404,7 +406,7 @@
       ```php PHP
       <?php
       // 设置请求 URL
-      $url = 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions';
+      $url = 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions';
       // 如果未设置环境变量，请将下行替换为：$apiKey = "sk-xxx";
       $apiKey = getenv('DASHSCOPE_API_KEY');
       // 设置请求头
@@ -414,7 +416,7 @@
       ];
       // 设置请求体
       $data = [
-        "model" => "qwen3.7-plus",
+        "model" => "qwen3.8-max",
         "messages" => [
           [
             "role" => "system",
@@ -452,11 +454,11 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "messages": [
           {
             "role": "system",
@@ -501,7 +503,7 @@
         },
         "created": 1726127645,
         "system_fingerprint": null,
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "id": "chatcmpl-81951b98-28b8-9659-ab07-xxxxxx"
       }
       ```
@@ -510,38 +512,37 @@
 
   <Tab title="DashScope">
     <Note>
-      qwen3.7-max、qwen3.7-max-2026-05-20 和 qwen3.6-max-preview 仅支持文本接口（`Generation`）。qwen3.8-max、qwen3.7-max-2026-06-08、Qwen3.6 和 Qwen3.5 系列需要使用多模态接口（`MultiModalConversation`）。本标签页的示例使用 `qwen-plus`，通过文本接口调用。如需使用多模态接口，请参见**多模态接口**标签页。
+      在 DashScope API 中，模型的接口类型由输入模态决定：输入模态仅含文本的模型使用文本接口（Python SDK 2.0 为 `client.chat.completions.create`，Java SDK 为 `Generation`），输入模态包含图片或视频的模型使用多模态接口（Python SDK 2.0 为 `client.multimodal.chat.create`，Java SDK 为 `MultiModalConversation`），即使只传入文本也需要使用多模态接口。使用前请确认所选模型的输入模态（模型清单参见[文本生成模型](/developer-guides/getting-started/text-generation-models)），用错接口会提示 `url error` 错误。如需传入图片或视频，请参见[分析图像与视频](/developer-guides/multimodal/vision)。本标签页的示例使用 `qwen-plus`，通过文本接口调用。如需使用多模态接口，请参见**多模态接口**标签页。
     </Note>
 
     <CodeGroup>
       ```python Python
-      import json
       import os
-      from dashscope import Generation
       import dashscope
+      from dashscope import DashScopeError
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 如果未设置环境变量，请将下行替换为：api_key = "sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {"role": "system", "content": "You are a helpful assistant."},
         {"role": "user", "content": "用三个要点概括太阳能的优势。"},
       ]
-      response = Generation.call(
-        # 如果未设置环境变量，请将下行替换为：api_key = "sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
-        model="qwen-plus",
-        messages=messages,
-        result_format="message",
-      )
-
-      if response.status_code == 200:
-        print(response.output.choices[0].message.content)
+      try:
+        response = client.chat.completions.create(
+          model="qwen-plus",
+          messages=messages,
+        )
+        print(response.choices[0].message.content)
         # 查看完整响应，取消注释下行
-        # print(json.dumps(response, default=lambda o: o.__dict__, indent=4))
-      else:
-        print(f"HTTP 状态码：{response.status_code}")
-        print(f"错误码：{response.code}")
-        print(f"错误信息：{response.message}")
+        # print(response.model_dump_json(indent=2))
+      except DashScopeError as e:
+        print(f"HTTP 状态码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
       ```
 
       ```java Java
@@ -560,7 +561,7 @@
 
       public class Main {
         public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           Message systemMsg = Message.builder()
               .role(Role.SYSTEM.getValue())
               .content("You are a helpful assistant.")
@@ -617,7 +618,7 @@
 
       async function callApi() {
         try {
-            const response = await fetch('https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation', {
+            const response = await fetch('https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation', {
             method: 'POST',
             headers: {
               'Authorization': `Bearer ${apiKey}`,
@@ -676,7 +677,7 @@
 
         // 创建 HTTP 客户端和请求
         client := &http.Client{}
-        req, _ := http.NewRequest("POST", "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation", bytes.NewBuffer(jsonData))
+        req, _ := http.NewRequest("POST", "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation", bytes.NewBuffer(jsonData))
 
         // 设置请求头
         apiKey := os.Getenv("DASHSCOPE_API_KEY")
@@ -717,7 +718,7 @@
           // 如果未设置环境变量，请将下行替换为：string? apiKey = "sk-xxx";
           string? apiKey = Environment.GetEnvironmentVariable("DASHSCOPE_API_KEY");
           // 设置请求 URL 和内容
-          string url = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation";
+          string url = "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation";
           string jsonContent = @"{
             ""model"": ""qwen-plus"",
             ""input"": {
@@ -773,7 +774,7 @@
 
       ```php PHP
       <?php
-      $url = "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation";
+      $url = "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation";
       $apiKey = getenv('DASHSCOPE_API_KEY');
 
       $data = [
@@ -824,7 +825,7 @@
       ```
 
       ```bash curl
-      curl --location "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+      curl --location "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header "Content-Type: application/json" \
       --data '{
@@ -883,15 +884,21 @@
   </Tab>
 
   <Tab title="DashScope -- 多模态接口">
-    qwen3.8-max、qwen3.7-max-2026-06-08、Qwen3.6 和 Qwen3.5 系列的 DashScope API 需使用多模态接口（`MultiModalConversation`），而非文本接口（`Generation`）。直接运行上一标签页的示例会提示 url error 错误。用户消息的 content 必须是对象数组。
+    qwen4-max、qwen3.8-max、qwen3.8-max-0902、qwen3.7-max-2026-06-08、Qwen3.6 和 Qwen3.5 系列的 DashScope API 需使用多模态接口，而非文本接口。直接运行上一标签页的示例会提示 url error 错误。用户消息的 content 必须是对象数组。
+
+    DashScope Python SDK 2.0 使用 `client.multimodal.chat.create` 接口，Java SDK 使用 `MultiModalConversation` 类。
 
     <CodeGroup>
       ```python Python
       import os
       import dashscope
-      from dashscope import MultiModalConversation
+      from dashscope import DashScopeError
 
-      dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+      client = dashscope.Client(
+        # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {"role": "system", "content": "You are a helpful assistant."},
@@ -900,21 +907,16 @@
           "content": [{"text": "用三个要点概括太阳能的优势。"}],
         },
       ]
-      response = MultiModalConversation.call(
-        # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
-        model="qwen3.7-plus",
-        messages=messages,
-      )
-
-      if response.status_code == 200:
-        print(response.output.choices[0].message.content[0]["text"])
-        # 查看完整响应，取消注释下行
-        # import json; print(json.dumps(response, default=lambda o: o.__dict__, indent=4))
-      else:
-        print(f"HTTP 状态码：{response.status_code}")
-        print(f"错误码：{response.code}")
-        print(f"错误信息：{response.message}")
+      try:
+        response = client.multimodal.chat.create(
+          model="qwen3.8-max",
+          messages=messages,
+        )
+        print(response.output_text)
+      except DashScopeError as e:
+        print(f"HTTP 状态码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
       ```
 
       ```java Java
@@ -934,7 +936,7 @@
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
 
         public static void main(String[] args) {
@@ -947,7 +949,7 @@
             MultiModalConversationParam param = MultiModalConversationParam.builder()
                 // 如果未设置环境变量，请将下行替换为：.apiKey("sk-xxx")
                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                .model("qwen3.7-plus")
+                .model("qwen3.8-max")
                 .messages(Arrays.asList(userMessage))
                 .build();
             MultiModalConversationResult result = conv.call(param);
@@ -960,11 +962,11 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "input": {
           "messages": [
             {"role": "system", "content": "You are a helpful assistant."},
@@ -1033,7 +1035,7 @@
       client = AsyncOpenAI(
         # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
 
       # 定义异步任务
@@ -1081,7 +1083,7 @@
           OpenAIClientAsync client = OpenAIOkHttpClientAsync.builder()
               // 如果未设置环境变量，请将下行替换为：.apiKey("sk-xxx")
               .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .baseUrl("https://dashscope.aliyuncs.com/compatible-mode/v1")
+              .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
               .build();
 
           // 定义问题列表
@@ -1127,29 +1129,29 @@
     DashScope SDK 仅在 Python 中支持异步文本生成调用。
 
     ```python
-    # DashScope Python SDK 版本须 >= 1.19.0
+    # 需要 dashscope 2.0.1 及以上版本
     import asyncio
     import platform
-    from dashscope.aigc.generation import AioGeneration
     import os
     import dashscope
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+
+    aclient = dashscope.AsyncClient(
+      # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
     # 定义异步任务
     async def task(question):
       print(f"发送问题：{question}")
-      response = await AioGeneration.call(
-        # 如果未设置环境变量，请将下行替换为：api_key="sk-xxx",
-        api_key=os.getenv("DASHSCOPE_API_KEY"),
+      response = await aclient.chat.completions.create(
         model="qwen-plus",
-        messages=[{"role": "system", "content": "You are a helpful assistant."},
-                      {"role": "user", "content": question}],
-        result_format="message",
+        messages=[
+          {"role": "system", "content": "You are a helpful assistant."},
+          {"role": "user", "content": question},
+        ],
       )
-      if response.status_code == 200:
-        print(f"模型回复：{response.output.choices[0].message.content}")
-      else:
-        print(f"请求失败：code={response.status_code}, message={response.message}")
+      print(f"模型回复：{response.choices[0].message.content}")
 
     # 主异步函数
     async def main():
@@ -1199,6 +1201,45 @@
 - **工具调用**：让模型获取天气、交通等实时数据，或执行调用 API、发送邮件等操作。
 - **记忆机制**：为模型提供短期和长期记忆，使其理解对话历史。
 
+### 控制回复多样性
+
+`temperature` 和 `top_p` 用于控制生成文本的多样性。数值越高，内容越多样；数值越低，内容越确定。为准确评估参数效果，建议每次只调整一个。
+
+- **temperature**：范围 \[0, 2)。侧重调整随机性。
+- **top\_p**：范围 (0, 1]。通过概率阈值筛选回复。
+
+以下示例展示不同参数设置对生成内容的影响。输入提示词为："写一个三句话的短故事，主角是一只猫和一束阳光。"
+
+- **高多样性**（示例 `temperature`=0.9）：适用于需要创意、想象力和新颖表达的场景，如创意写作、头脑风暴或市场营销文案。
+
+```plaintext
+阳光斜斜地切进窗台，橘猫蹑手蹑脚走近那块发光的方砖，绒毛瞬间被染成熔化的蜜糖。
+它伸出前爪轻拍光斑，却像踩进温热的池水般陷了进去，整片阳光顺着肉垫汩汩漫上脊背。
+午后忽然变得很重——猫儿蜷在流动的金砂里，听见时光在呼噜声中轻轻融化。
+```
+
+- **高确定性**（示例 `temperature`=0.1）：适用于要求内容准确、严谨和可预测的场景，如事实问答、代码生成或法律文本。
+
+```plaintext
+午后，一只老猫蜷在窗台，数着光斑打盹。
+阳光轻轻跃过它斑驳的脊背，像在翻阅一本旧相册。
+尘埃浮起又落下，仿佛时光低语：你曾年轻，我也炽热。
+```
+
+<Accordion title="原理介绍">
+  **temperature**：
+
+  - temperature 越高，Token 概率分布越平坦（高概率 Token 的概率降低，低概率 Token 的概率上升），模型选择下一个 Token 时更随机。
+  - temperature 越低，Token 概率分布越陡峭（高概率 Token 被选取的概率更高，低概率 Token 的概率更低），模型更倾向于选择高概率的少数 Token。
+
+  **top\_p**：
+
+  top\_p 采样从概率最高的 Token 集合中采样：将所有可能的下一个 Token 按概率从高到低排序，从概率最高的 Token 开始累加，直至概率总和达到阈值（例如 top\_p=0.8），再从这些 Token 中随机选择一个输出。
+
+  - top\_p 越高，考虑的 Token 越多，生成的文本更多样。
+  - top\_p 越低，考虑的 Token 越少，生成的文本更集中和确定。
+</Accordion>
+
 ### 探索更多文本生成功能
 
 适用于复杂场景：
@@ -1228,6 +1269,14 @@ Qwen API 无法直接访问或解析网页链接。你可以使用[工具调用]
 **为什么通义千问 Web 端和 API 的回复不同？**
 
 通义千问 Web 端在 Qwen API 基础上做了额外的工程优化，支持网页解析、联网搜索、绘图、PPT 生成等功能。这些能力不属于大语言模型 API 本身，你可以通过[工具调用](/developer-guides/tool-calling/function-calling)来实现类似效果。
+
+**如何处理模型超时？**
+
+使用[流式输出](/developer-guides/run-and-scale/streaming)可避免超时。流式输出在生成过程中逐步返回 Token，无需等待完整响应。
+
+非流式调用的最大超时时间不少于 300 秒，实际时长因模型而异。若超时仍未完成，服务会中断请求并返回已生成的内容，不再报超时错误。此时响应头包含 `x-dashscope-partialresponse: true`，表示返回的是超时前的部分结果。若无法获取响应头（例如通过 SDK 调用），可通过 `finish_reason` 字段辅助判断：值为 `null` 表示生成内容不完整（但不一定是触发了超时）。
+
+模型可以基于不完整的内容继续生成，详见[续写未完成的输出](/developer-guides/text-generation/partial-mode#续写未完成的输出)。Java SDK 暂不支持续写模式。
 
 **模型能直接生成 Word、Excel、PDF 或 PPT 文件吗？**
 

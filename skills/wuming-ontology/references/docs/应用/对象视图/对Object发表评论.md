@@ -10,4 +10,4 @@
 
 ![评论](../../../assets/foundry/object-views/comments_in_helper.png)
 
-Object Explorer对Object的评论*不*与[Workshop中的评论微件](https://www.palantir.com/docs/foundry/workshop/widgets-comments/)相关。
+Object Explorer对Object的评论*不*与[Workshop中的评论微件](https://www.palantir.com/docs/zh/foundry/workshop/widgets-comments/)相关。

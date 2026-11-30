@@ -353,7 +353,7 @@ Below are a few different examples to give you a sense of the Pregel API.
 
 ## High-level API
 
-LangGraph provides two high-level APIs for creating a Pregel application: the [StateGraph (Graph API)](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md) and the [Functional API](Build%20with%20the%20Functional%20API/Functional%20API%20overview.md).
+LangGraph provides two high-level APIs for creating a Pregel application: the [StateGraph (Graph API)](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md) and the [Functional API](Functional%20API%20overview.md).
 
 > [tab] StateGraph (Graph API)
 >
@@ -429,7 +429,7 @@ LangGraph provides two high-level APIs for creating a Pregel application: the [S
 
 > [tab] Functional API
 >
-> In the [Functional API](Build%20with%20the%20Functional%20API/Functional%20API%20overview.md), you can use an [`@entrypoint`](https://reference.langchain.com/python/langgraph/func/entrypoint) to create a Pregel application. The `entrypoint` decorator allows you to define a function that takes input and returns output.
+> In the [Functional API](Functional%20API%20overview.md), you can use an [`@entrypoint`](https://reference.langchain.com/python/langgraph/func/entrypoint) to create a Pregel application. The `entrypoint` decorator allows you to define a function that takes input and returns output.
 >
 > ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from typing import TypedDict

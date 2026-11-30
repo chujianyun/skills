@@ -8,66 +8,93 @@
 
 Cline 是一款 VSCode 智能编程插件，可以通过 Token Plan 个人版、Token Plan 团队版或按量计费接入千问AI平台。
 
-## 安装 Cline
+## 快速开始 <span id="cline-quickstart-h" /> <span id="cline_install_h2" /> <span id="cline_config_h2" />
 
-1. 下载并安装 [VSCode](https://code.visualstudio.com/)。
-2. 打开 VSCode，在扩展商店搜索 `Cline` 并安装。
+<Steps>
+  <Step title="获取 API Key">
+    根据所选计费方案获取 API Key：
 
-## 配置接入凭证
+    - Token Plan 个人版：[创建或查看 API Key](https://platform.qianwenai.com/home/api-keys)
+    - Token Plan 团队版：[分配坐席并获取 API Key](https://platform.qianwenai.com/home/api-keys)
+    - 按量计费：[千问AI平台 API Key](https://platform.qianwenai.com/home/api-keys)
+  </Step>
 
-安装完成后，点击左侧边栏的 Cline 图标进入配置界面。点击 **Bring my own API key**，选择 **OpenAI Compatible** 作为 API Provider，根据所选方案填入对应参数。如果之前使用过 Cline，请点击右上角的设置按钮进入配置界面。
+  <Step title="配置模型">
+    下载并安装 [VSCode](https://code.visualstudio.com/)，在扩展商店搜索 `Cline` 并安装。安装完成后，点击左侧边栏的 Cline 图标进入配置界面，点击 **Bring my own API key**，将 API Provider 设为 **OpenAI Compatible**，按所选方案填写。已配置过 Cline 时，点击右上角设置图标进入配置界面。
 
-千问AI平台提供以下计费方案，根据需要选择：
+    <Tabs>
+      <Tab title="Token Plan">
+        <span id="cline_tpp_h3" />
 
-- **Token Plan 个人版**：按 token 消耗抵扣个人 Credits。
-- **Token Plan 团队版**：按坐席订阅，按 token 消耗抵扣 Credits。
-- **按量计费**：按实际调用量后付费。
+        <span id="cline_tp_h3" />
 
-### Token Plan 个人版
+| 配置项          | 值                                                                                                                                                |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| API Provider | 选择 **OpenAI Compatible**                                                                                                                         |
+| Base URL     | `https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1`                                                                                    |
+| API Key      | Token Plan API Key                                                                                                                               |
+| Model ID     | 填写[个人版](/token-plan/personal/token-plan-personal-overview#tppo-h-models)或[团队版](/token-plan/team/token-plan-team-overview#tpto-h-models)支持的文本生成模型 |
+      </Tab>
 
-| 配置项              | 说明                                                                                                 |
-| ---------------- | -------------------------------------------------------------------------------------------------- |
-| **API Provider** | 选择 **OpenAI Compatible**。                                                                          |
-| **Base URL**     | `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`                               |
-| **API Key**      | 填入 Token Plan 个人版专属 [API Key](https://platform.qianwenai.com/home/api-keys)。                       |
-| **Model ID**     | 填入 Token Plan 个人版[支持的模型](/token-plan/personal/token-plan-personal-overview#支持的模型)，如 `qwen3.8-max`。 |
+      <Tab title="按量计费">
+        <span id="cline_payg_h3" />
 
-### Token Plan 团队版
+| 配置项          | 值                                                  |
+| ------------ | -------------------------------------------------- |
+| API Provider | 选择 **OpenAI Compatible**                           |
+| Base URL     | `https://maas.qianwenaiapi.com/compatible-mode/v1` |
+| API Key      | 千问AI平台 API Key                                     |
+| Model ID     | 例如 `qwen3.8-max` 或 `qwen3.8-flash`                 |
+      </Tab>
+    </Tabs>
+  </Step>
 
-| 配置项              | 说明                                                                           |
-| ---------------- | ---------------------------------------------------------------------------- |
-| **API Provider** | 选择 **OpenAI Compatible**。                                                    |
-| **Base URL**     | `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`         |
-| **API Key**      | 填入 Token Plan 团队版专属 [API Key](https://platform.qianwenai.com/home/api-keys)。 |
-| **Model ID**     | 填入 Token Plan 团队版[支持的模型](/token-plan/overview)，如 `qwen3.8-max`。              |
+  <Step title="验证">
+    <span id="cline-verify-h" />
 
-### 按量计费
+    在 Cline 对话面板发送一条消息，模型正常返回响应即表示配置成功。
+  </Step>
+</Steps>
 
-| 配置项              | 说明                                                                   |
-| ---------------- | -------------------------------------------------------------------- |
-| **API Provider** | 选择 **OpenAI Compatible**。                                            |
-| **Base URL**     | `https://dashscope.aliyuncs.com/compatible-mode/v1`                  |
-| **API Key**      | 填入千问AI平台 [API Key](/developer-guides/administration/api-keys)。       |
-| **Model ID**     | 填入[支持的模型](/developer-guides/getting-started/text-generation-models)。 |
+## 接入 CLI 工具 <span id="cline_cli_h" />
 
-如果使用 Qwen3（思考模式）或 QwQ 模型，需在设置界面点击 `MODEL CONFIGURATION`，勾选 **Enable R1 messages format**。
+[千问AI平台 CLI](/api-reference/preparation/cli) 安装时会向 `~/.cline/skills/` 注册 Skill，Cline 可以通过对话调用平台能力。前置要求 [Node.js](https://nodejs.org/zh-cn/download) 18+。
 
-## 常见问题
+<Steps>
+  <Step title="安装 CLI">
+    在 Cline 对话中执行：
 
-### 错误码
+    ```plaintext
+    请帮我全局安装千问AI平台 CLI 命令行工具：npm install -g @qianwenai/qianwen-cli
+    ```
+  </Step>
 
-配置过程中遇到报错，请参考对应计费方案的常见问题文档：
+  <Step title="配置 API Key">
+    前往[千问AI平台控制台](https://platform.qianwenai.com/home/api-keys)获取 API Key，然后在对话中让 Cline 配置该 API Key。
+  </Step>
+</Steps>
 
-- 按量付费：[错误码排查](/api-reference/preparation/error-messages)
-- Token Plan 个人版：[Token Plan 常见问题](/token-plan/faq)
-- Token Plan 团队版：[Token Plan 团队版常见问题](/token-plan/faq)
+## 错误码 <span id="cline_faq_error_h3" />
 
-### 报错 401 Incorrect API key provided
+配置过程中遇到报错，参考对应计费方案的常见问题文档：
 
-可能原因：
+- Token Plan：[Token Plan 常见问题](/token-plan/token-plan-faq)
+- 按量计费：[错误码](/api-reference/preparation/error-messages)
 
-- API Key 与 Base URL 不匹配。两种计费方案的 API Key 不通用，请确认 API Key 和 Base URL 来自同一方案。
+## 常见问题 <span id="cline_faq_h2" />
 
-### 报错 400 InternalError.Algo.InvalidParameter
+<AccordionGroup>
+  <Accordion title="报错 401 Incorrect API key provided">
+    <span id="cline_faq_401_h3" />
 
-请在设置界面点击 `MODEL CONFIGURATION`，勾选 **Enable R1 messages format**。
+    可能原因：
+
+    - API Key 与 Base URL 不匹配。不同计费方案的 API Key 不通用，请确认 API Key 和 Base URL 来自同一方案。
+  </Accordion>
+
+  <Accordion title="报错 400 InternalError.Algo.InvalidParameter">
+    <span id="cline_faq_qwq_h3" />
+
+    使用 Qwen3 思考模式或 QwQ 模型时，在设置界面点击 `MODEL CONFIGURATION`，勾选 **Enable R1 messages format**。
+  </Accordion>
+</AccordionGroup>

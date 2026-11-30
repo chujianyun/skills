@@ -7,7 +7,7 @@
 ## 前提条件
 
 1. 完成 [入门](../%E5%85%A5%E9%97%A8.md) 教程，了解如何设置基本的操作。
-2. 设置 [Webhook](https://www.palantir.com/docs/foundry/data-connection/webhooks-setup/)，以创建与外部系统的连接。您可能需要与具有连接到源系统权限的系统管理员合作，才能创建 Webhook。
+2. 设置 [Webhook](https://www.palantir.com/docs/zh/foundry/data-connection/webhooks-setup/)，以创建与外部系统的连接。您可能需要与具有连接到源系统权限的系统管理员合作，才能创建 Webhook。
 
 ## 步骤
 
@@ -45,4 +45,4 @@
 
 * 查看 [Webhooks](Webhooks.md) 部分，了解操作中 Webhooks 的所有可用选项。
 * 学习如何使用 [函数](Webhooks.md#input-parameters) 配置 Webhook 输入参数。
-* 了解更多关于数据连接中的 [Webhooks 概念](https://www.palantir.com/docs/foundry/data-connection/webhooks-overview/)。
+* 了解更多关于数据连接中的 [Webhooks 概念](https://www.palantir.com/docs/zh/foundry/data-connection/webhooks-overview/)。

@@ -8,7 +8,7 @@
 
 ## 部署列表
 
-前往千问AI平台控制台的[部署页面](https://platform.qianwenai.com/home/model-production/deployments)查看工作区中的所有部署。
+前往工作台的[部署页面](https://platform.qianwenai.com/home/model-production/deployments)查看工作区中的所有部署。
 
 - 按名称**搜索**。
 
@@ -72,3 +72,25 @@
 <Note>
   MU 预付费在首月内提前退订时，日单价按 1.2 倍计算。
 </Note>
+
+## 更多功能
+
+以下能力当前需在百炼平台使用，可先前往百炼控制台体验。
+
+<CardGroup cols={2}>
+  <Card title="吞吐预留" icon="gauge" href="https://bailian.console.aliyun.com/cn-beijing/model/tpm-reservation">
+    为指定模型锁定专属推理容量（按 kTPM 预付费），预留额度内的调用不受公共限流影响。适合流量可预估、不能接受限流的业务；支持自动溢出按量或仅使用预留容量两种超额策略，无需改代码，仅需替换 `model` 参数。
+  </Card>
+
+  <Card title="DTU 独占算力部署" icon="cpu" href="https://bailian.console.aliyun.com/cn-beijing/model/deploy">
+    Dedicated Throughput Unit：为指定模型提供独占 GPU 资源与吞吐保障，按输入 / 输出 TPM 分别计费。适合需要资源物理隔离、微调模型部署、低延迟高并发的生产场景；同族方案 MU（Model Unit）按模型单元数量 × 时长计费，用于已有模型。
+  </Card>
+
+  <Card title="模型压缩" icon="minimize-2" href="https://bailian.console.aliyun.com/cn-beijing/model/compress">
+    通过量化、剪枝等技术在保留模型效果的前提下减小体积、降低推理成本，适合对时延和成本敏感的部署场景。
+  </Card>
+
+  <Card title="机密推理" icon="shield-check" href="https://bailian.console.aliyun.com/cn-beijing/model/confidential-inference">
+    对请求体中的 `input` 字段进行 AES 对称加密、AES 密钥再由平台 RSA 公钥加密后传输，实现推理链路中的内容加密。适合请求包含敏感信息、需通过公网传输的场景；DashScope Java / Python SDK 可开箱开启加密开关。
+  </Card>
+</CardGroup>

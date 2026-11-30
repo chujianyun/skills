@@ -4,64 +4,93 @@
 
 # Token Plan 概述
 
-> Token Plan 是千问AI平台推出的 AI 大模型订阅服务，以 Credits 统一计量，支持多种 AI 编程和智能体工具。提供个人版和团队版两个版本，满足从个人开发者到企业团队的不同需求。
+> Token Plan 是千问AI平台推出的 AI 大模型订阅服务，以 Credits 统一计量，支持在兼容的 AI 工具中交互式使用。
 
-## 产品简介
+<meta property="og:title" content="Token Plan 概述" />
 
-Token Plan 采用 Credits 统一抵扣机制，一份订阅即可在 Claude Code、Cursor、Qwen Code、Qoder、Qoder CN、OpenClaw 等主流 AI 编程和智能体工具中使用。支持文本生成、图像生成、视频生成、语音识别、实时语音对话等多种模型，以及联网搜索、代码解释器等 Harness 工具。
+## 快速接入
 
-- **个人版**：面向个人开发者，提供 Lite、Standard、Pro 三个档位，按周期限额计费。支持购买加油包补充额度。
-- **团队版**：面向团队和企业，提供标准席位、高级席位、尊享席位三个档位，支持多席位管理、用量分析，承诺不使用数据训练模型。
+选择套餐并获取 API Key，按使用的工具复制命令完成接入。
 
-## 个人版
+<CardGroup cols={3}>
+  <Card title="1. 购买套餐">
+    <Tabs>
+      <Tab title="个人版" id="buy-personal">
+        选择套餐档位，[订阅个人版](https://platform.qianwenai.com/pricing/token-plan)，支持包月、包季、包年订阅。
+      </Tab>
 
-|             | **Lite 套餐**                      | **Standard 套餐**                    | **Pro 套餐**                         | **加油包**                         |
-| ----------- | -------------------------------- | ---------------------------------- | ---------------------------------- | ------------------------------- |
-| **价格**      | ~~原价 60 元/月~~<br />限时 **39 元/月** | ~~原价 180 元/月~~<br />限时 **139 元/月** | ~~原价 600 元/月~~<br />限时 **499 元/月** | 100 元/个/月<br />20,000 Credits/个 |
-| **每 7 天限额** | 2,500 Credits                    | 10,000 Credits                     | 40,000 Credits                     | 无限制                             |
+      <Tab title="团队版" id="buy-team">
+        选择席位档位和数量，[订阅团队版](https://platform.qianwenai.com/pricing/token-plan)，支持包月、包季、包年订阅。
+      </Tab>
+    </Tabs>
+  </Card>
 
-- **模型**：支持文本生成、图像生成、视频生成、语音识别、实时语音对话等多种模型（[查看完整列表](/token-plan/personal/token-plan-personal-overview)）
-- **Harness 工具**：支持多种 Harness 工具，以 Credits 统一抵扣（[查看详情](/token-plan/best-practices/built-in-tools)）
+  <Card title="2. 获取 API Key">
+    <Tabs>
+      <Tab title="个人版" id="key-personal">
+        生成[套餐专属 API Key](https://platform.qianwenai.com/home/analytics/token-plan/individual)，请复制并保存，之后<strong>无法再次查看</strong>。
+      </Tab>
 
-## 团队版
+      <Tab title="团队版" id="key-team">
+        分配席位并生成[套餐专属 API Key](https://platform.qianwenai.com/home/analytics/token-plan/team)，请复制并保存，之后<strong>无法再次查看</strong>。
+      </Tab>
+    </Tabs>
+  </Card>
 
-### 席位套餐
+  <Card title="3. 接入 AI 工具">
+    在下方「接入 AI 工具」中选择工具，按对应接入指南中的 Token Plan 个人版或团队版配置操作。没有可用的 AI 工具？请使用[通用接入指南](/developer-guides/clients-and-developer-tools/other-tools)。
+  </Card>
+</CardGroup>
 
-| 席位类型          | 定价                                       | 每月总额度                |
-| ------------- | ---------------------------------------- | -------------------- |
-| 标准席位 Standard | ~~原价 198 元/席位/月~~<br />限时 **150 元/席位/月** | 25,000 Credits/席位/月  |
-| 高级席位 Pro      | ~~原价 698 元/席位/月~~<br />限时 **550 元/席位/月** | 100,000 Credits/席位/月 |
-| 尊享席位 Max      | ¥1,398/席位/月                              | 250,000 Credits/席位/月 |
+## 接入 AI 工具 <span id="connect-tools" />
 
-### 加油包
+选择你使用的工具，按接入指南中的 Token Plan 个人版或团队版配置操作。
 
-| 档位  | 价格          | 额度                |
-| --- | ----------- | ----------------- |
-| 加油包 | 5,000 元/个/月 | 625,000 Credits/个 |
+<CardGroup cols={3}>
+  <Card title="Qoder" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f9234.svg" href="/developer-guides/clients-and-developer-tools/qoder">面向真实软件开发的 Agentic 编码平台</Card>
+  <Card title="Claude Code" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f923d.svg" href="/developer-guides/clients-and-developer-tools/claude-code">AI 终端编码助手，支持自然语言编程</Card>
+  <Card title="Codex" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f9232.svg" href="/developer-guides/clients-and-developer-tools/codex">OpenAI 推出的命令行编程工具</Card>
+  <Card title="Qwen Code" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f9231.svg" href="/developer-guides/clients-and-developer-tools/qwen-code">开源命令行 AI 编码工具</Card>
+  <Card title="OpenClaw" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f923f.svg" href="/developer-guides/clients-and-developer-tools/openclaw">开源、自托管个人 AI 助手</Card>
+  <Card title="Hermes Agent" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f923e.svg" href="/developer-guides/clients-and-developer-tools/hermes-agent">开源 AI 代理框架，内置自学习循环</Card>
+  <Card title="Trae" icon="https://api.iconify.design/thesvg-color/trae.svg" href="/developer-guides/clients-and-developer-tools/trae">自定义模型接入，无需安装插件</Card>
+  <Card title="DeepSeek Harness" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f9249.svg" href="/developer-guides/clients-and-developer-tools/deepseek-harness">开源插件化 Agent 框架，Web UI 与命令行双模式</Card>
+  <Card title="WorkBuddy" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f9248.svg" href="/developer-guides/clients-and-developer-tools/workbuddy">桌面 AI Agent 工作台</Card>
+  <Card title="通用接入指南" icon="https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/common/images/6a4b3c2d1e0f93bb.svg" href="/developer-guides/clients-and-developer-tools/other-tools">其他编程工具</Card>
+</CardGroup>
 
-### 通用特性
+## 接入其他模型
 
-- **无频次限额**：无每周限额
-- **模型**：支持文本生成、图像生成、视频生成、语音识别、实时语音对话等多种模型（[查看完整列表](/token-plan/team/token-plan-team-overview)）
-- **Harness 工具**：支持多种 Harness 工具，以 Credits 统一抵扣（[查看详情](/token-plan/best-practices/built-in-tools)）
-- **团队管理**：支持多席位管理和用量分析（[团队管理](/token-plan/team/team-management)）
+AI 工具原生只处理文本协议，图像、视频、语音等能力需要通过扩展机制接入，详见[接入概览](/token-plan/best-practices/integration-overview)。
 
-## 额度与限额
+<CardGroup cols={3}>
+  <Card title="接入决策模型" icon="BrainOutlined" href="/token-plan/best-practices/decision-model">按置信度自动放行、隐藏或转人工。</Card>
+  <Card title="接入图像生成模型" icon="ImageInPictureOutlined" href="/token-plan/best-practices/image-generation">根据文字描述生成图片。</Card>
+  <Card title="接入视频生成模型" icon="VideoOutlined" href="/token-plan/best-practices/video-generation">提交异步任务并下载视频。</Card>
+  <Card title="接入语音合成模型" icon="TextSizeOutlined" href="/token-plan/best-practices/speech-synthesis">将文本转为音频。</Card>
+  <Card title="接入语音识别模型" icon="MicrophoneOutlined" href="/token-plan/best-practices/speech-recognition">将音频转为转写文本。</Card>
+  <Card title="接入实时语音对话模型" icon="WaveSineOutlined" href="/token-plan/best-practices/realtime-voice">创建并运行实时语音客户端。</Card>
+</CardGroup>
 
-### 个人版
+## 用量与问题
 
-个人版采用 7 天固定窗口限额，限额单位为 Credits：
+<CardGroup cols={4}>
+  <Card title="用量与额度" icon="GaugeOutlined" href="/token-plan/token-plan-usage-quota">Credits 怎么计算、额度何时重置、用完了怎么办。</Card>
+  <Card title="个人版订阅与权益" icon="UserOutlined" href="/token-plan/personal/token-plan-personal-overview">升级、续费、退订，以及 Harness 权益。</Card>
+  <Card title="团队版订阅与权益" icon="TeamOutlined" href="/token-plan/team/token-plan-team-overview">席位、成员、加油包和团队管理。</Card>
+  <Card title="常见问题" icon="QuestionCircleOutlined" href="/token-plan/token-plan-faq">购买、退订、使用限制和接入报错。</Card>
+</CardGroup>
 
-- **7 天限额**：自首次调用起开启 7 天计时窗口，窗口期内累计消耗达到限额后暂停服务，需等待满 7 天后额度重置。
+## 接入 Harness 权益
 
-限额触顶即暂停服务，可购买加油包补充额度继续使用，或等待窗口周期结束后额度重置。窗口期内未用完的额度不结转至下一周期。
+个人版 Standard 与 Pro 套餐附赠 Harness 权益，可调用自研工具，不占用 Credits。订阅后系统自动识别并应用附赠的免费额度与折扣。接入方式见[接入 Harness 工具](/token-plan/best-practices/built-in-tools)，额度与折扣见[Harness 权益](/token-plan/personal/token-plan-harness-benefits)。
 
-### 团队版
+## 场景 Playbook
 
-团队版采用月度总额度制，无 7 天窗口限额。每个席位的月度额度在计费周期内可用，到期未使用的额度不结转。超出月度总额度后调用将被阻断，可购买加油包补充额度。计费周期按订购日起算（订阅月，非自然月）。例如 6 月 4 日订阅，则本计费周期有效期至下月 4 日。订阅后，系统按订阅月一次性发放全量月度额度，而非按天发放。续费仅延长订阅有效期，不会为当前计费周期叠加补充额度。
-
-## 常见问题
-
-### 个人版和团队版可以同时购买吗？
-
-可以。同一千问AI平台账号可以同时持有个人版和团队版，各自独立计费。
+<CardGroup cols={3}>
+  <Card title="AI Coding / 开发" icon="CodeOutlined" href="/token-plan/playbooks/token-plan-playbook-ai-coding-feature">给现有系统加功能、搭建个人小工具或评审代码。</Card>
+  <Card title="自媒体 / 内容创作" icon="PencilOutlined" href="/token-plan/playbooks/token-plan-playbook-redbook-cover">制作封面与文案、故事配音或商品展示视频。</Card>
+  <Card title="资料与数据处理" icon="TableOutlined" href="/token-plan/playbooks/token-plan-playbook-sheet-analysis">分析表格、提取网页字段或阅读长文并问答。</Card>
+  <Card title="生活娱乐" icon="SparklesOutlined" href="/token-plan/playbooks/token-plan-playbook-old-photo">修复老照片、规划周末出游或排查居家隐患。</Card>
+  <Card title="求职职场" icon="BriefcaseOutlined" href="/token-plan/playbooks/token-plan-playbook-resume-doctor">按岗位要求改写简历、练习面试或制作解题讲解网页。</Card>
+</CardGroup>

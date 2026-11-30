@@ -14,17 +14,17 @@
 
 图片 API 支持标准 HTTP 调用，本地测试步骤如下：
 
-1. [开通模型服务并获取 API Key](/developer-guides/getting-started/first-api-call)，然后[将 API Key 设为环境变量](/api-reference/preparation/export-api-key-env)。
+1. [开通模型服务并获取 API Key](/api-reference/preparation/api-key)，然后[将 API Key 设为环境变量](/api-reference/preparation/export-api-key-env)。
 2. 在图片 API 文档中找到 `curl` 命令，在终端（macOS/Linux）中运行，或使用 Postman、Apifox 等 API 平台（Windows）。
 
 <Expandable title="示例：文生图的 curl 命令">
   ```bash
-  curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis \
+  curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis \
     -H 'X-DashScope-Async: enable' \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H 'Content-Type: application/json' \
     -d '{
-    "model": "wan2.1-t2i-turbo",
+    "model": "wanx2.1-t2i-turbo",
     "input": {
       "prompt": "A flower shop with exquisite windows, a beautiful wooden door, and flowers on display"
     },
@@ -58,11 +58,11 @@
 
 ### 如何获取免费额度？
 
-开通千问AI平台时自动获得免费额度，有效期 90 天。详见[新用户免费额度](/resources/free-quota)。
+新用户需先完成实名认证，开通千问AI平台后自动获得免费额度，有效期 90 天。此前已开通但未完成实名认证的用户，可继续使用已有额度，额度用尽后需完成实名认证才能继续按量付费。详见[新用户免费额度](/resources/free-quota)。
 
 ### 视频模型如何计费？
 
-视频生成按成功生成的视频时长计费，失败的任务不收费。
+文生视频、图生视频按成功生成的输出视频时长计费；参考生视频（如 Wan2.7、Wan2.6）还会计入参考视频的输入计费时长，总计费时长为输入视频计费时长与输出视频时长之和。输入视频的计费时长有截断上限，不一定等于上传视频的实际时长；不同模型的计算规则见[参考生视频 · 输入视频计费规则](/developer-guides/video-generation/reference-video#输入视频计费规则)。失败的任务不收费，具体单价见[模型调用计费](/developer-guides/getting-started/pricing)。
 
 ---
 
@@ -181,15 +181,11 @@ Wan2.6 通过 `enable_interleave` 参数控制两种模式：
 
 **统一图片生成与编辑模型**：
 
-- `qwen-image-3.0-pro`（推荐）：长文本输入与复杂版面生成，10 像素小字精准渲染，12 国语言与 20+ 字体。仅支持同步调用。
-- `qwen-image-3.0`（推荐）：3.0 标准版，兼顾质量与速度。仅支持同步调用。
+- `qwen-image-3.0-pro`（推荐）：长文本输入与复杂版面生成，10 像素小字精准渲染，12 国语言与 20+ 字体。支持同步与异步调用。
+- `qwen-image-3.0`（推荐）：3.0 标准版，兼顾质量与速度。支持同步与异步调用。
+- `qwen-image-2.1-pro`：紧凑型统一模型，原生支持透明通道，可根据提示词输出带透明通道的图像；图像编辑最多支持 10 张参考图片。支持同步与异步调用。
 - `qwen-image-2.0-pro`：上一代，专业文字渲染，细粒度真实感，语义一致性更强。仅支持同步调用。
 - `qwen-image-2.0`：上一代，高质量生成，速度快于 qwen-image-2.0-pro。仅支持同步调用。
-
-**文生图模型**：
-
-- `qwen-image-max`：相比 qwen-image-plus，真实感更强、纹理和细节更丰富。
-- `qwen-image-plus` / `qwen-image`：能力相同。`qwen-image-plus` 为当前推荐选项；`qwen-image` 保留以兼容旧版。
 
 ---
 
@@ -222,7 +218,7 @@ Wan2.6 通过 `enable_interleave` 参数控制两种模式：
 
 ### 如何查看模型调用指标？
 
-模型调用指标（调用次数、成功率）在生成任务完成一小时后可在[用量分析](https://platform.qianwenai.com/home/analytics)页面查看。另见：[账单查询与费用管理](/resources/bill-query)。
+模型调用指标（调用次数、成功率）在生成任务完成一小时后可在[按量付费用量](https://platform.qianwenai.com/home/analytics/pay-as-you-go/usage)页面查看。另见：[账单查询与费用管理](/resources/bill-query)。
 
 ---
 

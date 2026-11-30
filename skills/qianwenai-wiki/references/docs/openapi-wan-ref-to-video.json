@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -72,17 +72,17 @@
           {
             "lang": "curl",
             "label": "多角色（提交任务）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.6-r2v-flash\",\n  \"input\": {\n    \"prompt\": \"Character2 sits on a chair by the window, holding character3, and plays a soothing American country folk song next to character4. Character1 says to Character2: \\\"that sounds great\\\"\",\n    \"reference_urls\": [\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260205/aacgyk/wan-r2v-role1.mp4\",\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260205/mmizqq/wan-r2v-role2.mp4\",\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\",\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n    ]\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 10,\n    \"audio\": true,\n    \"shot_type\": \"multi\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.6-r2v-flash\",\n  \"input\": {\n    \"prompt\": \"Character2 sits on a chair by the window, holding character3, and plays a soothing American country folk song next to character4. Character1 says to Character2: \\\"that sounds great\\\"\",\n    \"reference_urls\": [\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260205/aacgyk/wan-r2v-role1.mp4\",\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260205/mmizqq/wan-r2v-role2.mp4\",\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qpzxps/wan-r2v-object4.png\",\n      \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png\"\n    ]\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 10,\n    \"audio\": true,\n    \"shot_type\": \"multi\",\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "单角色（提交任务）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.6-r2v-flash\",\n  \"input\": {\n    \"prompt\": \"Create a festive holiday unboxing experience. Shot 1 [0-2s]: Character1 sits by a beautifully decorated Christmas tree with twinkling lights, holding a wrapped gift box with elegant red and gold wrapping. Shot 2 [2-4s]: Close-up as Character1 carefully unwraps the gift, revealing premium skincare products inside. Shot 3 [4-6s]: Character1 applies the product with delight, saying: \\\"This holiday glow is exactly what I wanted!\\\" Shot 4 [6-10s]: Character1 admires their radiant skin in a handheld mirror, surrounded by festive decorations, ending with a warm smile to camera.\",\n    \"reference_urls\": [\"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260205/mjgmzx/wan-r2v-role-4.mp4\"]\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 10,\n    \"shot_type\": \"multi\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.6-r2v-flash\",\n  \"input\": {\n    \"prompt\": \"Create a festive holiday unboxing experience. Shot 1 [0-2s]: Character1 sits by a beautifully decorated Christmas tree with twinkling lights, holding a wrapped gift box with elegant red and gold wrapping. Shot 2 [2-4s]: Close-up as Character1 carefully unwraps the gift, revealing premium skincare products inside. Shot 3 [4-6s]: Character1 applies the product with delight, saying: \\\"This holiday glow is exactly what I wanted!\\\" Shot 4 [6-10s]: Character1 admires their radiant skin in a handheld mirror, surrounded by festive decorations, ending with a warm smile to camera.\",\n    \"reference_urls\": [\"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260205/mjgmzx/wan-r2v-role-4.mp4\"]\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 10,\n    \"shot_type\": \"multi\",\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "静音视频（提交任务）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.6-r2v-flash\",\n  \"input\": {\n    \"prompt\": \"character1 drinks bubble tea while dancing spontaneously to the music.\",\n    \"reference_urls\": [\"https://cdn.wanx.aliyuncs.com/static/demo-wan26/vace.mp4\"]\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"shot_type\": \"multi\",\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"wan2.6-r2v-flash\",\n  \"input\": {\n    \"prompt\": \"character1 drinks bubble tea while dancing spontaneously to the music.\",\n    \"reference_urls\": [\"https://cdn.wanx.aliyuncs.com/static/demo-wan26/vace.mp4\"]\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"shot_type\": \"multi\",\n    \"audio\": false,\n    \"watermark\": true\n  }\n}'"
           }
         ]
       }
@@ -183,7 +183,7 @@
           {
             "lang": "curl",
             "label": "cURL - 查询任务结果",
-            "source": "# 将 {task_id} 替换为提交任务时返回的实际任务 ID\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为提交任务时返回的实际任务 ID\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

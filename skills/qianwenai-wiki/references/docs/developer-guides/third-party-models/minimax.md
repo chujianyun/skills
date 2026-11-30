@@ -6,10 +6,6 @@
 
 > 本文档介绍如何调用千问AI平台部署的 MiniMax 模型推理服务。
 
-<Warning>
-  MiniMax-M2.1 将于**2026年10月10日**下架。推荐转用：qwen3.7-plus、qwen3.8-max、qwen3.7-max、qwen3.7-flash。
-</Warning>
-
 ## 快速开始
 
 API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如果通过 SDK 调用，需要安装对应 SDK。
@@ -26,7 +22,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
@@ -83,7 +79,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
         const openai = new OpenAI({
           // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         let reasoningContent = ''; // 完整思考过程
@@ -146,7 +142,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -205,19 +201,21 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
 
         ```python
         import os
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 初始化请求参数
         messages = [{"role": "user", "content": "你是谁？"}]
 
-        completion = Generation.call(
-          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        completion = client.chat.completions.create(
           model="MiniMax-M2.5",
           messages=messages,
-          result_format="message",  # 设置结果格式为 message
           stream=True,              # 开启流式输出
-          incremental_output=True,  # 开启增量输出
         )
 
         reasoning_content = ""  # 完整思考过程
@@ -227,7 +225,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
         print("\n" + "=" * 20 + "思考过程" + "=" * 20 + "\n")
 
         for chunk in completion:
-          message = chunk.output.choices[0].message
+          message = chunk.choices[0].delta
 
           # 只收集思考内容
           if message.reasoning_content:
@@ -355,7 +353,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
         ### 示例代码
 
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -419,7 +417,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
 
         client = anthropic.Anthropic(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/apps/anthropic",
+          base_url="https://maas.qianwenaiapi.com/apps/anthropic",
         )
 
         message = client.messages.create(
@@ -444,7 +442,7 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/apps/anthropic/v1/messages \
+        curl -X POST https://maas.qianwenaiapi.com/apps/anthropic/v1/messages \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "anthropic-version: 2023-06-01" \
@@ -466,23 +464,21 @@ API 使用前提：已开通千问AI平台服务并完成 API Key 配置。如�
 
 ## 其它功能
 
-| 模型           | 联网搜索 | 文件解析 | Function Call | Tool Use | 结构化输出 | 异步调用 | 上下文缓存      |
-| ------------ | ---- | ---- | ------------- | -------- | ----- | ---- | ---------- |
-| MiniMax-M2.5 | ✓    | ✓    | ✓             | —        | ✓     | —    | ✓（仅支持隐式缓存） |
-| MiniMax-M2.1 | ✓    | ✓    | ✓             | —        | ✓     | —    | —          |
+| 模型           | 多轮对话 | 深度思考 | Function Calling | 结构化输出 | 联网搜索 | 前缀续写 | 上下文缓存      |
+| ------------ | ---- | ---- | ---------------- | ----- | ---- | ---- | ---------- |
+| MiniMax-M2.5 | ✓    | ✓    | ✓                | ✗     | ✓    | ✗    | ✓（仅支持隐式缓存） |
 
 ## 参数默认值
 
 | 模型           | temperature | top\_p | presence\_penalty |
 | ------------ | ----------- | ------ | ----------------- |
 | MiniMax-M2.5 | 1.0         | 0.95   | 0.0               |
-| MiniMax-M2.1 | 1.0         | 0.95   | 0.0               |
 
 ## 模型列表与计费
 
 MiniMax-M2.5 模型擅长编程、办公、文本摘要等任务，且输出速度快，推荐使用。
 
-模型上下文长度与价格信息请参见[千问AI平台控制台](https://www.qianwenai.com/models)。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 数量计费。
 

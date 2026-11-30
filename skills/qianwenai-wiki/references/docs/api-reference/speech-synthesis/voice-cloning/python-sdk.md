@@ -2,284 +2,380 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Python SDK
+# Qwen-Audio 与 CosyVoice 音色复刻 Python SDK 参考
 
-> Qwen-Audio-TTS/CosyVoice 声音复刻 Python SDK 参考（VoiceEnrollmentService）。
+> 使用 DashScope Python SDK 创建和管理 Qwen-Audio 与 CosyVoice 复刻音色。
 
-通过 DashScope Python SDK 的 `VoiceEnrollmentService` 类调用 Qwen-Audio-TTS/CosyVoice 声音复刻。该 SDK 仅覆盖声音复刻功能，CosyVoice 声音设计以及所有 Qwen 声音复刻/设计请使用 [HTTP API](/api-reference/speech-synthesis/voice-cloning/create-voice)。
+<meta property="og:title" content="Qwen-Audio 与 CosyVoice 音色复刻 Python SDK 参考" />
 
-**用户指南**：[声音复刻](/developer-guides/speech/voice-cloning)。
+**用户指南：**[声音复刻](/developer-guides/speech/voice-cloning)。
 
-## 前提条件
+## 接口地址
 
-- [API Key](/api-reference/preparation/api-key)，配置为 `DASHSCOPE_API_KEY` 环境变量
-- [最新版 DashScope SDK](/api-reference/preparation/install-sdk)
+SDK 的接口地址在创建 Client 时通过 `base_url` 指定：
 
-## Service URL
+`https://maas.qianwenaiapi.com/api/v1`
 
-创建服务前设置 base URL：
+<Note>
+  - 接口地址为 Client 级设置，影响该 Client 的所有 DashScope SDK API 调用。
+  - 使用前需安装 DashScope Python SDK 2.0.1 及以上版本。
+</Note>
+
+## 核心资源（`client.audio.voices`）
+
+**功能**：管理 Qwen-Audio-TTS、Qwen-Audio-Realtime 和 CosyVoice 复刻音色的生命周期（创建、查询、更新、删除）。
+
+### Client 构造（鉴权）
 
 ```python
+import os
 import dashscope
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  # 若没有将API Key配置到环境变量中，请将下行替换为自己的API Key：api_key="sk-xxx"
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 ```
 
-## VoiceEnrollmentService 类
+### create() - 创建音色
 
-**包路径**：`dashscope.audio.tts_v2.VoiceEnrollmentService`
-
-管理 Qwen-Audio-TTS/CosyVoice 克隆音色的完整生命周期（创建、列表、查询、更新、删除）。
-
-### 构造方法
+**方法签名**：
 
 ```python
-VoiceEnrollmentService()
+def create(self, *, target_model: str, prefix: str, url: str,
+           language_hints: List[str] = None,
+           max_prompt_audio_length: float = None,
+           extra_input: Dict = None,
+           parameters: Dict = None, ...) -> Voice
 ```
 
-### create\_voice()
+**参数说明**：
 
-从音频创建克隆音色。
+<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}>
+  <colgroup>
+    <col style={{ width: "22%" }} />
+
+    <col style={{ width: "12%" }} />
+
+    <col style={{ width: "8%" }} />
+
+    <col style={{ width: "58%" }} />
+  </colgroup>
+
+  <thead>
+    <tr>
+      <th style={{ verticalAlign: "top" }}><strong>参数</strong></th>
+      <th style={{ verticalAlign: "top" }}><strong>类型</strong></th>
+      <th style={{ verticalAlign: "top" }}><strong>必填</strong></th>
+      <th style={{ verticalAlign: "top" }}><strong>说明</strong></th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{ verticalAlign: "top" }}>target\_model</td>
+      <td style={{ verticalAlign: "top" }}>str</td>
+      <td style={{ verticalAlign: "top" }}>是</td>
+      <td style={{ verticalAlign: "top" }}>驱动音色的目标模型。必须与后续使用该音色的模型一致，否则调用失败。</td>
+    </tr>
+
+    <tr>
+      <td style={{ verticalAlign: "top" }}>prefix</td>
+      <td style={{ verticalAlign: "top" }}>str</td>
+      <td style={{ verticalAlign: "top" }}>是</td>
+      <td style={{ verticalAlign: "top" }}>音色名称前缀，仅允许数字和英文字母，不超过10个字符。生成的音色名格式：`{target_model}-{prefix}-{唯一标识}`。</td>
+    </tr>
+
+    <tr>
+      <td style={{ verticalAlign: "top" }}>url</td>
+      <td style={{ verticalAlign: "top" }}>str</td>
+      <td style={{ verticalAlign: "top" }}>是</td>
+      <td style={{ verticalAlign: "top" }}>用于复刻音色的参考音频，支持公网可访问的 URL 或 Base64 Data URI，例如 `data:audio/wav;base64,...`。</td>
+    </tr>
+
+    <tr>
+      <td style={{ verticalAlign: "top" }}>language\_hints</td>
+      <td style={{ verticalAlign: "top" }}>List\[str]</td>
+      <td style={{ verticalAlign: "top" }}>否</td>
+
+      <td style={{ verticalAlign: "top" }}>
+        辅助模型识别样本音频的语种，从而更准确地提取音色特征，提升复刻效果。若设置的语种与实际音频语种不符（例如为中文音频设置 `en`），系统将忽略该设置并自动检测语种。
+
+        此参数为数组，长度必须为 1。
+
+        <Note>
+          适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-plus、cosyvoice-v3-flash。
+        </Note>
+
+        <Accordion title="点击查看各模型支持的语言">
+          - qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash：
+            - zh：中文
+            - en：英语
+            - fr：法语
+            - de：德语
+            - ja：日语
+            - ko：韩语
+            - ru：俄语
+            - pt：葡萄牙语
+            - th：泰语
+            - id：印尼语
+            - vi：越南语
+            - it：意大利语
+            - es：西班牙语
+            - ms：马来西亚语
+            - fil：菲律宾语
+            - ar：阿拉伯语
+          - cosyvoice-v3-plus：
+            - zh：中文
+            - en：英文
+            - fr：法语
+            - de：德语
+            - ja：日语
+            - ko：韩语
+            - ru：俄语
+          - cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash：
+            - zh：中文
+            - en：英文
+            - fr：法语
+            - de：德语
+            - ja：日语
+            - ko：韩语
+            - ru：俄语
+            - pt：葡萄牙语
+            - th：泰语
+            - id：印尼语
+            - vi：越南语
+        </Accordion>
+
+        默认值：\["zh"]。
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ verticalAlign: "top" }}>max\_prompt\_audio\_length</td>
+      <td style={{ verticalAlign: "top" }}>float</td>
+      <td style={{ verticalAlign: "top" }}>否</td>
+
+      <td style={{ verticalAlign: "top" }}>
+        音频预处理后用于声音复刻的参考音频最大时长（秒）。取值范围：\[3.0, 30.0]。
+
+        默认值：10.0。
+
+        <Note>
+          适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。
+        </Note>
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ verticalAlign: "top" }}>enable\_preprocess</td>
+      <td style={{ verticalAlign: "top" }}>bool</td>
+      <td style={{ verticalAlign: "top" }}>否</td>
+
+      <td style={{ verticalAlign: "top" }}>
+        是否开启音频预处理（降噪、音频增强、音量规整）。有背景噪音时建议开启；安静环境建议关闭以最大程度还原音色。
+
+        默认值：false。
+
+        <Note>
+          适用于 qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash、cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash。
+        </Note>
+      </td>
+    </tr>
+
+    <tr>
+      <td style={{ verticalAlign: "top" }}>enable\_volume\_normalization</td>
+      <td style={{ verticalAlign: "top" }}>bool</td>
+      <td style={{ verticalAlign: "top" }}>否</td>
+
+      <td style={{ verticalAlign: "top" }}>
+        是否对用于声音复刻的样本音频进行音量归一化。通过 `extra_input` 字典传入。默认值为`False`。设置为`True`后，使用所创建音色合成的音频，其音量可能与关闭该参数时创建的音色不同。
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**返回值**：`Voice` 对象，其 `voice_id` 为音色ID，`request_id` 为请求ID。
+
+### list() - 查询音色列表
+
+**方法签名**：
 
 ```python
-def create_voice(self, target_model: str, prefix: str, url: str,
-                 **kwargs) -> str
+def list(self, *, prefix: str = None, page_index: int = 0, page_size: int = 10, ...) -> VoiceList
 ```
 
-| 参数                            | 类型         | 必选 | 说明                                                                                                                                                                                                                       |
-| ----------------------------- | ---------- | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| target\_model                 | str        | 是  | 克隆音色绑定的语音合成模型。后续合成调用的 model 必须与此一致。                                                                                                                                                                                      |
-| prefix                        | str        | 是  | 音色名称前缀，仅限字母和数字，最长 10 个字符。生成的名称格式：`{target_model}-{prefix}-{unique_id}`。                                                                                                                                                  |
-| url                           | str        | 是  | 用于克隆的音频文件 URL，必须可公开访问。                                                                                                                                                                                                   |
-| language\_hints               | List\[str] | 否  | 音频的语言提示，仅使用第一个元素。默认：`["zh"]`。`qwen-audio-3.0-tts-plus`、`qwen-audio-3.0-tts-flash` 支持的语言：zh（中文）、en（英语）、fr（法语）、de（德语）、ja（日语）、ko（韩语）、ru（俄语）、pt（葡萄牙语）、th（泰语）、id（印尼语）、vi（越南语）、it（意大利语）、es（西班牙语）、ms（马来西亚语）、fil（菲律宾语）、ar（阿拉伯语）。 |
-| max\_prompt\_audio\_length    | float      | 否  | 预处理后的最大音频时长（秒）。范围：\[3.0, 30.0]。默认：10.0。                                                                                                                                                                                  |
-| enable\_preprocess            | bool       | 否  | 是否启用音频预处理（降噪、增强）。默认：`False`。                                                                                                                                                                                             |
-| enable\_volume\_normalization | bool       | 否  | 是否对用于声音复刻的样本音频进行音量归一化。通过关键字参数直接传入。默认：`False`。设置为 `True` 后，使用所创建音色合成的音频，其音量可能与关闭该参数时创建的音色不同。                                                                                                                              |
+**参数说明**：
 
-**返回值**：`str`，生成的音色 ID（`voice_id`）。
+| **参数**      | **类型** | **必填** | **说明**     |
+| ----------- | ------ | ------ | ---------- |
+| prefix      | str    | 否      | 按音色名称前缀筛选。 |
+| page\_index | int    | 否      | 页码索引，默认0。  |
+| page\_size  | int    | 否      | 每页条数，默认10。 |
 
-<Expandable title="示例">
-  ```python
-  import dashscope
-  from dashscope.audio.tts_v2 import VoiceEnrollmentService
+**返回值**：`VoiceList` 对象，其 `voices` 为音色列表，`request_id` 为请求ID。列表项为字典，通过 `voice.get("target_model")` 获取目标模型 ID。
 
-  dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+### get() - 查询音色详情
 
-  service = VoiceEnrollmentService()
-
-  voice_id = service.create_voice(
-    target_model="qwen-audio-3.0-tts-flash",
-    prefix="myvoice",
-    url="https://your-audio-url.wav",
-    language_hints=["zh"]
-  )
-
-  print(f"Created voice: {voice_id}")
-  ```
-</Expandable>
-
-### list\_voices()
-
-列出克隆音色，支持前缀过滤和分页。
+**方法签名**：
 
 ```python
-def list_voices(self, prefix: str = None, page_index: int = 0, page_size: int = 10) -> list
+def get(self, voice_id: str, ...) -> Voice
 ```
 
-| 参数          | 类型  | 必选 | 说明              |
-| ----------- | --- | -- | --------------- |
-| prefix      | str | 否  | 按名称前缀过滤。        |
-| page\_index | int | 否  | 页码，从 0 开始。默认：0。 |
-| page\_size  | int | 否  | 每页条数。默认：10。     |
+**参数说明**：
 
-**返回值**：`list`，音色对象列表。
+| **参数**    | **类型** | **必填** | **说明**    |
+| --------- | ------ | ------ | --------- |
+| voice\_id | str    | 是      | 要查询的音色ID。 |
 
-<Expandable title="示例">
-  ```python
-  service = VoiceEnrollmentService()
+**返回值**：`Voice` 对象，音色详情。通过 `voice.target_model` 获取目标模型 ID。
 
-  voices = service.list_voices(prefix="myvoice", page_size=10)
+### update() - 更新音色
 
-  for voice in voices:
-    print(voice)
-  ```
-</Expandable>
-
-### query\_voice()
-
-查询指定克隆音色的详细信息。
+**方法签名**：
 
 ```python
-def query_voice(self, voice_id: str) -> dict
+def update(self, voice_id: str, *, url: str, ...) -> JobStatus
 ```
 
-| 参数        | 类型  | 必选 | 说明         |
-| --------- | --- | -- | ---------- |
-| voice\_id | str | 是  | 要查询的音色 ID。 |
+**参数说明**：
 
-**返回值**：`dict`，包含 `status`、`resource_link`、`target_model` 等信息。
+| **参数**    | **类型** | **必填** | **说明**                                                                |
+| --------- | ------ | ------ | --------------------------------------------------------------------- |
+| voice\_id | str    | 是      | 要更新的音色ID。                                                             |
+| url       | str    | 是      | 新的参考音频，支持公网可访问的 URL 或 Base64 Data URI，例如 `data:audio/wav;base64,...`。 |
 
-<Expandable title="示例">
-  ```python
-  service = VoiceEnrollmentService()
+### delete() - 删除音色
 
-  details = service.query_voice(voice_id="qwen-audio-3.0-tts-flash-myvoice-xxxxxx")
-
-  print(f"Status: {details['status']}")
-  print(f"Target model: {details['target_model']}")
-  ```
-</Expandable>
-
-### update\_voice()
-
-用新音频更新已有克隆音色。
+**方法签名**：
 
 ```python
-def update_voice(self, voice_id: str, url: str,
-                 language_hints: List[str] = None,
-                 max_prompt_audio_length: float = None,
-                 enable_preprocess: bool = None) -> None
+def delete(self, voice_id: str, ...) -> JobStatus
 ```
 
-| 参数                         | 类型         | 必选 | 说明                  |
-| -------------------------- | ---------- | -- | ------------------- |
-| voice\_id                  | str        | 是  | 要更新的音色 ID。          |
-| url                        | str        | 是  | 新的音频文件 URL，必须可公开访问。 |
-| language\_hints            | List\[str] | 否  | 新音频的语言提示。           |
-| max\_prompt\_audio\_length | float      | 否  | 预处理后的最大音频时长（秒）。     |
-| enable\_preprocess         | bool       | 否  | 是否启用音频预处理。          |
+**参数说明**：
 
-**返回值**：`None`
+| **参数**    | **类型** | **必填** | **说明**    |
+| --------- | ------ | ------ | --------- |
+| voice\_id | str    | 是      | 要删除的音色ID。 |
 
-<Expandable title="示例">
-  ```python
-  service = VoiceEnrollmentService()
-
-  service.update_voice(
-    voice_id="qwen-audio-3.0-tts-flash-myvoice-xxxxxx",
-    url="https://new-audio-url.wav",
-    language_hints=["en"]
-  )
-
-  print("Voice updated successfully")
-  ```
-</Expandable>
-
-### delete\_voice()
-
-删除克隆音色。
-
-```python
-def delete_voice(self, voice_id: str) -> None
-```
-
-| 参数        | 类型  | 必选 | 说明         |
-| --------- | --- | -- | ---------- |
-| voice\_id | str | 是  | 要删除的音色 ID。 |
-
-**返回值**：`None`
-
-<Expandable title="示例">
-  ```python
-  service = VoiceEnrollmentService()
-
-  service.delete_voice(voice_id="qwen-audio-3.0-tts-flash-myvoice-xxxxxx")
-
-  print("Voice deleted successfully")
-  ```
-</Expandable>
-
-## 完整示例
+## 示例代码
 
 ### 创建音色
 
 ```python
+import os
 import dashscope
-from dashscope.audio.tts_v2 import VoiceEnrollmentService
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-TARGET_MODEL = 'qwen-audio-3.0-tts-flash'
+client = dashscope.Client(
+  # 若没有将API Key配置到环境变量中，请将下行替换为自己的API Key：api_key="sk-xxx"
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
+
+TARGET_MODEL = 'qwen-audio-3.1-tts-plus'
 voice_prefix = 'myvoice'
 url = 'https://your-audio-file-url'
 
-service = VoiceEnrollmentService()
-
-voice_id = service.create_voice(
-  target_model=TARGET_MODEL,
-  prefix=voice_prefix,
-  url=url,
-  max_prompt_audio_length=10,
-  # enable_preprocess=False,
-  # enable_volume_normalization=True
+# 避免频繁调用。每次调用都会创建新音色，达到配额上限后将无法创建。
+voice = client.audio.voices.create(
+    target_model=TARGET_MODEL,
+    prefix=voice_prefix,
+    url=url,
+    max_prompt_audio_length=10,
+    # extra_input={'enable_preprocess': False, 'enable_volume_normalization': True}
 )
 
-print(f"Request ID: {service.get_last_request_id()}")
-print(f"Voice ID: {voice_id}")
+print(f"Request ID: {voice.request_id}")
+print(f"Voice ID: {voice.voice_id}")
+```
+
+使用本地 WAV 音频时，将上述 `url` 赋值替换为以下代码，再调用 `create`。更新音色时，也通过 `update` 的 `url` 参数传入 Data URI。将 `sample.wav` 替换为本地音频路径。
+
+```python
+import base64
+from pathlib import Path
+
+url = "data:audio/wav;base64," + base64.b64encode(
+  Path("sample.wav").read_bytes()
+).decode("ascii")
 ```
 
 ### 查询音色列表
 
 ```python
+import os
 import dashscope
-from dashscope.audio.tts_v2 import VoiceEnrollmentService
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  # 若没有将API Key配置到环境变量中，请将下行替换为自己的API Key：api_key="sk-xxx"
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
-service = VoiceEnrollmentService()
+# 按前缀筛选，或设为None查询所有
+voices = client.audio.voices.list(prefix='myvoice', page_index=0, page_size=10)
 
-voices = service.list_voices(prefix="myvoice", page_index=0, page_size=10)
-
-print(f"Request ID: {service.get_last_request_id()}")
-for voice in voices:
-  print(voice)
+print(f"Request ID: {voices.request_id}")
+print(f"Found voices: {voices.voices}")
+for voice in voices.voices:
+    print(f"Target model: {voice.get('target_model')}")
 ```
 
-### 查询音色详情
+### 查询特定音色
 
 ```python
+import os
 import dashscope
-from dashscope.audio.tts_v2 import VoiceEnrollmentService
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-service = VoiceEnrollmentService()
+client = dashscope.Client(
+  # 若没有将API Key配置到环境变量中，请将下行替换为自己的API Key：api_key="sk-xxx"
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 voice_id = 'qwen-audio-3.0-tts-flash-myvoice-xxxxxxxx'
-voice_details = service.query_voice(voice_id=voice_id)
 
-print(f"Request ID: {service.get_last_request_id()}")
+voice_details = client.audio.voices.get(voice_id=voice_id)
+
+print(f"Request ID: {voice_details.request_id}")
 print(f"Voice Details: {voice_details}")
+print(f"Target model: {voice_details.target_model}")
 ```
 
 ### 更新音色
 
 ```python
+import os
 import dashscope
-from dashscope.audio.tts_v2 import VoiceEnrollmentService
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-service = VoiceEnrollmentService()
-
-service.update_voice(
-  voice_id='qwen-audio-3.0-tts-flash-myvoice-xxxxxxxx',
-  url='https://your-new-audio-file-url'
+client = dashscope.Client(
+  # 若没有将API Key配置到环境变量中，请将下行替换为自己的API Key：api_key="sk-xxx"
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
 )
 
-print(f"Update submitted. Request ID: {service.get_last_request_id()}")
+result = client.audio.voices.update(
+    voice_id='qwen-audio-3.0-tts-flash-myvoice-xxxxxxxx',
+    url='https://your-new-audio-file-url'
+)
+print(f"Update submitted. Request ID: {result.request_id}")
 ```
 
 ### 删除音色
 
 ```python
+import os
 import dashscope
-from dashscope.audio.tts_v2 import VoiceEnrollmentService
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  # 若没有将API Key配置到环境变量中，请将下行替换为自己的API Key：api_key="sk-xxx"
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
-service = VoiceEnrollmentService()
-
-service.delete_voice(voice_id='qwen-audio-3.0-tts-flash-myvoice-xxxxxxxx')
-
-print(f"Deletion submitted. Request ID: {service.get_last_request_id()}")
+result = client.audio.voices.delete(voice_id='qwen-audio-3.0-tts-flash-myvoice-xxxxxxxx')
+print(f"Deletion submitted. Request ID: {result.request_id}")
 ```

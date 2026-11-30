@@ -3,13 +3,13 @@
 本文件由 `scripts/sync_wiki_docs.py` 生成。日常问答优先运行 `scripts/search_docs.py`，需要浏览主题结构时再读取本索引。
 
 - 来源：<https://tokendance.space/docs>
-- 文档数：91
+- 文档数：108
 
 ## 顶层目录
 
 - `开始使用`：13 篇
 - `更新与支持`：4 篇
-- `模型与协议`：56 篇
+- `模型与协议`：73 篇
 - `集成指南`：18 篇
 
 ## 目录树
@@ -53,13 +53,20 @@ docs/
 │   │       ├── Seedance 使用指南.md
 │   │       └── Seedream 使用指南.md
 │   ├── 多模态协议
+│   │   ├── 3D 模型
+│   │   │   ├── Hi3D 3.0 模型生成.md
+│   │   │   ├── HY-3D 3.1 模型生成.md
+│   │   │   ├── HY-3D Express 模型生成.md
+│   │   │   └── Tripo 3.1 模型生成.md
 │   │   ├── 图像与视频
 │   │   │   ├── Grok 视频生成.md
 │   │   │   ├── Grsai 图片生成与编辑.md
 │   │   │   ├── HappyHorse 视频合成.md
+│   │   │   ├── Midjourney 图片.md
 │   │   │   ├── MiniMax 视频生成 v2.md
 │   │   │   ├── OpenAI Image Edits.md
 │   │   │   ├── OpenAI Image Generations.md
+│   │   │   ├── Sand MAGI-2 视频生成.md
 │   │   │   ├── Vidu 参考生视频.md
 │   │   │   ├── Vidu 图生视频.md
 │   │   │   ├── Vidu 文生视频.md
@@ -67,29 +74,39 @@ docs/
 │   │   │   ├── 可灵 Omni Video.md
 │   │   │   ├── 可灵Omni V2.md
 │   │   │   ├── 可灵动作控制.md
+│   │   │   ├── 可灵图片生成.md
 │   │   │   ├── 可灵图生视频 V2.md
 │   │   │   ├── 可灵图生视频.md
 │   │   │   ├── 可灵数字人.md
 │   │   │   ├── 可灵文生视频 V2.md
 │   │   │   ├── 可灵文生视频.md
 │   │   │   ├── 可灵视频特效.md
+│   │   │   ├── 可灵长图生成.md
 │   │   │   ├── 字节 Ark Image Generations.md
 │   │   │   ├── 字节 Seedance Generations.md
+│   │   │   ├── 生图协议兼容性.md
 │   │   │   ├── 百炼多模态生成.md
+│   │   │   ├── 腾讯 Hy-Image 生图与编辑.md
 │   │   │   ├── 视频超分.md
 │   │   │   ├── 视频超分（Seedance 协议）.md
 │   │   │   └── 阿里云 Wan3.0 视频生成.md
 │   │   ├── 语音
+│   │   │   ├── DeepSeek ASR.md
+│   │   │   ├── DeepSeek TTS WebSocket.md
+│   │   │   ├── DeepSeek TTS.md
 │   │   │   ├── MiniMax T2A v2.md
 │   │   │   ├── MiniMax T2A WebSocket.md
 │   │   │   ├── MiniMax 声音复刻.md
 │   │   │   ├── Qwen-Audio-3.0-ASR-Flash-Streaming.md
+│   │   │   ├── Qwen-Audio-3.1-TTS.md
 │   │   │   ├── Qwen3-ASR-Flash-Realtime.md
 │   │   │   ├── Qwen3-ASR-Flash.md
 │   │   │   ├── 可灵语音合成.md
+│   │   │   ├── 百炼音色克隆.md
 │   │   │   ├── 豆包语音合成 WebSocket.md
 │   │   │   └── 豆包语音合成.md
 │   │   └── 音乐
+│   │       ├── Suno 音乐.md
 │   │       ├── 音潮歌曲生成.md
 │   │       └── 音潮歌词生成.md
 │   ├── 检索与内容处理
@@ -102,6 +119,7 @@ docs/
 │   │   ├── 文本重排
 │   │   │   └── 阿里云 Qwen 文本重排.md
 │   │   └── 文档解析
+│   │       ├── DeepSeek OCR.md
 │   │       └── 智谱文档解析.md
 │   ├── 结构化评估
 │   │   └── TypeSafe Jev 结构化评估.md
@@ -166,12 +184,18 @@ docs/
 | `模型与协议/厂商与模型实践/可灵/Kling 使用指南.md` | Kling 使用指南 | 模型选择、调用差异与官方资料 | [原文](<https://tokendance.space/docs/kling.md>) |
 | `模型与协议/厂商与模型实践/字节/Seedance 使用指南.md` | Seedance 使用指南 | Seedance 常用参数、任务类型、异步轮询与错误排查 | [原文](<https://tokendance.space/docs/seedance-generations.md>) |
 | `模型与协议/厂商与模型实践/字节/Seedream 使用指南.md` | Seedream 使用指南 | 调用 Seedream 系列图像生成模型 | [原文](<https://tokendance.space/docs/ark-image-generations.md>) |
+| `模型与协议/多模态协议/3D 模型/HY-3D 3.1 模型生成.md` | HY-3D 3.1 模型生成 | 从文字或单张图片生成 3D 模型，查询任务并获取模型文件 | [原文](<https://tokendance.space/docs/protocol-tencent-hy-3d-31.md>) |
+| `模型与协议/多模态协议/3D 模型/HY-3D Express 模型生成.md` | HY-3D Express 模型生成 | 从文字或单张图片生成 3D 模型，查询任务并获取模型文件 | [原文](<https://tokendance.space/docs/protocol-tencent-hy-3d-express.md>) |
+| `模型与协议/多模态协议/3D 模型/Hi3D 3.0 模型生成.md` | Hi3D 3.0 模型生成 | 单图生成三维模型及文件下载 | [原文](<https://tokendance.space/docs/protocol-tencent-hi3d.md>) |
+| `模型与协议/多模态协议/3D 模型/Tripo 3.1 模型生成.md` | Tripo 3.1 模型生成 | 文字或单图生成三维模型及文件下载 | [原文](<https://tokendance.space/docs/protocol-tencent-tripo.md>) |
 | `模型与协议/多模态协议/图像与视频/Grok 视频生成.md` | Grok 视频生成 | 文生视频、单图图生、异步查询与下载 | [原文](<https://tokendance.space/docs/protocol-xai-video-generations.md>) |
 | `模型与协议/多模态协议/图像与视频/Grsai 图片生成与编辑.md` | Grsai 图片生成与编辑 | 异步提交图片任务、参考图编辑与结果查询 | [原文](<https://tokendance.space/docs/protocol-grsai-generate.md>) |
 | `模型与协议/多模态协议/图像与视频/HappyHorse 视频合成.md` | HappyHorse 视频合成 | 通义万相视频生成与编辑 | [原文](<https://tokendance.space/docs/protocol-happyhorse-video-synthesis.md>) |
+| `模型与协议/多模态协议/图像与视频/Midjourney 图片.md` | Midjourney 图片 | 海外站生成父任务、加工图片与查询产物 | [原文](<https://tokendance.space/docs/protocol-midjourney-images.md>) |
 | `模型与协议/多模态协议/图像与视频/MiniMax 视频生成 v2.md` | MiniMax 视频生成 v2 | MiniMax 新版视频生成协议 | [原文](<https://tokendance.space/docs/protocol-minimax-video-generation-v2.md>) |
 | `模型与协议/多模态协议/图像与视频/OpenAI Image Edits.md` | OpenAI Image Edits | 使用 OpenAI 图像编辑协议修改图片 | [原文](<https://tokendance.space/docs/protocol-openai-image-edits.md>) |
 | `模型与协议/多模态协议/图像与视频/OpenAI Image Generations.md` | OpenAI Image Generations | 使用 OpenAI 图像生成协议创建图片 | [原文](<https://tokendance.space/docs/protocol-openai-image-generations.md>) |
+| `模型与协议/多模态协议/图像与视频/Sand MAGI-2 视频生成.md` | Sand MAGI-2 视频生成 | 文生视频、多模态参考与素材管理 | [原文](<https://tokendance.space/docs/protocol-sand-generations.md>) |
 | `模型与协议/多模态协议/图像与视频/Vidu 参考生视频.md` | Vidu 参考生视频 | 使用参考图保持主体一致性 | [原文](<https://tokendance.space/docs/protocol-vidu-reference2video.md>) |
 | `模型与协议/多模态协议/图像与视频/Vidu 图生视频.md` | Vidu 图生视频 | 通过图片和提示词生成视频 | [原文](<https://tokendance.space/docs/protocol-vidu-img2video.md>) |
 | `模型与协议/多模态协议/图像与视频/Vidu 文生视频.md` | Vidu 文生视频 | 通过文本提示生成视频 | [原文](<https://tokendance.space/docs/protocol-vidu-text2video.md>) |
@@ -179,27 +203,37 @@ docs/
 | `模型与协议/多模态协议/图像与视频/可灵 Omni Video.md` | 可灵 Omni Video | 可灵多模态视频生成协议 | [原文](<https://tokendance.space/docs/protocol-kling-omni-video.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵Omni V2.md` | 可灵Omni V2 | Kling 4.0 Omni与输入视频计费 | [原文](<https://tokendance.space/docs/protocol-kling-omni-video-v2.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵动作控制.md` | 可灵动作控制 | 把动作参考视频中的人物动作与表情迁移到参考图片 | [原文](<https://tokendance.space/docs/protocol-kling-motion-control.md>) |
+| `模型与协议/多模态协议/图像与视频/可灵图片生成.md` | 可灵图片生成 | 文生图、参考图和关联组图 | [原文](<https://tokendance.space/docs/protocol-kling-image-generation.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵图生视频 V2.md` | 可灵图生视频 V2 | Kling 4.0 图生视频与输入视频计费 | [原文](<https://tokendance.space/docs/protocol-kling-image2video-v2.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵图生视频.md` | 可灵图生视频 | 通过图片创建可灵视频任务 | [原文](<https://tokendance.space/docs/protocol-kling-image2video.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵数字人.md` | 可灵数字人 | 通过人物图片和音频生成数字人视频 | [原文](<https://tokendance.space/docs/protocol-kling-avatar.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵文生视频 V2.md` | 可灵文生视频 V2 | Kling 4.0 文生视频与输入视频计费 | [原文](<https://tokendance.space/docs/protocol-kling-text2video-v2.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵文生视频.md` | 可灵文生视频 | 通过文本提示创建可灵视频任务 | [原文](<https://tokendance.space/docs/protocol-kling-text2video.md>) |
 | `模型与协议/多模态协议/图像与视频/可灵视频特效.md` | 可灵视频特效 | 按特效模板提交素材并生成视频 | [原文](<https://tokendance.space/docs/protocol-kling-video-effects.md>) |
+| `模型与协议/多模态协议/图像与视频/可灵长图生成.md` | 可灵长图生成 | 电商详情页和网页设计长图 | [原文](<https://tokendance.space/docs/protocol-kling-long-image-generation.md>) |
 | `模型与协议/多模态协议/图像与视频/字节 Ark Image Generations.md` | 字节 Ark Image Generations | 火山引擎原生图像生成协议 | [原文](<https://tokendance.space/docs/protocol-ark-image-generations.md>) |
 | `模型与协议/多模态协议/图像与视频/字节 Seedance Generations.md` | 字节 Seedance Generations | Seedance 2.0、2.5 系列视频生成 | [原文](<https://tokendance.space/docs/protocol-seedance-generations.md>) |
+| `模型与协议/多模态协议/图像与视频/生图协议兼容性.md` | 生图协议兼容性 | 千问和 Seedream 的 OpenAI 兼容与原生协议参数对照 | [原文](<https://tokendance.space/docs/image-protocol-compatibility.md>) |
 | `模型与协议/多模态协议/图像与视频/百炼多模态生成.md` | 百炼多模态生成 | Qwen/Wan 图像生成、参考图编辑与短音频识别 | [原文](<https://tokendance.space/docs/protocol-dashscope-multimodal-generation.md>) |
+| `模型与协议/多模态协议/图像与视频/腾讯 Hy-Image 生图与编辑.md` | 腾讯 Hy-Image 生图与编辑 | 同步文生图、参考图与多轮历史编辑 | [原文](<https://tokendance.space/docs/protocol-tencent-hy-image-generations.md>) |
 | `模型与协议/多模态协议/图像与视频/视频超分.md` | 视频超分 | 把视频画质增强并超分到 720p、1080p 或 4k | [原文](<https://tokendance.space/docs/protocol-video-enhance.md>) |
 | `模型与协议/多模态协议/图像与视频/视频超分（Seedance 协议）.md` | 视频超分（Seedance 协议） | 用支持火山方舟 seedance 协议的客户端把视频超分到 720p、1080p 或 4k | [原文](<https://tokendance.space/docs/protocol-video-enhance-seedance.md>) |
 | `模型与协议/多模态协议/图像与视频/阿里云 Wan3.0 视频生成.md` | 阿里云 Wan3.0 视频生成 | 文生、图生、多模态参考和视频编辑 | [原文](<https://tokendance.space/docs/protocol-wan3-video-synthesis.md>) |
+| `模型与协议/多模态协议/语音/DeepSeek ASR.md` | DeepSeek ASR | 完整音频转写 | [原文](<https://tokendance.space/docs/protocol-deepseek-asr.md>) |
+| `模型与协议/多模态协议/语音/DeepSeek TTS WebSocket.md` | DeepSeek TTS WebSocket | 分段文本合成二进制音频 | [原文](<https://tokendance.space/docs/protocol-deepseek-tts-ws.md>) |
+| `模型与协议/多模态协议/语音/DeepSeek TTS.md` | DeepSeek TTS | HTTP 原始音频流 | [原文](<https://tokendance.space/docs/protocol-deepseek-tts.md>) |
 | `模型与协议/多模态协议/语音/MiniMax T2A WebSocket.md` | MiniMax T2A WebSocket | WebSocket 流式文本转语音 | [原文](<https://tokendance.space/docs/protocol-minimax-t2a-v2-ws.md>) |
 | `模型与协议/多模态协议/语音/MiniMax T2A v2.md` | MiniMax T2A v2 | 同步文本转语音与 SSE 音频流 | [原文](<https://tokendance.space/docs/protocol-minimax-t2a-v2.md>) |
 | `模型与协议/多模态协议/语音/MiniMax 声音复刻.md` | MiniMax 声音复刻 | 上传音频并创建可复用音色 | [原文](<https://tokendance.space/docs/protocol-minimax-voice-clone.md>) |
 | `模型与协议/多模态协议/语音/Qwen-Audio-3.0-ASR-Flash-Streaming.md` | Qwen-Audio-3.0-ASR-Flash-Streaming | 通过 WebSocket 实时识别音频 | [原文](<https://tokendance.space/docs/protocol-qwen-audio-asr-streaming.md>) |
+| `模型与协议/多模态协议/语音/Qwen-Audio-3.1-TTS.md` | Qwen-Audio-3.1-TTS | 通过 WebSocket 分段合成语音 | [原文](<https://tokendance.space/docs/protocol-qwen-audio-tts.md>) |
 | `模型与协议/多模态协议/语音/Qwen3-ASR-Flash-Realtime.md` | Qwen3-ASR-Flash-Realtime | 通过 WebSocket 实时识别音频 | [原文](<https://tokendance.space/docs/protocol-qwen-asr-realtime.md>) |
 | `模型与协议/多模态协议/语音/Qwen3-ASR-Flash.md` | Qwen3-ASR-Flash | 通过 Chat Completions 识别短音频 | [原文](<https://tokendance.space/docs/protocol-qwen3-asr-flash.md>) |
 | `模型与协议/多模态协议/语音/可灵语音合成.md` | 可灵语音合成 | 将文本转换为音频，并供数字人视频引用 | [原文](<https://tokendance.space/docs/protocol-kling-tts.md>) |
+| `模型与协议/多模态协议/语音/百炼音色克隆.md` | 百炼音色克隆 | 为 Qwen 语音合成创建和管理个人音色 | [原文](<https://tokendance.space/docs/protocol-dashscope-voice-enrollment.md>) |
 | `模型与协议/多模态协议/语音/豆包语音合成 WebSocket.md` | 豆包语音合成 WebSocket | 双向流式输入文本，实时接收二进制音频 | [原文](<https://tokendance.space/docs/protocol-ark-tts-ws.md>) |
 | `模型与协议/多模态协议/语音/豆包语音合成.md` | 豆包语音合成 | 单向流式语音合成，SSE 音频流 | [原文](<https://tokendance.space/docs/protocol-ark-tts.md>) |
+| `模型与协议/多模态协议/音乐/Suno 音乐.md` | Suno 音乐 | 使用海外站生成歌曲、查询任务并获取音频 | [原文](<https://tokendance.space/docs/protocol-suno-music.md>) |
 | `模型与协议/多模态协议/音乐/音潮歌曲生成.md` | 音潮歌曲生成 | 提示词生歌、仿写、扩写、纯音乐与生成中播放 | [原文](<https://tokendance.space/docs/protocol-yinchao-song.md>) |
 | `模型与协议/多模态协议/音乐/音潮歌词生成.md` | 音潮歌词生成 | 同步生成歌名与结构化歌词 | [原文](<https://tokendance.space/docs/protocol-yinchao-lyric-generate.md>) |
 | `模型与协议/检索与内容处理/搜索与网页读取/DeepSeek 网页抓取.md` | DeepSeek 网页抓取 | 抓取单个网页，返回标题与 Markdown 正文 | [原文](<https://tokendance.space/docs/protocol-deepseek-web-fetch.md>) |
@@ -208,6 +242,7 @@ docs/
 | `模型与协议/检索与内容处理/搜索与网页读取/UniFuncs 网页阅读.md` | UniFuncs 网页阅读 | 读取网页与文档正文 | [原文](<https://tokendance.space/docs/protocol-unifuncs-web-reader.md>) |
 | `模型与协议/检索与内容处理/搜索与网页读取/博查联网搜索.md` | 博查联网搜索 | 查询网页、图片和视频搜索结果 | [原文](<https://tokendance.space/docs/protocol-bocha-web-search.md>) |
 | `模型与协议/检索与内容处理/文本重排/阿里云 Qwen 文本重排.md` | 阿里云 Qwen 文本重排 | 使用阿里云百炼原生协议重排候选文本 | [原文](<https://tokendance.space/docs/protocol-qwen-text-rerank.md>) |
+| `模型与协议/检索与内容处理/文档解析/DeepSeek OCR.md` | DeepSeek OCR | 文档及图片文字识别 | [原文](<https://tokendance.space/docs/protocol-deepseek-ocr.md>) |
 | `模型与协议/检索与内容处理/文档解析/智谱文档解析.md` | 智谱文档解析 | 将 PDF 或图片解析成结构化内容 | [原文](<https://tokendance.space/docs/protocol-zai-layout-parsing.md>) |
 | `模型与协议/结构化评估/TypeSafe Jev 结构化评估.md` | TypeSafe Jev 结构化评估 | 一次请求评估 Noul、Choice、Score 等结构化问题 | [原文](<https://tokendance.space/docs/protocol-typesafe-systemone.md>) |
 | `模型与协议/选择模型与协议/协议总览.md` | 协议总览 | 选择协议并查看全部独立调用文档 | [原文](<https://tokendance.space/docs/multi-protocol.md>) |

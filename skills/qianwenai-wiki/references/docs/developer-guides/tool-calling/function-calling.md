@@ -40,13 +40,21 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
 ## 支持的模型
 
-所有通用文本生成模型均支持 function calling，包括第三方模型（DeepSeek、Kimi、GLM、MiniMax）。视觉模型中，Qwen3-VL、qwen3.5-omni-plus、qwen3.5-omni-flash 和 qwen3-omni-flash 也支持该功能。Qwen-Omni-Realtime 系列（qwen3.5-omni-plus-realtime、qwen3.5-omni-flash-realtime）和 Qwen-Audio-Realtime 系列（qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash）也支持工具调用，通过 WebSocket 协议调用。完整列表请参阅[模型列表](/developer-guides/getting-started/text-generation-models)。
+`qwen4-max`支持 Function Calling。
+
+所有通用文本生成模型均支持 function calling，包括第三方模型（DeepSeek、Kimi、GLM、MiniMax、Xing）。视觉模型中，Qwen3-VL、qwen3.8-omni-flash、qwen3.5-omni-plus、qwen3.5-omni-flash 和 qwen3-omni-flash 也支持该功能。Qwen-Omni-Realtime 系列（qwen3.8-omni-flash-realtime、qwen3.5-omni-plus-realtime、qwen3.5-omni-flash-realtime）和 Qwen-Audio-Realtime 系列（qwen-audio-3.1-realtime-plus、qwen-audio-3.1-realtime-flash、qwen-audio-3.0-realtime-plus、qwen-audio-3.0-realtime-flash）也支持工具调用，通过 WebSocket 协议调用。Qwen-Audio-Live 也可在实时语音会话中[调用函数](/developer-guides/speech/qwen-audio-live#live-function-calling)，通过 Realtime API 声明函数并回传结果。完整列表请参阅[模型列表](/developer-guides/getting-started/text-generation-models)。
 
 <Warning>
-  调用 GLM 系列模型的 Function Calling 时，需在请求中传入 `extra_body={"tool_stream": True}`，否则模型不会返回 tool\_calls，工具调用不生效。
+  调用 GLM 系列模型的 Function Calling 时，需在请求中传入 `extra_body={"tool_stream": True}`，否则模型不会返回 tool\_calls，工具调用不生效。glm-5.3 的 tool\_stream 默认值为 true，无需显式传入。
 </Warning>
 
-> 在思考模式下，使用 kimi/kimi-k3、kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code、kimi/kimi-k2.6、kimi/kimi-k2.5 进行工具调用时，需在每轮 assistant 消息中保留 `reasoning_content` 字段；`tool_choice` 支持 `"auto"`（默认）、`"none"`，kimi/kimi-k3 还支持 `"required"`，否则会报错。
+> 在思考模式下，使用 kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed、kimi/kimi-k3、kimi/kimi-k2.7-code-highspeed、kimi/kimi-k2.7-code、kimi/kimi-k2.6、kimi/kimi-k2.5 进行工具调用时，需在每轮 assistant 消息中保留 `reasoning_content` 字段；`tool_choice` 支持 `"auto"`（默认）、`"none"`，kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed、kimi/kimi-k3 还支持 `"required"`，否则会报错。kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed 不支持 `parallel_tool_calls` 参数。
+
+> MiniMax/MiniMax-M3.1-Flash 不支持通过 `parallel_tool_calls` 控制工具调用的并行性。设置为 `false` 也不能保证串行调用，模型仍可能在一轮中返回多个 `tool_calls`，请按实际返回结果处理。`tool_choice` 仅支持 `auto`；其他取值可能报错或不生效，指定函数名称不能保证模型调用该函数。进行多轮 Function Calling 时，必须将模型返回的完整 assistant 消息加入对话历史，包括 `reasoning_content` 和 `tool_calls` 字段。不要手工重建或丢弃其中的字段。
+
+> antdigital/Ling-3.1-flash 不支持 `parallel_tool_calls` 参数。
+
+> Xing/Xing4.1-Preview 的 `parallel_tool_calls` 默认为 `true`，传入 `false` 不生效，模型仍可能在一轮中返回多个 `tool_calls`，请按实际返回结果处理。
 
 ## 快速开始
 
@@ -64,7 +72,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       # 模拟用户问题
       USER_QUESTION = "北京天气怎么样？"
@@ -99,7 +107,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
       # 封装模型调用函数
       def get_response(messages):
         completion = client.chat.completions.create(
-          model="qwen3.8-max",
+          model="qwen4-max",
           messages=messages,
           tools=tools,
         )
@@ -117,21 +125,22 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
       else:
         # 进入工具调用循环
         while assistant_output.tool_calls is not None:
-          tool_call = assistant_output.tool_calls[0]
-          tool_call_id = tool_call.id
-          func_name = tool_call.function.name
-          arguments = json.loads(tool_call.function.arguments)
-          print(f"调用工具 [{func_name}]，参数：{arguments}")
-          # 执行工具
-          tool_result = get_current_weather(arguments)
-          # 构建工具响应消息
-          tool_message = {
-            "role": "tool",
-            "tool_call_id": tool_call_id,
-            "content": tool_result,
-          }
-          print(f"工具返回结果：{tool_message['content']}")
-          messages.append(tool_message)
+          # 遍历本轮返回的全部工具调用，避免只处理第一个而遗漏其余工具的返回结果
+          for tool_call in assistant_output.tool_calls:
+            tool_call_id = tool_call.id
+            func_name = tool_call.function.name
+            arguments = json.loads(tool_call.function.arguments)
+            print(f"调用工具 [{func_name}]，参数：{arguments}")
+            # 执行工具
+            tool_result = get_current_weather(arguments)
+            # 构建工具响应消息
+            tool_message = {
+              "role": "tool",
+              "tool_call_id": tool_call_id,
+              "content": tool_result,
+            }
+            print(f"工具返回结果：{tool_message['content']}")
+            messages.append(tool_message)
           # 再次调用模型，获取自然语言回复
           response = get_response(messages)
           assistant_output = response.choices[0].message
@@ -146,7 +155,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
       });
 
       const tools = [
@@ -178,7 +187,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
       const getResponse = async (messages) => {
         const response = await openai.chat.completions.create({
-          model: "qwen3.8-max",
+          model: "qwen4-max",
           messages: messages,
           tools: tools,
         });
@@ -202,19 +211,21 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
           console.log(`无需调用天气工具。直接回复：${assistantOutput.content}`);
         } else {
           while (assistantOutput.tool_calls) {
-            const toolCall = assistantOutput.tool_calls[0];
-            const toolCallId = toolCall.id;
-            const funcName = toolCall.function.name;
-            const funcArgs = JSON.parse(toolCall.function.arguments);
-            console.log(`调用工具 [${funcName}]，参数：`, funcArgs);
-            const toolResult = getCurrentWeather(funcArgs);
-            const toolMessage = {
-              role: "tool",
-              tool_call_id: toolCallId,
-              content: toolResult,
-            };
-            console.log(`工具返回结果：${toolMessage.content}`);
-            messages.push(toolMessage);
+            // 遍历本轮返回的全部工具调用，避免只处理第一个而遗漏其余工具的返回结果
+            for (const toolCall of assistantOutput.tool_calls) {
+              const toolCallId = toolCall.id;
+              const funcName = toolCall.function.name;
+              const funcArgs = JSON.parse(toolCall.function.arguments);
+              console.log(`调用工具 [${funcName}]，参数：`, funcArgs);
+              const toolResult = getCurrentWeather(funcArgs);
+              const toolMessage = {
+                role: "tool",
+                tool_call_id: toolCallId,
+                content: toolResult,
+              };
+              console.log(`工具返回结果：${toolMessage.content}`);
+              messages.push(toolMessage);
+            }
             response = await getResponse(messages);
             assistantOutput = response.choices[0].message;
             if (!assistantOutput.content) assistantOutput.content = "";
@@ -231,17 +242,20 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
   <Tab title="DashScope">
     <Note>
-      `qwen3.8-max` 使用 `MultiModalConversation` 接口。`qwen-plus` 和 `qwen3-max` 等模型使用 `Generation` 接口，示例请参阅[文本生成快速开始](/developer-guides/text-generation/quickstart)。
+      `qwen3.8-max`、`qwen3.8-flash` 使用 `MultiModalConversation` 接口。`qwen-plus` 和 `qwen3.7-max` 等模型使用 `Generation` 接口，示例请参阅[文本生成快速开始](/developer-guides/text-generation/quickstart)。
     </Note>
 
     <CodeGroup>
       ```python Python
       import os
-      from dashscope import MultiModalConversation
-      import dashscope
       import json
       import random
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      import dashscope
+
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       # 1. 定义工具列表
       tools = [
@@ -273,9 +287,8 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
       # 3. 封装模型调用函数
       def get_response(messages):
-        response = MultiModalConversation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
-          model="qwen3.8-max",
+        response = client.multimodal.chat.create(
+          model="qwen4-max",
           messages=messages,
           tools=tools,
         )
@@ -291,19 +304,19 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
       # 5. 第一次模型调用
       response = get_response(messages)
-      assistant_output = response.output.choices[0].message
-      messages.append(assistant_output)
+      assistant_output = response.choices[0].message
+      messages.append(assistant_output.model_dump(exclude_none=True))
 
       # 6. 判断是否需要调用工具
-      if "tool_calls" not in assistant_output or not assistant_output["tool_calls"]:
-        print(f"无需调用工具。直接回复：{assistant_output['content'][0]['text']}")
+      if assistant_output.tool_calls is None:
+        print(f"无需调用工具。直接回复：{assistant_output.content}")
       else:
         # 7. 进入工具调用循环
-        while "tool_calls" in assistant_output and assistant_output["tool_calls"]:
-          tool_call = assistant_output["tool_calls"][0]
-          func_name = tool_call["function"]["name"]
-          arguments = json.loads(tool_call["function"]["arguments"])
-          tool_call_id = tool_call.get("id")
+        while assistant_output.tool_calls:
+          tool_call = assistant_output.tool_calls[0]
+          func_name = tool_call.function.name
+          arguments = json.loads(tool_call.function.arguments)
+          tool_call_id = tool_call.id
           print(f"调用工具 [{func_name}]，参数：{arguments}")
           tool_result = get_current_weather(arguments)
           tool_message = {
@@ -314,10 +327,10 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
           print(f"工具返回结果：{tool_message['content']}")
           messages.append(tool_message)
           response = get_response(messages)
-          assistant_output = response.output.choices[0].message
-          messages.append(assistant_output)
+          assistant_output = response.choices[0].message
+          messages.append(assistant_output.model_dump(exclude_none=True))
         # 8. 输出最终自然语言回复
-        print(f"最终回复：{assistant_output['content'][0]['text']}")
+        print(f"最终回复：{assistant_output.content}")
       ```
 
       ```java Java
@@ -346,7 +359,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
       public class Main {
           static {
-              Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+              Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
           }
 
           public static String getCurrentWeather(String arguments) {
@@ -382,7 +395,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
                           .build());
 
                   MultiModalConversationParam param = MultiModalConversationParam.builder()
-                          .model("qwen3.8-max")
+                          .model("qwen4-max")
                           .apiKey(System.getenv("DASHSCOPE_API_KEY"))
                           .messages(messages)
                           .tools(Arrays.asList(ToolFunction.builder().function(weatherFunction).build()))
@@ -480,7 +493,9 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
 ### 并行工具调用
 
-默认情况下，模型每次响应只返回一个工具调用。如果用户的请求需要多个独立的工具调用（如"北京和上海的天气分别怎么样？"），可将 `parallel_tool_calls` 设为 `true`：
+> 本节仅适用于支持 `parallel_tool_calls` 的模型。MiniMax/MiniMax-M3.1-Flash、kimi-k3 不支持通过此参数控制工具调用的并行性：设置为 `false` 也可能在一轮中返回多个 `tool_calls`。调用方需遍历并处理实际返回的全部工具调用。kimi/kimi-k3.1-pro、kimi/kimi-k3.1-pro-highspeed 不支持 `parallel_tool_calls` 参数。
+
+`parallel_tool_calls` 默认为 `true`。如果用户的请求需要多个独立的工具调用（如"北京和上海的天气分别怎么样？"），模型可在一次响应中返回多个工具调用，此时 `tool_calls` 数组会包含多个条目。也可以显式指定该参数：
 
 <CodeGroup>
   ```python Python
@@ -502,7 +517,7 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
   ```
 </CodeGroup>
 
-此时 `tool_calls` 数组会包含多个条目：
+返回结果示例：
 
 ```json
 {
@@ -526,11 +541,17 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
 
 ### 强制工具调用（tool\_choice）
 
+> 本节中指定函数、`required` 和 `none` 的用法仅适用于支持相应 `tool_choice` 取值的模型。MiniMax/MiniMax-M3.1-Flash 仅支持 `auto`；其他取值可能报错或不生效，指定函数名称不能保证模型调用该函数。
+
 `tool_choice` 参数控制模型是否调用工具。默认值为 `"auto"`（由模型自行决定）。
 
 - **强制调用指定工具**：将 `tool_choice` 设为 `{"type": "function", "function": {"name": "get_current_weather"}}`。模型跳过工具选择，始终调用指定函数。
 
 - **禁止调用工具**：将 `tool_choice` 设为 `"none"`。模型直接回复，不调用任何工具。
+
+- **强制调用至少一个工具**：将 `tool_choice` 设为 `"required"`。模型将始终返回工具调用信息。
+
+> Qwen 系列模型暂不支持将`tool_choice`设为`"required"`：非思考模式下`required`无法保证一定调用工具，思考模式下当前不支持`"required"`。
 
 <CodeGroup>
   ```python Python
@@ -541,6 +562,14 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
     tools=tools,
     tool_choice={"type": "function", "function": {"name": "get_current_weather"}},
     extra_body={"enable_thinking": False}
+  )
+
+  # 强制至少调用一个工具
+  completion = client.chat.completions.create(
+    model="kimi/kimi-k3",
+    messages=messages,
+    tools=tools,
+    tool_choice="required"
   )
 
   # 禁止调用工具
@@ -560,6 +589,14 @@ Function calling 通过应用程序和模型之间的多步交互，使大语言
     tools: tools,
     tool_choice: {type: "function", function: {name: "get_current_weather"}},
     enable_thinking: false
+  });
+
+  // 强制至少调用一个工具
+  const completionRequired = await openai.chat.completions.create({
+    model: "kimi/kimi-k3",
+    messages: messages,
+    tools: tools,
+    tool_choice: "required"
   });
 
   // 禁止调用工具
@@ -660,7 +697,7 @@ import os
 
 client = OpenAI(
   api_key=os.getenv("DASHSCOPE_API_KEY"),
-  base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+  base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
 )
 
 tools = [
@@ -725,6 +762,11 @@ print(response.output_text)
 ```
 
 <Note>
+  - 工具的输出通常为字符串。需要模型理解工具产出的图片时，`content`可传入内容数组，例如`[{"type": "text", "text": "图片生成成功。"}, {"type": "image_url", "image_url": {"url": "https://example.com/image.png"}}]`，其中`url`支持公网 URL 或 Base64 Data URI。图片 URL 作为字符串传入时按普通文本处理，不会被解析为图片。
+  - 两种 API 的工具结果均支持字符串和内容数组两种形式。Responses API 的`output`数组元素类型为`input_text`与`input_image`，`image_url`直接传入 URL 或 Base64 Data URI，不使用嵌套对象，字段说明参见[创建响应](/api-reference/chat/openai-responses)。
+</Note>
+
+<Note>
   在 Responses API 中，工具定义采用扁平结构（`name` 和 `parameters` 在顶层），而非 Chat Completions 中嵌套的 `function` 包装。详见 [Responses API](/api-reference/chat/openai-responses)。
 </Note>
 
@@ -745,7 +787,7 @@ print(response.output_text)
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   tools = [
     {
@@ -787,7 +829,7 @@ print(response.output_text)
   const openai = new OpenAI(
     {
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     }
   );
   const tools = [
@@ -843,7 +885,9 @@ None
 
 ### Qwen-Omni-Realtime
 
-Qwen3.5-Omni-Plus-Realtime、Qwen3.5-Omni-Flash-Realtime 系列支持工具调用，适用于语音对话场景，通过 DashScope SDK 或 WebSocket 原生协议调用。建立 WebSocket 连接后，通过 `session.update` 传入工具定义即可进入交互流程。
+Qwen3.8-Omni-Flash-Realtime、Qwen3.5-Omni-Plus-Realtime 和 Qwen3.5-Omni-Flash-Realtime 支持自定义 Function Calling，适用于语音对话场景。以下流程通过 DashScope SDK 或 WebSocket 原生协议调用，接入方式与 SDK 配置见[实时多模态语音](/developer-guides/speech/realtime-multimodal-speech)。建立 WebSocket 连接后，通过 `session.update` 传入工具定义即可进入交互流程。
+
+Qwen3.8-Omni-Flash-Realtime 的服务端 MCP 工具调用与审批流程见[实时多模态语音](/developer-guides/speech/realtime-multimodal-speech)。
 
 <Note>
   Qwen-Omni-Realtime 系列不支持 `tool_choice` 和 `parallel_tool_calls` 参数。
@@ -898,7 +942,7 @@ completion = client.chat.completions.create(
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   tools = [

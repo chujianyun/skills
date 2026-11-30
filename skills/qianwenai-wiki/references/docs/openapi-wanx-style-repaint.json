@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "DashScope API 端点"
     }
   ],
@@ -100,12 +100,12 @@
           {
             "lang": "curl",
             "label": "使用预置风格",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"wanx-style-repaint-v1\",\n    \"input\": {\n        \"image_url\": \"https://vigen-video.oss-cn-shanghai.aliyuncs.com/demo_image/image_demo_input.png\",\n        \"style_index\": 3\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"wanx-style-repaint-v1\",\n    \"input\": {\n        \"image_url\": \"https://vigen-video.oss-cn-shanghai.aliyuncs.com/demo_image/image_demo_input.png\",\n        \"style_index\": 3\n    }\n}'"
           },
           {
             "lang": "curl",
             "label": "使用自定义风格",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"wanx-style-repaint-v1\",\n    \"input\": {\n        \"image_url\": \"https://vigen-video.oss-cn-shanghai.aliyuncs.com/demo_image/input_example.png\",\n        \"style_ref_url\": \"https://vigen-video.oss-cn-shanghai.aliyuncs.com/demo_image/style_example.png\",\n        \"style_index\": -1\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image-generation/generation' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"wanx-style-repaint-v1\",\n    \"input\": {\n        \"image_url\": \"https://vigen-video.oss-cn-shanghai.aliyuncs.com/demo_image/input_example.png\",\n        \"style_ref_url\": \"https://vigen-video.oss-cn-shanghai.aliyuncs.com/demo_image/style_example.png\",\n        \"style_index\": -1\n    }\n}'"
           }
         ]
       }
@@ -212,7 +212,7 @@
           {
             "lang": "curl",
             "label": "查询任务结果",
-            "source": "# 将 {task_id} 替换为上一步接口返回的 task_id 的值\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为上一步接口返回的 task_id 的值\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

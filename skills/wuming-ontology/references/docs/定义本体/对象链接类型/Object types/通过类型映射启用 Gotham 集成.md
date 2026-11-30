@@ -22,7 +22,7 @@
 ![用户可以在 Foundry 的 Ontology Manager 应用程序中为 Object 类型开启 Gotham 集成。](../../../../assets/foundry/object-link-types/enable-gotham-mapping.png)
 
 :::callout{theme="neutral" title="注意"}
-类型映射的对象必须包含一个 `Geohash` 属性才能在 Gaia 地图上显示。该属性可以是 Object 类型的支持数据集中的本地属性，或使用 Pipeline Builder 的 [Convert GeoPoint to Geohash](https://www.palantir.com/docs/foundry/pb-functions-expression/geoPointToGeohashV1/) 变换功能从纬度/经度对或 `GeoPoint` 派生而来。
+类型映射的对象必须包含一个 `Geohash` 属性才能在 Gaia 地图上显示。该属性可以是 Object 类型的支持数据集中的本地属性，或使用 Pipeline Builder 的 [Convert GeoPoint to Geohash](https://www.palantir.com/docs/zh/foundry/pb-functions-expression/geoPointToGeohashV1/) 变换功能从纬度/经度对或 `GeoPoint` 派生而来。
 :::
 
 ## 配置 Object 类型的父类别和 Gotham 属性类型

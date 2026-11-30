@@ -6,757 +6,623 @@
 
 > 在 Qwen Code 中使用千问AI平台模型
 
-Qwen Code 是一款 AI 编程助手，本文介绍如何在 Qwen Code（CLI 及 IDE 插件）中配置与使用千问AI平台 Token Plan 个人版或 Token Plan 团队版。
+Qwen Code 是一款 AI 编程助手，本文介绍如何在 Qwen Code（CLI、桌面版及 IDE 插件）中配置与使用千问AI平台模型，支持 Token Plan 个人版、Token Plan 团队版和按量计费。
 
-## 应用场景
+<Note>
+  使用 qwen4-max 时，默认输出上限 32768；长输出可在模型条目内设置 `generationConfig.samplingParams.max_tokens`。qwen4-max 的上下文长度为 1M Token；非思考模式最大输出 131,072 Token，思考与最终回答合计最大 262,144 Token；默认 reasoning\_effort=high，thinking\_budget=131072。
+</Note>
 
-Qwen Code 支持以下使用场景：
+## 快速接入 <span id="qc-quickstart-h" />
 
-- **AI 编程辅助**：在终端通过自然语言完成代码生成、代码补全与代码审查，提升日常开发效率。
-- **Web 开发**：提供目标网站截图，Qwen Code 自动解析页面结构并生成高还原度的前端代码。
-- **视频制作**：给定开源项目仓库地址，一键生成专属宣传视频。
-
-## 安装 Qwen Code
+选择你使用的客户端，完成配置。
 
 <Tabs>
-  <Tab title="macOS / Linux">
-    ```bash
-    bash -c "$(curl -fsSL https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen.sh)" -s --source bailian
-    ```
+  <Tab title="CLI">
+    <Steps>
+      <Step title="连接服务商">
+        运行 `qwen`，首次使用时选择 **Alibaba ModelStudio**，然后按提示选择计费方案。
+      </Step>
+
+      <Step title="输入 API Key">
+        <Tabs>
+          <Tab title="Token Plan">
+            使用 Token Plan API Key：
+
+            - Token Plan 个人版：[创建或查看 API Key](https://platform.qianwenai.com/home/api-keys)
+            - Token Plan 团队版：[分配坐席并获取 API Key](https://platform.qianwenai.com/home/api-keys)
+          </Tab>
+
+          <Tab title="按量计费">
+            使用[千问AI平台控制台](https://platform.qianwenai.com/home/api-keys)获取的千问AI平台 API Key。
+          </Tab>
+        </Tabs>
+      </Step>
+
+      <Step title="验证">
+        <span id="qc-verify-h" />
+
+        ```bash
+        qwen -p "你好"
+        ```
+      </Step>
+    </Steps>
   </Tab>
 
-  <Tab title="Windows">
-    在任务栏搜索框里输入 `cmd`，选择**以管理员身份运行**，打开 `cmd` 窗口后运行以下命令安装 Qwen Code。
+  <Tab title="桌面版">
+    <span id="qc-desktop-h" />
 
-    ```bash
-    curl -fsSL -o %TEMP%\install-qwen.bat https://qwen-code-assets.oss-cn-hangzhou.aliyuncs.com/installation/install-qwen.bat && %TEMP%\install-qwen.bat --source bailian
+    <Steps>
+      <Step title="打开模型设置">
+        点击左下角 **更多** > **设置** > **模型**，点击 **+ 增加模型**。
+      </Step>
+
+      <Step title="选择供应商">
+        类型选择 **Alibaba ModelStudio**，供应商选择 **Token Plan** 或 **Standard API Key**。
+      </Step>
+
+      <Step title="输入 API Key">
+        - Token Plan 个人版：[创建或查看 API Key](https://platform.qianwenai.com/home/api-keys)
+        - Token Plan 团队版：[分配坐席并获取 API Key](https://platform.qianwenai.com/home/api-keys)
+        - Standard API Key：使用 [千问AI平台 API Key](https://platform.qianwenai.com/home/api-keys)
+      </Step>
+
+      <Step title="选择模型并保存">
+        模型 ID 已预置，按需保留或添加。点击 **保存**，在模型列表中选择新添加的模型。
+      </Step>
+    </Steps>
+  </Tab>
+
+  <Tab title="IDE 插件">
+    <span id="qc-ide-h" />
+
+    <Steps>
+      <Step title="安装插件">
+        在所用 IDE 的扩展市场安装 **Qwen Code Companion**。
+      </Step>
+
+      <Step title="配置模型">
+        按[通过配置文件接入](#qc-config-file-h)写入所选计费方案的配置。
+      </Step>
+
+      <Step title="打开 Qwen Code">
+        点击 Qwen 图标，或在命令面板运行 `Qwen Code: Open`。
+      </Step>
+    </Steps>
+  </Tab>
+</Tabs>
+
+## 通过配置文件接入 <span id="qc-config-file-h" />
+
+除了上述方式，也可以通过配置文件接入。
+
+<Steps>
+  <Step title="打开或新建配置文件">
+    - macOS / Linux：`~/.qwen/settings.json`
+    - Windows：`C:\Users\<用户名>\.qwen\settings.json`
+  </Step>
+
+  <Step title="写入配置">
+    <Tabs>
+      <Tab title="Token Plan 个人版">
+        <span id="qc-tpp-h" />
+
+        在[千问AI平台控制台](https://platform.qianwenai.com/home/api-keys)获取 Token Plan API Key，替换 `YOUR_API_KEY`。
+
+        ```json
+        {
+          "$version": 4,
+          "env": {
+            "QIANWEN_TOKEN_PLAN_API_KEY": "YOUR_API_KEY"
+          },
+          "modelProviders": {
+            "openai": [
+              {
+                "id": "auto",
+                "name": "[Token Plan Personal] auto",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen4-max",
+                "name": "[Token Plan Personal] qwen4-max",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen3.8-max",
+                "name": "[Token Plan Personal] qwen3.8-max",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen3.8-flash",
+                "name": "[Token Plan Personal] qwen3.8-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen3.7-max",
+                "name": "[Token Plan Personal] qwen3.7-max",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen3.7-plus",
+                "name": "[Token Plan Personal] qwen3.7-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen3.6-flash",
+                "name": "[Token Plan Personal] qwen3.6-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen-image-3.0-pro",
+                "name": "[Token Plan Personal] qwen-image-3.0-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen-audio-3.0-tts-plus",
+                "name": "[Token Plan Personal] qwen-audio-3.0-tts-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen-audio-3.0-realtime-plus",
+                "name": "[Token Plan Personal] qwen-audio-3.0-realtime-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "qwen-audio-3.0-asr-flash",
+                "name": "[Token Plan Personal] qwen-audio-3.0-asr-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "wan2.7-image",
+                "name": "[Token Plan Personal] wan2.7-image",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "wan2.7-image-pro",
+                "name": "[Token Plan Personal] wan2.7-image-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "wan3.0-video",
+                "name": "[Token Plan Personal] wan3.0-video",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4.1-flash",
+                "name": "[Token Plan Personal] deepseek-v4.1-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4.1-flash-1017",
+                "name": "[Token Plan Personal] deepseek-v4.1-flash-1017",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-pro",
+                "name": "[Token Plan Personal] deepseek-v4-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-pro-0813",
+                "name": "[Token Plan Personal] deepseek-v4-pro-0813",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-flash-0731",
+                "name": "[Token Plan Personal] deepseek-v4-flash-0731",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "glm-5.3",
+                "name": "[Token Plan Personal] glm-5.3",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "glm-5.2",
+                "name": "[Token Plan Personal] glm-5.2",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "happyhorse-1.1-i2v",
+                "name": "[Token Plan Personal] happyhorse-1.1-i2v",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "happyhorse-1.1-t2v",
+                "name": "[Token Plan Personal] happyhorse-1.1-t2v",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "happyhorse-1.1-r2v",
+                "name": "[Token Plan Personal] happyhorse-1.1-r2v",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              },
+              {
+                "id": "decision-model-preview",
+                "name": "[Token Plan Personal] decision-model-preview",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_API_KEY"
+              }
+            ]
+          },
+          "security": {
+            "auth": {
+              "selectedType": "openai"
+            }
+          },
+          "model": {
+            "name": "auto"
+          }
+        }
+        ```
+      </Tab>
+
+      <Tab title="Token Plan 团队版">
+        <span id="qc-tp-h" />
+
+        在[团队管理](/token-plan/team/team-management)中为成员分配席位并生成 Token Plan API Key，替换 `YOUR_API_KEY`。
+
+        ```json
+        {
+          "$version": 4,
+          "env": {
+            "QIANWEN_TOKEN_PLAN_TEAM_API_KEY": "YOUR_API_KEY"
+          },
+          "modelProviders": {
+            "openai": [
+              {
+                "id": "auto",
+                "name": "[Token Plan Team] auto",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen4-max",
+                "name": "[Token Plan Team] qwen4-max",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen3.8-max",
+                "name": "[Token Plan Team] qwen3.8-max",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen3.8-flash",
+                "name": "[Token Plan Team] qwen3.8-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen3.7-max",
+                "name": "[Token Plan Team] qwen3.7-max",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen3.7-plus",
+                "name": "[Token Plan Team] qwen3.7-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen3.6-plus",
+                "name": "[Token Plan Team] qwen3.6-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen3.6-flash",
+                "name": "[Token Plan Team] qwen3.6-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen-image-2.0",
+                "name": "[Token Plan Team] qwen-image-2.0",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen-image-2.0-pro",
+                "name": "[Token Plan Team] qwen-image-2.0-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen-image-3.0-pro",
+                "name": "[Token Plan Team] qwen-image-3.0-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen-audio-3.0-tts-plus",
+                "name": "[Token Plan Team] qwen-audio-3.0-tts-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen-audio-3.0-realtime-plus",
+                "name": "[Token Plan Team] qwen-audio-3.0-realtime-plus",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "qwen-audio-3.0-asr-flash",
+                "name": "[Token Plan Team] qwen-audio-3.0-asr-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "wan2.7-image",
+                "name": "[Token Plan Team] wan2.7-image",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "wan2.7-image-pro",
+                "name": "[Token Plan Team] wan2.7-image-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "wan3.0-video",
+                "name": "[Token Plan Team] wan3.0-video",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "deepseek-v4.1-flash",
+                "name": "[Token Plan Team] deepseek-v4.1-flash",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "deepseek-v4.1-flash-1017",
+                "name": "[Token Plan Team] deepseek-v4.1-flash-1017",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-pro",
+                "name": "[Token Plan Team] deepseek-v4-pro",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-pro-0813",
+                "name": "[Token Plan Team] deepseek-v4-pro-0813",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-flash-0731",
+                "name": "[Token Plan Team] deepseek-v4-flash-0731",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "kimi-k2.7-code",
+                "name": "[Token Plan Team] kimi-k2.7-code",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "kimi-k2.6",
+                "name": "[Token Plan Team] kimi-k2.6",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "kimi-k2.5",
+                "name": "[Token Plan Team] kimi-k2.5",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "glm-5.3",
+                "name": "[Token Plan Team] glm-5.3",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "glm-5.2",
+                "name": "[Token Plan Team] glm-5.2",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "glm-5.1",
+                "name": "[Token Plan Team] glm-5.1",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "glm-5",
+                "name": "[Token Plan Team] glm-5",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "MiniMax-M2.5",
+                "name": "[Token Plan Team] MiniMax-M2.5",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "happyhorse-1.1-i2v",
+                "name": "[Token Plan Team] happyhorse-1.1-i2v",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "happyhorse-1.1-t2v",
+                "name": "[Token Plan Team] happyhorse-1.1-t2v",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              },
+              {
+                "id": "happyhorse-1.1-r2v",
+                "name": "[Token Plan Team] happyhorse-1.1-r2v",
+                "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_TOKEN_PLAN_TEAM_API_KEY"
+              }
+            ]
+          },
+          "security": {
+            "auth": {
+              "selectedType": "openai"
+            }
+          },
+          "model": {
+            "name": "auto"
+          }
+        }
+        ```
+      </Tab>
+
+      <Tab title="按量计费">
+        <span id="qc-payg-h" />
+
+        在[千问AI平台控制台](https://platform.qianwenai.com/home/api-keys)获取 API Key，替换 `YOUR_API_KEY`。示例为最新模型，其他模型见[支持的模型](/developer-guides/getting-started/text-generation-models)。
+
+        ```json
+        {
+          "$version": 4,
+          "env": {
+            "QIANWEN_API_KEY": "YOUR_API_KEY"
+          },
+          "modelProviders": {
+            "openai": [
+              {
+                "id": "qwen3.8-max",
+                "name": "[Qianwen AI Platform] qwen3.8-max",
+                "baseUrl": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_API_KEY"
+              },
+              {
+                "id": "qwen3.7-plus",
+                "name": "[Qianwen AI Platform] qwen3.7-plus",
+                "baseUrl": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_API_KEY"
+              },
+              {
+                "id": "qwen3.8-flash",
+                "name": "[Qianwen AI Platform] qwen3.8-flash",
+                "baseUrl": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4-pro-0813",
+                "name": "[Qianwen AI Platform] deepseek-v4-pro-0813",
+                "baseUrl": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_API_KEY"
+              },
+              {
+                "id": "deepseek-v4.1-flash",
+                "name": "[Qianwen AI Platform] deepseek-v4.1-flash",
+                "baseUrl": "https://maas.qianwenaiapi.com/compatible-mode/v1",
+                "envKey": "QIANWEN_API_KEY"
+              }
+            ]
+          },
+          "security": {
+            "auth": {
+              "selectedType": "openai"
+            }
+          },
+          "model": {
+            "name": "qwen3.8-max"
+          }
+        }
+        ```
+      </Tab>
+    </Tabs>
+  </Step>
+</Steps>
+
+<Note>
+  `env` 中的变量名必须与模型条目的 `envKey` 一致；`security.auth.selectedType` 保持 `openai`，`$version` 保持 `4`。
+</Note>
+
+## 接入 CLI 工具 <span id="qc-cli-h" />
+
+[千问AI平台 CLI](/api-reference/preparation/cli) 安装时会把 Skill 注册到 `~/.qwen/skills/`，Qwen Code 可在对话中调用平台能力。使用前请安装 [Node.js](https://nodejs.org/zh-cn/download) 18+。
+
+<Steps>
+  <Step title="安装 CLI">
+    ```plaintext
+    请帮我全局安装千问AI平台 CLI 命令行工具：npm install -g @qianwenai/qianwen-cli
+    ```
+  </Step>
+
+  <Step title="配置 API Key">
+    前往[千问AI平台控制台](https://platform.qianwenai.com/home/api-keys)获取 API Key，然后告诉 Qwen Code：
+
+    ```plaintext
+    配置我的 API Key 是：sk-xxxxxxxxxxxxx
     ```
 
     <Warning>
-      安装完成后，需**关闭并重新打开** `cmd` 窗口，以使环境变量生效。
+      API Key 为敏感凭证，请勿泄露。对话中粘贴明文 API Key 可能被会话记录留存，建议通过 `settings.json` 或环境变量配置。
     </Warning>
-  </Tab>
-</Tabs>
+  </Step>
 
-安装完成后，运行以下命令确认安装成功：
-
-```bash
-qwen --version
-```
-
-## 配置 Token Plan 个人版
-
-启动 Qwen Code 后输入 `/auth`，依次选择**订阅计划** > **千问AI平台 Token Plan**，输入 Token Plan 个人版专属 [API Key](https://platform.qianwenai.com/home/billing/subscription/token-plan) 即可完成配置。可用模型请参考 Token Plan 个人版[支持的模型](/token-plan/team/token-plan-team-overview#支持的模型)。
-
-<Accordion title="高级配置：通过 settings.json 配置文件">
-  编辑或新建 `settings.json` 文件，将 `YOUR_API_KEY` 替换为 Token Plan 个人版专属 API Key。文件路径如下：
-
-  - macOS/Linux：`~/.qwen/settings.json`
-  - Windows：`C:\Users\<Windows用户名>\.qwen\settings.json`
-
-  ```json
-  {
-    "env": {
-      "QWENCLOUD_TOKEN_PLAN_API_KEY": "YOUR_API_KEY"
-    },
-    "modelProviders": {
-      "openai": [
-        {
-          "id": "qwen3.8-max",
-          "name": "[Token Plan 个人版] qwen3.8-max",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.7-max",
-          "name": "[Token Plan 个人版] qwen3.7-max",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.7-plus",
-          "name": "[Token Plan 个人版] qwen3.7-plus",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.6-flash",
-          "name": "[Token Plan 个人版] qwen3.6-flash",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "glm-5.2",
-          "name": "[Token Plan 个人版] glm-5.2",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v4-pro",
-          "name": "[Token Plan 个人版] deepseek-v4-pro",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v4-pro-0813",
-          "name": "[Token Plan 个人版] deepseek-v4-pro-0813",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v4-flash-0731",
-          "name": "[Token Plan 个人版] deepseek-v4-flash-0731",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        }
-      ]
-    }
-  }
-  ```
-
-  <Warning>
-    **qwen3.8-max 思考模式说明**：
-
-    - thinking：支持开启和关闭（混合思考模式）。
-    - temperature：思考模式下默认值为 0.6；传入值小于 0.6 时自动调整为 0.6。
-    - reasoning\_effort：控制推理深度，可选 xhigh、medium、low，默认 xhigh。
-  </Warning>
-</Accordion>
-
-## 配置 Token Plan 团队版
-
-启动 Qwen Code 后输入 `/auth` 命令进行可视化配置。依次选择**订阅计划** > **千问AI平台 Token Plan**，输入 Token Plan 团队版专属 [API Key](https://platform.qianwenai.com/home/billing/subscription/token-plan) 即可完成配置。可用模型请参考 Token Plan 团队版[支持的模型](/token-plan/team/token-plan-team-overview#支持的模型)。
-
-<Accordion title="高级配置：通过 settings.json 配置文件">
-  编辑或新建 `settings.json` 文件，将 `YOUR_API_KEY` 替换为 Token Plan 团队版专属 API Key。文件路径如下：
-
-  - macOS/Linux：`~/.qwen/settings.json`
-  - Windows：`C:\Users\<Windows用户名>\.qwen\settings.json`
-
-  ```json
-  {
-    "env": {
-      "QWENCLOUD_TOKEN_PLAN_API_KEY": "YOUR_API_KEY"
-    },
-    "modelProviders": {
-      "openai": [
-        {
-          "id": "qwen3.8-max",
-          "name": "[Token Plan 团队版] qwen3.8-max",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.7-max",
-          "name": "[Token Plan 团队版] qwen3.7-max",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.7-plus",
-          "name": "[Token Plan 团队版] qwen3.7-plus",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.6-plus",
-          "name": "[Token Plan 团队版] qwen3.6-plus",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "qwen3.6-flash",
-          "name": "[Token Plan 团队版] qwen3.6-flash",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "deepseek-v4-pro",
-          "name": "[Token Plan 团队版] deepseek-v4-pro",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v4-pro-0813",
-          "name": "[Token Plan 团队版] deepseek-v4-pro-0813",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v4-flash",
-          "name": "[Token Plan 团队版] deepseek-v4-flash",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v4-flash-0731",
-          "name": "[Token Plan 团队版] deepseek-v4-flash-0731",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "deepseek-v3.2",
-          "name": "[Token Plan 团队版] deepseek-v3.2",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        },
-        {
-          "id": "kimi-k2.7-code",
-          "name": "[Token Plan 团队版] kimi-k2.7-code",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "kimi-k2.6",
-          "name": "[Token Plan 团队版] kimi-k2.6",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "kimi-k2.5",
-          "name": "[Token Plan 团队版] kimi-k2.5",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "glm-5.2",
-          "name": "[Token Plan 团队版] glm-5.2",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "glm-5.1",
-          "name": "[Token Plan 团队版] glm-5.1",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "glm-5",
-          "name": "[Token Plan 团队版] glm-5",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        },
-        {
-          "id": "MiniMax-M2.5",
-          "name": "[Token Plan 团队版] MiniMax-M2.5",
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-        }
-      ]
-    },
-    "security": {
-      "auth": {
-        "selectedType": "openai"
-      }
-    },
-    "tokenPlan": {
-      "region": "china"
-    },
-    "model": {
-      "name": "qwen3.8-max"
-    },
-    "$version": 3
-  }
-  ```
-</Accordion>
-
-<Warning>
-  **qwen3.8-max 思考模式说明**：
-
-  - thinking：支持开启和关闭（混合思考模式）。
-  - temperature：思考模式下默认值为 0.6；传入值小于 0.6 时自动调整为 0.6。
-  - reasoning\_effort：控制推理深度，可选 xhigh、medium、low，默认 xhigh。
-</Warning>
-
-配置完成后，在项目目录下运行以下命令启动 Qwen Code，即可开始对话：
-
-```bash
-qwen
-```
-
-## 配置按量计费
-
-启动 Qwen Code 后输入 `/auth`，选择**使用自己的 API Key** > **Standard API Key**，输入千问AI平台 [API Key](/developer-guides/administration/api-keys) 即可完成配置。可用模型请参考[支持的模型](/developer-guides/getting-started/text-generation-models)。
-
-<Accordion title="高级配置：通过 settings.json 配置文件">
-  编辑或新建 `settings.json` 文件，将 `YOUR_API_KEY` 替换为千问AI平台 API Key。文件路径如下：
-
-  - macOS/Linux：`~/.qwen/settings.json`
-  - Windows：`C:\Users\<Windows用户名>\.qwen\settings.json`
-
-  `baseUrl` 设置如下：
-
-| 配置项          | 说明                                                                             |
-| ------------ | ------------------------------------------------------------------------------ |
-| **Base URL** | `https://dashscope.aliyuncs.com/compatible-mode/v1`                            |
-| **API Key**  | 千问AI平台 [API Key](/developer-guides/administration/api-keys)（格式为 `sk-ws-xxxxx`） |
-| **可用模型**     | [支持的模型](/developer-guides/getting-started/text-generation-models)              |
-
-  编辑 `settings.json`，写入以下配置：
-
-  ```json
-  {
-    "env": {
-      "QWENCLOUD_API_KEY": "YOUR_API_KEY"
-    },
-    "modelProviders": {
-      "openai": [
-        {
-          "id": "qwen3.7-plus",
-          "name": "[千问AI平台] qwen3.7-plus",
-          "baseUrl": "https://dashscope.aliyuncs.com/compatible-mode/v1",
-          "envKey": "QWENCLOUD_API_KEY",
-          "generationConfig": {
-            "extra_body": {
-              "enable_thinking": true
-            }
-          }
-        }
-      ]
-    },
-    "security": {
-      "auth": {
-        "selectedType": "openai"
-      }
-    },
-    "model": {
-      "name": "qwen3.7-plus"
-    },
-    "$version": 3
-  }
-  ```
-
-  如需添加[其他模型](/developer-guides/getting-started/text-generation-models)，在 `modelProviders.openai` 中以相同格式追加即可。
-</Accordion>
-
-## 常见命令
-
-<Note>
-  以下命令适用于 Qwen Code CLI，IDE 插件仅支持部分命令，请以实际使用为准。
-</Note>
-
-| 命令          | 说明                                      | 示例             |
-| ----------- | --------------------------------------- | -------------- |
-| `/model`    | 切换当前会话中使用的模型                            | `/model`       |
-| `/auth`     | 更改认证方式                                  | `/auth`        |
-| `/init`     | 分析当前目录并创建初始上下文文件（QWEN.md），用于定义项目级指令和上下文 | `/init`        |
-| `/clear`    | 清除终端屏幕内容，开始全新对话                         | `/clear`       |
-| `/compress` | 用摘要替换聊天历史以节省 Token                      | `/compress`    |
-| `/settings` | 打开设置编辑器，可配置语言、主题等                       | `/settings`    |
-| `/summary`  | 根据对话历史生成项目摘要                            | `/summary`     |
-| `/resume`   | 恢复之前的对话会话                               | `/resume`      |
-| `/stats`    | 显示当前会话的详细统计信息                           | `/stats`       |
-| `/help`     | 显示可用命令的帮助信息                             | `/help` 或 `/?` |
-| `/quit`     | 退出 Qwen Code                            | `/quit`        |
-
-更多 Qwen Code 的进阶功能，可以参考 [Qwen Code 官方文档](https://qwenlm.github.io/qwen-code-docs/zh/users/features/commands/)。
-
-## 切换模型
-
-输入 `/model`，可在 Token Plan 团队版支持的模型间切换。
-
-<Note>
-  文本模型（如 qwen3.6-plus、glm-5 等）可直接使用。图像生成模型需通过 Skill 接入，参见下方"接入图像生成模型"章节。
-</Note>
-
-如果所需模型（如 `qwen3.6-plus`、`qwen3.6-flash`、`deepseek-v4-pro`、`kimi-k2.6`、`glm-5.1`）未出现在列表中，请按以下步骤更新 Qwen Code：
-
-1. 输入 `/quit` 退出当前会话。
-2. 执行 `npm install -g @qwen-code/qwen-code@latest` 命令更新 Qwen Code。
-3. 重新执行 `qwen` 命令启动 Qwen Code。
-4. 再次输入 `/model` 即可选择新添加的模型。
-
-## 接入图像生成模型
-
-通过 Qwen Code 的 Skill 机制，可以调用 Token Plan 团队版的图像生成模型（qwen-image-2.0、wan2.7-image 等）。
-
-### 步骤一：创建 Skill
-
-创建文件 `~/.qwen/skills/text-to-image/SKILL.md`，写入以下内容：
-
-````plaintext
----
-name: text-to-image
-description: "调用 Token Plan 文生图模型，根据文字描述生成图像并保存到本地。当要求画图、生成图片时触发。"
----
-
-# 文生图
-
-根据文字描述调用 Token Plan 文生图模型生成图像。
-
-## 可用模型
-
-| 模型                 | 说明                 |
-| ------------------ | ------------------ |
-| qwen-image-2.0     | 默认。通用图像生成，擅长中文文本渲染 |
-| qwen-image-2.0-pro | 画面质量更高，耗时略长        |
-| wan2.7-image       | 多风格生成，默认输出 4 张     |
-| wan2.7-image-pro   | 支持 4K 输出           |
-
-## 可用尺寸
-
-1024*1024（默认）、720*1280（竖版）、1280*720（横版）。
-wan2.7-image-pro 额外支持 2048*2048、1440*2560、2560*1440。
-
-## 执行步骤
-
-1. 从用户输入中提取 prompt、模型（默认 qwen-image-2.0）、尺寸（默认 1024*1024）。
-
-2. 调用 API：
-
-```bash
-curl -s -X POST "https://token-plan.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
-  -H "Authorization: Bearer $QWENCLOUD_TOKEN_PLAN_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"<模型>","input":{"messages":[{"role":"user","content":[{"text":"<prompt>"}]}]},"parameters":{"size":"<尺寸>"}}'
-```
-
-3. 从返回 JSON 的 output.choices[*].message.content[*].image 提取 URL，下载到当前目录。
-
-4. 报告文件路径、使用的模型和尺寸。
-````
-
-### 步骤二：使用
-
-在 Qwen Code 中直接描述需要生成的图像，Qwen Code 会自动识别并调用该 Skill。
-
-## 使用 IDE 插件
-
-Qwen Code 支持在 VS Code 中以插件方式使用，在 IDE 中提供 AI 编程能力。
-
-<Tabs>
-  <Tab title="VS Code">
-    使用前请确保 VS Code 版本为 1.85.0 或更高版本。
-
-    1. 打开 VS Code，在扩展市场中搜索 `Qwen Code Companion` 并安装。
-
-    2. 编辑或新建 `settings.json` 文件，写入配置内容，将 `YOUR_API_KEY` 替换为 Token Plan 团队版专属 [API Key](https://platform.qianwenai.com/home/billing/subscription/token-plan)，文件路径如下：
-
-       - macOS/Linux：`~/.qwen/settings.json`
-       - Windows：`C:\Users\<Windows用户名>\.qwen\settings.json`
-
-       <Note>
-         CLI 和 IDE 插件共用同一个 settings.json。如果已按上方步骤完成配置，请跳过此步。
-       </Note>
-
-    ```json
-    {
-      "env": {
-        "QWENCLOUD_TOKEN_PLAN_API_KEY": "YOUR_API_KEY"
-      },
-      "modelProviders": {
-        "openai": [
-          {
-            "id": "qwen3.8-max",
-            "name": "[Token Plan 团队版] qwen3.8-max",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "qwen3.7-max",
-            "name": "[Token Plan 团队版] qwen3.7-max",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "qwen3.7-plus",
-            "name": "[Token Plan 团队版] qwen3.7-plus",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "qwen3.6-plus",
-            "name": "[Token Plan 团队版] qwen3.6-plus",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "qwen3.6-flash",
-            "name": "[Token Plan 团队版] qwen3.6-flash",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "deepseek-v4-pro",
-            "name": "[Token Plan 团队版] deepseek-v4-pro",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-          },
-          {
-            "id": "deepseek-v4-pro-0813",
-            "name": "[Token Plan 团队版] deepseek-v4-pro-0813",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-          },
-          {
-            "id": "deepseek-v4-flash",
-            "name": "[Token Plan 团队版] deepseek-v4-flash",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-          },
-          {
-            "id": "deepseek-v4-flash-0731",
-            "name": "[Token Plan 团队版] deepseek-v4-flash-0731",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-          },
-          {
-            "id": "deepseek-v3.2",
-            "name": "[Token Plan 团队版] deepseek-v3.2",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-          },
-          {
-            "id": "kimi-k2.7-code",
-            "name": "[Token Plan 团队版] kimi-k2.7-code",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "kimi-k2.6",
-            "name": "[Token Plan 团队版] kimi-k2.6",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "kimi-k2.5",
-            "name": "[Token Plan 团队版] kimi-k2.5",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "glm-5.2",
-            "name": "[Token Plan 团队版] glm-5.2",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "glm-5.1",
-            "name": "[Token Plan 团队版] glm-5.1",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "glm-5",
-            "name": "[Token Plan 团队版] glm-5",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY",
-            "generationConfig": {
-              "extra_body": {
-                "enable_thinking": true
-              }
-            }
-          },
-          {
-            "id": "MiniMax-M2.5",
-            "name": "[Token Plan 团队版] MiniMax-M2.5",
-            "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
-            "envKey": "QWENCLOUD_TOKEN_PLAN_API_KEY"
-          }
-        ]
-      },
-      "security": {
-        "auth": {
-          "selectedType": "openai"
-        }
-      },
-      "tokenPlan": {
-        "region": "china"
-      },
-      "model": {
-        "name": "qwen3.7-plus"
-      },
-      "$version": 3
-    }
+  <Step title="开始使用">
+    ```plaintext
+    帮我生成 6 张亚马逊电商主图，产品是白色无线蓝牙耳机。
     ```
+  </Step>
+</Steps>
 
-    3. 点击右上角图标启动 Qwen Code，通过输入或点击 `/`，选择 `Switch model` 切换模型。
-  </Tab>
-</Tabs>
+## 了解更多 <span id="qc-more-h" /> <span id="qc-commands-h" />
 
-## Qwen Code 桌面版
+更多命令、子智能体、MCP、Skills 和示例，见 [Qwen Code 官方文档](https://qwenlm.github.io/qwen-code-docs/zh/users/overview/)和[官方示例](https://qwenlm.github.io/qwen-code-docs/zh/showcase/)。
 
-Qwen Code 桌面版是 Qwen Code 的 GUI 应用，内置 CLI 运行时，无需额外安装命令行工具。桌面版与 CLI 共用同一份`settings.json`配置文件，如果已通过 CLI 完成配置，桌面版无需额外设置即可直接使用。
+## 错误码 <span id="qc-faq-error-h" />
 
-前往[Qwen Code GitHub Releases](https://github.com/QwenLM/qwen-code/releases)页面，下载适用于您操作系统（macOS、Windows 或 Linux）的桌面版安装包。
+配置过程中遇到报错，参考对应计费方案的常见问题文档：
 
-## 使用案例
+- Token Plan：[Token Plan 常见问题](/token-plan/token-plan-faq)
+- 按量计费：[错误码](/api-reference/preparation/error-messages)
 
-### 一句话复刻网站样式
+## 常见问题 <span id="qc-faq-h" />
 
-指定目标网站截图，Qwen Code 自动解析页面结构，生成高还原度的前端代码。
+<AccordionGroup>
+  <Accordion title="配置完成后找不到想要的模型怎么办？">
+    <span id="qc-faq-model-h" />
 
-<Expandable title="配置步骤">
-  1. 安装并配置 Qwen Code（参见上方配置步骤）。
-  2. 在终端输入 `qwen` 进入 Qwen Code。
-  3. 输入以下内容安装插件，按 **↑** 选择 `ui-design` 完成安装。
+    按以下顺序处理：
 
-  ```plaintext
-  /extensions install wshobson/agents
-  ```
+    1. 升级 Qwen Code 到最新版本。
+    2. 仍找不到时，在 `~/.qwen/settings.json` 的 `modelProviders.openai` 中手动新增模型配置，然后重启 Qwen Code。配置方法见[通过配置文件接入](#qc-config-file-h)。
+  </Accordion>
 
-  4. 输入以下内容安装 skill。
-
-  ```plaintext
-  查看我是否有find skills，没有就直接帮我安装：npx skills add https://github.com/vercel-labs/skills --skill find-skills -y -a qwen-code，然后从 wshobson/agents 帮我安装 web-component-design 到当前目录：npx skills add https://github.com/wshobson/agents --skill web-component-design -y
-  ```
-
-  5. 下载网站截图到项目目录，输入以下内容，将自动识别截图的布局、样式，生成网页代码。
-
-  ```plaintext
-  /skills web-component-design 根据这个技能，基于 @website.png 帮我复刻一个网页html，注意图片引用需有效。
-  ```
-</Expandable>
-
-### 为开源项目制作宣传视频
-
-给定开源项目仓库地址，即可一键生成专属宣传视频。
-
-<Expandable title="配置步骤">
-  1. 安装并配置 Qwen Code（参见上方配置步骤）。
-  2. 在终端输入 `qwen` 进入 Qwen Code。
-  3. 输入以下内容制作视频。
-
-  ```plaintext
-  基于这个技能 https://github.com/QwenLM/qwen-code-examples/blob/main/skills/oss-styles/SKILL.md，帮我为开源仓库：https://github.com/QwenLM/qwen-code 生成一个演示视频
-  ```
-</Expandable>
-
-## 了解更多
-
-- Qwen Code 的子智能体、MCP、Skills 等高级功能，请参见 [Qwen Code 官方文档](https://qwenlm.github.io/qwen-code-docs/zh/users/overview/)。
-- Qwen Code 的使用案例，请参见[使用案例](https://qwenlm.github.io/qwen-code-docs/zh/showcase/)。
-
-## 错误码
-
-请参考[常见问题](/token-plan/faq#常见报错及解决方案)。
-
-## 常见问题
-
-- Token Plan 个人版：[Token Plan 常见问题](/token-plan/faq)
-- Token Plan 团队版：[Token Plan 团队版常见问题](/token-plan/faq)
+  <Accordion title="Windows 安装后无法识别 qwen 命令怎么办？">
+    关闭并重新打开 `cmd` 使环境变量生效，再运行 `qwen --version` 确认安装。
+  </Accordion>
+</AccordionGroup>

@@ -2,7 +2,7 @@
 
 > Decide state, control flow, Send, Command, and node options as you build with the Graph API.
 
-This guide walks through the decisions you make when building a graph. For install and an end-to-end agent example, see the [LangGraph quickstart](../Get%20started/Quickstart.md). For a design walkthrough, see [Thinking in the Graph API](Thinking%20in%20the%20Graph%20API.md). For concepts, see the [Graph API overview](Graph%20API%20overview.md). To choose between the Graph API and the Functional API, see [Choosing between Graph and Functional APIs](../Get%20started/Choosing%20between%20Graph%20and%20Functional%20APIs.md).
+This guide walks through the decisions you make when building a graph. For install and an end-to-end agent example, see the [LangGraph quickstart](../Get%20started/Quickstart.md). For a design walkthrough, see [Thinking in the Graph API](Thinking%20in%20the%20Graph%20API.md). For concepts, see the [Graph API overview](Graph%20API%20overview.md).
 
 ## Build your graph
 
@@ -149,4 +149,3 @@ See [Visualize your graph](Visualize%20your%20graph.md).
 * [Configure nodes](Configure%20nodes.md)
 * [Visualize your graph](Visualize%20your%20graph.md)
 * [LangGraph quickstart](../Get%20started/Quickstart.md): End-to-end calculator agent
-* [Choosing between Graph and Functional APIs](../Get%20started/Choosing%20between%20Graph%20and%20Functional%20APIs.md)

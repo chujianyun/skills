@@ -6,7 +6,19 @@
 
 > 使用模型的第一步
 
+## 选择调用方式
+
+千问AI平台提供按量付费 API Key 和 Token Plan API Key。请先按调用方式选择密钥与服务端点，详见[选择 API Key 与服务端点](/developer-guides/administration/api-keys#choose-api-key)。获取按量付费 API Key 无需购买 Token Plan；已有套餐订阅也不会自动将按量付费接口的调用计入套餐。
+
+<Note>
+  **Token Plan 不覆盖平台所有模型**，仅支持对应套餐模型列表中的模型。购买或调用前，请核对具体模型 ID 是否在[个人版支持的模型](/token-plan/personal/token-plan-personal-overview#支持的模型)或[团队版支持的模型](/token-plan/team/token-plan-team-overview#支持的模型)列表中。
+
+  使用套餐额度时，必须使用 **Token Plan 专属 API Key（`sk-sp-` 开头）和对应能力的专属接口地址**。文本对话的地址见[个人版快速开始](/token-plan/overview)或[团队版快速开始](/token-plan/overview)；图像、视频、语音等能力的地址见[多模态接入概览](/token-plan/best-practices/integration-overview)。使用按量付费密钥和接口的调用仍按量计费，不会抵扣套餐 Credits。
+</Note>
+
 ## 创建 API Key
+
+以下步骤用于创建**按量付费 API Key**。使用 Token Plan 时，请在 API Keys 页面的 **Token Plan** 区域复制对应个人版或团队版的专属密钥。
 
 <Steps>
   <Step title="创建 API Key">
@@ -24,17 +36,15 @@
 
 ## 使用 API Key
 
-<Note>
-  [Token Plan 用户](/token-plan/overview)请使用 [API Key](https://platform.qianwenai.com/home/api-keys) 页面中的专属 API Key（`sk-sp-xxxxx` 格式），不要使用此处的通用 API Key（`sk-ws-xxxxx` 格式）。
-</Note>
+下方示例中的 Base URL 用于**按量付费文本对话**。Token Plan 和图像、视频、语音等能力的接口地址请参阅[选择 API Key 与服务端点](/developer-guides/administration/api-keys#choose-api-key)。
 
 - **方式一：在第三方工具中使用（如 [Chatbox](/developer-guides/clients-and-developer-tools/chatbox)）**
 
   在第三方工具中调用模型时，需要提供以下信息：
 
   - API Key（按上述步骤创建后获取）
-  - Base URL：`https://dashscope.aliyuncs.com/compatible-mode/v1`
-  - 模型名称（如 `qwen3.7-plus`）
+  - Base URL：`https://maas.qianwenaiapi.com/compatible-mode/v1`
+  - 模型名称（如 `qwen3.7-plus`、`deepseek-v4-pro`）
 
 - **方式二：通过代码调用**
 
@@ -57,6 +67,12 @@
 - **编辑**：修改已有 Key 的描述信息。
 - **删除**：永久删除 Key。删除后无法恢复，使用该 Key 的应用将停止运行。
 
+### 删除 API Key 后的异步任务
+
+删除 API Key 后，该 API Key 无法使用，也无法找回。如果该 API Key 关联的异步任务还未执行或还未执行完毕，删除 API Key 后系统依然会正常执行这些任务。
+
+如果确认不希望继续执行已关联的异步任务，请手动终止相关任务，避免在 API Key 删除后产生账单。
+
 ## 有效期
 
 API Key 永久有效，除非您手动删除。
@@ -65,7 +81,7 @@ API Key 永久有效，除非您手动删除。
 
 ### 按量付费 API Key 与 Token Plan API Key 的区别
 
-通用 API Key（`sk-ws-xxxxx`，早期创建的 Key 为 `sk-xxxxx`）按 API 调用量计费。Token Plan API Key（`sk-sp-xxxxx`）绑定订阅套餐，按 Credits（token 用量）计费。
+按量付费 API Key（`sk-ws-` 开头，早期创建的 Key 为 `sk-`）配合按量付费接口使用，按模型调用量计费。Token Plan API Key（`sk-sp-` 开头）配合 Token Plan 专用接口使用，消耗对应订阅套餐的 Credits。Credits 用于统一计量套餐支持的文本、图像、视频、语音等模型及模型内置工具的调用，不仅计量文本 token 用量。两种密钥和接口不可混用，购买套餐不会自动抵扣按量付费接口产生的费用。
 
 ### 用 echo 命令确认环境变量设置成功了，为什么运行代码还是提示找不到 API Key？
 

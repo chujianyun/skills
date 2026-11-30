@@ -18,7 +18,7 @@ AIP Logic *资源* 由一个或多个 AIP Logic *块* 组成。运行资源将�
 
 ### AIP LLM 词元
 
-AIP 中的 LLM 词元根据底层模型（如 [OpenAI ↗](https://platform.openai.com/tokenizer)）的方式进行测量，并且取决于提示和响应的大小以及所做提示的数量。有关详细信息，请参阅[各模型类型的使用表](https://www.palantir.com/docs/foundry/resource-management/usage-types/#measuring-compute-with-aip)。
+AIP 中的 LLM 词元根据底层模型（如 [OpenAI ↗](https://platform.openai.com/tokenizer)）的方式进行测量，并且取决于提示和响应的大小以及所做提示的数量。有关详细信息，请参阅[各模型类型的使用表](https://www.palantir.com/docs/zh/foundry/resource-management/usage-types/#measuring-compute-with-aip)。
 
 ### LLM 块执行
 

@@ -5,7 +5,7 @@
 # Object Monitors
 
 :::callout{theme="warning"}
-Object Monitors 已被 [Automate](https://www.palantir.com/docs/foundry/automate/overview/) 取代。Automate 是一个完全向后兼容的产品，为平台中的所有业务自动化提供了单一入口。
+Object Monitors 已被 [Automate](https://www.palantir.com/docs/zh/foundry/automate/overview/) 取代。Automate 是一个完全向后兼容的产品，为平台中的所有业务自动化提供了单一入口。
 :::
 
 **Object Monitors** 应用程序允许终端用户和应用构建者查看 Foundry Ontology 中的数据何时发生更改。当发生更改时，object monitors 可以在满足指定条件时自动发送通知或提交操作。object monitors 在您的数据之上运行，旨在帮助用户跟踪单个搜索和 objects。object monitors 还可作为应用构建者的一种工具，将监控和警报功能纳入 Foundry 中构建的应用程序中。
@@ -16,7 +16,7 @@ Object 监测是 Foundry 中 objects 层的一项功能，可以被用于在各�
 * **自动化通知：** 工作流构建者和自助式数据消费者可以配置 object monitors 以响应数据更改发送通知。通知可以通过以下方式发送：
   * 在 Foundry 通知中心内的弹出窗口
   * 电子邮件
-  * 短信（使用 [webhooks](https://www.palantir.com/docs/foundry/data-connection/webhooks-overview/) 连接到第三方服务，如 [Twilio ↗](https://www.twilio.com/)）
+  * 短信（使用 [webhooks](https://www.palantir.com/docs/zh/foundry/data-connection/webhooks-overview/) 连接到第三方服务，如 [Twilio ↗](https://www.twilio.com/)）
   * 即时消息（使用 webhooks 连接到第三方服务，如 [Slack ↗](https://slack.com/) 或 [Microsoft Teams ↗](https://www.microsoft.com/microsoft-teams/group-chat-software)）
   * 定制或专有的消息系统
 * **工作流自动化：** object monitors 可被用于在符合特定标准的 object 数据上自动执行操作。可以通过 object monitors 自动化的一些任务包括：
@@ -32,5 +32,5 @@ Object 监测是 Foundry 中 objects 层的一项功能，可以被用于在各�
 通过[创建一个新的 object monitor](%E5%88%9B%E5%BB%BA%E4%B8%80%E4%B8%AA%E6%96%B0Object%E7%9B%91%E8%A7%86%E5%99%A8.md)来了解更多关于 object 监测的信息。
 
 :::callout{theme="neutral"}
-Object 监测旨在监控您数据的内容。如果您正在寻找数据连接和管道构建的健康监测，请查看 [数据健康](https://www.palantir.com/docs/foundry/data-health/overview/) 文档。
+Object 监测旨在监控您数据的内容。如果您正在寻找数据连接和管道构建的健康监测，请查看 [数据健康](https://www.palantir.com/docs/zh/foundry/data-health/overview/) 文档。
 :::

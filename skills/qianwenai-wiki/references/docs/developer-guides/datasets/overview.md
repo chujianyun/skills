@@ -6,7 +6,7 @@
 
 > 在千问AI平台上管理用于模型微调和模型评测的数据集。
 
-数据集是用于在千问AI平台上微调和评测模型的结构化数据文件。您可以在[数据集](https://platform.qianwenai.com/home/model-production/datasets)控制台页面创建、上传和管理数据集。
+数据集是用于在千问AI平台上微调和评测模型的结构化数据文件。您可以在[数据集](https://platform.qianwenai.com/home/model-production/datasets)工作台页面创建、上传和管理数据集。
 
 ## 数据集类型
 

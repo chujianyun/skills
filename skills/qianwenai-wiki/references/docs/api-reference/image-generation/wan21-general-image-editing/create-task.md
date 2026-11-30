@@ -34,7 +34,7 @@ info:
   description: Wan 2.1 通用图像编辑 API。支持 10 种编辑功能：整图风格化、局部风格化、指令编辑、蒙版编辑、去水印、扩图、超分辨率、上色、涂鸦成图、卡通特征控制。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -96,7 +96,7 @@ paths:
         - lang: curl
           label: 整图风格化 stylization_all
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -114,7 +114,7 @@ paths:
         - lang: curl
           label: Base64 编码输入
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -132,7 +132,7 @@ paths:
         - lang: curl
           label: 局部风格化 stylization_local
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -150,7 +150,7 @@ paths:
         - lang: curl
           label: 指令编辑 description_edit
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -168,7 +168,7 @@ paths:
         - lang: curl
           label: 蒙版编辑 description_edit_with_mask
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -187,7 +187,7 @@ paths:
         - lang: curl
           label: 去水印 remove_watermark
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -205,7 +205,7 @@ paths:
         - lang: curl
           label: 扩图 expand
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -227,7 +227,7 @@ paths:
         - lang: curl
           label: 超分辨率 super_resolution
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -246,7 +246,7 @@ paths:
         - lang: curl
           label: 上色 colorization
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -264,7 +264,7 @@ paths:
         - lang: curl
           label: 涂鸦成图 doodle
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -282,7 +282,7 @@ paths:
         - lang: curl
           label: 卡通特征控制 control_cartoon_feature
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -301,12 +301,17 @@ paths:
           label: Python SDK（同步）
           source: |-
             import base64
-            import os
-            from http import HTTPStatus
-            from dashscope import ImageSynthesis
             import mimetypes
+            import os
 
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            import dashscope
+            from dashscope import DashScopeError
+
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             def encode_file(file_path):
               mime_type, _ = mimetypes.guess_type(file_path)
@@ -330,22 +335,28 @@ paths:
 
             def sample_sync_call_imageedit():
               print('please wait...')
-              rsp = ImageSynthesis.call(api_key=api_key,
-                                        model="wanx2.1-imageedit",
-                                        function="description_edit_with_mask",
-                                        prompt="陶瓷兔子拿着陶瓷小花",
-                                        mask_image_url=mask_image_url,
-                                        base_image_url=base_image_url,
-                                        n=1)
-              assert rsp.status_code == HTTPStatus.OK
-              print('response: %s' % rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                for result in rsp.output.results:
+              try:
+                # generate 为“提交+等待”一步式调用，返回已完成的任务对象 job
+                job = client.images.generate(
+                  model="wanx2.1-imageedit",
+                  function="description_edit_with_mask",
+                  prompt="陶瓷兔子拿着陶瓷小花",
+                  # base_image_url/mask_image_url 为编辑专属入参，经 extra_input 透传到请求 input 段
+                  extra_input={
+                    "mask_image_url": mask_image_url,
+                    "base_image_url": base_image_url,
+                  },
+                  n=1,
+                )
+                print('response: %s' % job)
+                for url in job.image_urls:
                   print("---------------------------")
-                  print(result.url)
-              else:
-                print('sync_call Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
+                  print(url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_sync_call_imageedit()
@@ -353,43 +364,51 @@ paths:
           label: Python SDK（异步）
           source: |-
             import os
-            from http import HTTPStatus
-            from dashscope import ImageSynthesis
 
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            import dashscope
+            from dashscope import DashScopeError
+
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
+
             mask_image_url = "http://wanx.alicdn.com/material/20250318/description_edit_with_mask_3_mask.png"
             base_image_url = "http://wanx.alicdn.com/material/20250318/description_edit_with_mask_3.jpeg"
 
             def sample_async_call_imageedit():
-              rsp = ImageSynthesis.async_call(api_key=api_key,
-                                              model="wanx2.1-imageedit",
-                                              function="description_edit_with_mask",
-                                              prompt="陶瓷兔子拿着陶瓷小花",
-                                              mask_image_url=mask_image_url,
-                                              base_image_url=base_image_url,
-                                              n=1)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print("task_id: %s" % rsp.output.task_id)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
-              status = ImageSynthesis.fetch(task=rsp, api_key=api_key)
-              if status.status_code == HTTPStatus.OK:
-                print(status.output.task_status)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (status.status_code, status.code, status.message))
-              rsp = ImageSynthesis.wait(rsp)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output)
-                for result in rsp.output.results:
+              try:
+                # 异步调用（分步提交），返回一个 job 对象，含 task_id
+                job = client.images.jobs.create(
+                  model="wanx2.1-imageedit",
+                  function="description_edit_with_mask",
+                  prompt="陶瓷兔子拿着陶瓷小花",
+                  # base_image_url/mask_image_url 为编辑专属入参，经 extra_input 透传到请求 input 段
+                  extra_input={
+                    "mask_image_url": mask_image_url,
+                    "base_image_url": base_image_url,
+                  },
+                  n=1,
+                )
+                print(job)
+                print("task_id: %s" % job.task_id)
+
+                # 获取异步任务信息
+                snapshot = client.images.jobs.fetch(job.task_id)
+                print(snapshot.status)
+
+                # 等待异步任务结束（指数退避轮询，默认总预算24小时，任务FAILED会抛出DashScopeError）
+                done = client.images.jobs.wait(job.task_id)
+                print(done)
+                for url in done.image_urls:
                   print("---------------------------")
-                  print(result.url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
+                  print(url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_async_call_imageedit()

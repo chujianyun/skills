@@ -30,7 +30,7 @@ info:
   description: 数字人 wan2.2-s2v 模型能基于单张图片和音频，生成动作自然的说话、唱歌或表演视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -99,7 +99,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

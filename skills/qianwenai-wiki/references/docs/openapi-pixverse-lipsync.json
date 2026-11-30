@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -72,12 +72,12 @@
           {
             "lang": "curl",
             "label": "cURL - 音频驱动",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"pixverse/pixverse-lipsync\",\n    \"input\": {\n        \"media\": [\n            {\n                \"type\": \"video_url\",\n                \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4\"\n            },\n            {\n                \"type\": \"audio_url\",\n                \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/aumwir/stella2.wav\"\n            }\n        ]\n    },\n    \"parameters\": {\n        \"watermark\": true\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"pixverse/pixverse-lipsync\",\n    \"input\": {\n        \"media\": [\n            {\n                \"type\": \"video_url\",\n                \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4\"\n            },\n            {\n                \"type\": \"audio_url\",\n                \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/aumwir/stella2.wav\"\n            }\n        ]\n    },\n    \"parameters\": {\n        \"watermark\": true\n    }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - TTS 文本驱动",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"pixverse/pixverse-lipsync\",\n    \"input\": {\n        \"media\": [\n            {\n                \"type\": \"video_url\",\n                \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4\"\n            },\n            {\n                \"type\": \"lip_sync_tts_speaker_id\",\n                \"id\": \"auto\"\n            },\n            {\n                \"type\": \"lip_sync_tts_content\",\n                \"content\": \"保持热爱持续开心，琐碎小事不值得烦心\"\n            }\n        ]\n    },\n    \"parameters\": {\n        \"watermark\": true\n    }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n    \"model\": \"pixverse/pixverse-lipsync\",\n    \"input\": {\n        \"media\": [\n            {\n                \"type\": \"video_url\",\n                \"url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4\"\n            },\n            {\n                \"type\": \"lip_sync_tts_speaker_id\",\n                \"id\": \"auto\"\n            },\n            {\n                \"type\": \"lip_sync_tts_content\",\n                \"content\": \"保持热爱持续开心，琐碎小事不值得烦心\"\n            }\n        ]\n    },\n    \"parameters\": {\n        \"watermark\": true\n    }\n}'"
           }
         ]
       }
@@ -171,7 +171,7 @@
           {
             "lang": "curl",
             "label": "cURL - 查询任务结果",
-            "source": "# 将 {task_id} 替换为创建任务接口返回的 task_id\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为创建任务接口返回的 task_id\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

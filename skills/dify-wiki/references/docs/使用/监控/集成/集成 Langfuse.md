@@ -37,11 +37,15 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
 ![配置 Langfuse](../../../../assets/images/c3478f27642b2cdd318fae76.png)
 
-点击配置后，将在 Langfuse 中创建的 **Secret Key, Public Key, Host** 粘贴到配置中并保存。
+点击配置后，将在 Langfuse 中创建的 **密钥**、**公钥** 和 **Host** 粘贴到配置中并保存。**Host** 必须填写项目所在区域或自部署实例的基础 URL，不含 `/api/public`。
+
+> [!NOTE]
+>
+> Dify 通过 OpenTelemetry 将追踪发送至 `/api/public/otel/v1/traces`，因此自部署的 Langfuse 需为 v3.63.0 或更高版本。新部署建议使用 v4。
 
 ![配置 Langfuse](../../../../assets/images/4e4d383122ec27ce870db203.png)
 
-成功保存后，你可以在当前页面查看状态。如果显示为已启动，则正在被监控。
+成功保存后，你可以在当前页面查看状态。
 
 ![查看配置状态](../../../../assets/images/cc1a788cbec2f17e9eab1b19.png)
 
@@ -53,7 +57,28 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
 ![](../../../../assets/images/4a5d92e246460de3c5aaad5f.png)
 
+> [!NOTE]
+>
+> 保存配置并启用追踪后，重新运行应用，在监控服务中确认是否出现新的追踪记录。追踪数据会异步发送，仅保存配置不能确认追踪数据已送达。
+>
+> 新版 Agent 应用和使用 [新版 Agent 节点](../../%E7%BC%96%E6%8E%92/Workflow%20%E4%B8%8E%20Chatflow/%E8%8A%82%E7%82%B9/Agent.md#new-agent) 的工作流默认关闭 **采集内容**：整个工作流的输入、输出和大部分元数据会被移除，错误文本也会被脱敏。开启该设置后才会发送这些内容。经典 `agent-chat` 应用和仅使用经典 Agent 节点的工作流仍使用常规追踪。
+
 ### 监控数据列表
+
+以下数据说明适用于常规追踪。新版 Agent 应用或包含新版 Agent 节点的工作流的追踪会使用新的 UUIDv7 追踪 ID，源 ID 和追踪运行 ID 则保留在 `dify.source.id` 和 `dify.tracing.run_id` 属性中。对于新版 Agent 应用，开启 **采集 Agent 内部过程** 后，包含内部模型和工具调用的 `Agent attempt` span 会替代常规 `llm` span。通过此方式采集的运行不会单独导出审核、建议问题和命名记录。
+
+Dify 会按父子层级导出执行操作：消息包含 `llm` 调用，Chatflow 消息包含工作流及其节点操作。
+
+如果提供了 `X-Trace-Id`，追踪 ID 由该值生成；否则，Chat/Chatflow 由消息 ID 生成，Workflow 由工作流运行 ID 生成。在 Langfuse 中，ID 显示为 32 位十六进制字符：
+
+* **UUID 或 32 位十六进制字符**（消息 ID 和工作流运行 ID 属于这一类）：字符不变，去掉连字符。
+* **其他 `X-Trace-Id` 值**：显示为该值的哈希。原值保存在追踪元数据的 `external_trace_id` 中。
+
+观察记录 ID 通过派生生成。只有模型调用会填充监控服务的原生 token 用量字段。
+
+对于 Chatflow，追踪根节点是 `message`，输入为用户查询；查询为空时，使用工作流输入。其 `workflow` 子节点保留工作流的输入和输出。
+
+以下明细列出 Dify 的源记录和元数据。实际导出时仅发送相关且可用的值，不会完整发送原始记录。
 
 #### 跟踪 Workflow 和 Chatflow 的信息
 
@@ -69,35 +94,32 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
   <tbody>
     <tr>
-      <td>workflow\_app\_log\_id/workflow\_run\_id</td>
-      <td>id</td>
+      <td>workflow\_run\_id（Workflow）/ message\_id（Chatflow），提供 X-Trace-Id 时除外</td>
+      <td>id（追踪记录）</td>
     </tr>
 
     <tr>
-      <td>user\_session\_id</td>
       <td>user\_id</td>
+      <td>userId</td>
     </tr>
 
     <tr>
-      <td>
-        workflow\_\{id}
-      </td>
-
+      <td>workflow（Workflow）/ message（Chatflow）</td>
       <td>name</td>
     </tr>
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>timestamp / startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
-      <td>inputs</td>
+      <td>Workflow 输入 / Chatflow 查询（为空时使用工作流输入）</td>
       <td>input</td>
     </tr>
 
@@ -107,7 +129,7 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>Model token consumption</td>
+      <td>模型 token 消耗（LLM 调用）</td>
       <td>usage</td>
     </tr>
 
@@ -118,27 +140,22 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>error</td>
-      <td>level</td>
+      <td>level（观察记录）</td>
     </tr>
 
     <tr>
       <td>error</td>
-      <td>status\_message</td>
+      <td>statusMessage（观察记录）</td>
     </tr>
 
     <tr>
-      <td>\[workflow]</td>
-      <td>tags</td>
+      <td>会话 ID</td>
+      <td>sessionId</td>
     </tr>
 
     <tr>
-      <td>\["message", conversation\_mode]</td>
-      <td>session\_id</td>
-    </tr>
-
-    <tr>
-      <td>conversion\_id</td>
-      <td>parent\_observation\_id</td>
+      <td>父 span（如有）</td>
+      <td>parentObservationId（嵌套观察记录）</td>
     </tr>
   </tbody>
 </table>
@@ -190,31 +207,28 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
   <tbody>
     <tr>
-      <td>message\_id</td>
-      <td>id</td>
+      <td>message\_id（提供 X-Trace-Id 时除外）</td>
+      <td>id（追踪记录）</td>
     </tr>
 
     <tr>
-      <td>user\_session\_id</td>
-      <td>user\_id</td>
+      <td>end\_user\_session\_id（或 user\_id）</td>
+      <td>userId</td>
     </tr>
 
     <tr>
-      <td>
-        message\_\{id}
-      </td>
-
+      <td>message</td>
       <td>name</td>
     </tr>
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>timestamp / startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
@@ -228,7 +242,7 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>Model token consumption</td>
+      <td>模型 token 消耗（LLM 调用）</td>
       <td>usage</td>
     </tr>
 
@@ -239,27 +253,17 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>error</td>
-      <td>level</td>
+      <td>level（观察记录）</td>
     </tr>
 
     <tr>
       <td>error</td>
-      <td>status\_message</td>
+      <td>statusMessage（观察记录）</td>
     </tr>
 
     <tr>
-      <td>\["message", conversation\_mode]</td>
-      <td>tags</td>
-    </tr>
-
-    <tr>
-      <td>conversation\_id</td>
-      <td>session\_id</td>
-    </tr>
-
-    <tr>
-      <td>conversion\_id</td>
-      <td>parent\_observation\_id</td>
+      <td>会话 ID</td>
+      <td>sessionId</td>
     </tr>
   </tbody>
 </table>
@@ -268,7 +272,7 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
 * message\_id - 消息 ID
 * message\_data - 消息数据
-* user\_session\_id - 用户会话 ID
+* end\_user\_session\_id - 用户会话 ID
 * conversation\_model - 对话模型
 * message\_tokens - 消息标记数
 * answer\_tokens - 回答标记数
@@ -279,7 +283,6 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 * file\_list - 处理文件的列表
 * start\_time - 开始时间
 * end\_time - 结束时间
-* message\_file\_data - 相关文件数据的消息
 * conversation\_mode - 对话模式
 * 元数据
   * conversation\_id - 对话 ID
@@ -301,14 +304,14 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
   <thead>
     <tr>
       <th>Moderation</th>
-      <th>LangFuse Generation/Trace</th>
+      <th>LangFuse Tool 观察记录</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
       <td>user\_id</td>
-      <td>user\_id</td>
+      <td>metadata.user\_id</td>
     </tr>
 
     <tr>
@@ -318,12 +321,12 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
@@ -332,7 +335,7 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>outputs</td>
+      <td>action, flagged</td>
       <td>output</td>
     </tr>
 
@@ -342,13 +345,8 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>\[moderation]</td>
-      <td>tags</td>
-    </tr>
-
-    <tr>
-      <td>message\_id</td>
-      <td>parent\_observation\_id</td>
+      <td>message\_id（提供 X-Trace-Id 时除外）</td>
+      <td>traceId</td>
     </tr>
   </tbody>
 </table>
@@ -378,14 +376,14 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
   <thead>
     <tr>
       <th>Suggested Question</th>
-      <th>LangFuse Generation/Trace</th>
+      <th>LangFuse Tool 观察记录</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
       <td>user\_id</td>
-      <td>user\_id</td>
+      <td>metadata.user\_id</td>
     </tr>
 
     <tr>
@@ -395,12 +393,12 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
@@ -409,7 +407,7 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>outputs</td>
+      <td>suggested\_question</td>
       <td>output</td>
     </tr>
 
@@ -419,13 +417,8 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>\[suggested\_question]</td>
-      <td>tags</td>
-    </tr>
-
-    <tr>
-      <td>message\_id</td>
-      <td>parent\_observation\_id</td>
+      <td>message\_id（提供 X-Trace-Id 时除外）</td>
+      <td>traceId</td>
     </tr>
   </tbody>
 </table>
@@ -467,14 +460,14 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
   <thead>
     <tr>
       <th>Dataset Retrieval</th>
-      <th>LangFuse Generation/Trace</th>
+      <th>LangFuse Retriever 观察记录</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
       <td>user\_id</td>
-      <td>user\_id</td>
+      <td>metadata.user\_id</td>
     </tr>
 
     <tr>
@@ -484,12 +477,12 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
@@ -498,7 +491,7 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>outputs</td>
+      <td>documents</td>
       <td>output</td>
     </tr>
 
@@ -508,13 +501,8 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>\[dataset\_retrieval]</td>
-      <td>tags</td>
-    </tr>
-
-    <tr>
-      <td>message\_id</td>
-      <td>parent\_observation\_id</td>
+      <td>message\_id（提供 X-Trace-Id 时除外）</td>
+      <td>traceId</td>
     </tr>
   </tbody>
 </table>
@@ -546,14 +534,14 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
   <thead>
     <tr>
       <th>Tool</th>
-      <th>LangFuse Generation/Trace</th>
+      <th>LangFuse Tool 观察记录</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
       <td>user\_id</td>
-      <td>user\_id</td>
+      <td>metadata.user\_id</td>
     </tr>
 
     <tr>
@@ -563,21 +551,21 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
-      <td>inputs</td>
+      <td>tool\_inputs</td>
       <td>input</td>
     </tr>
 
     <tr>
-      <td>outputs</td>
+      <td>tool\_outputs</td>
       <td>output</td>
     </tr>
 
@@ -587,13 +575,8 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     </tr>
 
     <tr>
-      <td>\["tool", tool\_name]</td>
-      <td>tags</td>
-    </tr>
-
-    <tr>
-      <td>message\_id</td>
-      <td>parent\_observation\_id</td>
+      <td>message\_id（提供 X-Trace-Id 时除外）</td>
+      <td>traceId</td>
     </tr>
   </tbody>
 </table>
@@ -631,18 +614,20 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
 **用于跟踪对话标题生成**
 
+自动命名未关联消息时，会创建名为 `generate_name` 的独立追踪，其中包含一条 `tool` 观察记录。命名关联消息时，会在该消息的追踪中创建一条 `tool` 观察记录。直接编辑标题不会创建命名追踪。
+
 <table>
   <thead>
     <tr>
       <th>Generate Name</th>
-      <th>LangFuse Generation/Trace</th>
+      <th>LangFuse Tool 观察记录</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
       <td>user\_id</td>
-      <td>user\_id</td>
+      <td>metadata.user\_id</td>
     </tr>
 
     <tr>
@@ -652,12 +637,12 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
 
     <tr>
       <td>start\_time</td>
-      <td>start\_time</td>
+      <td>startTime</td>
     </tr>
 
     <tr>
       <td>end\_time</td>
-      <td>end\_time</td>
+      <td>endTime（观察记录）</td>
     </tr>
 
     <tr>
@@ -673,11 +658,6 @@ Langfuse 是一个开源的大型语言模型工程平台，帮助团队协作�
     <tr>
       <td>metadata</td>
       <td>metadata</td>
-    </tr>
-
-    <tr>
-      <td>\[generate\_name]</td>
-      <td>tags</td>
     </tr>
   </tbody>
 </table>

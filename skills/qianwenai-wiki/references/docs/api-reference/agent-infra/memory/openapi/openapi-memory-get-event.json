@@ -1,0 +1,60 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 查询事件", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/events/{event_id}": {
+      "get": {
+        "operationId": "getEvent",
+        "summary": "查询事件",
+        "description": "查询异步添加记忆事件的执行状态与结果。",
+        "parameters": [
+          {
+            "name": "event_id",
+            "in": "path",
+            "required": true,
+            "schema": { "type": "string" },
+            "description": "事件 ID"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": { "type": "string" },
+                    "events": { "type": "array", "items": { "type": "object", "properties": {
+                      "event_id": { "type": "string" },
+                      "event_type": { "type": "string" },
+                      "resource_type": { "type": "string" },
+                      "resource_id": { "type": "string" },
+                      "memory_library_id": { "type": "string" },
+                      "user_id": { "type": "string" },
+                      "status": { "type": "string", "enum": ["PENDING", "SUCCEEDED", "FAILED", "UNRECORDED"] },
+                      "created_at": { "type": "integer" },
+                      "updated_at": { "type": "integer" },
+                      "result": { "type": "array", "description": "执行结果，status 为 SUCCEEDED 后出现", "items": { "type": "object", "properties": {
+                        "memory_type": { "type": "string", "enum": ["observation", "skill", "user_profile"] },
+                        "content": { "type": "string" },
+                        "event": { "type": "string", "enum": ["ADD", "UPDATE", "DELETE"] },
+                        "memory_node_id": { "type": "string" },
+                        "old_content": { "type": "string" }
+                      } } }
+                    } } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

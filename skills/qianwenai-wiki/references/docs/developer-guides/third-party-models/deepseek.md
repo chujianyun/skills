@@ -6,13 +6,11 @@
 
 > 通过OpenAI兼容接口或DashScope SDK调用千问AI平台提供的DeepSeek系列模型。
 
-<Warning>
-  deepseek-v3、deepseek-v3.1、deepseek-v3.2、deepseek-v3.2-exp、deepseek-r1、deepseek-r1-0528、deepseek-r1-distill-qwen-7b/14b/32b 将于**2026年10月10日**下架。推荐转用：qwen3.7-plus、qwen3.8-max、qwen3.7-max、qwen3.7-flash。
-</Warning>
-
 ## 快速开始
 
-deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活 49B，原生支持百万级超长上下文，在编程、数学和通用任务方面表现出色。您可以通过`enable_thinking`参数在思考与非思考模式之间切换。以下示例展示如何调用思考模式的 deepseek-v4-pro-0813 模型。
+deepseek-v4-pro-0813 是 DeepSeek 系列旗舰模型，总参1.6T、激活 49B，原生支持百万级超长上下文，在编程、数学和通用任务方面表现出色。您可以通过`enable_thinking`参数在思考与非思考模式之间切换。以下示例展示如何调用思考模式的 deepseek-v4-pro-0813 模型。
+
+最新上架的 deepseek-v4.1-flash-1017 与 deepseek-v4.1-flash 为轻量旗舰模型，总参 552B、输入激活仅 8B，并支持图像输入，调用方式与下述示例一致（DashScope 侧端点不同，请参见[多模态调用示例](#多模态调用示例)）。
 
 需要已获取API Key并完成配置API Key到环境变量。如果通过SDK调用，需要安装 OpenAI 或 DashScope SDK。
 
@@ -34,7 +32,7 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
         client = OpenAI(
           # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         messages = [{"role": "user", "content": "你是谁"}]
@@ -113,7 +111,7 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
         const openai = new OpenAI({
           // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         let reasoningContent = ''; // 完整思考过程
@@ -155,7 +153,7 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
                 reasoningContent += delta.reasoning_content;
               }
 
-              // 收���content，开始进行回复
+              // 收到content，开始进行回复
               if (delta.content !== undefined && delta.content) {
                 if (!isAnswering) {
                   console.log('\n' + '='.repeat(20) + '完整回复' + '='.repeat(20) + '\n');
@@ -206,7 +204,7 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
         **示例代码**
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -229,26 +227,32 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
   </Tab>
 
   <Tab title="DashScope">
+    <Note>
+      以下 DashScope 示例使用 `text-generation` 端点。`deepseek-v4.1-flash` 与 `deepseek-v4.1-flash-1017` 为多模态模型，DashScope 侧仅支持 `multimodal-generation` 端点，需改用 `MultiModalConversation`，请参见[多模态调用示例](#多模态调用示例)。
+    </Note>
+
     <Tabs>
       <Tab title="Python">
         **示例代码**
 
         ```python
         import os
-        from dashscope import Generation
+        import dashscope
+
+        client = dashscope.Client(
+          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 初始化请求参数
         messages = [{"role": "user", "content": "你是谁？"}]
 
-        completion = Generation.call(
-          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        completion = client.chat.completions.create(
           model="deepseek-v4-pro-0813",
           messages=messages,
-          result_format="message",  # 设置结果格式为 message
           enable_thinking=True,
           stream=True,              # 开启流式输出
-          incremental_output=True,  # 开启增量输出
         )
 
         reasoning_content = ""  # 完整思考过程
@@ -258,9 +262,9 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
         print("\n" + "=" * 20 + "思考过程" + "=" * 20 + "\n")
 
         for chunk in completion:
-          message = chunk.output.choices[0].message
+          message = chunk.choices[0].delta
           # 只收集思考内容
-          if "reasoning_content" in message:
+          if message.reasoning_content:
             if not is_answering:
               print(message.reasoning_content, end="", flush=True)
             reasoning_content += message.reasoning_content
@@ -403,7 +407,7 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
         **示例代码**
 
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "X-DashScope-SSE: enable" \
@@ -431,9 +435,7 @@ deepseek-v4-pro-0813 是 DeepSeek 系列最新旗舰模型，总参1.6T、激活
 
 ## 推理强度（reasoning\_effort）
 
-deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash-0731 默认开启思考模式。通过`reasoning_effort`参数可以调整推理强度，可选值为`low`、`medium`、`high`、`xhigh`和`max`，默认为`high`。
-
-其中，`low`和`medium`的效果等同于`high`；`xhigh`的效果等同于`max`。
+deepseek-v4.1-flash、deepseek-v4-pro-0813、deepseek-v4-pro 和 deepseek-v4-flash-0731 默认开启思考模式。通过`reasoning_effort`参数可以调整推理强度，可选值为`low`（仅 deepseek-v4-flash-0731、deepseek-v4-pro-0813 和 deepseek-v4.1-flash 支持）、`high`和`max`，默认为`high`。
 
 <Tabs>
   <Tab title="OpenAI兼容">
@@ -445,7 +447,7 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
@@ -463,7 +465,7 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
         });
 
         const completion = await openai.chat.completions.create({
@@ -477,7 +479,7 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -493,23 +495,27 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
   <Tab title="DashScope">
     ```python
     import os
-    from dashscope import Generation
+    import dashscope
 
-    response = Generation.call(
+    client = dashscope.Client(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    response = client.chat.completions.create(
       model="deepseek-v4-pro-0813",
       messages=[{"role": "user", "content": "9.9和9.11哪个大"}],
-      reasoning_effort="high",
-      result_format="message",
+      # reasoning_effort 非 SDK 签名参数，统一通过 parameters 传入
+      parameters={"reasoning_effort": "high"},
     )
-    print(response.output.choices[0].message.content)
+    print(response.choices[0].message.content)
     ```
   </Tab>
 </Tabs>
 
 ## Responses API
 
-`deepseek-v4-pro-0813`、`deepseek-v4-flash`、`deepseek-v4-flash-0731` 与 `deepseek-v4-pro` 支持通过 OpenAI 兼容的 Responses API 调用。
+`deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`、`deepseek-v4-pro-0813`、`deepseek-v4-flash-0731` 与 `deepseek-v4-pro` 支持通过 OpenAI 兼容的 Responses API 调用。
 
 通过 Responses API 调用时，可在 `tools` 参数中添加 `web_search`（联网搜索）、`web_extractor`（网页抓取）与 `code_interpreter`（代码解释器）工具。
 
@@ -521,11 +527,11 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     response = client.responses.create(
-      model="deepseek-v4-flash",
+      model="deepseek-v4-flash-0731",
       input="你好，请用一句话介绍你自己。",
       # 可选：通过 tools 参数开启联网搜索、网页抓取与代码解释器工具
       tools=[
@@ -545,11 +551,11 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     });
 
     const response = await openai.responses.create({
-      model: "deepseek-v4-flash",
+      model: "deepseek-v4-flash-0731",
       input: "你好，请用一句话介绍你自己。",
       // 可选：通过 tools 参数开启联网搜索、网页抓取与代码解释器工具
       tools: [
@@ -565,11 +571,11 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
 
   <Tab title="curl">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-        "model": "deepseek-v4-flash",
+        "model": "deepseek-v4-flash-0731",
         "input": "你好，请用一句话介绍你自己。",
         "tools": [
             {"type": "web_search"},
@@ -581,51 +587,210 @@ deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash 和 deepseek-v4-flash
   </Tab>
 </Tabs>
 
+## 多模态调用示例
+
+`deepseek-v4.1-flash` 与 `deepseek-v4.1-flash-1017` 具备原生视觉理解能力，支持文本与图像输入，输出为文本。其余 DeepSeek 模型仅支持文本输入。
+
+通过 OpenAI 兼容接口传入图像时，使用 `image_url` 内容块；通过 DashScope 调用时，需使用 `multimodal-generation` 端点与 `MultiModalConversation`，图像以 `image` 字段传入。
+
+<Tabs>
+  <Tab title="OpenAI兼容">
+    <Tabs>
+      <Tab title="Python">
+        ```python
+        from openai import OpenAI
+        import os
+
+        client = OpenAI(
+          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+        )
+
+        # 单图传入示例
+        completion = client.chat.completions.create(
+          model="deepseek-v4.1-flash",
+          messages=[
+            {
+              "role": "user",
+              "content": [
+                {"type": "text", "text": "这张图描绘了什么内容？"},
+                {
+                  "type": "image_url",
+                  "image_url": {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"}
+                }
+              ]
+            }
+          ],
+        )
+        print(completion.choices[0].message.content)
+
+        # 多图传入示例（取消注释使用）
+        # completion = client.chat.completions.create(
+        #     model="deepseek-v4.1-flash",
+        #     messages=[
+        #         {
+        #             "role": "user",
+        #             "content": [
+        #                 {"type": "text", "text": "这些图描绘了什么内容？"},
+        #                 {
+        #                     "type": "image_url",
+        #                     "image_url": {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"}
+        #                 },
+        #                 {
+        #                     "type": "image_url",
+        #                     "image_url": {"url": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/tiger.png"}
+        #                 }
+        #             ]
+        #         }
+        #     ],
+        # )
+        # print(completion.choices[0].message.content)
+        ```
+      </Tab>
+
+      <Tab title="Node.js">
+        ```javascript
+        import OpenAI from "openai";
+        import process from 'process';
+
+        const openai = new OpenAI({
+          // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
+          apiKey: process.env.DASHSCOPE_API_KEY,
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
+        });
+
+        const completion = await openai.chat.completions.create({
+          model: "deepseek-v4.1-flash",
+          messages: [
+            {
+              role: "user",
+              content: [
+                { type: "text", text: "这张图描绘了什么内容？" },
+                {
+                  type: "image_url",
+                  image_url: { url: "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg" }
+                }
+              ]
+            }
+          ]
+        });
+        console.log(completion.choices[0].message.content);
+        ```
+      </Tab>
+
+      <Tab title="curl">
+        ```bash
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
+        -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{
+            "model": "deepseek-v4.1-flash",
+            "messages": [
+                {
+                    "role": "user",
+                    "content": [
+                        {"type": "text", "text": "这张图描绘了什么内容？"},
+                        {"type": "image_url", "image_url": {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"}}
+                    ]
+                }
+            ]
+        }'
+        ```
+      </Tab>
+    </Tabs>
+  </Tab>
+
+  <Tab title="DashScope">
+    <Tabs>
+      <Tab title="Python">
+        ```python
+        import os
+        import dashscope
+
+        client = dashscope.Client(
+          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
+
+        messages = [
+          {
+            "role": "user",
+            "content": [
+              {"image": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"},
+              {"text": "这张图描绘了什么内容？"}
+            ]
+          }
+        ]
+
+        response = client.multimodal.chat.create(
+          model="deepseek-v4.1-flash",
+          messages=messages,
+        )
+        print(response.output_text)
+        ```
+      </Tab>
+
+      <Tab title="curl">
+        ```bash
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation" \
+        -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+        -H "Content-Type: application/json" \
+        -d '{
+            "model": "deepseek-v4.1-flash",
+            "input":{
+                "messages":[
+                    {
+                        "role": "user",
+                        "content": [
+                            {"image": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"},
+                            {"text": "这张图描绘了什么内容？"}
+                        ]
+                    }
+                ]
+            }
+        }'
+        ```
+      </Tab>
+    </Tabs>
+  </Tab>
+</Tabs>
+
 ## 其它功能
 
-| **模型**                 | **多轮对话** | **Function Calling** | **联网搜索** | **上下文缓存** | **结构化输出** | **前缀续写** |
-| ---------------------- | -------- | -------------------- | -------- | --------- | --------- | -------- |
-| deepseek-v4-pro-0813   | ✓        | ✓                    | ✓        | 仅隐式       | ✓         | —        |
-| deepseek-v4-pro        | ✓        | ✓                    | ✓        | ✓         | —         | —        |
-| deepseek-v4-flash      | ✓        | ✓                    | ✓        | 仅隐式       | —         | —        |
-| deepseek-v4-flash-0731 | ✓        | ✓                    | ✓        | 仅隐式       | —         | —        |
-| deepseek-v3.2          | ✓        | ✓                    | ✓        | ✓         | —         | —        |
-| deepseek-v3.2-exp      | ✓        | ✓（仅支持非思考模式）          | ✓        | —         | —         | —        |
-| deepseek-v3.1          | ✓        | ✓（仅支持非思考模式）          | ✓        | ✓         | —         | —        |
-| deepseek-r1            | ✓        | ✓                    | ✓        | ✓         | —         | —        |
-| deepseek-r1-0528       | ✓        | ✓                    | ✓        | —         | —         | —        |
-| deepseek-v3            | ✓        | ✓                    | ✓        | ✓         | —         | —        |
-| 蒸馏模型                   | ✓        | —                    | —        | —         | —         | —        |
+| **模型**                   | **多轮对话** | **Function Calling** | **联网搜索** | **上下文缓存** | **结构化输出**     | **前缀续写** |
+| ------------------------ | -------- | -------------------- | -------- | --------- | ------------- | -------- |
+| deepseek-v4.1-flash      | ✓        | ✓                    | ✓        | ✓         | ✓             | ✗        |
+| deepseek-v4.1-flash-1017 | ✓        | ✓                    | ✓        | 仅隐式       | ✓             | ✗        |
+| deepseek-v4-pro-0813     | ✓        | ✓                    | ✓        | ✓         | ✓             | ✗        |
+| deepseek-v4-pro          | ✓        | ✓                    | ✓        | ✓         | ✓             | ✗        |
+| deepseek-v4-flash-0731   | ✓        | ✓                    | ✓        | ✓         | 仅 JSON Object | ✗        |
+
+`deepseek-v4.1-flash-1017` 支持 OpenAI 兼容的 Chat Completions API、Anthropic Messages API 和思考；不支持 Batch 调用或微调。
 
 ## 参数默认值
 
-| **模型**                 | **temperature** | **top\_p** | **repetition\_penalty** | **presence\_penalty** | **max\_tokens** | **thinking\_budget** |
-| ---------------------- | --------------- | ---------- | ----------------------- | --------------------- | --------------- | -------------------- |
-| deepseek-v4-pro-0813   | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
-| deepseek-v4-pro        | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
-| deepseek-v4-flash      | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
-| deepseek-v4-flash-0731 | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
-| deepseek-v3.2          | 1.0             | 0.95       | -                       | -                     | 65,536          | 32,768               |
-| deepseek-v3.2-exp      | 0.6             | 0.95       | 1.0                     | -                     | 65,536          | 32,768               |
-| deepseek-v3.1          | 0.6             | 0.95       | 1.0                     | -                     | 65,536          | 32,768               |
-| deepseek-r1            | 0.6             | 0.95       | -                       | 1                     | 16,384          | 32,768               |
-| deepseek-r1-0528       | 0.6             | 0.95       | -                       | 1                     | 16,384          | 32,768               |
-| 蒸馏版                    | 0.6             | 0.95       | -                       | 1                     | 16,384          | 16,384               |
-| deepseek-v3            | 0.7             | 0.6        | -                       | -                     | 16,384          | -                    |
+| **模型**                        | **temperature** | **top\_p** | **repetition\_penalty** | **presence\_penalty** | **max\_tokens** | **thinking\_budget** |
+| ----------------------------- | --------------- | ---------- | ----------------------- | --------------------- | --------------- | -------------------- |
+| deepseek-v4.1-flash           | 1.0             | 1.0        | -                       | -                     | 393,216         | -                    |
+| deepseek-v4.1-flash-1017      | 1.0             | 1.0        | -                       | -                     | 393,216         | -                    |
+| deepseek-v4-pro-0813          | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
+| deepseek-v4-pro               | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
+| deepseek-v4-flash-0731        | 1.0             | 1.0        | -                       | -                     | 共393,216        | 共393,216             |
+| deepseek-r1-distill-qwen（蒸馏版） | 0.6             | 0.95       | -                       | 1                     | 16,384          | 16,384               |
 
 - "-" 表示没有默认值，也不支持设置。
-- deepseek-r1、deepseek-r1-0528、蒸馏版模型不支持设置以上参数值。
+- 蒸馏版模型不支持设置以上参数值。
 - 参数含义请参考OpenAI兼容-Chat接口文档。
 
 ## 模型列表与计费
 
-- 混合思考模型（通过`enable_thinking`参数控制是否思考）：deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash、deepseek-v4-flash-0731、deepseek-v3.2、deepseek-v3.2-exp、deepseek-v3.1
-- 仅思考模型（回复前总会思考）：deepseek-r1、deepseek-r1-0528
-- 非思考模型：deepseek-v3
+- 混合思考模型（通过`enable_thinking`参数控制是否思考）：deepseek-v4.1-flash、deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash-0731
 
-deepseek-v4-pro-0813 是最新旗舰版本，在编程、数学和通用任务方面表现出色，推荐优先使用。deepseek-v4-flash-0731 快速且经济高效。
+deepseek-v4.1-flash 与快照版本 deepseek-v4.1-flash-1017 是轻量旗舰版本，552B 总参 MoE、输入激活仅 8B，在多项基准上超越包括 deepseek-v4-pro 在内的旗舰模型，且具备原生视觉理解能力，兼顾高吞吐、低延迟与性价比，推荐优先使用。deepseek-v4-pro-0813 在编程、数学和通用任务方面表现出色。
 
-模型上下文长度与价格信息请参见千问AI平台控制台。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 计费。
 
@@ -653,7 +818,7 @@ deepseek-v4-pro-0813 是最新旗舰版本，在编程、数学和通用任务�
 
 ### 可以上传图片或文档进行提问吗？
 
-DeepSeek 模型仅支持文本输入，不支持图片或文档输入。如需图片输入，请使用千问VL模型；如需文档输入，请使用Qwen-Long模型。
+deepseek-v4.1-flash 与 deepseek-v4.1-flash-1017 支持文本与图像输入，用法请参见[多模态调用示例](#多模态调用示例)。其余 DeepSeek 模型仅支持文本输入。DeepSeek 模型均不支持文档输入，如需文档输入，请使用Qwen-Long模型。
 
 ## 错误码
 

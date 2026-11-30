@@ -31,7 +31,7 @@
 * OSv2在每次同步时强制数据源模式和对象类型模式之间的数据类型一致性。不兼容的数据类型将导致搭建失败。
 * OSv2不允许嵌套数组。
 * OSv2不允许将NaN或±无穷大作为属性值。
-* 对于具有更改日志数据源的对象类型，OSv2不考虑[传统更改日志数据集](https://www.palantir.com/docs/foundry/building-pipelines/maintaining-incremental-performance/#changelog-datasets)使用的“最新时间戳优先”语义。
+* 对于具有更改日志数据源的对象类型，OSv2不考虑[传统更改日志数据集](https://www.palantir.com/docs/zh/foundry/building-pipelines/maintaining-incremental-performance/#changelog-datasets)使用的“最新时间戳优先”语义。
   * OSv2默认增量索引所有管道；Funnel在后台自动执行所有相关的更改日志计算，使"更改日志python装饰器"过时。
 * OSv2对Geohash属性有更严格的验证。
   * OSv2中不允许空字符串；在OSv1中，空字符串被默默地转换为null。
@@ -40,7 +40,7 @@
   * OSv1当前跳过索引数组属性的null值，并返回数组包含null值；因此，查询`null`将不会匹配具有null值的对象，这可能导致对象加载和搜索之间出现不需要的差异。
 * 对象集服务（OSS）API不支持查询字符串；OSv1支持查询字符串。
 * OSS基数指标**不**支持包含来自Object Storage v1和Object Storage v2的对象的对象集，例如多后端对象集。
-* OSv2对象类型只能通过[监控视图](https://www.palantir.com/docs/foundry/maintaining-pipelines/monitoring-views-intro/)进行监控，取代了[Object Storage v1（Phonograph）同步状态健康检查](https://www.palantir.com/docs/foundry/data-health/checks-reference/#sync-status)。
+* OSv2对象类型只能通过[监控视图](https://www.palantir.com/docs/zh/foundry/maintaining-pipelines/monitoring-views-intro/)进行监控，取代了[Object Storage v1（Phonograph）同步状态健康检查](https://www.palantir.com/docs/zh/foundry/data-health/checks-reference/#sync-status)。
 
 ## 临时性重大变更
 
@@ -51,7 +51,7 @@
 * OSv2目前有一个极端情况，在搜索响应中返回的数据比用户允许看到的数据要少：
   * 当满足以下所有条件时，会出现此问题：
     * 一个对象类型被索引到OSv2，并使用限制视图数据源。
-    * 对限制视图数据源的一个数组列应用了[权限标记](https://www.palantir.com/docs/foundry/security/markings/)。
+    * 对限制视图数据源的一个数组列应用了[权限标记](https://www.palantir.com/docs/zh/foundry/security/markings/)。
     * 数组列在某些行中包含空数组。
   * 根据权限标记的定义，用户应该被允许看到包含空数组的行，但OSv2在搜索响应中不返回相应的行。
   * 一个临时解决方案是向每个数组添加一个元素，使权限标记使用的数组列不再包含空数组。例如，您可以添加一个每个用户都有访问权限的权限标记。
@@ -62,6 +62,6 @@
 
 * OSv2目前不支持对增量更新的后备数据集进行投影。
 
-* OSv2目前不支持索引由多个事务支持的增量[视图](https://www.palantir.com/docs/foundry/data-integration/views/)数据集的对象类型。
+* OSv2目前不支持索引由多个事务支持的增量[视图](https://www.palantir.com/docs/zh/foundry/data-integration/views/)数据集的对象类型。
 
 * Foundry规则原型目前不支持OSv2的完整功能集。例如，由多个数据源支持的对象类型和具有多个物化的对象类型不受支持。有关更多详细信息，您可以参阅[Foundry规则文档](../../%E5%BA%94%E7%94%A8/Foundry%E8%A7%84%E5%88%99/Core%20concepts/%E8%A7%84%E5%88%99%E9%80%BB%E8%BE%91.md#inputs)。

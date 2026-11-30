@@ -10,7 +10,7 @@
 
 ## 变换管道
 
-以前，用户需要创建和维护一个运行规则的[代码库](https://www.palantir.com/docs/foundry/code-repositories/overview/)，而不是由Foundry规则自动生成**变换管道**。
+以前，用户需要创建和维护一个运行规则的[代码库](https://www.palantir.com/docs/zh/foundry/code-repositories/overview/)，而不是由Foundry规则自动生成**变换管道**。
 
 了解更多关于创建和[更新此代码库](%E9%85%8D%E7%BD%AE%E5%8F%98%E6%8D%A2%E7%AE%A1%E9%81%93.md)的信息。
 

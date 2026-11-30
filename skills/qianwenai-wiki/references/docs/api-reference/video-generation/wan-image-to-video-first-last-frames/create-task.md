@@ -17,7 +17,7 @@ info:
   description: 使用 Wan kf2v 模型，基于首帧图像、尾帧图像和文本提示词，生成过渡自然流畅的视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -59,7 +59,7 @@ paths:
         - lang: curl
           label: cURL - 基础示例
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2video/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2video/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -78,12 +78,12 @@ paths:
         - lang: curl
           label: cURL - 含负向提示词
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2video/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2video/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
               -d '{
-              "model": "wan2.1-kf2v-plus",
+              "model": "wanx2.1-kf2v-plus",
               "input": {
                 "first_frame_url": "https://wanx.alicdn.com/material/20250318/first_frame.png",
                 "last_frame_url": "https://wanx.alicdn.com/material/20250318/last_frame.png",
@@ -99,15 +99,14 @@ paths:
           label: Python (Sync)
           source: |-
             import os
-            from http import HTTPStatus
-            # dashscope sdk >= 1.23.4
-            from dashscope import VideoSynthesis
             import dashscope
-
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
 
             # 从环境变量获取 DashScope API Key
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # ========== 图像输入方式（二选一）==========
             # [方式一] 使用公开图片 URL
@@ -124,19 +123,23 @@ paths:
 
             def sample_sync_call_kf2v():
               print('please wait...')
-              rsp = VideoSynthesis.call(api_key=api_key,
-                                          model="wan2.2-kf2v-flash",
-                                          prompt="Realistic style, a small black cat looks up at the sky curiously, the camera gradually rises from eye level, and finally captures its curious gaze from a top-down view.",
-                                          first_frame_url=first_frame_url,
-                                          last_frame_url=last_frame_url,
-                                          resolution="720P",
-                                          prompt_extend=True)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              try:
+                # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+                # first_frame_url / last_frame_url 为 input 段字段，不在具名签名内，经 extra_input 透传
+                job = client.videos.generate(
+                  model="wan2.2-kf2v-flash",
+                  prompt="Realistic style, a small black cat looks up at the sky curiously, the camera gradually rises from eye level, and finally captures its curious gaze from a top-down view.",
+                  extra_input={'first_frame_url': first_frame_url,
+                               'last_frame_url': last_frame_url},
+                  resolution="720P",
+                  prompt_extend=True)
+                print(job)
+                print(job.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_sync_call_kf2v()
@@ -144,15 +147,14 @@ paths:
           label: Python (Async)
           source: |-
             import os
-            from http import HTTPStatus
-            # dashscope sdk >= 1.23.4
-            from dashscope import VideoSynthesis
             import dashscope
-
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
 
             # 从环境变量获取 DashScope API Key
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             # ========== 图像输入方式（二选一）==========
             # [方式一] 使用公开图片 URL
@@ -169,36 +171,44 @@ paths:
 
             def sample_async_call_kf2v():
               print('please wait...')
-              rsp = VideoSynthesis.async_call(api_key=api_key,
-                              model="wan2.2-kf2v-flash",
-                              prompt="Realistic style, a small black cat looks up at the sky curiously, the camera gradually rises from eye level, and finally captures its curious gaze from a top-down view.",
-                              first_frame_url=first_frame_url,
-                              last_frame_url=last_frame_url,
-                              resolution="720P",
-                              prompt_extend=True)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print("task_id: %s" % rsp.output.task_id)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              try:
+                # first_frame_url / last_frame_url 为 input 段字段，不在具名签名内，经 extra_input 透传
+                job = client.videos.jobs.create(
+                  model="wan2.2-kf2v-flash",
+                  prompt="Realistic style, a small black cat looks up at the sky curiously, the camera gradually rises from eye level, and finally captures its curious gaze from a top-down view.",
+                  extra_input={'first_frame_url': first_frame_url,
+                               'last_frame_url': last_frame_url},
+                  resolution="720P",
+                  prompt_extend=True)
+                print(job)
+                print("task_id: %s" % job.task_id)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
+                return
 
               # 获取任务信息，包含任务状态
-              status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
-              if status.status_code == HTTPStatus.OK:
-                print(status.output.task_status)  # 查看任务状态
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (status.status_code, status.code, status.message))
+              try:
+                snapshot = client.videos.jobs.fetch(job.task_id)
+                print(snapshot.status)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
               # 轮询等待任务完成
-              rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-              print(rsp)
-              if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output.video_url)
-              else:
-                print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+              try:
+                done = client.videos.jobs.wait(job)
+                print(done)
+                print(done.video_url)
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
 
             if __name__ == '__main__':
               sample_async_call_kf2v()
@@ -223,7 +233,7 @@ paths:
             public class Kf2vSyncIntl {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // 从环境变量获取 DashScope API Key
@@ -295,7 +305,7 @@ paths:
             public class Kf2vAsync {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               // 从环境变量获取 DashScope API Key
@@ -378,7 +388,7 @@ components:
           description: 模型名称。
           enum:
             - wan2.2-kf2v-flash
-            - wan2.1-kf2v-plus
+            - wanx2.1-kf2v-plus
           example: wan2.2-kf2v-flash
         input:
           type: object
@@ -399,11 +409,11 @@ components:
               example: low resolution, error, worst quality, low quality, deformed, extra fingers, bad proportions
             first_frame_url:
               type: string
-              description: 首帧图像的 URL。输出视频的宽高比与该图像一致。必须可公开访问（HTTP 或 HTTPS）。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 360–2000 像素；文件大小：不超过 10 MB。
+              description: 首帧图像的 URL。输出视频的宽高比与该图像一致。必须可公开访问（HTTP 或 HTTPS）。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 240–8000 像素；文件大小：不超过 10 MB。
               example: https://wanx.alicdn.com/material/20250318/first_frame.png
             last_frame_url:
               type: string
-              description: 尾帧图像的 URL。必须可公开访问（HTTP 或 HTTPS）。分辨率可与首帧不同，无需对齐。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 360–2000 像素；文件大小：不超过 10 MB。
+              description: 尾帧图像的 URL。必须可公开访问（HTTP 或 HTTPS）。分辨率可与首帧不同，无需对齐。**图像要求**：格式：JPEG、JPG、PNG（无 Alpha 通道）、BMP 或 WEBP；分辨率：每边 240–8000 像素；文件大小：不超过 10 MB。
               example: https://wanx.alicdn.com/material/20250318/last_frame.png
         parameters:
           $ref: "#/components/schemas/I2VFirstLastParameters"
@@ -413,7 +423,7 @@ components:
       properties:
         resolution:
           type: string
-          description: 生成视频的分辨率档位。调整清晰度（总像素数）但不改变宽高比。视频宽高比与首帧图像一致。**分辨率影响计费**：1080P > 720P > 480P。可选值取决于模型：`wan2.2-kf2v-flash`：480P、720P、1080P（默认：720P）；`wan2.1-kf2v-plus`：480P、720P（默认：720P）。
+          description: 生成视频的分辨率档位。调整清晰度（总像素数）但不改变宽高比。视频宽高比与首帧图像一致。**分辨率影响计费**：1080P > 720P > 480P。可选值取决于模型：`wan2.2-kf2v-flash`：480P、720P、1080P（默认：720P）；`wanx2.1-kf2v-plus`：480P、720P（默认：720P）。
           enum:
             - 480P
             - 720P
@@ -430,6 +440,10 @@ components:
           type: boolean
           description: 是否启用提示词优化。启用后，大语言模型将对输入提示词进行改写，对短提示词效果更佳，但会增加处理时间。默认值：`true`。
           default: true
+        template:
+          type: string
+          description: 视频特效模板的名称。使用此参数时，仅需传入 `first_frame_url`，无需传入 prompt 和 last_frame_url。不同模型支持不同的特效模板，调用前请查阅万相-图生视频-视频特效列表，以免调用失败。
+          example: hanfu-1
         watermark:
           type: boolean
           description: 在视频右下角添加「AI 生成」水印。默认值：`false`。

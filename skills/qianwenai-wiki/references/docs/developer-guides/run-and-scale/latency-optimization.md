@@ -14,11 +14,11 @@
 
 模型大小是推理速度的首要决定因素。较小的模型响应更快，单 token 成本更低。
 
-| 场景           | 推荐模型          | 原因        |
-| ------------ | ------------- | --------- |
-| 复杂推理、开放式生成   | qwen3.8-max   | 质量最高，速度较慢 |
-| 通用任务，速度与质量兼顾 | qwen3.7-plus  | 较好的平衡     |
-| 分类、提取、摘要     | qwen3.5-flash | 快速且经济     |
+| 场景           | 推荐模型                        | 原因        |
+| ------------ | --------------------------- | --------- |
+| 复杂推理、开放式生成   | qwen3.8-max                 | 质量最高，速度较慢 |
+| 通用任务，速度与质量兼顾 | qwen3.7-plus                | 较好的平衡     |
+| 分类、提取、摘要     | qwen3.8-flash、qwen3.5-flash | 快速且经济     |
 
 切换到更小的模型时，可以通过更详细的提示词或 few-shot 示例来弥补质量差异。精心设计提示词的 qwen3.5-flash 在很多生产任务中可以媲美提示词简单的 qwen3.8-max。
 
@@ -79,7 +79,7 @@ AI 应用中并非每个环节都需要模型调用：
 
 - 当提示词已经足够完善时，关闭提示词改写（`prompt_extend`）可节省每次请求 3-5 秒。
 - 迭代阶段使用较低分辨率（如 1024x1024 而非 2048x2048），仅在最终输出时提高分辨率。
-- 用指数退避策略轮询任务完成状态——初始间隔 3 秒，逐步增加，设置 2 分钟超时。参见[文生图——上线注意事项](/developer-guides/image-generation/text-to-image#上线注意事项)了解生产模式。
+- 用指数退避策略轮询任务完成状态——初始间隔 3 秒，逐步增加，设置 2 分钟超时。参见[文生图——应用于生产环境](/developer-guides/image-generation/text-to-image#应用于生产环境)了解生产模式。
 - 多图生成（`n=4`）是并行处理的，延迟与 `n=1` 基本相同。不需要多个变体时使用 `n=1` 以节省成本，因为每张图单独计费。
 
 **视频生成**
@@ -136,11 +136,11 @@ AI 应用中并非每个环节都需要模型调用：
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
-      model="qwen3-max",
+      model="qwen3.7-max",
       messages=[
         {
           "role": "system",
@@ -170,11 +170,11 @@ AI 应用中并非每个环节都需要模型调用：
 
     const openai = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     });
 
     const completion = await openai.chat.completions.create({
-      model: "qwen3-max",
+      model: "qwen3.7-max",
       messages: [
         {
           role: "system",
@@ -200,11 +200,11 @@ AI 应用中并非每个环节都需要模型调用：
 
   <Tab title="curl">
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3-max",
+        "model": "qwen3.7-max",
         "messages": [
           {
             "role": "system",
@@ -275,7 +275,7 @@ AI 应用中并非每个环节都需要模型调用：
 - [流式输出](/developer-guides/run-and-scale/streaming)——流式输出 token，缩短首次可见输出时间
 - [上下文缓存](/developer-guides/run-and-scale/context-cache)——缓存模式详解、支持模型和定价
 - [模型选择](/developer-guides/getting-started/model-selection)——对比模型能力、速度和定价
-- [文生图——上线注意事项](/developer-guides/image-generation/text-to-image#上线注意事项)——图像生成的生产模式
+- [文生图——应用于生产环境](/developer-guides/image-generation/text-to-image#应用于生产环境)——图像生成的生产模式
 - [实时流式 TTS](/developer-guides/speech/realtime-streaming)——低延迟流式语音合成
 - [ASR 实时识别](/developer-guides/speech/asr-realtime)——基于 WebSocket 的实时语音识别
 - [成本优化](/developer-guides/run-and-scale/cost-optimization)——与延迟优化互补的成本策略

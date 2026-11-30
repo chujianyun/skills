@@ -6,11 +6,9 @@
 
 > 本文档介绍如何调用千问AI平台部署的 Kimi 模型推理服务。
 
-<Warning>
-  Moonshot-Kimi-K2-Instruct、kimi-k2-thinking 将于**2026年10月10日**下架。推荐转用：qwen3.7-plus、qwen3.8-max、qwen3.7-max、qwen3.7-flash。
-</Warning>
+**模型体验**：您可以前往[模型市场](https://www.qianwenai.com/models)体验 Kimi 模型效果。
 
-**模型体验**：您可以前往[模型体验中心](https://www.qianwenai.com/models)体验 Kimi 模型效果。
+`kimi-k3.1-pro` 支持 OpenAI Chat Completions、OpenAI Responses、Anthropic Messages 和 DashScope 原生 API。
 
 ## 服务接入地址
 
@@ -18,15 +16,35 @@
 
 <Tabs>
   <Tab title="OpenAI兼容">
-    SDK 调用配置的 `base_url`：`https://dashscope.aliyuncs.com/compatible-mode/v1`
+    SDK 调用配置的 `base_url`：`https://maas.qianwenaiapi.com/compatible-mode/v1`
 
-    HTTP 请求地址：`POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions`
+    HTTP 请求地址：`POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions`
+
+    调用 OpenAI Responses 时，可复用上述 `base_url`；HTTP 请求地址为 `POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses`。接口参数与调用示例请参见 [OpenAI Responses API 参考](/api-reference/chat/openai-responses)。
   </Tab>
 
   <Tab title="DashScope">
-    HTTP 请求地址：`POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation`
+    HTTP 请求地址：`POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation`
 
-    SDK 调用无需配置 `base_url`。
+    SDK 调用配置的客户端：
+
+    ```python
+    import os
+    import dashscope
+
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+    ```
+  </Tab>
+
+  <Tab title="Anthropic兼容">
+    SDK 调用配置的 `base_url`：`https://maas.qianwenaiapi.com/apps/anthropic`
+
+    HTTP 请求地址：`POST https://maas.qianwenaiapi.com/apps/anthropic/v1/messages`
+
+    Anthropic 兼容接口仅支持 Messages 接口（`/v1/messages`）。更多接口限制和调用说明，请参见[Anthropic 兼容-Messages](/api-reference/chat/anthropic)。
   </Tab>
 </Tabs>
 
@@ -48,13 +66,14 @@
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
-          model="kimi-k2.6",
+          model="kimi-k3",
           messages=[{"role": "user", "content": "你是谁"}],
           stream=True,
+          extra_body={"enable_thinking": True},
         )
 
         reasoning_content = ""  # 完整思考过程
@@ -115,7 +134,7 @@
         const openai = new OpenAI({
           // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         let reasoningContent = ''; // 完整思考过程
@@ -126,9 +145,10 @@
           const messages = [{ role: 'user', content: '你是谁' }];
 
           const stream = await openai.chat.completions.create({
-            model: 'kimi-k2.6',
+            model: 'kimi-k3',
             messages,
             stream: true,
+            enable_thinking: true,
           });
 
           console.log('\n' + '='.repeat(20) + '思考过程' + '='.repeat(20) + '\n');
@@ -196,17 +216,18 @@
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-            "model": "kimi-k2.6",
+            "model": "kimi-k3",
             "messages": [
                 {
                     "role": "user",
                     "content": "你是谁"
                 }
-            ]
+            ],
+            "enable_thinking": true
         }'
         ```
 
@@ -234,7 +255,7 @@
             },
             "created": 1762753998,
             "system_fingerprint": null,
-            "model": "kimi-k2.6",
+            "model": "kimi-k3",
             "id": "chatcmpl-485ab490-90ec-48c3-85fa-1c732b683db2"
         }
         ```
@@ -244,26 +265,29 @@
 
   <Tab title="DashScope">
     <Note>
-      以下 DashScope 示例使用 `multimodal-generation` 端点调用 kimi-k2.6（支持文本与多模态）。更多多模态用法请参见[多模态调用示例](#多模态调用示例)。
+      以下 DashScope 示例使用 `multimodal-generation` 端点调用 kimi-k3（支持文本与多模态）。更多多模态用法请参见[多模态调用示例](#多模态调用示例)。
     </Note>
 
     <Tabs>
       <Tab title="Python">
         ```python
         import os
-        from dashscope import MultiModalConversation
+        import dashscope
+
+        client = dashscope.Client(
+          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 初始化请求参数
         messages = [{"role": "user", "content": "你是谁？"}]
 
-        completion = MultiModalConversation.call(
-          # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
-          model="kimi-k2.6",
+        completion = client.multimodal.chat.create(
+          model="kimi-k3",
           messages=messages,
-          result_format="message",  # 设置结果格式为 message
           stream=True,              # 开启流式输出
-          incremental_output=True,  # 开启增量输出
+          enable_thinking=True,     # 开启思考模式
         )
 
         reasoning_content = ""  # 完整思考过程
@@ -273,7 +297,7 @@
         print("\n" + "=" * 20 + "思考过程" + "=" * 20 + "\n")
 
         for chunk in completion:
-          message = chunk.output.choices[0].message
+          message = chunk.choices[0].delta
 
           # 只收集思考内容
           if message.reasoning_content:
@@ -337,8 +361,9 @@
               MultiModalConversationParam param = MultiModalConversationParam.builder()
                   // 若没有配置环境变量，请用千问AI平台API Key将下行替换为：.apiKey("sk-xxx")
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .model("kimi-k2.6")
+                  .model("kimi-k3")
                   .messages(Arrays.asList(userMsg))
+                  .enableThinking(true)
                   .build();
               MultiModalConversationResult result = conv.call(param);
               String content = result.getOutput().getChoices().get(0).getMessage().getContent().get(0).get("text");
@@ -372,11 +397,11 @@
 
       <Tab title="curl">
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-            "model": "kimi-k2.6",
+            "model": "kimi-k3",
             "input":{
                 "messages":[
                     {
@@ -386,7 +411,8 @@
                 ]
             },
             "parameters": {
-                "result_format": "message"
+                "result_format": "message",
+                "enable_thinking": true
             }
         }'
         ```
@@ -430,11 +456,11 @@
 
         client = anthropic.Anthropic(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/apps/anthropic",
+          base_url="https://maas.qianwenaiapi.com/apps/anthropic",
         )
 
         message = client.messages.create(
-          model="kimi-k2.6",
+          model="kimi-k3",
           max_tokens=1024,
           messages=[
             {"role": "user", "content": "你是谁"}
@@ -455,12 +481,12 @@
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/apps/anthropic/v1/messages \
+        curl -X POST https://maas.qianwenaiapi.com/apps/anthropic/v1/messages \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "anthropic-version: 2023-06-01" \
         -d '{
-            "model": "kimi-k2.6",
+            "model": "kimi-k3",
             "max_tokens": 1024,
             "messages": [
                 {
@@ -477,7 +503,7 @@
 
 ## 多模态调用示例
 
-kimi-k2.7-code、kimi-k2.6、kimi-k2.5 支持同时处理文本、图像或视频输入，并可通过 `enable_thinking` 参数开启思考模式。以下示例展示如何调用多模态能力。
+kimi-k2.7-code、kimi-k2.7-code-highspeed、kimi-k2.6、kimi-k2.5、kimi-k3、kimi-k3.1-pro、kimi-k3.1-pro-highspeed 支持同时处理文本与图像输入。视频输入仅 kimi-k2.7-code、kimi-k2.7-code-highspeed、kimi-k2.6、kimi-k2.5 支持，kimi-k3、kimi-k3.1-pro、kimi-k3.1-pro-highspeed 不支持视频输入。可通过 `enable_thinking` 参数开启思考模式。以下示例展示如何调用多模态能力。
 
 ### 开启或关闭思考模式
 
@@ -486,7 +512,9 @@ kimi-k2.6、kimi-k2.5 属于混合思考模型，模型可以在思考后回复�
 - `true`：开启思考模式
 - `false`（默认）：关闭思考模式
 
-kimi-k2.7-code 为仅思考模型，始终开启思考模式（`enable_thinking` 默认为 `true`，不可关闭），`preserve_thinking` 默认为 `true`。
+kimi-k2.7-code、kimi-k2.7-code-highspeed、kimi-k3.1-pro-highspeed 为仅思考模型，始终开启思考模式（`enable_thinking` 默认为 `true`，不可关闭），`preserve_thinking` 默认为 `true`。
+
+kimi-k3.1-pro 与 kimi-k3 默认开启思考（`enable_thinking=true`），可设为 `false` 关闭，但建议保持开启。kimi-k3.1-pro 关闭思考会显著影响输出效果，强烈建议保持开启。两者默认保留客户端传入的历史 `reasoning_content`，建议在多轮请求中完整回传历史 assistant 消息的 `reasoning_content`。
 
 kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考过程。
 
@@ -502,12 +530,12 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         # 单图传入示例（开启思考模式）
         completion = client.chat.completions.create(
-          model="kimi-k2.6",
+          model="kimi-k3",
           messages=[
             {
               "role": "user",
@@ -570,12 +598,12 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         // 单图传入示例（开启思考模式）
         const completion = await openai.chat.completions.create({
-          model: 'kimi-k2.6',
+          model: 'kimi-k3',
           messages: [
             {
               role: 'user',
@@ -635,11 +663,11 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-            "model": "kimi-k2.6",
+            "model": "kimi-k3",
             "messages": [
                 {
                     "role": "user",
@@ -661,7 +689,7 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
         }'
 
         # 多图输入示例（取消注释使用）
-        # curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        # curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         # -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         # -H "Content-Type: application/json" \
         # -d '{
@@ -702,12 +730,16 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
       <Tab title="Python">
         ```python
         import os
-        from dashscope import MultiModalConversation
+        import dashscope
+
+        client = dashscope.Client(
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 单图传入示例（开启思考模式）
-        response = MultiModalConversation.call(
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
-          model="kimi-k2.6",
+        response = client.multimodal.chat.create(
+          model="kimi-k3",
           messages=[
             {
               "role": "user",
@@ -721,17 +753,16 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
         )
 
         # 输出思考过程
-        if hasattr(response.output.choices[0].message, 'reasoning_content') and response.output.choices[0].message.reasoning_content:
+        if response.choices[0].message.reasoning_content:
           print("\n" + "=" * 20 + "思考过程" + "=" * 20 + "\n")
-          print(response.output.choices[0].message.reasoning_content)
+          print(response.choices[0].message.reasoning_content)
 
         # 输出回复内容
         print("\n" + "=" * 20 + "完整回复" + "=" * 20 + "\n")
-        print(response.output.choices[0].message.content[0]["text"])
+        print(response.output_text)
 
         # 多图传入示例（开启思考模式，取消注释使用）
-        # response = MultiModalConversation.call(
-        #     api_key=os.getenv("DASHSCOPE_API_KEY"),
+        # response = client.multimodal.chat.create(
         #     model="kimi-k2.6",
         #     messages=[
         #         {
@@ -747,9 +778,9 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
         # )
         #
         # # 输出思考过程和回复
-        # if hasattr(response.output.choices[0].message, 'reasoning_content') and response.output.choices[0].message.reasoning_content:
-        #     print("\n思考过程：\n" + response.output.choices[0].message.reasoning_content)
-        # print("\n完整回复：\n" + response.output.choices[0].message.content[0]["text"])
+        # if response.choices[0].message.reasoning_content:
+        #     print("\n思考过程：\n" + response.choices[0].message.reasoning_content)
+        # print("\n完整回复：\n" + response.output_text)
         ```
       </Tab>
 
@@ -791,7 +822,7 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
               MultiModalConversationParam param = MultiModalConversationParam.builder()
                   // 若没有配置环境变量，请用千问AI平台API Key替换
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .model("kimi-k2.6")
+                  .model("kimi-k3")
                   .messages(Arrays.asList(userMessage))
                   .enableThinking(true)  // 开启思考模式
                   .build();
@@ -819,11 +850,11 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
 
       <Tab title="curl">
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
-            "model": "kimi-k2.6",
+            "model": "kimi-k3",
             "input": {
                 "messages": [
                     {
@@ -845,7 +876,7 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
         }'
 
         # 多图输入示例（取消注释使用）
-        # curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+        # curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation" \
         # -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         # -H "Content-Type: application/json" \
         # -d '{
@@ -880,6 +911,10 @@ kimi-k2.6 支持通过 `preserve_thinking` 参数在多轮对话中传递思考�
 
 ### 视频理解
 
+<Note>
+  kimi-k3.1-pro 和 kimi-k3 不支持视频输入（仅支持文本与图片输入），本节视频理解示例及 `fps`、`max_frames` 参数均不适用于这两个型号。
+</Note>
+
 #### 视频文件
 
 kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列进行内容分析。您可以通过以下两个参数控制抽帧策略：
@@ -903,7 +938,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
@@ -939,7 +974,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
         });
 
         async function main() {
@@ -975,7 +1010,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
           -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
@@ -1011,7 +1046,11 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
         import dashscope
         import os
 
-        dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+        client = dashscope.Client(
+          # 若没有配置环境变量， 请用千问AI平台API Key将下行替换为： api_key ="sk-xxx"
+          api_key=os.getenv('DASHSCOPE_API_KEY'),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         messages = [
           {"role": "user",
@@ -1023,14 +1062,12 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
           }
         ]
 
-        response = dashscope.MultiModalConversation.call(
-          # 若没有配置环境变量， 请用千问AI平台API Key将下行替换为： api_key ="sk-xxx"
-          api_key=os.getenv('DASHSCOPE_API_KEY'),
+        response = client.multimodal.chat.create(
           model='kimi-k2.6',
           messages=messages
         )
 
-        print(response.output.choices[0].message.content[0]["text"])
+        print(response.output_text)
         ```
       </Tab>
 
@@ -1053,7 +1090,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
         import com.alibaba.dashscope.utils.Constants;
 
         public class Main {
-          static {Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";}
+          static {Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";}
 
           public static void simpleMultiModalConversationCall()
               throws ApiException, NoApiKeyException, UploadFileException {
@@ -1089,7 +1126,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+        curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
@@ -1123,7 +1160,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
@@ -1150,7 +1187,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         const openai = new OpenAI({
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
         });
 
         async function main() {
@@ -1185,7 +1222,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
@@ -1210,7 +1247,11 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
         import os
         import dashscope
 
-        dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+        client = dashscope.Client(
+          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         messages = [{"role": "user",
           "content": [
@@ -1220,13 +1261,11 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
                       "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241108/aedbqh/football4.jpg"],
               "fps":2},
             {"text": "描述这个视频的具体过程"}]}]
-        response = dashscope.MultiModalConversation.call(
-          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx",
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.multimodal.chat.create(
           model='kimi-k2.6',
           messages=messages
         )
-        print(response.output.choices[0].message.content[0]["text"])
+        print(response.output_text)
         ```
       </Tab>
 
@@ -1249,7 +1288,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
         import com.alibaba.dashscope.utils.Constants;
 
         public class Main {
-          static {Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";}
+          static {Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";}
 
           private static final String MODEL_NAME = "kimi-k2.6";
 
@@ -1289,7 +1328,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+        curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
@@ -1347,7 +1386,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         client = OpenAI(
           api_key=os.getenv('DASHSCOPE_API_KEY'),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
         completion = client.chat.completions.create(
           model="kimi-k2.6",
@@ -1390,7 +1429,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
         const openai = new OpenAI(
           {
             apiKey: process.env.DASHSCOPE_API_KEY,
-            baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
           }
         );
 
@@ -1441,9 +1480,12 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
         import base64
         import os
         import dashscope
-        from dashscope import MultiModalConversation
 
-        dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+        client = dashscope.Client(
+          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+          api_key=os.getenv("DASHSCOPE_API_KEY"),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         #  编码函数： 将本地文件转换为 Base64 编码的字符串
         def encode_image(image_path):
@@ -1462,13 +1504,11 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
             ],
           },
         ]
-        response = MultiModalConversation.call(
-          # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
+        response = client.multimodal.chat.create(
           model="kimi-k2.6",
           messages=messages,
         )
-        print(response.output.choices[0].message.content[0]["text"])
+        print(response.output_text)
 
         # 以下为传入本地视频文件、本地图像列表示例
 
@@ -1503,7 +1543,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         public class Main {
 
-          static {Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";}
+          static {Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";}
 
           private static String encodeToBase64(String imagePath) throws IOException {
             Path path = Paths.get(imagePath);
@@ -1557,10 +1597,12 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         ```python
         import os
-        from dashscope import MultiModalConversation
         import dashscope
 
-        dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+        client = dashscope.Client(
+          api_key=os.getenv('DASHSCOPE_API_KEY'),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+        )
 
         # 将xxx/eagle.png替换为你本地图像的绝对路径
         local_path = "xxx/eagle.png"
@@ -1569,11 +1611,10 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
           {'role':'user',
           'content': [{'image': image_path},
                       {'text': '图中描绘的是什么景象?'}]}]
-        response = MultiModalConversation.call(
-          api_key=os.getenv('DASHSCOPE_API_KEY'),
+        response = client.multimodal.chat.create(
           model='kimi-k2.6',
           messages=messages)
-        print(response.output.choices[0].message.content[0]["text"])
+        print(response.output_text)
 
         #   以下为以本地文件路径传入视频、图像列表示例
         # 【本地视频文件】
@@ -1605,7 +1646,7 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
         public class Main {
 
-          static {Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";}
+          static {Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";}
 
           public static void callWithLocalFile(String localPath)
               throws ApiException, NoApiKeyException, UploadFileException {
@@ -1667,6 +1708,8 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
   </Tab>
 
   <Tab title="视频限制">
+    以下视频限制仅适用于 kimi-k2.7-code、kimi-k2.7-code-highspeed、kimi-k2.6、kimi-k2.5；kimi-k3.1-pro、kimi-k3.1-pro-highspeed 和 kimi-k3 不支持视频输入。
+
     - **以图像列表传入**：最少传入 4 张图片，最多 2000 张图片
     - **以视频文件传入时：**
       - **视频大小：**
@@ -1682,37 +1725,180 @@ kimi-k2.7-code、kimi-k2.6、kimi-k2.5 模型通过从视频中提取帧序列�
 
 ## 其它功能
 
-| 模型                        | 多轮对话 | 思考模式 | Function Calling | 结构化输出 | 联网搜索 | 前缀续写 | 上下文缓存 |
-| ------------------------- | ---- | ---- | ---------------- | ----- | ---- | ---- | ----- |
-| kimi-k2.7-code            | ✓    | ✓    | ✓                | —     | —    | —    | ✓     |
-| kimi-k2.6                 | ✓    | ✓    | ✓                | —     | —    | —    | ✓     |
-| kimi-k2.5                 | ✓    | ✓    | ✓                | —     | —    | —    | ✓     |
-| kimi-k2-thinking          | ✓    | ✓    | ✓                | ✓     | —    | —    | ✓     |
-| Moonshot-Kimi-K2-Instruct | ✓    | —    | ✓                | —     | ✓    | —    | ✓     |
+| 模型             | 多轮对话 | 思考模式 | Function Calling | 结构化输出        | 联网搜索             | 前缀续写 | 上下文缓存        |
+| -------------- | ---- | ---- | ---------------- | ------------ | ---------------- | ---- | ------------ |
+| kimi-k3.1-pro  | ✓    | ✓    | ✓                | ✓（JSON Mode） | ✓                | —    | ✓（隐式缓存、显式缓存） |
+| kimi-k3        | ✓    | ✓    | ✓                | ✓            | ✓（Responses API） | ✓    | ✓            |
+| kimi-k2.7-code | ✓    | ✓    | ✓                | —            | —                | —    | ✓            |
+| kimi-k2.6      | ✓    | ✓    | ✓                | —            | —                | —    | ✓            |
+| kimi-k2.5      | ✓    | ✓    | ✓                | —            | —                | —    | ✓            |
+
+## 动态加载工具
+
+当应用需要挂载大量工具时，如果把所有工具的声明一次性放进请求顶层的 `tools` 字段，会遇到工具定义膨胀（Tool Definition Bloat）问题：每个请求都要携带全部工具的描述和参数 Schema，Token 消耗高；候选工具越多，模型也越容易选错工具、构造出错误的调用参数。
+
+动态加载工具（Dynamically Loaded Tools）允许在对话过程中按需注入工具：先只挂载少量核心工具，当对话进展到需要某个工具时，再把它动态插入 `messages` 中，从而降低 Token 消耗、提升工具选择的准确性。
+
+<Note>
+  动态加载工具目前支持 kimi-k3.1-pro 和 kimi-k3，在其他模型（如 kimi-k2.6）上请求会返回 `tokenization failed` 错误。以下在 `system` 消息中使用 `tools` 字段的格式针对 OpenAI Chat Completions 接口。
+</Note>
+
+### 在 messages 中注入工具声明
+
+在 `messages` 中插入一条 `role` 为 `system` 的消息，并通过该消息的 `tools` 字段声明要加载的工具。声明格式与请求顶层 `tools` 字段的格式完全一致，且需要提供工具的完整信息（`name`、`description`、`parameters`）。
+
+- 携带 `tools` 的 `system` 消息与普通消息地位相同：它出现在 `messages` 列表的哪个位置，工具就从哪个位置开始对模型可见。
+- 动态加载的工具与请求顶层 `tools` 字段声明的全局工具并存，模型可以同时看到两类工具。
+- 动态注入的工具声明必须是完整的工具定义，不能只传工具名或引用全局已声明的工具。
+- 携带 `tools` 的 `system` 消息不能再携带 `content` 字段，否则请求会以 400 报错。使用 OpenAI SDK 时可直接在 `messages` 中透传 `tools` 字段。
+
+<Tabs>
+  <Tab title="Python">
+    ```python
+    import os
+    from openai import OpenAI
+
+    client = OpenAI(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
+    )
+
+    completion = client.chat.completions.create(
+      model="kimi-k3",
+      messages=[
+        {"role": "system", "content": "You are a helpful assistant."},
+        {"role": "user", "content": "帮我计算一下 23 * 47 的结果。"},
+        {
+          "role": "system",
+          "tools": [
+            {
+              "type": "function",
+              "function": {
+                "name": "Calculator",
+                "description": "计算器，只支持单个算术表达式的求值",
+                "parameters": {
+                  "type": "object",
+                  "properties": {
+                    "expr": {
+                      "type": "string",
+                      "description": "算术表达式，支持四则运算、指数运算、对数函数、三角函数，使用 JavaScript 语法",
+                    }
+                  },
+                  "required": ["expr"],
+                },
+              },
+            }
+          ],
+        },
+      ],
+    )
+
+    print(completion.choices[0].message.tool_calls)
+    ```
+  </Tab>
+
+  <Tab title="curl">
+    ```bash
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
+    -H "Content-Type: application/json" \
+    -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+    -d '{
+        "model": "kimi-k3",
+        "messages": [
+            {"role": "system", "content": "You are a helpful assistant."},
+            {"role": "user", "content": "帮我计算一下 23 * 47 的结果。"},
+            {
+                "role": "system",
+                "tools": [
+                    {
+                        "type": "function",
+                        "function": {
+                            "name": "Calculator",
+                            "description": "计算器，只支持单个算术表达式的求值",
+                            "parameters": {
+                                "type": "object",
+                                "properties": {
+                                    "expr": {
+                                        "type": "string",
+                                        "description": "算术表达式，支持四则运算、指数运算、对数函数、三角函数，使用 JavaScript 语法"
+                                    }
+                                },
+                                "required": ["expr"]
+                            }
+                        }
+                    }
+                ]
+            }
+        ]
+    }'
+    ```
+  </Tab>
+</Tabs>
+
+### 结合搜索工具实现按需加载
+
+API 层面没有专门的工具搜索接口。如果工具数量很多，可以组合"自定义搜索工具 + 动态加载工具"实现按需加载：
+
+1. 会话开始时，在请求顶层 `tools` 中只声明一个由应用后端实现的 `search_tools` 工具（按关键词返回匹配的工具名称和简介），以及少量每轮都可能用到的核心工具。
+2. 在 System Prompt 中声明可被搜索的关键词（例如工具目录、领域标签），引导模型在需要工具时先调用 `search_tools`。首轮请求可设置 `tool_choice: "required"` 强制模型调用至少一个工具，但不保证调用的是 `search_tools`。如果必须先检索，将 `tool_choice` 设为 `{"type": "function", "function": {"name": "search_tools"}}`，明确指定调用 `search_tools`；检索完成后将 `tool_choice` 恢复为 `"auto"`。修改 `tool_choice` 不会破坏前缀缓存。
+3. 根据 `search_tools` 返回的结果，由应用把对应工具的完整声明通过一条携带 `tools` 的 `system` 消息动态插入 `messages`。
+4. 模型即可在后续生成中直接调用这些新加载的工具。
+
+这样无论工具总量有多大，每一轮请求中实际存在的工具声明都只有少量几个，上下文窗口和模型的选择压力都可控。
+
+### 注意事项
+
+- 动态工具声明按请求生效，不会被服务端记住。下一轮请求是否继续携带，由接入方自行决定：继续携带则工具仍然可用，也有利于命中前缀缓存；不再携带则该工具声明失效，如果工具未在其他位置声明，模型将无法调用这个工具，且变更位置之后的前缀缓存可能无法命中。
+- 在 `messages` 末尾追加动态工具声明，不会影响已有前缀的缓存；删除或修改之前的工具声明，可能影响变更位置之后的缓存命中。在请求顶层 `tools` 字段声明全局工具同样不影响缓存命中。
+- 携带 `tools` 的 `system` 消息同样会占用上下文长度，请只对当前对话真正需要的工具做动态注入。
+- 动态工具声明与全局 `tools` 声明格式完全统一，接入方无需维护两套 Schema。
 
 ## 参数默认值
 
-| 模型                        | enable\_thinking | temperature          | top\_p | presence\_penalty | fps | max\_frames |
-| ------------------------- | ---------------- | -------------------- | ------ | ----------------- | --- | ----------- |
-| kimi-k2.7-code            | true（仅思考模式，不可关闭） | 1.0                  | 0.95   | 0.0               | 2   | 2000        |
-| kimi-k2.6                 | false            | 思考模式：1.0 / 非思考模式：0.6 | 0.95   | 0.0               | 2   | 2000        |
-| kimi-k2.5                 | false            | 思考模式：1.0 / 非思考模式：0.6 | 0.95   | 0.0               | 2   | 2000        |
-| kimi-k2-thinking          | -                | 1.0                  | -      | -                 | -   | -           |
-| Moonshot-Kimi-K2-Instruct | -                | 0.6                  | 1.0    | 0                 | -   | -           |
+| 模型                       | enable\_thinking   | temperature          | top\_p | presence\_penalty | fps | max\_frames |
+| ------------------------ | ------------------ | -------------------- | ------ | ----------------- | --- | ----------- |
+| kimi-k3.1-pro            | true（可关闭，强烈建议保持开启） | 1.0                  | 0.95   | 0.0               | -   | -           |
+| kimi-k3                  | true（可关闭，建议保持开启）   | 1.0                  | 0.95   | 0.0               | -   | -           |
+| kimi-k2.7-code           | true（仅思考模式，不可关闭）   | 1.0                  | 0.95   | 0.0               | 2   | 2000        |
+| kimi-k2.7-code-highspeed | true（仅思考模式，不可关闭）   | 1.0                  | 0.95   | 0.0               | 2   | 2000        |
+| kimi-k2.6                | false              | 思考模式：1.0 / 非思考模式：0.6 | 0.95   | 0.0               | 2   | 2000        |
+| kimi-k2.5                | false              | 思考模式：1.0 / 非思考模式：0.6 | 0.95   | 0.0               | 2   | 2000        |
 
 "-" 表示没有默认值，也不支持设置。
+
+以下推理强度档位仅适用于 kimi-k3.1-pro：
+
+- `max`（默认）：深度推理
+- `high`：增强推理
+- `medium`：中度推理
+- `low`：轻度推理
+
+不同协议的推理强度参数位置如下：
+
+- OpenAI Chat Completions：请求顶层的 `reasoning_effort`；使用 OpenAI Python SDK 时，直接传入 `reasoning_effort="max"`。
+- DashScope：SDK 使用 `reasoning_effort`，HTTP 请求使用 `parameters.reasoning_effort`。
+- OpenAI Responses：使用 `reasoning.effort`。
+- Anthropic Messages：使用 `output_config.effort`。
+
+kimi-k3.1-pro 的 `temperature`、`top_p`、`presence_penalty` 仅支持默认值，分别为 `1.0`、`0.95`、`0.0`；kimi-k3 的 `temperature`、`top_p` 仅支持默认值，分别为 `1.0`、`0.95`。传入非默认值会报错。kimi-k3.1-pro 和 kimi-k3 不支持视频输入，`fps` 和 `max_frames` 不适用。
 
 ## 模型列表与计费
 
 Kimi 系列模型是由月之暗面公司（Moonshot AI）推出的大语言模型。
 
-- **kimi-k2.7-code**：Kimi 迄今最智能的 Coding 模型，在长上下文中更可靠地遵循指令，能以更高的成功率完成编程任务。支持文本、图片与视频输入、思考模式、对话与 Agent 任务。
-- **kimi-k2.6**：Kimi 最新最智能的模型，具备更强更稳的长程代码编写能力，指令遵循和自我纠错能力显著提升。同时支持文本、图片与视频输入、思考与非思考模式、对话与 Agent 任务。
+- **kimi-k3.1-pro**：支持文本与图片输入、文本输出和动态加载工具，不支持视频输入、Batch 和微调。
+- **kimi-k3**：Kimi 旗舰模型，默认进行推理并采用保留式思考。支持文本与图片输入（暂不支持视频输入）、对话与 Agent 任务，并支持动态加载工具。
+- **kimi-k2.7-code**：Kimi 编程模型，在长上下文中更可靠地遵循指令，能以更高的成功率完成编程任务。支持文本、图片与视频输入、思考模式、对话与 Agent 任务。
+- **kimi-k2.7-code-highspeed**：kimi-k2.7-code 的高速版，与普通版为同一模型，输出速度约为普通版的 5～6 倍（常规编程场景约 180 Token/s，短上下文场景可达 260 Token/s），功能与普通版完全一致。
+- **kimi-k3.1-pro-highspeed**：kimi-k3.1-pro 的高速版，能力与普通版一致，支持文本与图片输入（暂不支持视频输入）。
+- **kimi-k2.6**：具备更强更稳的长程代码编写能力，指令遵循和自我纠错能力显著提升。同时支持文本、图片与视频输入、思考与非思考模式、对话与 Agent 任务。
 - **kimi-k2.5**：在 Agent、代码生成、视觉理解及一系列通用智能任务上取得开源 SOTA 表现。同时支持图像、视频与文本输入、思考与非思考模式、对话与 Agent 任务。
-- **kimi-k2-thinking**：仅支持深度思考模式，并通过 `reasoning_content` 字段展示思考过程，具有卓越的编码和工具调用能力，适用于需要逻辑分析、规划或深度理解的场景。
-- **Moonshot-Kimi-K2-Instruct**：不支持深度思考，直接生成回复，响应速度更快，适用于需要快速直接回答的场景。
 
-模型上下文长度与价格信息请参见[千问AI平台控制台](https://www.qianwenai.com/models)。
+<Note>
+  kimi-k3.1-pro 和 kimi-k3 不支持 `thinking_budget` 参数，思考长度不可通过该参数限制。
+</Note>
+
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 数量计费。
 

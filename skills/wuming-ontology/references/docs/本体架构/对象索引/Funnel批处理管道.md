@@ -8,7 +8,7 @@ Funnel批处理管道是内部任务管道，负责将数据（来自Foundry数�
 
 ## Funnel批处理管道的组成部分
 
-一个Funnel批处理管道由一系列[Foundry搭建任务](https://www.palantir.com/docs/foundry/data-integration/datasets/)组成：
+一个Funnel批处理管道由一系列[Foundry搭建任务](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/)组成：
 
 * [更改记录](#changelog)
 * [合并更改](#merge-changes)
@@ -21,7 +21,7 @@ Funnel批处理管道是内部任务管道，负责将数据（来自Foundry数�
 
 ### 更改记录
 
-在更改记录任务中，当数据源接收到新数据或交易时，Funnel会自动计算所有数据源的数据差异，然后在Funnel管道中创建中间更改记录数据集。更改记录数据集接收包含每个交易中的数据差异的[追加交易](https://www.palantir.com/docs/foundry/data-integration/datasets/#transaction-types)，以提供[增量计算语义](https://www.palantir.com/docs/foundry/data-integration/datasets/#transaction-types)。这些更改记录数据集由Funnel拥有和控制，因此用户无法访问。
+在更改记录任务中，当数据源接收到新数据或交易时，Funnel会自动计算所有数据源的数据差异，然后在Funnel管道中创建中间更改记录数据集。更改记录数据集接收包含每个交易中的数据差异的[追加交易](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/#transaction-types)，以提供[增量计算语义](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/#transaction-types)。这些更改记录数据集由Funnel拥有和控制，因此用户无法访问。
 
 ### 合并更改
 
@@ -69,7 +69,7 @@ Funnel*实时管道*在生产中使用Foundry数据源中的新数据更新对�
 
 标准Object Storage v2数据存储自动计算数据源中每个新交易的数据差异，并仅对新数据更新进行增量索引。Funnel管道默认对所有对象类型使用增量索引。增量索引允许Funnel管道比所有数据都需要重新索引时运行得更快。
 
-例如，假设您有一个对象类型包含100个对象实例，由一个100行的数据源支持。如果在新的数据更新中有10行更改，而不是无视输入数据源中的[交易类型](https://www.palantir.com/docs/foundry/data-integration/datasets/#transaction-types)重新索引所有100个对象实例，[Funnel批处理管道](Funnel%E6%89%B9%E5%A4%84%E7%90%86%E7%AE%A1%E9%81%93.md)将在更改记录数据集中创建一个新的`追加`交易，其中仅包含10个修改过的行。
+例如，假设您有一个对象类型包含100个对象实例，由一个100行的数据源支持。如果在新的数据更新中有10行更改，而不是无视输入数据源中的[交易类型](https://www.palantir.com/docs/zh/foundry/data-integration/datasets/#transaction-types)重新索引所有100个对象实例，[Funnel批处理管道](Funnel%E6%89%B9%E5%A4%84%E7%90%86%E7%AE%A1%E9%81%93.md)将在更改记录数据集中创建一个新的`追加`交易，其中仅包含10个修改过的行。
 
 #### 增量数据集的增量索引
 
@@ -108,15 +108,15 @@ Funnel 管道将在两种情况下使用批量索引（其中所有 Object 实�
 
 ## 监控 Funnel 管道
 
-Funnel 管道由多个搭建任务组成；[监控视图](https://www.palantir.com/docs/foundry/maintaining-pipelines/monitoring-views-intro/#monitoring-at-scale)通过创建一组[监控规则](https://www.palantir.com/docs/foundry/maintaining-pipelines/monitoring-views-intro/#create-monitoring-rules)使用户能够跟踪 Funnel 管道中特定任务的健康状况。
+Funnel 管道由多个搭建任务组成；[监控视图](https://www.palantir.com/docs/zh/foundry/maintaining-pipelines/monitoring-views-intro/#monitoring-at-scale)通过创建一组[监控规则](https://www.palantir.com/docs/zh/foundry/maintaining-pipelines/monitoring-views-intro/#create-monitoring-rules)使用户能够跟踪 Funnel 管道中特定任务的健康状况。
 
-用户可以通过在 Ontology 管理器中选择**监控此 Object 类型的健康状况**来创建监控视图。这将带用户进入数据健康应用程序的[监控视图](https://www.palantir.com/docs/foundry/maintaining-pipelines/monitoring-views-intro/)选项卡，如下图所示。
+用户可以通过在 Ontology 管理器中选择**监控此 Object 类型的健康状况**来创建监控视图。这将带用户进入数据健康应用程序的[监控视图](https://www.palantir.com/docs/zh/foundry/maintaining-pipelines/monitoring-views-intro/)选项卡，如下图所示。
 
 ![pipeline monitor](../../../assets/foundry/object-indexing/pipeline_monitor.png)
 
 在监控视图选项卡中，用户可以为监控实时管道和替换管道中的任务创建规则。用户还可以添加**同步传播延迟**规则，以便在 Object 数据库中索引数据的新鲜度超过规则中定义的阈值时收到通知。
 
-相比之下，Object 存储 V1（Phonograph）使用[健康检查](https://www.palantir.com/docs/foundry/maintaining-pipelines/recommended-health-checks/#optional-checks)来监控 Ontology 实体的同步；在 OSv1 中，对于 Object 类型只有一个同步任务，用户可以直接在同步任务上定义这些健康检查。
+相比之下，Object 存储 V1（Phonograph）使用[健康检查](https://www.palantir.com/docs/zh/foundry/maintaining-pipelines/recommended-health-checks/#optional-checks)来监控 Ontology 实体的同步；在 OSv1 中，对于 Object 类型只有一个同步任务，用户可以直接在同步任务上定义这些健康检查。
 
 ## 调试管道
 
@@ -124,6 +124,6 @@ Foundry 搭建任务可能由于多种原因失败。拥有 Object 类型支持�
 
 ![pipeline debugging](../../../assets/foundry/object-indexing/pipeline3.jpg)
 
-或者，用户可以通过导航到[搭建应用程序](https://www.palantir.com/docs/foundry/data-integration/application-reference/#builds)并在左侧面板的搜索筛选中按 Object 类型进行筛选，列出给定 Object 类型的所有搭建任务。
+或者，用户可以通过导航到[搭建应用程序](https://www.palantir.com/docs/zh/foundry/data-integration/application-reference/#builds)并在左侧面板的搜索筛选中按 Object 类型进行筛选，列出给定 Object 类型的所有搭建任务。
 
 ![builds search](../../../assets/foundry/object-indexing/pipeline4.png)

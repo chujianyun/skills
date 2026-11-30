@@ -8,6 +8,10 @@
 
 千问AI平台提供 DashScope SDK（Python、Java），同时兼容 OpenAI SDK 调用。OpenAI 提供 Python、Node.js、Java 和 Go SDK。
 
+<Note>
+  如需通过 AOQ 调用 Realtime API 支持的实时语音或多模态模型，请参见[AOQ SDK 下载](/api-reference/realtime-api/sdk-download)。支持的模型及协议请参见[模型与协议支持范围](/api-reference/realtime-api/overview#模型与协议支持)。
+</Note>
+
 ## 环境准备
 
 如果本地已安装 Python、Java、Node.js 或 Go，可跳过本节。
@@ -26,7 +30,7 @@
     <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/3859299371/p914717.png" alt="image" />
 
     <Note>
-      需要 Python 3.8 及以上版本。如未安装，请前往 [python.org](https://www.python.org/downloads/) 下载。
+      需要 Python 3.9 及以上版本。如未安装，请前往 [python.org](https://www.python.org/downloads/) 下载。
     </Note>
 
     #### `python -V` 或 `pip --version` 提示"command not found"？
@@ -80,7 +84,7 @@
 
     - Windows:
 
-    ```bash
+    ```cmd
     .venv\Scripts\activate
     ```
 
@@ -145,7 +149,7 @@
 
     创建项目文件夹并初始化模块：
 
-    ```bash
+    ```cmd
     # 创建项目文件夹（请根据操作系统调整路径和命令）
     mkdir D:\your_project_folder && cd /d D:\your_project_folder
 
@@ -182,7 +186,8 @@
 
     ```bash
     # 如果命令执行失败，可将 pip 替换为 pip3 后重试。
-    pip install -U dashscope
+    # 文档示例基于 DashScope Python SDK 2.0，需安装 2.0.1 及以上版本
+    pip install -U "dashscope>=2.0.1"
     ```
 
     <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/3859299371/p917093.png" alt="image" />
@@ -191,6 +196,8 @@
 
     <Note>
       pip 版本警告可忽略。
+
+      本文档中的 Python SDK 示例均基于 DashScope Python SDK 2.0 编写，请确保安装 2.0.1 及以上版本。已使用 1.x 版本的存量项目可以继续运行（1.x 与 2.0 同包并存），迁移到 2.0 的方式请参见各示例代码。
     </Note>
   </Tab>
 

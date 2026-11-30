@@ -38,15 +38,15 @@ Foundry包含许多在Ontology上原生运行的应用程序。这些对象感�
 
 ### Quiver
 
-[**Quiver**](https://www.palantir.com/docs/foundry/quiver/overview/) 通过一个视觉的点击界面和一个强大的图表库在Ontology层中实现高级分析工作流。Quiver可用于支持从简单线性钻取分析到具有聚合和统计函数的高度分支和复杂分析的任何内容。Quiver还支持原生时间序列分析。Quiver分析可以模板化为只读仪表盘，以便更广泛的消费。
+[**Quiver**](https://www.palantir.com/docs/zh/foundry/quiver/overview/) 通过一个视觉的点击界面和一个强大的图表库在Ontology层中实现高级分析工作流。Quiver可用于支持从简单线性钻取分析到具有聚合和统计函数的高度分支和复杂分析的任何内容。Quiver还支持原生时间序列分析。Quiver分析可以模板化为只读仪表盘，以便更广泛的消费。
 
 ![Quiver](../assets/foundry/ontology/object-apps-quiver.png)
 
 ### Workshop
 
-[**Workshop**](https://www.palantir.com/docs/foundry/workshop/overview/) 在Ontology层上实现无需代码的应用程序搭建。Workshop中搭建的应用程序比其他点击工具创建的典型仪表盘更具动态性和互动性。
+[**Workshop**](https://www.palantir.com/docs/zh/foundry/workshop/overview/) 在Ontology层上实现无需代码的应用程序搭建。Workshop中搭建的应用程序比其他点击工具创建的典型仪表盘更具动态性和互动性。
 
-通过利用高质量的[设计](https://www.palantir.com/docs/foundry/workshop/concepts-layouts/)和易于使用但复杂的[事件系统](https://www.palantir.com/docs/foundry/workshop/concepts-events/)，Workshop应用程序旨在像自定义React应用程序一样用户友好和高质量。
+通过利用高质量的[设计](https://www.palantir.com/docs/zh/foundry/workshop/concepts-layouts/)和易于使用但复杂的[事件系统](https://www.palantir.com/docs/zh/foundry/workshop/concepts-events/)，Workshop应用程序旨在像自定义React应用程序一样用户友好和高质量。
 
 *Workshop编辑器视图*
 
@@ -58,7 +58,7 @@ Foundry包含许多在Ontology上原生运行的应用程序。这些对象感�
 
 ### Slate
 
-[**Slate**](https://www.palantir.com/docs/foundry/slate/overview/) 是Foundry的一个灵活应用程序构建器，需要比Workshop更多的技术配置和代码。Slate应用程序与Ontology层交互，但也可以直接与Foundry数据集交互。Slate基于Web开发范式实现了显著的视觉定制，并且具有广泛的可用功能，但也需要比Workshop更多的技术知识来构建和维护应用程序。
+[**Slate**](https://www.palantir.com/docs/zh/foundry/slate/overview/) 是Foundry的一个灵活应用程序构建器，需要比Workshop更多的技术配置和代码。Slate应用程序与Ontology层交互，但也可以直接与Foundry数据集交互。Slate基于Web开发范式实现了显著的视觉定制，并且具有广泛的可用功能，但也需要比Workshop更多的技术知识来构建和维护应用程序。
 
 *Slate编辑器视图*
 
@@ -70,7 +70,7 @@ Foundry包含许多在Ontology上原生运行的应用程序。这些对象感�
 
 ### Carbon
 
-[**Carbon**](https://www.palantir.com/docs/foundry/carbon/overview/) 允许在Foundry中组合多个资源或应用程序，为操作用户创建高度策划的*工作空间*。通过允许您组合分析结果（如仪表盘）、在Workshop或Slate中搭建的应用程序，以及开箱即用的功能（如Object Views和Object Explorer），Carbon使工作流构建者能够进行“最后一公里”的定制，以为最终用户创建一个高度定制和可用的体验。
+[**Carbon**](https://www.palantir.com/docs/zh/foundry/carbon/overview/) 允许在Foundry中组合多个资源或应用程序，为操作用户创建高度策划的*工作空间*。通过允许您组合分析结果（如仪表盘）、在Workshop或Slate中搭建的应用程序，以及开箱即用的功能（如Object Views和Object Explorer），Carbon使工作流构建者能够进行“最后一公里”的定制，以为最终用户创建一个高度定制和可用的体验。
 
 ![Carbon工作空间](../assets/foundry/ontology/carbon-workspace.png)
 

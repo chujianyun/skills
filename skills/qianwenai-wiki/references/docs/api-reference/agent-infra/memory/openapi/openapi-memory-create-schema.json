@@ -1,0 +1,36 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 创建画像模板", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/profile_schemas": {
+      "post": {
+        "operationId": "createProfileSchema",
+        "summary": "创建画像模板",
+        "description": "创建用户画像模板，定义画像包含的字段及描述。",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "description": "画像模板名称" },
+                  "description": { "type": "string", "description": "模板描述" },
+                  "attributes": { "type": "array", "description": "画像字段列表", "items": { "type": "object", "properties": { "name": { "type": "string" }, "description": { "type": "string" } } } },
+                  "plan_version": { "type": "string", "enum": ["Pro", "Lite"], "description": "策略版本，不传默认 Pro" }
+                },
+                "required": ["name", "attributes"]
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

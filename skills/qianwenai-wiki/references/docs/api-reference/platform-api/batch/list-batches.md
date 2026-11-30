@@ -13,7 +13,7 @@ info:
   description: 通过文件上传提交批量推理任务，费用仅为实时 API 调用的50%。兼容 OpenAI 接口。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  - url: https://maas.qianwenaiapi.com/compatible-mode/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -91,7 +91,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
 
             batches = client.batches.list(limit=2)
@@ -105,7 +105,7 @@ paths:
 
             const client = new OpenAI({
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
             });
 
             const batches = await client.batches.list({ limit: 2 });
@@ -116,7 +116,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl "https://dashscope.aliyuncs.com/compatible-mode/v1/batches?limit=2" \
+            curl "https://maas.qianwenaiapi.com/compatible-mode/v1/batches?limit=2" \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

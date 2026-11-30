@@ -50,7 +50,7 @@
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     try:
@@ -77,7 +77,7 @@
 
     const client = new OpenAI({
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
     });
 
     try {
@@ -117,7 +117,7 @@ if result["output"]["task_status"] == "FAILED":
 
 | 模型                                | 敏感词过滤 | 默认行为                |
 | --------------------------------- | ----- | ------------------- |
-| Fun-ASR, Fun-ASR-2025-11-07       | 支持    | 默认使用千问AI平台敏感词列表进行过滤 |
+| Fun-ASR                           | 支持    | 默认使用千问AI平台敏感词列表进行过滤 |
 | Qwen3-ASR-Flash-FileTranscription | 支持    | 始终启用                |
 | Qwen3-ASR-Flash                   | 不支持   | —                   |
 | Qwen-ASR (DashScope)              | 不支持   | —                   |
@@ -142,7 +142,7 @@ Fun-ASR 模型支持通过 `special_word_filter` 参数自定义过滤行为：
 - **`filter_with_removal`** — 从转写结果中完全移除匹配的词
 - **`system_reserved_filter`** — 设为 `true`（默认）时，应用千问AI平台内置敏感词列表
 
-完整参数说明请参阅 [Fun-ASR API 参考](/api-reference/speech-recognition/fun-asr-recording/restful-api#敏感词过滤详情)。
+完整参数说明请参阅 [敏感词过滤](/developer-guides/speech/asr#敏感词过滤)。
 
 ### 声音克隆内容限制
 

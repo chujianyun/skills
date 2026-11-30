@@ -24,7 +24,7 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 ![在 Dify 应用中配置 Weave](../../../../assets/images/6da07120cb7642ab3a34e19a.png)
 
-点击配置后，粘贴 **API 密钥** 和**项目名称**，指定 **W\&B 实体**（可选，默认为你的用户名）到配置中并保存。
+点击配置后，粘贴 **API Key** 和已存在且可写的 **项目** 名称，并按需指定 **W\&B 实体**。实体留空时，Dify 使用 API 密钥的默认实体，该实体也可能是团队。然后保存配置。
 
 ![](../../../../assets/images/c3f35e188f545a6a74e95bdd.png)
 
@@ -44,7 +44,21 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 通过 Weave 获取的详细 LLM 操作日志将帮助你优化 Dify 应用的性能。
 
+> [!NOTE]
+>
+> 保存配置并启用追踪后，重新运行应用，在监控服务中确认是否出现新的追踪记录。追踪数据会异步发送，仅保存配置不能确认追踪数据已送达。
+>
+> 新版 Agent 应用和使用 [新版 Agent 节点](../../%E7%BC%96%E6%8E%92/Workflow%20%E4%B8%8E%20Chatflow/%E8%8A%82%E7%82%B9/Agent.md#new-agent) 的工作流默认关闭 **采集内容**：整个工作流的输入、输出和大部分元数据会被移除，错误文本也会被脱敏。开启该设置后才会发送这些内容。经典 `agent-chat` 应用和仅使用经典 Agent 节点的工作流仍使用常规追踪。
+
 ### 监控数据列表
+
+以下数据说明适用于常规追踪。新版 Agent 应用或包含新版 Agent 节点的工作流的追踪会使用新的 UUIDv7 追踪 ID，源 ID 和追踪运行 ID 则保留在 `dify.source.id` 和 `dify.tracing.run_id` 属性中。对于新版 Agent 应用，开启 **采集 Agent 内部过程** 后，包含内部模型和工具调用的 `Agent attempt` span 会替代常规 `llm` span。通过此方式采集的运行不会单独导出审核、建议问题和命名记录。
+
+Dify 会按父子层级导出执行操作：消息包含 `llm` 调用，Chatflow 消息包含工作流及其节点操作。调用的 `trace_id` 会保留 Dify 追踪标识符中非零 UUID 或 32 位十六进制 ID 的值，其他值则通过哈希转换。调用的 `id` 通过派生生成。提供的 `X-Trace-Id` 优先于消息 ID 或工作流运行 ID。只有模型调用会填充监控服务的原生 token 用量字段。
+
+对于 Chatflow，追踪根节点是 `message`，输入为用户查询；查询为空时，使用工作流输入。其 `workflow` 子节点保留工作流的输入和输出。
+
+以下明细列出 Dify 的源记录和元数据。实际导出时仅发送相关且可用的值，不会完整发送原始记录。
 
 #### **Workflow/Chatflow 追踪信息**
 
@@ -52,19 +66,18 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 工作流 | Weave 追踪 |
 | - | - |
-| workflow\_app\_log\_id/workflow\_run\_id | id |
-| user\_session\_id | 放置在元数据中 |
-| workflow\_\{id} | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
-| 模型令牌消耗 | usage\_metadata |
-| metadata | extra |
-| error | error |
-| workflow | tags |
-| "conversation\_id/none for workflow" | 元数据中的 conversation\_id |
-| conversion\_id | parent\_run\_id |
+| workflow\_run\_id（Workflow）/ message\_id（Chatflow），提供 X-Trace-Id 时除外 | trace\_id |
+| user\_id | attributes.user\_id |
+| workflow（Workflow）/ message（Chatflow） | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
+| Workflow 输入 / Chatflow 查询（为空时使用工作流输入） | inputs |
+| outputs | output |
+| 模型 token 消耗（LLM 调用） | summary.usage（按模型） |
+| metadata | attributes |
+| error | exception |
+| 会话 ID | thread\_id |
+| 父 span（如有） | parent\_id |
 
 **工作流追踪信息**
 
@@ -105,25 +118,23 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 聊天 | Weave 追踪 |
 | - | - |
-| message\_id | id |
-| user\_session\_id | 放置在元数据中 |
-| "message\_\{id}" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
+| message\_id（提供 X-Trace-Id 时除外） | trace\_id |
+| end\_user\_session\_id | attributes.end\_user\_session\_id |
+| message | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
 | inputs | inputs |
-| outputs | outputs |
-| 模型令牌消耗 | usage\_metadata |
-| metadata | extra |
-| error | error |
-| "message", conversation\_mode | tags |
-| conversation\_id | 元数据中的 conversation\_id |
-| conversion\_id | parent\_run\_id |
+| outputs | output |
+| 模型 token 消耗（LLM 调用） | summary.usage（按模型） |
+| metadata | attributes |
+| error | exception |
+| 会话 ID | thread\_id |
 
 **消息追踪信息**
 
 * message\_id - 消息 ID
 * message\_data - 消息数据
-* user\_session\_id - 用户会话 ID
+* end\_user\_session\_id - 用户会话 ID
 * conversation\_model - 对话模式
 * message\_tokens - 消息中的令牌数
 * answer\_tokens - 回答中的令牌数
@@ -134,7 +145,6 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 * file\_list - 处理的文件列表
 * start\_time - 开始时间
 * end\_time - 结束时间
-* message\_file\_data - 与消息关联的文件数据
 * conversation\_mode - 对话模式
 * 元数据
   * conversation\_id - 对话 ID
@@ -153,15 +163,14 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 审核 | Weave 追踪 |
 | - | - |
-| user\_id | 放置在元数据中 |
-| "moderation" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
+| user\_id | attributes.user\_id |
+| "moderation" | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
 | inputs | inputs |
-| outputs | outputs |
-| metadata | extra |
-| \[moderation] | tags |
-| message\_id | parent\_run\_id |
+| action, flagged | output |
+| metadata | attributes |
+| 由 message\_id 派生的 ID | parent\_id |
 
 **审核追踪信息**
 
@@ -186,15 +195,14 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 建议问题 | Weave 追踪 |
 | - | - |
-| user\_id | 放置在元数据中 |
-| suggested\_question | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
+| user\_id | attributes.user\_id |
+| suggested\_question | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
 | inputs | inputs |
-| outputs | outputs |
-| metadata | extra |
-| suggested\_question | tags |
-| message\_id | parent\_run\_id |
+| suggested\_question | output |
+| metadata | attributes |
+| 由 message\_id 派生的 ID | parent\_id |
 
 **消息追踪信息**
 
@@ -231,15 +239,14 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 数据集检索 | Weave 追踪 |
 | - | - |
-| user\_id | 放置在元数据中 |
-| dataset\_retrieval | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
+| user\_id | attributes.user\_id |
+| dataset\_retrieval | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
 | inputs | inputs |
-| outputs | outputs |
-| metadata | extra |
-| dataset\_retrieval | tags |
-| message\_id | parent\_run\_id |
+| documents | output |
+| metadata | attributes |
+| 由 message\_id 派生的 ID | parent\_id |
 
 **数据集检索追踪信息**
 
@@ -266,15 +273,14 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 工具 | Weave 追踪 |
 | - | - |
-| user\_id | 放置在元数据中 |
-| tool\_name | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
-| metadata | extra |
-| \["tool", tool\_name] | tags |
-| message\_id | parent\_run\_id |
+| user\_id | attributes.user\_id |
+| tool\_name | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
+| tool\_inputs | inputs |
+| tool\_outputs | output |
+| metadata | attributes |
+| 由 message\_id 派生的 ID | parent\_id |
 
 #### **工具追踪信息**
 
@@ -311,14 +317,13 @@ Weights & Biases (W\&B) Weave 是一个用于跟踪、实验、评估、部署�
 
 | 生成名称 | Weave 追踪 |
 | - | - |
-| user\_id | 放置在元数据中 |
-| generate\_name | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
+| user\_id | attributes.user\_id |
+| generate\_name | op\_name / display\_name |
+| start\_time | started\_at |
+| end\_time | ended\_at |
 | inputs | inputs |
-| outputs | outputs |
-| metadata | extra |
-| generate\_name | tags |
+| outputs | output |
+| metadata | attributes |
 
 **生成名称追踪信息**
 

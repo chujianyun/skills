@@ -1,0 +1,26 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 列出记忆", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/memory_nodes": {
+      "get": {
+        "operationId": "listMemory",
+        "summary": "列出记忆",
+        "description": "分页查看指定用户的所有记忆片段。",
+        "parameters": [
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "string" }, "description": "记忆实体 ID" },
+          { "name": "page_size", "in": "query", "required": false, "schema": { "type": "integer" }, "description": "每页数量" },
+          { "name": "page_num", "in": "query", "required": false, "schema": { "type": "integer" }, "description": "页码，从 1 开始" }
+        ],
+        "responses": {
+          "200": { "description": "成功" }
+        }
+      }
+    }
+  }
+}

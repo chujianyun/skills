@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com",
+      "url": "https://maas.qianwenaiapi.com",
       "description": "千问AI平台"
     }
   ],
@@ -114,7 +114,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2video/video-synthesis' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"videoretalk\",\n    \"input\": {\n      \"video_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4\",\n      \"audio_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/aumwir/stella2-%E6%9C%89%E5%A3%B0%E4%B9%A67.wav\",\n      \"ref_image_url\": \"\"\n    },\n    \"parameters\": {\n      \"video_extension\": false\n    }\n  }'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2video/video-synthesis' \\\n  --header 'X-DashScope-Async: enable' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n    \"model\": \"videoretalk\",\n    \"input\": {\n      \"video_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/pvegot/input_video_01.mp4\",\n      \"audio_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250717/aumwir/stella2-%E6%9C%89%E5%A3%B0%E4%B9%A67.wav\",\n      \"ref_image_url\": \"\"\n    },\n    \"parameters\": {\n      \"video_extension\": false\n    }\n  }'"
           }
         ]
       }
@@ -207,7 +207,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

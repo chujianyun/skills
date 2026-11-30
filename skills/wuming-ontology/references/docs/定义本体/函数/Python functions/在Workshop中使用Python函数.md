@@ -10,7 +10,7 @@ Python函数目前处于Beta阶段，可能无法在所有注册中使用。
 
 ## 先决条件
 
-本指南假定您已经编写并发布了一个Python函数。请查看[使用Python函数入门](%E8%B5%B7%E5%A7%8B%E6%AD%A5%E9%AA%A4.md)文档以获取教程。有关如何使用Python SDK查询Ontology的示例，请参阅[Python Ontology SDK文档](https://www.palantir.com/docs/foundry/ontology-sdk/python-osdk/)。
+本指南假定您已经编写并发布了一个Python函数。请查看[使用Python函数入门](%E8%B5%B7%E5%A7%8B%E6%AD%A5%E9%AA%A4.md)文档以获取教程。有关如何使用Python SDK查询Ontology的示例，请参阅[Python Ontology SDK文档](https://www.palantir.com/docs/zh/foundry/ontology-sdk/python-osdk/)。
 
 ## 架构
 

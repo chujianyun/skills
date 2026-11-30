@@ -14,8 +14,6 @@
 
 万相-通用图像编辑模型（`wanx2.1-imageedit`）支持输入文本指令，实现扩图、去水印、风格迁移、指令编辑、局部重绘、图像修复等多种图像编辑任务。
 
-免费额度与计费详情请参见[免费额度](/resources/free-quota)和[计费说明](/developer-guides/getting-started/pricing)，限流信息请在[控制台](https://platform.qianwenai.com/home/benefits)查看。
-
 ## 快速开始
 
 本节演示如何调用通用图像编辑 API 完成一次"局部重绘"任务。
@@ -26,19 +24,22 @@ SDK 在底层封装了异步处理逻辑，上层接口表现为同步调用（�
   ```python Python
   import base64
   import os
-  from http import HTTPStatus
-  from dashscope import ImageSynthesis
   import mimetypes
+  import dashscope
+  from dashscope import DashScopeError
 
   """
   环境要求：
-      dashscope python SDK >= 1.23.8
+      dashscope python SDK >= 2.0.1
   安装/升级SDK:
       pip install -U dashscope
   """
 
   # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
-  api_key = os.getenv("DASHSCOPE_API_KEY")
+  client = dashscope.Client(
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
 
   # --- 辅助函数：用于 Base64 编码 ---
   # 格式为 data:{MIME_type};base64,{base64_data}
@@ -78,23 +79,28 @@ SDK 在底层封装了异步处理逻辑，上层接口表现为同步调用（�
 
   def sample_sync_call_imageedit():
     print('please wait...')
-    rsp = ImageSynthesis.call(api_key=api_key,
-                              model="wanx2.1-imageedit",
-                              function="description_edit_with_mask",
-                              prompt="陶瓷兔子拿着陶瓷小花",
-                              mask_image_url=mask_image_url,
-                              base_image_url=base_image_url,
-                              n=1)
-    assert rsp.status_code == HTTPStatus.OK
-
-    print('response: %s' % rsp)
-    if rsp.status_code == HTTPStatus.OK:
-      for result in rsp.output.results:
+    try:
+      # generate 为“提交+等待”一步式调用，返回已完成的任务对象 job
+      job = client.images.generate(
+        model="wanx2.1-imageedit",
+        function="description_edit_with_mask",
+        prompt="陶瓷兔子拿着陶瓷小花",
+        # base_image_url/mask_image_url 为编辑专属入参，经 extra_input 透传到请求 input 段
+        extra_input={
+          "mask_image_url": mask_image_url,
+          "base_image_url": base_image_url,
+        },
+        n=1,
+      )
+      print('response: %s' % job)
+      for url in job.image_urls:
         print("---------------------------")
-        print(result.url)
-    else:
-      print('sync_call Failed, status_code: %s, code: %s, message: %s' %
-            (rsp.status_code, rsp.code, rsp.message))
+        print(url)
+    except DashScopeError as e:
+      print(f"HTTP返回码：{e.status_code}")
+      print(f"错误码：{e.code}")
+      print(f"错误信息：{e.message}")
+      print("请参考文档：/api-reference/preparation/error-messages")
 
   if __name__ == '__main__':
     sample_sync_call_imageedit()
@@ -281,7 +287,7 @@ SDK 在底层封装了异步处理逻辑，上层接口表现为同步调用（�
 该请求会返回一个任务ID（`task_id`）。
 
 ```bash
-curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
@@ -316,7 +322,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image
 使用上一步获取的 `task_id`，通过接口轮询任务状态，直到 `task_status` 变为 SUCCEEDED 或 FAILED。请将 `0385dc79-5ff8-4d82-bcb6-xxxxxx` 替换为真实的 task\_id。
 
 ```bash
-curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/0385dc79-5ff8-4d82-bcb6-xxxxxx \
+curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/0385dc79-5ff8-4d82-bcb6-xxxxxx \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 

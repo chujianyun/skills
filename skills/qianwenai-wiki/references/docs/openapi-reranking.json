@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/compatible-api/v1",
-      "description": "北京"
+      "url": "https://maas.qianwenaiapi.com/compatible-api/v1",
+      "description": "千问AI平台 API 端点"
     }
   ],
   "security": [
@@ -21,7 +21,7 @@
       "post": {
         "operationId": "createTextRerank",
         "summary": "OpenAI compatible",
-        "description": "使用 qwen3-rerank 对文档按语义相关度重新排序。采用扁平请求结构，`query`、`documents`、`top_n`、`instruct` 均位于请求体顶层。\n\n> 不同模型使用不同的 API 接口：**qwen3-rerank** 使用此接口（`/compatible-api/v1/reranks`）；**qwen3-vl-rerank** 和 **gte-rerank-v2** 使用 DashScope 接口（`/api/v1/services/rerank/text-rerank/text-rerank`）。",
+        "description": "使用 qwen3-rerank 或 qwen3.7-text-rerank 对文档按语义相关度重新排序。采用扁平请求结构，`query`、`documents`、`top_n`、`instruct` 均位于请求体顶层。`gte-rerank-v2` 和 `qwen3-vl-rerank` 不支持此接口，调用时返回 `model_not_supported` 错误。",
         "requestBody": {
           "required": true,
           "content": {
@@ -78,7 +78,7 @@
           {
             "lang": "bash",
             "label": "qwen3-rerank",
-            "source": "curl --request POST \\\n  --url https://dashscope.aliyuncs.com/compatible-api/v1/reranks \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{\n        \"model\": \"qwen3-rerank\",\n        \"documents\": [\n                \"Rerank models are widely used in search engines and recommendation systems. They sort candidate documents based on text relevance.\",\n                \"Quantum computing is a cutting-edge field of computer science.\",\n                \"The development of pre-trained language models has brought new advancements to rerank models.\"\n        ],\n        \"query\": \"What is a rerank model?\",\n        \"top_n\": 2,\n        \"instruct\": \"Given a web search query, retrieve relevant passages that answer the query.\"\n}'"
+            "source": "curl --request POST \\\n  --url https://maas.qianwenaiapi.com/compatible-api/v1/reranks \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header \"Content-Type: application/json\" \\\n  --data '{\n        \"model\": \"qwen3-rerank\",\n        \"documents\": [\n                \"Rerank models are widely used in search engines and recommendation systems. They sort candidate documents based on text relevance.\",\n                \"Quantum computing is a cutting-edge field of computer science.\",\n                \"The development of pre-trained language models has brought new advancements to rerank models.\"\n        ],\n        \"query\": \"What is a rerank model?\",\n        \"top_n\": 2,\n        \"instruct\": \"Given a web search query, retrieve relevant passages that answer the query.\"\n}'"
           }
         ]
       }
@@ -87,11 +87,11 @@
       "post": {
         "operationId": "createDashScopeRerank",
         "summary": "DashScope",
-        "description": "使用 qwen3-vl-rerank 或 gte-rerank-v2 对文档按语义相关度重新排序。采用嵌套请求结构，查询和文档封装在 `input` 对象中，配置参数封装在 `parameters` 对象中。",
+        "description": "使用 qwen3.7-text-rerank、qwen3-vl-rerank 或 gte-rerank-v2 对文档按语义相关度重新排序。采用嵌套请求结构，查询和文档封装在 `input` 对象中，配置参数封装在 `parameters` 对象中。",
         "servers": [
           {
-            "url": "https://dashscope.aliyuncs.com/api/v1",
-            "description": "北京"
+            "url": "https://maas.qianwenaiapi.com/api/v1",
+            "description": "千问AI平台 API 端点"
           }
         ],
         "requestBody": {
@@ -149,23 +149,28 @@
         "x-codeSamples": [
           {
             "lang": "bash",
+            "label": "qwen3.7-text-rerank",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"qwen3.7-text-rerank\",\n  \"input\": {\n    \"query\": \"什么是文本排序模型\",\n    \"documents\": [\n      \"文本排序模型广泛用于搜索引擎和推荐系统中，它们根据文本相关性对候选文本进行排序\",\n      \"量子计算是计算科学的一个前沿领域\",\n      \"预训练语言模型的发展给文本排序模型带来了新的进展\"\n    ]\n  },\n  \"parameters\": {\n    \"top_n\": 2,\n    \"instruct\": \"Given a web search query, retrieve relevant passages that answer the query.\"\n  }\n}'"
+          },
+          {
+            "lang": "bash",
             "label": "qwen3-vl-rerank (text)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"qwen3-vl-rerank\",\n  \"input\": {\n    \"query\": {\"text\": \"What is a rerank model?\"},\n    \"documents\": [\n      {\"text\": \"Rerank models are widely used in search engines and recommendation systems.\"},\n      {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n      {\"video\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4\"}\n    ]\n  },\n  \"parameters\": {\n    \"return_documents\": true,\n    \"top_n\": 2,\n    \"fps\": 1.0\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"qwen3-vl-rerank\",\n  \"input\": {\n    \"query\": {\"text\": \"What is a rerank model?\"},\n    \"documents\": [\n      {\"text\": \"Rerank models are widely used in search engines and recommendation systems.\"},\n      {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n      {\"video\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4\"}\n    ]\n  },\n  \"parameters\": {\n    \"return_documents\": true,\n    \"top_n\": 2,\n    \"fps\": 1.0\n  }\n}'"
           },
           {
             "lang": "bash",
             "label": "qwen3-vl-rerank (image)",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"qwen3-vl-rerank\",\n  \"input\": {\n    \"query\": {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n    \"documents\": [\n      {\"text\": \"Rerank models are widely used in search engines and recommendation systems.\"},\n      {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n      {\"video\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4\"}\n    ]\n  },\n  \"parameters\": {\n    \"return_documents\": true,\n    \"top_n\": 2,\n    \"fps\": 1.0\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"qwen3-vl-rerank\",\n  \"input\": {\n    \"query\": {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n    \"documents\": [\n      {\"text\": \"Rerank models are widely used in search engines and recommendation systems.\"},\n      {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n      {\"video\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4\"}\n    ]\n  },\n  \"parameters\": {\n    \"return_documents\": true,\n    \"top_n\": 2,\n    \"fps\": 1.0\n  }\n}'"
           },
           {
             "lang": "bash",
             "label": "gte-rerank-v2",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"gte-rerank-v2\",\n  \"input\": {\n    \"query\": \"What is a rerank model?\",\n    \"documents\": [\n      \"Rerank models are widely used in search engines and recommendation systems.\",\n      \"Quantum computing is a cutting-edge field of computer science.\",\n      \"The development of pre-trained language models has brought new advancements to rerank models.\"\n    ]\n  },\n  \"parameters\": {\n    \"return_documents\": true,\n    \"top_n\": 2\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/rerank/text-rerank/text-rerank' \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  --header 'Content-Type: application/json' \\\n  --data '{\n  \"model\": \"gte-rerank-v2\",\n  \"input\": {\n    \"query\": \"What is a rerank model?\",\n    \"documents\": [\n      \"Rerank models are widely used in search engines and recommendation systems.\",\n      \"Quantum computing is a cutting-edge field of computer science.\",\n      \"The development of pre-trained language models has brought new advancements to rerank models.\"\n    ]\n  },\n  \"parameters\": {\n    \"return_documents\": true,\n    \"top_n\": 2\n  }\n}'"
           },
           {
             "lang": "python",
             "label": "qwen3-vl-rerank",
-            "source": "import dashscope\nimport json\nfrom http import HTTPStatus\n\ndef vl_rerank():\n  resp = dashscope.TextReRank.call(\n    model=\"qwen3-vl-rerank\",\n    query={\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n    documents=[\n      {\"text\": \"Rerank models are widely used in search engines.\"},\n      {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n      {\"video\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4\"}\n    ],\n    top_n=2,\n    return_documents=True\n  )\n  if resp.status_code == HTTPStatus.OK:\n    print(json.dumps(resp, default=str, ensure_ascii=False, indent=2))\n  else:\n    print(resp)\n\nif __name__ == '__main__':\n  vl_rerank()"
+            "source": "import os\nimport json\nimport dashscope\n\nclient = dashscope.Client(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/api/v1\",\n)\n\ndef vl_rerank():\n  resp = client.rerank.create(\n    model=\"qwen3-vl-rerank\",\n    query={\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n    documents=[\n      {\"text\": \"Rerank models are widely used in search engines.\"},\n      {\"image\": \"https://img.alicdn.com/imgextra/i3/O1CN01rdstgY1uiZWt8gqSL_!!6000000006071-0-tps-1970-356.jpg\"},\n      {\"video\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250107/lbcemt/new+video.mp4\"}\n    ],\n    top_n=2,\n    return_documents=True\n  )\n  print(json.dumps(resp.model_dump(), ensure_ascii=False, indent=2))\n\nif __name__ == '__main__':\n  vl_rerank()"
           }
         ]
       }
@@ -192,10 +197,9 @@
             "type": "string",
             "enum": [
               "qwen3-rerank",
-              "qwen3-vl-rerank",
-              "gte-rerank-v2"
+              "qwen3.7-text-rerank"
             ],
-            "description": "模型名称。可选值：`qwen3-rerank`、`qwen3-vl-rerank`、`gte-rerank-v2`（将于 2026-05-30 下线，推荐使用 qwen3-rerank）。",
+            "description": "模型名称。此接口支持 `qwen3-rerank` 和 `qwen3.7-text-rerank`。`gte-rerank-v2` 和 `qwen3-vl-rerank` 不支持此接口，调用时返回 `model_not_supported` 错误，请使用 DashScope 接口（`/api/v1/services/rerank/text-rerank/text-rerank`）。",
             "example": "qwen3-rerank"
           },
           "query": {
@@ -238,10 +242,12 @@
           "model": {
             "type": "string",
             "enum": [
+              "qwen3.7-text-rerank",
+              "qwen3-rerank",
               "qwen3-vl-rerank",
               "gte-rerank-v2"
             ],
-            "description": "模型名称。可选值：`qwen3-vl-rerank`、`gte-rerank-v2`（将于 2026-05-30 下线，推荐使用 qwen3-rerank）。",
+            "description": "模型名称。可选值：`qwen3.7-text-rerank`、`qwen3-rerank`、`qwen3-vl-rerank`、`gte-rerank-v2`（将于 2026-05-30 下线，推荐使用 qwen3-rerank）。",
             "example": "qwen3-vl-rerank"
           },
           "input": {
@@ -255,10 +261,23 @@
               "query": {
                 "oneOf": [
                   {
-                    "type": "string"
+                    "type": "string",
+                    "title": "文本字符串"
                   },
                   {
-                    "type": "object"
+                    "type": "object",
+                    "title": "多模态查询",
+                    "description": "qwen3-vl-rerank支持的对象格式。具体输入要求请参见父字段说明。",
+                    "properties": {
+                      "text": {
+                        "type": "string",
+                        "description": "文本内容。"
+                      },
+                      "image": {
+                        "type": "string",
+                        "description": "图片的公网URL。"
+                      }
+                    }
                   }
                 ],
                 "description": "查询内容。最大 4,000 个 token。字符串格式或对象格式（`qwen3-vl-rerank` 支持 `{\"text\": \"...\"}` 或 `{\"image\": \"URL\"}`）。",
@@ -269,10 +288,27 @@
                 "items": {
                   "oneOf": [
                     {
-                      "type": "string"
+                      "type": "string",
+                      "title": "文本字符串"
                     },
                     {
-                      "type": "object"
+                      "type": "object",
+                      "title": "多模态文档",
+                      "description": "qwen3-vl-rerank支持的对象格式。具体输入要求请参见父字段说明。",
+                      "properties": {
+                        "text": {
+                          "type": "string",
+                          "description": "文本内容。"
+                        },
+                        "image": {
+                          "type": "string",
+                          "description": "图片的公网URL。"
+                        },
+                        "video": {
+                          "type": "string",
+                          "description": "视频的公网URL；帧采样比例由parameters.fps控制。"
+                        }
+                      }
                     }
                   ]
                 },
@@ -293,18 +329,18 @@
               "return_documents": {
                 "type": "boolean",
                 "default": false,
-                "description": "是否在结果中返回原始文档内容。默认值：`false`。支持的模型：`gte-rerank-v2`、`qwen3-vl-rerank`。",
+                "description": "是否在结果中返回原始文档内容。默认值：`false`。支持的模型：`gte-rerank-v2`、`qwen3-vl-rerank`、`qwen3-rerank`。",
                 "example": true
               },
               "instruct": {
                 "type": "string",
-                "description": "自定义排序任务指令，建议使用英文。仅 `qwen3-vl-rerank` 支持。默认行为为问答检索：`\"Given a web search query, retrieve relevant passages that answer the query.\"`",
+                "description": "自定义排序任务指令，建议使用英文。仅 `qwen3.7-text-rerank` 和 `qwen3-vl-rerank` 支持。默认行为为问答检索：`\"Given a web search query, retrieve relevant passages that answer the query.\"`",
                 "example": "Given a web search query, retrieve relevant passages that answer the query."
               },
               "fps": {
                 "type": "number",
                 "format": "float",
-                "description": "仅 `qwen3-vl-rerank` 支持。控制视频的帧采样比例，范围为 [0, 1]。默认值：`1.0`。值越小，实际抽取的帧数越少。",
+                "description": "仅 `qwen3-vl-rerank` 模型支持此参数。控制每秒从视频中抽取的帧数，值越小，抽取的帧数越少。取值范围为 (0, 5]，默认值为 1.0。",
                 "default": 1.0,
                 "example": 1.0
               }
@@ -368,9 +404,13 @@
             "type": "object",
             "description": "Token 用量统计。",
             "properties": {
+              "prompt_tokens": {
+                "type": "integer",
+                "description": "仅 `qwen3.7-text-rerank` 返回。表示本次请求输入内容的 Token 总数。"
+              },
               "total_tokens": {
                 "type": "integer",
-                "description": "本次请求消耗的 token 总数。"
+                "description": "本次请求消耗的 Token 总数，用于计量计费和审计。"
               }
             }
           },

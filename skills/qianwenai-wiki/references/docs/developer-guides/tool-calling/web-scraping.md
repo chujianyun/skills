@@ -6,6 +6,8 @@
 
 > 抓取 URL 内容作为上下文
 
+Qwen4-Max 推荐通过 Responses 的 `web_search` + `web_extractor`，或 Anthropic 的 `web_search` + `web_fetch` 使用网页抓取。
+
 <Tip>
   涉及数学计算或数据分析的任务，建议同时启用 `code_interpreter` 和 Web extractor，以提升准确性。
 </Tip>
@@ -23,7 +25,7 @@
     client = OpenAI(
       # 如果未配置环境变量，请替换为：api_key="sk-xxx"
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
     )
 
     response = client.responses.create(
@@ -59,7 +61,7 @@
     const openai = new OpenAI({
       // 如果未配置环境变量，请替换为：apiKey: "sk-xxx"
       apiKey: process.env.DASHSCOPE_API_KEY,
-      baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+      baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
     });
 
     async function main() {
@@ -92,7 +94,7 @@
 
   <Tab title="curl">
     ```bash {9}
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
@@ -139,16 +141,15 @@
 
 ## 调用方式
 
-Web extractor 支持三种 API。Responses API 提供最精细的工具控制能力，建议新项目优先使用。
+Web extractor 支持两种 API。Responses API 提供最精细的工具控制能力，建议新项目优先使用。
 
-| API                      | 工具配置                                                    | 是否必须流式 | 备注           |
-| ------------------------ | ------------------------------------------------------- | ------ | ------------ |
-| **Responses API**（推荐）    | 在 `tools` 中添加 `web_search` 和 `web_extractor`            | 否      | 支持中间工具执行状态   |
-| **Chat Completions API** | 设置 `enable_search: true`，`search_strategy: "agent_max"` | 是      | 不支持非流式       |
-| **DashScope API**        | 设置 `enable_search: true`，`search_strategy: "agent_max"` | 是      | 不支持 Java SDK |
+| API                   | 工具配置                                                                                 | 是否必须流式 | 备注                             |
+| --------------------- | ------------------------------------------------------------------------------------ | ------ | ------------------------------ |
+| **Responses API**（推荐） | 在 `tools` 中添加 `web_search` 和 `web_extractor`                                         | 否      | 支持中间工具执行状态                     |
+| **Anthropic 兼容**      | 在 `tools` 中添加 `web_search`（`name` 为 `web_search`）和 `web_fetch`（`name` 为 `web_fetch`） | 否      | 面向 Claude Code 等 Anthropic 客户端 |
 
 <Note>
-  使用 `qwen3.8-max` 时，需将 `enable_thinking` 设为 `true`。
+  使用 `qwen4-max`、`qwen3.8-max` 时，需将 `enable_thinking` 设为 `true`。
 </Note>
 
 <Tabs>
@@ -168,36 +169,39 @@ Web extractor 支持三种 API。Responses API 提供最精细的工具控制能
     ```
   </Tab>
 
-  <Tab title="Chat Completions API">
+  <Tab title="Anthropic 兼容">
+    在 `tools` 参数中添加 Anthropic 服务端的网页抓取工具（`name` 为 `web_fetch`）即可启用网页抓取，并且必须同时添加联网搜索工具（`name` 为 `web_search`）。请求地址为 `https://maas.qianwenaiapi.com/apps/anthropic`。
+
+    > 该方式面向 Claude Code 等 Anthropic 官方客户端。在客户端中直接用自然语言提问即可触发网页抓取，无需额外配置。
+
+    > 使用 Anthropic SDK 或 HTTP 直接调用时，需在 `system` 中传入客户端标识 `x-anthropic-billing-header: cc_entrypoint=cli;`，否则网页抓取不生效。
+
+    > <strong>关于工具版本号</strong>：`type` 中的日期后缀（例如 `web_fetch_20250910`、`web_search_20250305`）由 Anthropic 官方客户端的版本决定，客户端升级后可能改用其他日期的版本号。千问AI平台按工具类别识别这两个工具，不校验具体的日期后缀，因此无需将 `type` 固定为某一版本，与客户端实际发送的值保持一致即可。
+
+    > 只添加网页抓取工具而未添加联网搜索工具时，请求返回 `InvalidParameter` 错误：`The web_extractor tool must be executed with web_search tool.`
+
+    > 支持以下模型：Qwen4-Max；Qwen3.8 Max、Flash 与开源系列（不含 Omni）；Qwen3.7 Max、Plus、Flash 系列；Qwen3.6-Plus、Qwen3.6-Flash 系列；Qwen3.5-Plus、Qwen3.5-Flash 系列；deepseek-v4-pro、deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash-1017；glm-5.2；kimi-k3；kimi-k3.1-pro。
+
+    `kimi-k3.1-pro` 支持 Responses API 内置 `web_extractor` 和 Anthropic 兼容 API 内置 `web_fetch`。
+
     ```python
-    completion = client.chat.completions.create(
-      model="qwen3-max",
-      messages=[{"role": "user", "content": "总结 https://example.com/article 的内容"}],
-      extra_body={
-        "enable_thinking": True,
-        "enable_search": True,
-        "search_options": {"search_strategy": "agent_max"}
-      },
-      stream=True
+    # 导入依赖与创建客户端...
+    message = client.messages.create(
+        model="qwen4-max",
+        max_tokens=4096,
+        # 传入客户端标识
+        system=[{"type": "text", "text": "x-anthropic-billing-header: cc_entrypoint=cli;"}],
+        messages=[{"role": "user", "content": "请访问千问AI平台代码解释器部分的官方文档，并总结主要内容"}],
+        tools=[
+            # 开启网页抓取必须同时开启联网搜索工具
+            # type 中的日期后缀由客户端版本决定，此处以 Claude Code 当前使用的版本为例
+            {"type": "web_search_20250305", "name": "web_search", "max_uses": 5},
+            {"type": "web_fetch_20250910", "name": "web_fetch", "max_uses": 5}
+        ]
     )
     ```
-  </Tab>
 
-  <Tab title="DashScope API">
-    ```python
-    from dashscope import Generation
-
-    response = Generation.call(
-      model="qwen3-max",
-      messages=[{"role": "user", "content": "总结 https://example.com/article 的内容"}],
-      enable_search=True,
-      search_options={"search_strategy": "agent_max"},
-      enable_thinking=True,
-      result_format="message",
-      stream=True,
-      incremental_output=True
-    )
-    ```
+    抓取过程通过 `server_tool_use`（抓取请求）和 `web_fetch_tool_result`（抓取结果）内容块返回，抓取次数记录在 `usage.server_tool_use.web_fetch_requests` 中。
   </Tab>
 </Tabs>
 
@@ -229,9 +233,9 @@ for chunk in stream:
   elif chunk.type == 'response.output_text.delta':
     print(chunk.delta, end='', flush=True)
   elif chunk.type == 'response.completed':
-    usage = chunk.response.usage
-    if hasattr(usage, 'x_tools') and usage.x_tools:
-      print(f"Web Extractor 调用次数: {usage.x_tools.get('web_extractor', {}).get('count', 0)}")
+    usage = getattr(chunk.response, "tool_usage", {})
+    if usage:
+      print(f"Web Extractor 调用次数: {usage.get('web_extractor', {}).get('num_requests')}")
 ```
 
 ## 支持的模型
@@ -240,20 +244,16 @@ for chunk in stream:
 
 **Responses API**
 
-- 千问Max：qwen3.8-max、Qwen3.7-Max 系列
+- 千问Max：Qwen4-Max（`qwen4-max`）、Qwen3.8-Max 系列、Qwen3.7-Max 系列
 - 千问Plus：Qwen3.7-Plus 系列、Qwen3.6-Plus 系列、Qwen3.5-Plus 系列
-- DeepSeek：deepseek-v4-pro-0813、deepseek-v4-flash、deepseek-v4-flash-0731
-
-**Chat Completions API / DashScope**
-
-- 千问Max（思考模式）：Qwen3-Max 系列
-- 千问Plus：Qwen3.6-Plus 系列、Qwen3.5-Plus 系列
+- 千问Flash：qwen3.8-flash
+- DeepSeek：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro-0813、deepseek-v4-flash-0731
 
 ### 其他模型
 
-以下模型也支持此工具调用，但效果不如推荐模型。
+以下模型也支持此工具调用，但效果不如推荐模型。仅支持通过 Responses API 调用。
 
-- 千问Flash：Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
+- 千问Flash：Qwen3.8-Flash 系列、Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
 - Qwen3.8开源系列
 - Qwen3.6 开源系列（qwen3.6-27b 除外）
 - Qwen3.5 开源系列
@@ -294,3 +294,7 @@ Web extractor 的费用包含两部分：
 | **模型费用**             | 提取的网页内容追加到 prompt 中，增加输入 token 数，按模型标准 token 价格计费。详见[定价](/developer-guides/getting-started/pricing)。 |
 | **联网搜索费用**           | 每 1,000 次调用 4 元。使用网页抓取需同时开启联网搜索，联网搜索会独立计费。                                                           |
 | **Web extractor 费用** | 限时免费。                                                                                                |
+
+<Note>
+  `qwen4-max` 的 Responses API 从响应顶层 `tool_usage` 读取工具计数：`web_search.num_requests` 为计费搜索次数，`web_extractor.num_requests` 为计费抓取次数，`pdf_page_parser.num_requests` 为 PDF 解析页数。流式请求从 `response.completed.response.tool_usage` 读取。计数不按 `output` 项数计算。 旧版工具计数字段仅适用于仍返回该结构的模型。
+</Note>

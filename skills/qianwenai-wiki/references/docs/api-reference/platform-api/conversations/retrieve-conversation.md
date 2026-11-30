@@ -13,7 +13,7 @@ info:
   description: 自动管理多轮对话历史，支持跨设备、跨会话的上下文管理。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1
+  - url: https://maas.qianwenaiapi.com/compatible-mode/v1
     description: DashScope
 security:
   - BearerAuth: []
@@ -53,7 +53,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
 
             conversation = client.conversations.retrieve("conv_xxx")
@@ -65,7 +65,7 @@ paths:
 
             const client = new OpenAI({
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1",
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
             });
 
             const conversation = await client.conversations.retrieve(
@@ -75,7 +75,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl "https://dashscope.aliyuncs.com/api/v2/apps/protocols/compatible-mode/v1/conversations/conv_xxx" \
+            curl "https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx" \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

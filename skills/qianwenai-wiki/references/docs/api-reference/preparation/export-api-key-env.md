@@ -352,11 +352,11 @@
   - 在代码中设置：
 
 ```python
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 ```
 
 - 通过环境变量设置：
 
 ```bash
-export DASHSCOPE_HTTP_BASE_URL='https://dashscope.aliyuncs.com/api/v1'
+export DASHSCOPE_HTTP_BASE_URL='https://maas.qianwenaiapi.com/api/v1'
 ```

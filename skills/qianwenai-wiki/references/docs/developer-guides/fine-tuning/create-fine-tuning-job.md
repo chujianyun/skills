@@ -4,28 +4,28 @@
 
 # 创建微调任务
 
-> 在千问AI平台控制台中创建模型微调任务的步骤指南。
+> 在工作台中创建模型微调任务的步骤指南。
 
-本指南介绍如何使用 [千问AI平台控制台](https://platform.qianwenai.com/home/model-production/fine-tuning)创建微调任务。
+本指南介绍如何使用 [工作台](https://platform.qianwenai.com/home/model-production/fine-tuning)创建微调任务。
 
 ## 前提条件
 
-- 一个千问AI平台账号。请登录[控制台](https://platform.qianwenai.com)。
+- 一个千问AI平台账号。请登录[工作台](https://platform.qianwenai.com)。
 - 一个已发布的训练集。参见[创建数据集](/developer-guides/datasets/create-dataset)上传数据，以及[数据集概览](/developer-guides/datasets/overview)了解格式要求。
 
 ## 创建任务
 
-前往控制台的[模型微调页面](https://platform.qianwenai.com/home/model-production/fine-tuning)，点击**创建微调任务**。
+前往工作台的[模型微调页面](https://platform.qianwenai.com/home/model-production/fine-tuning)，点击**创建微调任务**。
 
 ### 1. 训练方式
 
 选择本次训练任务的训练方式及模型：
 
-- **训练方式**：选择 **SFT**（监督微调）、**DPO**（直接偏好优化）或 **CPT**（持续预训练）。
-- **选择模型**：从下拉菜单中选择基础模型。可选模型根据所选训练方式和训练模式不同而变化，切换到**自定义模型**标签页可使用之前微调过的模型进行迭代训练。
+- **训练方式**：选择 **SFT**（监督微调）、**DPO**（直接偏好优化）或 **CPT**（持续预训练）。首次微调通常选择 SFT；需要补充领域知识时先使用 CPT，应用试运行后可根据用户反馈或低质量案例使用 DPO。详细对比参见[如何选择训练方式](/developer-guides/fine-tuning/overview#如何选择训练方式)。
+- **选择模型**：首次微调时，从**官方模型**中选择基础模型。如果要继续优化已微调的模型，切换到**自定义模型**标签页选择之前发布的模型。可选模型会随训练方式和训练模式变化。
 - **训练模式**：选择 **LoRA**（高效训练）或**全参训练**。CPT 仅支持全参训练。
 - **任务名称**：输入名称或留空自动生成。
-- **超参数**：选择模型后显示超参数配置表（批次大小、学习率、验证步数等）。默认值已优化，点击**恢复默认**可重置。详见[超参数参考](/developer-guides/fine-tuning/hyperparameters)。
+- **超参数**：选择模型后显示超参数配置表（批次大小、学习率、验证步数等）。建议首次训练使用默认值，建立效果基线后再根据训练指标逐项调整；点击**恢复默认**可重置。详见[超参数参考](/developer-guides/fine-tuning/hyperparameters)。
 
 ### 2. 训练数据
 
@@ -35,8 +35,10 @@
 
 可选配置验证以监控训练质量：
 
-- **自动拆分**：自动从训练数据中拆分一部分用于验证。通过滑块调整拆分比例。
+- **自动拆分**：自动从训练数据中拆分一部分用于验证。验证集占比默认为 10%，可在 0–100% 范围内调整。
 - **自定义数据集**：选择单独的数据集用于验证。
+
+验证集不参与模型权重更新，用于判断模型对新数据的泛化能力。请避免训练集和验证集包含重复或高度相似的样本；数据量充足时，建议使用覆盖真实业务场景的独立验证集。
 
 ### 4. 训练产出
 
@@ -61,5 +63,5 @@
 如果训练遇到错误，状态将变为 **失败**。完整的任务状态说明请参见[管理微调任务](/developer-guides/fine-tuning/manage-fine-tuning-jobs#任务状态)。
 
 <Tip>
-  任务完成后，您可以发布检查点并部署模型。详见[管理微调任务](/developer-guides/fine-tuning/manage-fine-tuning-jobs)。
+  任务完成后，系统会自动发布最后一个检查点。您可以前往自定义模型列表部署该模型；如需使用其他中间检查点，请在任务详情页手动发布。详见[管理微调任务](/developer-guides/fine-tuning/manage-fine-tuning-jobs)。
 </Tip>

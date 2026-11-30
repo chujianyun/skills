@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "DashScope API (Beijing)"
     }
   ],
@@ -94,8 +94,8 @@
         "x-codeSamples": [
           {
             "lang": "curl",
-            "label": "curl",
-            "source": "curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"model\": \"image-erase-completion\",\n    \"input\": {\n            \"image_url\": \"http://xxx/input.png\",\n            \"mask_url\": \"http://xxx/mask.png\",\n            \"foreground_url\": \"http://xxx/foreground.png\"\n        },\n    \"parameters\":{\n        \"dilate_flag\":true\n    }\n}'"
+            "label": "cURL",
+            "source": "curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data-raw '{\n    \"model\": \"image-erase-completion\",\n    \"input\": {\n            \"image_url\": \"http://xxx/input.png\",\n            \"mask_url\": \"http://xxx/mask.png\",\n            \"foreground_url\": \"http://xxx/foreground.png\"\n        },\n    \"parameters\":{\n        \"dilate_flag\":true\n    }\n}'"
           }
         ],
         "security": [
@@ -185,8 +185,8 @@
         "x-codeSamples": [
           {
             "lang": "curl",
-            "label": "curl",
-            "source": "curl -X GET \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\nhttps://dashscope.aliyuncs.com/api/v1/tasks/53950fb7-281a-4e60-b543-xxxxxxxxxxxx"
+            "label": "cURL",
+            "source": "curl -X GET \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\nhttps://maas.qianwenaiapi.com/api/v1/tasks/53950fb7-281a-4e60-b543-xxxxxxxxxxxx"
           }
         ],
         "security": [

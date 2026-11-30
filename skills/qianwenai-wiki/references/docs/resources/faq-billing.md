@@ -39,8 +39,8 @@
 账单支持按模型、API Key、业务空间进行精细化对账。
 
 1. 进入[按量付费](https://platform.qianwenai.com/home/billing/pay-as-you-go)页面。
-2. 在**消费趋势**区域，点击右上角的**列表**切换到列表视图。
-3. 使用筛选器按**模型**或 **API Key** 筛选，快速定位具体消费。
+2. 在**消费趋势**区域，切换到**列表**视图。
+3. 使用筛选器按**服务**、**模型**或 **API Key** 筛选，快速定位具体消费。
 
 列表中各列含义如下：
 
@@ -60,7 +60,7 @@
 
 ### 在哪里查看模型调用统计？
 
-前往[用量分析](https://platform.qianwenai.com/home/analytics)页面查看。
+前往[按量付费用量](https://platform.qianwenai.com/home/analytics/pay-as-you-go/usage)页面查看。
 
 ## 付费与扣费
 
@@ -80,3 +80,11 @@
 ### 内置工具（如联网搜索）是否额外收费？
 
 是的。部分内置工具在模型 token 费用之外，还会按调用次数收费。联网搜索每 1,000 次调用收费 4 元，文搜图每 1,000 次调用收费 24 元，图搜图每 1,000 次调用收费 48 元。网页抓取和代码解释器暂时免费。详见[计费说明](/developer-guides/getting-started/pricing#built-in-tools)。工具调用费用不在免费额度覆盖范围内。
+
+## 发票
+
+### 如何为 Token Plan 订阅开具发票？
+
+1. 进入[发票管理](https://platform.qianwenai.com/home/billing/invoice/apply-for-invoice)页面。
+2. 在**订阅套餐**中选择对应的订单，点击**申请开票**。
+3. 如果提示发票抬头缺失，请先前往[发票抬头](https://platform.qianwenai.com/home/billing/invoice/invoice-title)页面补充发票抬头信息，再回到发票管理页面申请开票。

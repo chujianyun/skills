@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
-      "description": "北京"
+      "url": "https://maas.qianwenaiapi.com/api/v1",
+      "description": "千问AI平台 API 端点"
     }
   ],
   "security": [
@@ -123,7 +123,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"z-image-turbo\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A sitting orange cat with a happy expression, lively and cute, realistic and accurate\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": false,\n    \"size\": \"1024*1024\"\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data '{\n  \"model\": \"z-image-turbo\",\n  \"input\": {\n    \"messages\": [\n      {\n        \"role\": \"user\",\n        \"content\": [\n          {\n            \"text\": \"A sitting orange cat with a happy expression, lively and cute, realistic and accurate\"\n          }\n        ]\n      }\n    ]\n  },\n  \"parameters\": {\n    \"prompt_extend\": false,\n    \"size\": \"1024*1024\"\n  }\n}'"
           }
         ]
       }

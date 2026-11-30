@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "DashScope"
     }
   ],
@@ -71,12 +71,12 @@
           {
             "lang": "curl",
             "label": "生成海报（generate 模式）",
-            "source": "curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data-raw '{\n    \"model\":\"wanx-poster-generation-v1\",\n    \"input\": {\n        \"title\":\"春节快乐\",\n        \"sub_title\":\"家庭团聚，共享天伦之乐\",\n        \"body_text\":\"春节是中国最重要的传统节日之一，它象征着新的开始和希望\",\n        \"prompt_text_zh\":\"灯笼，小猫，梅花\",\n        \"wh_ratios\":\"竖版\",\n        \"lora_name\":\"童话油画\",\n        \"lora_weight\":0.8,\n        \"ctrl_ratio\":0.7,\n        \"ctrl_step\":0.7,\n        \"generate_mode\":\"generate\",\n        \"generate_num\":1\n    },\n    \"parameters\":{}\n}'"
+            "source": "curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data-raw '{\n    \"model\":\"wanx-poster-generation-v1\",\n    \"input\": {\n        \"title\":\"春节快乐\",\n        \"sub_title\":\"家庭团聚，共享天伦之乐\",\n        \"body_text\":\"春节是中国最重要的传统节日之一，它象征着新的开始和希望\",\n        \"prompt_text_zh\":\"灯笼，小猫，梅花\",\n        \"wh_ratios\":\"竖版\",\n        \"lora_name\":\"童话油画\",\n        \"lora_weight\":0.8,\n        \"ctrl_ratio\":0.7,\n        \"ctrl_step\":0.7,\n        \"generate_mode\":\"generate\",\n        \"generate_num\":1\n    },\n    \"parameters\":{}\n}'"
           },
           {
             "lang": "curl",
             "label": "生成海报（hrf 模式）",
-            "source": "curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data-raw '{\n    \"model\":\"wanx-poster-generation-v1\",\n    \"input\": {\n        \"title\":\"春节快乐\",\n        \"sub_title\":\"家庭团聚，共享天伦之乐\",\n        \"body_text\":\"春节是中国最重要的传统节日之一，它象征着新的开始和希望\",\n        \"prompt_text_zh\":\"灯笼，小猫，梅花\",\n        \"wh_ratios\":\"竖版\",\n        \"lora_name\":\"童话油画\",\n        \"lora_weight\":0.8,\n        \"ctrl_ratio\":0.7,\n        \"ctrl_step\":0.7,\n        \"generate_mode\":\"hrf\",\n        \"auxiliary_parameters\": \"WMq4SC4......\",\n        \"generate_num\":1\n    },\n    \"parameters\":{}\n}'"
+            "source": "curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis' \\\n--header 'X-DashScope-Async: enable' \\\n--header 'Content-Type: application/json' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--data-raw '{\n    \"model\":\"wanx-poster-generation-v1\",\n    \"input\": {\n        \"title\":\"春节快乐\",\n        \"sub_title\":\"家庭团聚，共享天伦之乐\",\n        \"body_text\":\"春节是中国最重要的传统节日之一，它象征着新的开始和希望\",\n        \"prompt_text_zh\":\"灯笼，小猫，梅花\",\n        \"wh_ratios\":\"竖版\",\n        \"lora_name\":\"童话油画\",\n        \"lora_weight\":0.8,\n        \"ctrl_ratio\":0.7,\n        \"ctrl_step\":0.7,\n        \"generate_mode\":\"hrf\",\n        \"auxiliary_parameters\": \"WMq4SC4......\",\n        \"generate_num\":1\n    },\n    \"parameters\":{}\n}'"
           }
         ]
       }
@@ -179,7 +179,7 @@
           {
             "lang": "curl",
             "label": "查询任务结果",
-            "source": "curl --location --request GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

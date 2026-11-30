@@ -38,7 +38,7 @@ info:
   description: 基于首帧图像和尾帧图像生成平滑过渡视频。采用异步任务模式：提交任务后轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -116,7 +116,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -130,6 +130,7 @@ components:
       required:
         - model
         - input
+        - parameters
       properties:
         model:
           type: string
@@ -195,6 +196,9 @@ components:
     ViduStartEndToVideoParameters:
       type: object
       description: 视频生成参数。
+      required:
+        - resolution
+        - duration
       properties:
         resolution:
           type: string

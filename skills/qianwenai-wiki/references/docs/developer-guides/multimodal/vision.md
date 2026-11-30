@@ -21,8 +21,7 @@
 
 **前提条件**
 
-- [获取 API Key](/api-reference/preparation/api-key) 并[将其设置为环境变量](/api-reference/preparation/install-sdk)
-- 如需使用 SDK，请安装对应版本（Python SDK 1.24.6+，Java SDK 2.21.10+）
+您需要先[获取与配置 API Key](/api-reference/preparation/api-key)。若通过OpenAI SDK进行调用，需要安装SDK。
 
 **选择哪个 API？**
 
@@ -38,11 +37,11 @@
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
 
       completion = client.chat.completions.create(
-        model="qwen3.7-plus",
+        model="qwen3.8-max",
         messages=[
           {
             "role": "user",
@@ -66,12 +65,12 @@
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function main() {
         const response = await openai.chat.completions.create({
-          model: "qwen3.7-plus",
+          model: "qwen3.8-max",
           messages: [
             {
               role: "user",
@@ -94,12 +93,60 @@
       main()
       ```
 
+      ```java Java
+      import com.openai.client.OpenAIClient;
+      import com.openai.client.okhttp.OpenAIOkHttpClient;
+      import com.openai.core.http.StreamResponse;
+      import com.openai.models.chat.completions.*;
+      import java.util.List;
+
+      public class Main {
+        public static void main(String[] args) {
+          // 使用环境变量中的 API Key 创建客户端
+          OpenAIClient client = OpenAIOkHttpClient.builder()
+              .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+              .baseUrl("https://maas.qianwenaiapi.com/compatible-mode/v1")
+              .build();
+          // 构造多模态消息内容：图片 + 文本
+          ChatCompletionContentPart imagePart = ChatCompletionContentPart.ofImageUrl(
+              ChatCompletionContentPartImage.builder()
+                  .imageUrl(ChatCompletionContentPartImage.ImageUrl.builder()
+                      .url("https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg")
+                      .build())
+                  .build());
+          ChatCompletionContentPart textPart = ChatCompletionContentPart.ofText(
+              ChatCompletionContentPartText.builder()
+                  .text("描述你在这张图片中看到的内容")
+                  .build());
+          // 创建聊天请求
+          ChatCompletionCreateParams chatParams = ChatCompletionCreateParams.builder()
+              .model("qwen3.8-max")
+              .addUserMessageOfArrayOfContentParts(List.of(imagePart, textPart))
+              .build();
+          StringBuilder fullResponse = new StringBuilder();
+          // 该示例使用流式输出，以清晰展示模型输出过程
+          try (StreamResponse<ChatCompletionChunk> streamResponse = client.chat().completions().createStreaming(chatParams)) {
+            streamResponse.stream().forEach(chunk -> {
+              System.out.println(chunk);
+              String content = chunk.choices().get(0).delta().content().orElse("");
+              if (!content.isEmpty()) {
+                fullResponse.append(content);
+              }
+            });
+            System.out.println(fullResponse);
+          } catch (Exception e) {
+            System.err.println("错误信息：" + e.getMessage());
+          }
+        }
+      }
+      ```
+
       ```bash curl
-      curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+      curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header 'Content-Type: application/json' \
       --data '{
-        "model": "qwen3.7-plus",
+        "model": "qwen4-max",
         "messages": [
           {"role": "user",
             "content": [
@@ -118,6 +165,8 @@
     ```
 
     <Accordion title="完整 JSON 响应" defaultOpen>
+      以下为 `qwen3.8-max` 的历史返回示例，用于说明响应字段。
+
       ```json
       {
         "choices": [
@@ -148,7 +197,7 @@
         },
         "created": 1774322504,
         "system_fingerprint": null,
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "id": "chatcmpl-be9bf2d1-2e70-91c4-b8bc-c7f5bbd30320"
       }
       ```
@@ -161,7 +210,10 @@
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
 
       messages = [
       {
@@ -171,13 +223,12 @@
         {"text": "描述你在这张图片中看到的内容"}]
       }]
 
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model='qwen3.7-plus',
+      response = client.multimodal.chat.create(
+        model='qwen3.8-max',
         messages=messages
       )
 
-      print(response.output.choices[0].message.content[0]["text"])
+      print(response.output_text)
       ```
 
       ```java Java
@@ -197,7 +248,7 @@
       public class Main {
 
         static {
-          Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
         }
 
         public static void simpleMultiModalConversationCall()
@@ -209,7 +260,7 @@
               Collections.singletonMap("text", "描述你在这张图片中看到的内容"))).build();
           MultiModalConversationParam param = MultiModalConversationParam.builder()
               .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .model("qwen3.7-plus")
+              .model("qwen3.8-max")
               .messages(Arrays.asList(userMessage))
               .build();
           MultiModalConversationResult result = conv.call(param);
@@ -227,11 +278,11 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen4-max",
         "input":{
           "messages":[
             {
@@ -289,116 +340,105 @@
 
 描述图像内容，或对其进行分类和标注，例如识别人物、地点、动物和植物。
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "50%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025117.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025117.webp" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      阳光刺眼时，图片中的哪件物品应该用上？
-    </td>
+    阳光刺眼时，图片中的哪件物品应该用上？
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>阳光刺眼时，应该使用图片中的粉色太阳镜。太阳镜能有效遮挡强光、减少紫外线对眼睛的伤害，在强烈阳光下帮助保护视力、提升视觉舒适度。</td>
-  </tr>
-</table>
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
+
+    阳光刺眼时，应该使用图片中的粉色太阳镜。太阳镜能有效遮挡强光、减少紫外线对眼睛的伤害，在强烈阳光下帮助保护视力、提升视觉舒适度。
+  </div>
+</div>
 
 ### 基于图像生成创意内容
 
 根据图像或视频内容生成生动的文字描述，适用于故事写作、文案创作、短视频脚本等创意场景。
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "50%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250212/earbrt/vcg_VCG211286867973_RF.jpg" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250212/earbrt/vcg_VCG211286867973_RF.jpg" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      请根据图片内容，帮我写一篇有趣的社交媒体帖子。
-    </td>
+    请根据图片内容，帮我写一篇有趣的社交媒体帖子。
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>来自我们小小冬日仙境的圣诞祝福！我们正在用暖意融融的灯光、松果和满满的乡村风情迎接节日的到来。愿你的这个季节同样充满这份温暖与喜悦！</td>
-  </tr>
-</table>
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
+
+    来自我们小小冬日仙境的圣诞祝福！我们正在用暖意融融的灯光、松果和满满的乡村风情迎接节日的到来。愿你的这个季节同样充满这份温暖与喜悦！
+  </div>
+</div>
 
 ### 提取文字与信息
 
-识别图像中的文字和公式，或从收据、证书、表格中提取信息，支持格式化文本输出。Qwen3-VL 模型已将语言支持扩展至 33 种语言，详细列表请参阅[视觉模型](/developer-guides/getting-started/vision-models)。
+识别图像中的文字和公式，或从收据、证书、表格中提取信息，支持格式化文本输出。Qwen3-VL 模型已将语言支持扩展至 33 种语言，详细列表请参阅[视觉模型](/developer-guides/getting-started/text-generation-models#图像与视频理解)。
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "50%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260325/orpfsp/invoice.jpg" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260325/orpfsp/invoice.jpg" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      Extract the following from the image: \['Invoice Code', 'Invoice Number', 'Destination', 'Fuel Surcharge', 'Fare', 'Travel Date', 'Departure Time', 'Train Number', 'Seat Number']. Please output in JSON format.
-    </td>
+    Extract the following from the image: \['Invoice Code', 'Invoice Number', 'Destination', 'Fuel Surcharge', 'Fare', 'Travel Date', 'Departure Time', 'Train Number', 'Seat Number']. Please output in JSON format.
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>
-      <code>
-        {`{"Invoice Code": "221021325353", "Invoice Number": "10283819", "Destination": "Development Zone", "Fuel Surcharge": "2.0", "Fare": "8.00<Full>", "Travel Date": "2013-06-29", "Departure Time": "Serial", "Train Number": "040", "Seat Number": "371"}`}
-      </code>
-    </td>
-  </tr>
-</table>
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
+
+    <code>
+      {`{"Invoice Code": "221021325353", "Invoice Number": "10283819", "Destination": "Development Zone", "Fuel Surcharge": "2.0", "Fare": "8.00<Full>", "Travel Date": "2013-06-29", "Departure Time": "Serial", "Train Number": "040", "Seat Number": "371"}`}
+    </code>
+  </div>
+</div>
 
 ### 解决复杂视觉问题
 
 解答图像中的题目，例如数学、物理、化学题目，适用于小学、中学、大学及成人教育场景。
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "68%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", width: "32%", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4923073671/p1025120.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4923073671/p1025120.webp" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      请逐步解答图片中的数学题。
-    </td>
+    请逐步解答图片中的数学题。
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4923073671/p1025121.webp" style={{display: "block", width: "100%", margin: "0"}} />
-    </td>
-  </tr>
-</table>
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
+
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4923073671/p1025121.webp" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0"}} />
+  </div>
+</div>
 
 ### 根据视觉设计生成代码
 
 从图像或视频生成代码，可用于根据设计稿、网站截图等生成 HTML、CSS 和 JS 代码。
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "44%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", width: "56%", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025123.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025123.webp" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      请根据我的草图，以黑色为主色调，用 HTML 和 CSS 设计一个网页。
-    </td>
+    请根据我的草图，以黑色为主色调，用 HTML 和 CSS 设计一个网页。
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>
-      <img src="https://img.alicdn.com/imgextra/i1/O1CN01PfqKQ81MnQucdjy7D_!!6000000001479-2-tps-1440-736.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
 
-      <strong>网页预览</strong>
-    </td>
-  </tr>
-</table>
+    <img src="https://img.alicdn.com/imgextra/i1/O1CN01PfqKQ81MnQucdjy7D_!!6000000001479-2-tps-1440-736.png" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
+
+    **网页预览**
+  </div>
+</div>
 
 ### 定位图像中的物体
 
@@ -408,29 +448,27 @@
   对于 Qwen2.5-VL，目标检测在 480x480 至 2560x2560 分辨率范围内表现良好。超出该范围时，精度可能下降，偶尔出现边界框偏移。如需在原始图像上绘制定位结果，请参阅 [FAQ](#常见问题)。
 </Note>
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "50%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", width: "50%", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+#### 2D 定位
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <strong>2D 定位</strong>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025125.webp" style={{display: "block", width: "100%", margin: "8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025125.webp" style={{borderRadius: "8px", display: "block", width: "100%", margin: "8px 0"}} />
 
-      - 返回 Box（边界框）坐标：检测图像中所有食物，以 JSON 格式输出其 bbox 坐标。
-        <br />- 返回 Point（质心）坐标：以点的形式定位图像中所有食物，以 XML 格式输出其点坐标。
-    </td>
+    - 返回 Box（边界框）坐标：检测图像中所有食物，以 JSON 格式输出其 bbox 坐标。
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>
-      <strong>2D 定位结果可视化</strong>
+    - 返回 Point（质心）坐标：以点的形式定位图像中所有食物，以 XML 格式输出其点坐标。
+  </div>
 
-      <img src="https://img.alicdn.com/imgextra/i2/O1CN01nH0jIE1kIKnVTJ3RB_!!6000000004660-2-tps-1024-683.png" style={{display: "block", width: "100%", marginTop: "8px"}} />
-    </td>
-  </tr>
-</table>
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
+
+    **2D 定位结果可视化**
+
+    <img src="https://img.alicdn.com/imgextra/i2/O1CN01nH0jIE1kIKnVTJ3RB_!!6000000004660-2-tps-1024-683.png" style={{borderRadius: "8px", display: "block", width: "100%", marginTop: "8px"}} />
+  </div>
+</div>
 
 <Accordion title="3D 定位" defaultOpen>
   <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/4450772671/p1025127.webp" width="300" />
@@ -450,51 +488,45 @@
   推荐使用以下提示词：`qwenvl html`（解析为 HTML 格式）或 `qwenvl markdown`（解析为 Markdown 格式）。
 </Note>
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "48%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", width: "52%", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260325/xkvcud/20260325134759.jpg" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260325/xkvcud/20260325134759.jpg" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      qwenvl markdown.
-    </td>
+    qwenvl markdown.
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>
-      <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260325/pvtibq/output_annotated.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
 
-      <strong>结果可视化</strong>
-    </td>
-  </tr>
-</table>
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20260325/pvtibq/output_annotated.png" style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
+
+    **结果可视化**
+  </div>
+</div>
 
 ### 分析视频内容
 
 分析视频内容，例如定位特定事件并获取时间戳，或生成关键时段的摘要。
 
-<table style={{width: "100%", borderCollapse: "collapse", tableLayout: "fixed"}}>
-  <tr>
-    <th style={{textAlign: "left", width: "50%", paddingRight: "12px", paddingBottom: "8px"}}>输入</th>
-    <th style={{textAlign: "left", paddingLeft: "12px", paddingBottom: "8px"}}>输出</th>
-  </tr>
+<div style={{display: "flex", flexWrap: "wrap", gap: "16px", alignItems: "flex-start"}}>
+  <div style={{flex: "1 1 300px"}}>
+    **输入**
 
-  <tr>
-    <td style={{verticalAlign: "top", paddingRight: "12px"}}>
-      <video src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250307/ozcoym/hailuo_1060827889_RF.hd.mp4" controls style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
+    <video src="https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250307/ozcoym/hailuo_1060827889_RF.hd.mp4" controls style={{borderRadius: "8px", display: "block", width: "100%", margin: "0 0 8px 0"}} />
 
-      Please describe the series of actions of the person in the video. Output in JSON format with start\_time, end\_time, and event. Use HH:mm:ss for timestamps.
-    </td>
+    Please describe the series of actions of the person in the video. Output in JSON format with start\_time, end\_time, and event. Use HH:mm:ss for timestamps.
+  </div>
 
-    <td style={{verticalAlign: "top", paddingLeft: "12px"}}>
-      <code>
-        {`{"events": [{"start_time": "00:00:00", "end_time": "00:00:05", "event": "The person walks towards the table holding a cardboard box and places it on the table."}, {"start_time": "00:00:05", "end_time": "00:00:15", "event": "The person picks up a scanner and scans the label on the cardboard box."}, {"start_time": "00:00:15", "end_time": "00:00:21", "event": "The person puts the scanner back in its place and then picks up a pen to write information in a notebook."}]}`}
-      </code>
-    </td>
-  </tr>
-</table>
+  <div style={{flex: "1 1 300px"}}>
+    **输出**
+
+    <code>
+      {`{"events": [{"start_time": "00:00:00", "end_time": "00:00:05", "event": "The person walks towards the table holding a cardboard box and places it on the table."}, {"start_time": "00:00:05", "end_time": "00:00:15", "event": "The person picks up a scanner and scans the label on the cardboard box."}, {"start_time": "00:00:15", "end_time": "00:00:21", "event": "The person puts the scanner back in its place and then picks up a pen to write information in a notebook."}]}`}
+    </code>
+  </div>
+</div>
 
 ## 处理视觉内容
 
@@ -504,7 +536,10 @@
   关于启用/禁用、流式输出及 `thinking_budget` 的说明，请参阅[思考](/developer-guides/text-generation/thinking)。
 </Tip>
 
-视觉模型默认值：`qwen3-vl-plus` 和 `qwen3-vl-flash` 默认**关闭**思考，Qwen3.5 及以后系列默认**开启**思考。带有 `-thinking` 后缀的模型始终开启思考。`stepfun/step-3.7-flash` 默认**关闭**思考，通过 `enable_thinking` 开启。
+- `qwen3.8`、`qwen3.7`、`qwen3.6`、`qwen3.5`、`qwen3-vl-plus` 系列模型属于混合思考模型，可以在思考后回复，也可直接回复；通过 `enable_thinking` 参数控制是否开启思考模式：
+  - `true`：开启思考模式。`qwen3.8`、`qwen3.7`、`qwen3.6`、`qwen3.5` 系列模型默认为 `true`。
+  - `false`：关闭思考模式。`qwen3-vl-plus` 系列模型默认为 `false`。
+- 带 `thinking` 后缀的属于仅思考模型，总会在回复前进行思考，且无法关闭。
 
 ### 使用多张图像
 
@@ -524,11 +559,11 @@
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
-          model="qwen3.7-plus",
+          model="qwen3.8-max",
           messages=[
             {"role": "user","content": [
               {"type": "image_url","image_url": {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"},},
@@ -558,13 +593,13 @@
         const openai = new OpenAI(
           {
             apiKey: process.env.DASHSCOPE_API_KEY,
-            baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
           }
         );
 
         async function main() {
           const response = await openai.chat.completions.create({
-            model: "qwen3.7-plus",
+            model: "qwen3.8-max",
             messages: [
                   {role: "user",content: [
               {type: "image_url",image_url: {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241022/emyrja/dog_and_girl.jpeg"}},
@@ -589,11 +624,11 @@
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "qwen3.7-plus",
+          "model": "qwen4-max",
           "messages": [
             {
               "role": "user",
@@ -629,6 +664,8 @@
         ```
 
         <Accordion title="完整 JSON 响应" defaultOpen>
+          以下为 `qwen3.8-max` 的历史返回示例，用于说明响应字段。
+
           ```json
           {
             "choices": [
@@ -650,7 +687,7 @@
             },
             "created": 1725948561,
             "system_fingerprint": null,
-            "model": "qwen3.7-plus",
+            "model": "qwen3.8-max",
             "id": "chatcmpl-0fd66f46-b09e-9164-a84f-3ebbbedbac15"
           }
           ```
@@ -666,7 +703,10 @@
         import os
         import dashscope
 
-        dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+        client = dashscope.Client(
+          api_key=os.getenv('DASHSCOPE_API_KEY'),
+          base_url='https://maas.qianwenaiapi.com/api/v1',
+        )
 
         messages = [
           {
@@ -679,13 +719,12 @@
           }
         ]
 
-        response = dashscope.MultiModalConversation.call(
-          api_key=os.getenv('DASHSCOPE_API_KEY'),
-          model='qwen3.7-plus',
+        response = client.multimodal.chat.create(
+          model='qwen3.8-max',
           messages=messages
         )
 
-        print(response.output.choices[0].message.content[0]["text"])
+        print(response.output_text)
         ```
 
         **响应**
@@ -711,7 +750,7 @@
 
         public class Main {
           static {
-            Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+            Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
           }
           public static void simpleMultiModalConversationCall()
               throws ApiException, NoApiKeyException, UploadFileException {
@@ -723,7 +762,7 @@
                 Collections.singletonMap("text", "这两张图片描述的是什么？"))).build();
             MultiModalConversationParam param = MultiModalConversationParam.builder()
                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                .model("qwen3.7-plus")
+                .model("qwen3.8-max")
                 .messages(Arrays.asList(userMessage))
                 .build();
             MultiModalConversationResult result = conv.call(param);
@@ -751,11 +790,11 @@
 
       <Tab title="curl">
         ```bash
-        curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+        curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
         --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
         --header 'Content-Type: application/json' \
         --data '{
-          "model": "qwen3.7-plus",
+          "model": "qwen4-max",
           "input":{
             "messages":[
               {
@@ -840,10 +879,10 @@
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             completion = client.chat.completions.create(
-              model="qwen3.7-plus",
+              model="qwen3.8-max",
               messages=[
                 {
                   "role": "user",
@@ -875,13 +914,13 @@
             const openai = new OpenAI(
               {
                 apiKey: process.env.DASHSCOPE_API_KEY,
-                baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
             );
 
             async function main() {
               const response = await openai.chat.completions.create({
-                model: "qwen3.7-plus",
+                model: "qwen3.8-max",
                 messages: [
                   {
                     role: "user",
@@ -911,11 +950,11 @@
 
           <Tab title="curl">
             ```bash
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
               -d '{
-                "model": "qwen3.7-plus",
+                "model": "qwen4-max",
                 "messages": [
                   {
                     "role": "user",
@@ -947,7 +986,11 @@
             import dashscope
             import os
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            client = dashscope.Client(
+              api_key=os.getenv('DASHSCOPE_API_KEY'),
+              base_url='https://maas.qianwenaiapi.com/api/v1',
+            )
+
             messages = [
               {"role": "user",
                 "content": [
@@ -957,13 +1000,12 @@
               }
             ]
 
-            response = dashscope.MultiModalConversation.call(
-              api_key=os.getenv('DASHSCOPE_API_KEY'),
-              model='qwen3.7-plus',
+            response = client.multimodal.chat.create(
+              model='qwen3.8-max',
               messages=messages
             )
 
-            print(response.output.choices[0].message.content[0]["text"])
+            print(response.output_text)
             ```
           </Tab>
 
@@ -986,7 +1028,7 @@
 
             public class Main {
               static {
-                Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
               }
               public static void simpleMultiModalConversationCall()
               throws ApiException, NoApiKeyException, UploadFileException {
@@ -1000,7 +1042,7 @@
                 Collections.singletonMap("text", "总结这个视频中发生了什么"))).build();
                 MultiModalConversationParam param = MultiModalConversationParam.builder()
                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                .model("qwen3.7-plus")
+                .model("qwen3.8-max")
                 .messages(Arrays.asList(userMessage))
                 .build();
                 MultiModalConversationResult result = conv.call(param);
@@ -1020,11 +1062,11 @@
 
           <Tab title="curl">
             ```bash
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
-              "model": "qwen3.7-plus",
+              "model": "qwen4-max",
               "input":{
                 "messages":[
                   {"role": "user","content": [{"video": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241115/cqqkru/1.mp4","fps":2},
@@ -1054,11 +1096,11 @@
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
 
             completion = client.chat.completions.create(
-              model="qwen3.7-plus",
+              model="qwen3.8-max",
               messages=[{"role": "user","content": [
               {"type": "video","video": [
               "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241108/xzsgiz/football1.jpg",
@@ -1080,12 +1122,12 @@
 
             const openai = new OpenAI({
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
             });
 
             async function main() {
               const response = await openai.chat.completions.create({
-                model: "qwen3.7-plus",
+                model: "qwen3.8-max",
                 messages: [{
                   role: "user",
                   content: [
@@ -1114,11 +1156,11 @@
 
           <Tab title="curl">
             ```bash
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
-              "model": "qwen3.7-plus",
+              "model": "qwen4-max",
               "messages": [{"role": "user","content": [{"type": "video","video": [
               "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241108/xzsgiz/football1.jpg",
               "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241108/tdescd/football2.jpg",
@@ -1139,7 +1181,11 @@
             import os
             import dashscope
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url='https://maas.qianwenaiapi.com/api/v1',
+            )
+
             messages = [{"role": "user",
               "content": [
               {"video":["https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241108/xzsgiz/football1.jpg",
@@ -1148,12 +1194,11 @@
               "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20241108/aedbqh/football4.jpg"],
               "fps":2},
               {"text": "描述这个视频的具体过程"}]}]
-            response = dashscope.MultiModalConversation.call(
-              api_key=os.getenv("DASHSCOPE_API_KEY"),
-              model='qwen3.7-plus',
+            response = client.multimodal.chat.create(
+              model='qwen3.8-max',
               messages=messages
             )
-            print(response.output.choices[0].message.content[0]["text"])
+            print(response.output_text)
             ```
           </Tab>
 
@@ -1177,9 +1222,9 @@
 
             public class Main {
               static {
-                Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
               }
-              private static final String MODEL_NAME = "qwen3.7-plus";
+              private static final String MODEL_NAME = "qwen3.8-max";
               public static void videoImageListSample() throws ApiException, NoApiKeyException, UploadFileException {
                 MultiModalConversation conv = new MultiModalConversation();
                 Map<String, Object> params = new HashMap<>();
@@ -1215,11 +1260,11 @@
 
           <Tab title="curl">
             ```bash
-            curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+            curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H 'Content-Type: application/json' \
             -d '{
-              "model": "qwen3.7-plus",
+              "model": "qwen4-max",
               "input": {
                 "messages": [
                   {
@@ -1316,7 +1361,10 @@
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
 
       # 将 xxx/eagle.png 替换为本地图像的绝对路径
       local_path = "xxx/eagle.png"
@@ -1325,11 +1373,10 @@
         {'role':'user',
         'content': [{'image': image_path},
         {'text': '描述你在这张图片中看到的内容'}]}]
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model='qwen3.7-plus',
+      response = client.multimodal.chat.create(
+        model='qwen3.8-max',
         messages=messages)
-      print(response.output.choices[0].message.content[0]["text"])
+      print(response.output_text)
       ```
     </Tab>
 
@@ -1351,7 +1398,7 @@
       public class Main {
 
         static {
-          Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
         }
 
         public static void callWithLocalFile(String localPath)
@@ -1363,7 +1410,7 @@
               new HashMap<String, Object>(){{put("text", "描述你在这张图片中看到的内容");}})).build();
           MultiModalConversationParam param = MultiModalConversationParam.builder()
               .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .model("qwen3.7-plus")
+              .model("qwen3.8-max")
               .messages(Arrays.asList(userMessage))
               .build();
           MultiModalConversationResult result = conv.call(param);
@@ -1401,10 +1448,10 @@
           base64_image = encode_image("xxx/eagle.png")
           client = OpenAI(
             api_key=os.getenv('DASHSCOPE_API_KEY'),
-            base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+            base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
           )
           completion = client.chat.completions.create(
-            model="qwen3.7-plus",
+            model="qwen3.8-max",
             messages=[
               {
                 "role": "user",
@@ -1430,7 +1477,7 @@
           const openai = new OpenAI(
               {
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
           );
 
@@ -1441,7 +1488,7 @@
           const base64Image = encodeImage("xxx/eagle.png")
           async function main() {
               const completion = await openai.chat.completions.create({
-              model: "qwen3.7-plus",
+              model: "qwen3.8-max",
               messages: [
               {"role": "user",
               "content": [{"type": "image_url",
@@ -1459,16 +1506,16 @@
           - 为便于展示，代码中的 Base64 编码字符串已截断，实际调用时必须传入完整的编码字符串。
 
           ```bash
-          curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+          curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --header 'Content-Type: application/json' \
           --data '{
-            "model": "qwen3.7-plus",
+            "model": "qwen4-max",
             "messages": [
             {
               "role": "user",
               "content": [
-                {"type": "image_url", "image_url": {"url": "data:image/jpg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA"}},
+                {"type": "image_url", "image_url": {"url": "data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wBDAA"}},
                 {"type": "text", "text": "描述你在这张图片中看到的内容"}
               ]
             }]
@@ -1486,7 +1533,10 @@
           import os
           import dashscope
 
-          dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+          client = dashscope.Client(
+            api_key=os.getenv("DASHSCOPE_API_KEY"),
+            base_url='https://maas.qianwenaiapi.com/api/v1',
+          )
 
           def encode_image(image_path):
             with open(image_path, "rb") as image_file:
@@ -1504,12 +1554,11 @@
             },
           ]
 
-          response = dashscope.MultiModalConversation.call(
-            api_key=os.getenv("DASHSCOPE_API_KEY"),
-            model="qwen3.7-plus",
+          response = client.multimodal.chat.create(
+            model="qwen3.8-max",
             messages=messages,
           )
-          print(response.output.choices[0].message.content[0]["text"])
+          print(response.output_text)
           ```
         </Tab>
 
@@ -1535,7 +1584,7 @@
           public class Main {
 
             static {
-              Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+              Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
             }
 
             private static String encodeImageToBase64(String imagePath) throws IOException {
@@ -1557,7 +1606,7 @@
 
               MultiModalConversationParam param = MultiModalConversationParam.builder()
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .model("qwen3.7-plus")
+                  .model("qwen3.8-max")
                   .messages(Arrays.asList(userMessage))
                   .build();
 
@@ -1581,11 +1630,11 @@
           - 为便于展示，代码中的 Base64 编码字符串已截断，实际调用时必须传入完整的编码字符串。
 
           ```bash
-          curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+          curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
           -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
-            "model": "qwen3.7-plus",
+            "model": "qwen4-max",
             "input":{
               "messages":[
                 {
@@ -1614,7 +1663,10 @@
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
 
       local_path = "xxx/test.mp4"
       video_path = f"file://{local_path}"
@@ -1622,11 +1674,10 @@
         {'role':'user',
         'content': [{'video': video_path,"fps":2},
         {'text': '这个视频描绘了什么场景？'}]}]
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model='qwen3.7-plus',
+      response = client.multimodal.chat.create(
+        model='qwen3.8-max',
         messages=messages)
-      print(response.output.choices[0].message.content[0]["text"])
+      print(response.output_text)
       ```
     </Tab>
 
@@ -1648,7 +1699,7 @@
       public class Main {
 
         static {
-          Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
         }
 
         public static void callWithLocalFile(String localPath)
@@ -1664,7 +1715,7 @@
               new HashMap<String, Object>(){{put("text", "这个视频描绘了什么场景？");}})).build();
           MultiModalConversationParam param = MultiModalConversationParam.builder()
               .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .model("qwen3.7-plus")
+              .model("qwen3.8-max")
               .messages(Arrays.asList(userMessage))
               .build();
           MultiModalConversationResult result = conv.call(param);
@@ -1701,10 +1752,10 @@
           base64_video = encode_video("xxx/test.mp4")
           client = OpenAI(
             api_key=os.getenv('DASHSCOPE_API_KEY'),
-            base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+            base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
           )
           completion = client.chat.completions.create(
-            model="qwen3.7-plus",
+            model="qwen3.8-max",
             messages=[
               {
                 "role": "user",
@@ -1731,7 +1782,7 @@
           const openai = new OpenAI(
               {
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
           );
 
@@ -1742,7 +1793,7 @@
           const base64Video = encodeVideo("xxx/test.mp4")
           async function main() {
               const completion = await openai.chat.completions.create({
-              model: "qwen3.7-plus",
+              model: "qwen3.8-max",
               messages: [
               {"role": "user",
               "content": [{
@@ -1762,11 +1813,11 @@
           - 为便于展示，代码中的 Base64 编码字符串已截断，实际调用时必须传入完整的编码字符串。
 
           ```bash
-          curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions' \
+          curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions' \
           --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
           --header 'Content-Type: application/json' \
           --data '{
-            "model": "qwen3.7-plus",
+            "model": "qwen4-max",
             "messages": [
             {
               "role": "user",
@@ -1789,7 +1840,10 @@
           import os
           import dashscope
 
-          dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+          client = dashscope.Client(
+            api_key=os.getenv('DASHSCOPE_API_KEY'),
+            base_url='https://maas.qianwenaiapi.com/api/v1',
+          )
 
           def encode_video(video_path):
             with open(video_path, "rb") as video_file:
@@ -1800,12 +1854,11 @@
           messages = [{'role':'user',
               'content': [{'video': f"data:video/mp4;base64,{base64_video}","fps":2},
               {'text': '这个视频描绘了什么场景？'}]}]
-          response = dashscope.MultiModalConversation.call(
-            api_key=os.getenv('DASHSCOPE_API_KEY'),
-            model='qwen3.7-plus',
+          response = client.multimodal.chat.create(
+            model='qwen3.8-max',
             messages=messages)
 
-          print(response.output.choices[0].message.content[0]["text"])
+          print(response.output_text)
           ```
         </Tab>
 
@@ -1828,7 +1881,7 @@
           public class Main {
 
             static {
-              Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+              Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
             }
 
             private static String encodeVideoToBase64(String videoPath) throws IOException {
@@ -1853,7 +1906,7 @@
 
               MultiModalConversationParam param = MultiModalConversationParam.builder()
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .model("qwen3.7-plus")
+                  .model("qwen3.8-max")
                   .messages(Arrays.asList(userMessage))
                   .build();
 
@@ -1877,11 +1930,11 @@
           - 为便于展示，代码中的 Base64 编码字符串已截断，实际调用时必须传入完整的编码字符串。
 
           ```bash
-          curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+          curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
           -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
-            "model": "qwen3.7-plus",
+            "model": "qwen4-max",
             "input":{
               "messages":[
                 {
@@ -1910,7 +1963,10 @@
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
 
       local_path1 = "football1.jpg"
       local_path2 = "football2.jpg"
@@ -1925,12 +1981,11 @@
       messages = [{'role':'user',
         'content': [{'video': [image_path1,image_path2,image_path3,image_path4],"fps":2},
         {'text': '这个视频描绘了什么场景？'}]}]
-      response = dashscope.MultiModalConversation.call(
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model='qwen3.7-plus',
+      response = client.multimodal.chat.create(
+        model='qwen3.8-max',
         messages=messages)
 
-      print(response.output.choices[0].message.content[0]["text"])
+      print(response.output_text)
       ```
     </Tab>
 
@@ -1954,10 +2009,10 @@
       public class Main {
 
         static {
-          Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
         }
 
-        private static final String MODEL_NAME = "qwen3.7-plus";
+        private static final String MODEL_NAME = "qwen3.8-max";
         public static void videoImageListSample(String localPath1, String localPath2, String localPath3, String localPath4)
             throws ApiException, NoApiKeyException, UploadFileException {
           MultiModalConversation conv = new MultiModalConversation();
@@ -2018,10 +2073,10 @@
           base64_image4 = encode_image("football4.jpg")
           client = OpenAI(
             api_key=os.getenv("DASHSCOPE_API_KEY"),
-            base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+            base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
           )
           completion = client.chat.completions.create(
-            model="qwen3.7-plus",
+            model="qwen3.8-max",
             messages=[
             {"role": "user","content": [
               {"type": "video","video": [
@@ -2044,7 +2099,7 @@
           const openai = new OpenAI(
               {
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
           );
 
@@ -2059,7 +2114,7 @@
           const base64Image4 = encodeImage("football4.jpg")
           async function main() {
               const completion = await openai.chat.completions.create({
-              model: "qwen3.7-plus",
+              model: "qwen3.8-max",
               messages: [
               {"role": "user",
               "content": [{"type": "video",
@@ -2081,11 +2136,11 @@
           - 为便于展示，代码中的 Base64 编码字符串已截断，实际调用时必须传入完整的编码字符串。
 
           ```bash
-          curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+          curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
           -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
-            "model": "qwen3.7-plus",
+            "model": "qwen4-max",
             "messages": [{"role": "user",
             "content": [{"type": "video",
             "video": [
@@ -2110,7 +2165,10 @@
           import os
           import dashscope
 
-          dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+          client = dashscope.Client(
+            api_key=os.getenv('DASHSCOPE_API_KEY'),
+            base_url='https://maas.qianwenaiapi.com/api/v1',
+          )
 
           def encode_image(image_path):
             with open(image_path, "rb") as image_file:
@@ -2131,12 +2189,11 @@
                 "fps":2},
                 {'text': '描述这个视频的具体过程'}]}]
 
-          response = dashscope.MultiModalConversation.call(
-            api_key=os.getenv('DASHSCOPE_API_KEY'),
-            model='qwen3.7-plus',
+          response = client.multimodal.chat.create(
+            model='qwen3.8-max',
             messages=messages)
 
-          print(response.output.choices[0].message.content[0]["text"])
+          print(response.output_text)
           ```
         </Tab>
 
@@ -2159,7 +2216,7 @@
 
           public class Main {
             static {
-              Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+              Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
             }
 
             private static String encodeImageToBase64(String imagePath) throws IOException {
@@ -2190,7 +2247,7 @@
                   .build();
               MultiModalConversationParam param = MultiModalConversationParam.builder()
                   .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                  .model("qwen3.7-plus")
+                  .model("qwen3.8-max")
                   .messages(Arrays.asList(userMessage)).build();
               MultiModalConversationResult result = conv.call(param);
               System.out.print(result.getOutput().getChoices().get(0).getMessage().getContent().get(0).get("text"));
@@ -2211,11 +2268,11 @@
           - 为便于展示，代码中的 Base64 编码字符串已截断，实际调用时必须传入完整的编码字符串。
 
           ```bash
-          curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+          curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
           -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
           -H 'Content-Type: application/json' \
           -d '{
-            "model": "qwen3.7-plus",
+            "model": "qwen4-max",
             "input":{
               "messages":[
                 {
@@ -2241,21 +2298,30 @@
 
 ### 处理高分辨率图像
 
+对 qwen4-max，即使 `vl_high_resolution_images=true`，显式传入的 `max_pixels` 仍生效。
+
+qwen4-max 视频 total\_pixels 上限为 268435456。URL 图像最多 2048 张，单张不超过 200 MiB。Base64 编码后的 Data URI 在 OpenAI 兼容接口与 DashScope 中不超过 50 MiB（包含 Data URI 前缀），在 Anthropic 兼容接口中小于 32 MiB，最多 250 张；整体请求在 OpenAI 兼容接口与 DashScope 中不超过 128 MiB，在 Anthropic 兼容接口中不超过 64 MiB。
+
 视觉理解模型 API 对单张图像编码后的视觉 token 数有上限。默认配置下，高分辨率图像会被压缩，可能导致细节丢失，影响理解准确度。启用 `vl_high_resolution_images` 或调整 `max_pixels` 可以增加视觉 token 数，从而保留更多图像细节，提升理解效果。
+
+也可通过 `detail` 控制图片处理精度。支持的模型、取值及参数优先级请参见 [OpenAI Chat Completions](/api-reference/chat/openai-chat) 或 [DashScope](/api-reference/chat/dashscope)。
 
 <Accordion title="查看各模型的每视觉 token 像素数、token 上限及像素上限" defaultOpen>
   <Note>
     如果输入图像的像素数超过模型的像素上限，图像将被缩小至上限以内。
   </Note>
 
-| **模型**                                                                                                                     | **每 token 像素数** | **vl\_high\_resolution\_images** | **max\_pixels**                      | **token 上限**                            | **像素上限**                    |
-| -------------------------------------------------------------------------------------------------------------------------- | --------------- | -------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------- |
-| `Qwen3.5` 和 `Qwen3-VL` 系列模型                                                                                                | `32*32`         | `true`                           | `max_pixels` 无效                      | `16384 tokens`                          | `16777216`（即 `16384*32*32`） |
-| `Qwen3.5` 和 `Qwen3-VL` 系列模型                                                                                                | `32*32`         | `false`（默认）                      | 可自定义，默认值为 `2621440`，最大值为 `16777216`。 | 由 `max_pixels` 决定，即 `max_pixels/32/32`。 | `max_pixels`                |
-| `qwen-vl-max`、`qwen-vl-max-latest`、`qwen-vl-max-2025-08-13`、`qwen-vl-plus`、`qwen-vl-plus-latest`、`qwen-vl-plus-2025-08-15` | `32*32`         | `true`                           | `max_pixels` 无效                      | `16384 tokens`                          | `16777216`（即 `16384*32*32`） |
-| 上述相同的 Qwen2.5-VL 模型                                                                                                        | `32*32`         | `false`（默认）                      | 可自定义，默认值为 `2621440`，最大值为 `16777216`。 | 由 `max_pixels` 决定，即 `max_pixels/32/32`。 | `max_pixels`                |
-| `QVQ` 及其他 `Qwen2.5-VL` 模型                                                                                                  | `28*28`         | 不支持                              | 可自定义，默认值为 `1003520`，最大值为 `12845056`。 | 由 `max_pixels` 决定，即 `max_pixels/28/28`。 | `max_pixels`                |
+| **模型**                                                    | **每 token 像素数** | **vl\_high\_resolution\_images** | **max\_pixels**                      | **token 上限**                            | **像素上限**                    |
+| --------------------------------------------------------- | --------------- | -------------------------------- | ------------------------------------ | --------------------------------------- | --------------------------- |
+| `Qwen3.8`、`Qwen3.7`、`Qwen3.6`、`Qwen3.5` 和 `Qwen3-VL` 系列模型 | `32*32`         | `true`                           | `max_pixels` 无效                      | `16384 tokens`                          | `16777216`（即 `16384*32*32`） |
+| `Qwen3.8`、`Qwen3.7`、`Qwen3.6`、`Qwen3.5` 和 `Qwen3-VL` 系列模型 | `32*32`         | `false`（默认）                      | 可自定义，默认值为 `2621440`，最大值为 `16777216`。 | 由 `max_pixels` 决定，即 `max_pixels/32/32`。 | `max_pixels`                |
+| `QVQ` 及其他 `Qwen2.5-VL` 模型                                 | `28*28`         | 不支持                              | 可自定义，默认值为 `1003520`，最大值为 `12845056`。 | 由 `max_pixels` 决定，即 `max_pixels/28/28`。 | `max_pixels`                |
 </Accordion>
+
+- 当 `vl_high_resolution_images=true` 时，API 使用固定分辨率策略，忽略 `max_pixels` 设置。适合用于识别图像中的精细文本、微小物体或丰富细节。
+- 当 `vl_high_resolution_images=false` 时，最终的像素上限取决于 `max_pixels` 参数值。
+  - 对成本敏感（希望减少视觉 Token 消耗）：使用 `max_pixels` 的默认值或设置为更小的值。
+  - 需要关注一定的细节，可接受较低的处理速度：适当提高 `max_pixels` 的值。
 
 <Tabs>
   <Tab title="OpenAI 兼容">
@@ -2268,11 +2334,11 @@
 
         client = OpenAI(
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         completion = client.chat.completions.create(
-          model="qwen3.7-plus",
+          model="qwen3.8-max",
           messages=[
             {"role": "user","content": [
               {"type": "image_url","image_url": {"url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250212/earbrt/vcg_VCG211286867973_RF.jpg"},
@@ -2298,12 +2364,12 @@
         const openai = new OpenAI(
           {
             apiKey: process.env.DASHSCOPE_API_KEY,
-            baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+            baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
           }
         );
 
         const response = await openai.chat.completions.create({
-            model: "qwen3.7-plus",
+            model: "qwen3.8-max",
             messages: [
             {role: "user",content: [
               {type: "image_url",
@@ -2323,11 +2389,11 @@
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "qwen3.7-plus",
+          "model": "qwen4-max",
           "messages": [
             {
               "role": "user",
@@ -2361,7 +2427,10 @@
 
         import dashscope
 
-        dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+        client = dashscope.Client(
+          api_key=os.getenv('DASHSCOPE_API_KEY'),
+          base_url='https://maas.qianwenaiapi.com/api/v1',
+        )
 
         messages = [
           {
@@ -2376,15 +2445,14 @@
           }
         ]
 
-        response = dashscope.MultiModalConversation.call(
-            api_key=os.getenv('DASHSCOPE_API_KEY'),
-            model='qwen3.7-plus',
+        response = client.multimodal.chat.create(
+            model='qwen3.8-max',
             messages=messages,
             vl_high_resolution_images=True
           )
 
-        print("模型输出",response.output.choices[0].message.content[0]["text"])
-        print("输入 token 总数：",response.usage.input_tokens)
+        print("模型输出", response.output_text)
+        print("输入 token 总数：", response.usage.input_tokens)
         ```
       </Tab>
 
@@ -2407,7 +2475,7 @@
         public class Main {
 
           static {
-            Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+            Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
           }
 
           public static void simpleMultiModalConversationCall()
@@ -2423,7 +2491,7 @@
                 Collections.singletonMap("text", "这张图片展现了什么节日氛围？"))).build();
             MultiModalConversationParam param = MultiModalConversationParam.builder()
                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                .model("qwen3.7-plus")
+                .model("qwen3.8-max")
                 .message(userMessage)
                 .vlHighResolutionImages(true)
                 .build();
@@ -2446,11 +2514,11 @@
 
       <Tab title="curl">
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+        curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H 'Content-Type: application/json' \
         -d '{
-          "model": "qwen3.7-plus",
+          "model": "qwen4-max",
           "input":{
             "messages":[
               {
@@ -2505,41 +2573,50 @@
       - 分辨率在 `4K（3840x2160）` 至 `8K（7680x4320）` 之间时，仅支持 JPEG、JPG 和 PNG 格式。
 
     - **图像大小：**
-      - 以公网URL传入时：Qwen3.8系列、Qwen3.7系列、Qwen3.6系列、Qwen3.5系列、Qwen3-VL系列单个图像不超过 `20MB`，其他模型单个图像不超过`10MB`
-      - 以本地路径传入时：单个图像不超过`10MB`
-      - 以 Base64 编码传入时（OpenAI 兼容接口或DashScope）：Qwen3.8系列、Qwen3.7系列、Qwen3.6系列、Qwen3.5、Qwen3-VL系列编码前的原始图像文件不超过 `20MB`，其他模型不超过`10MB`；且编码后的 Data URI 字符串不超过 `20MB`。
-      - 以 Base64 编码传入时（Anthropic 兼容接口）：受**请求体整体不超过** `6MB` 的限制，**多张图像**时需共享此额度。
+
+      - 以公网 URL 传入时：Qwen4 系列、Qwen3.8 系列、Qwen3.7 系列、Qwen3.6 系列、Qwen3.5 系列、Qwen3-VL 系列单张图像不超过 `200 MiB`。
+      - 以 Base64 编码传入时：上述系列编码后的字符串，在 OpenAI 兼容接口与 DashScope 中不超过 `50 MiB`（包含 Data URI 前缀），在 Anthropic 兼容接口中小于 `32 MiB`。
+
+      请求体整体大小按接口分别限制，所有图像及其他请求字段共享此额度：OpenAI 兼容接口与 DashScope 不超过 `128 MiB`；Anthropic 兼容接口不超过 `64 MiB`。
+
       - 关于如何压缩文件大小，请参见[如何将图像或视频压缩至所需大小](#常见问题)。
 
     - **支持的图像数量**：
       - 以公网URL或本地路径传入时：
-        - Qwen3.8-Max、Qwen3.7-Plus：最多 2048 张
+        - Qwen4-Max、Qwen3.8-Max、Qwen3.8-Flash、Qwen3.7-Plus：最多 2048 张
         - Qwen3.7-Flash、Qwen3.6-Plus、Qwen3.6-Flash、Qwen3.5-Plus、Qwen3.5-Flash、Qwen3-VL、Qwen-VL、QVQ系列：最多 256 张
       - 以 Base64 编码传入时：最多 250 张
+
+    - 上述图像大小与数量限制取决于所选模型本身，无法通过升级模型版本以外的方式提高。
   </Tab>
 
   <Tab title="视频限制">
-    - **以图像列表形式传入时，列表中图像数量限制如下**：
-      - `qwen3.5` 系列：最少 4 张，最多 8,000 张。
-      - `qwen3-vl-plus` 系列、`qwen3-vl-flash` 系列、`qwen3-vl-235b-a22b-thinking` 和 `qwen3-vl-235b-a22b-instruct`：最少 4 张，最多 2,000 张。
+    - **以公网 URL 图像列表形式传入时，列表中的图像数量限制如下**：
+      - `Qwen4-Max`、`qwen3.8`、`qwen3.7`、`qwen3.6`、`qwen3.5` 系列：最少 4 张，最多 8,000 张。
+      - `qwen3-vl-plus` 系列：最少 4 张，最多 2,000 张。
       - 其他 `Qwen3-VL` 开源版本、`Qwen2.5-VL`（含商业版和开源版）及 `QVQ` 系列模型：最少 4 张，最多 512 张。
       - 其他模型：最少 4 张，最多 80 张。
+
+    - **以 Base64 编码传入图像列表（视频帧）时**：最多 250 张。
+
+    - \*\*视频帧像素上限：\*\*Qwen4-Max、Qwen3.8、Qwen3.7、Qwen3.6、Qwen3.5 系列及 Qwen3-VL-Plus 的 `max_pixels` 最大值为 `2048000`，适用于视频文件和图像列表形式的视频。
+
     - **以视频文件形式传入时**：
       - **视频大小**：
 
         - 通过公开 URL 传入时：
-          - `qwen3.5` 系列、`Qwen3-VL` 系列和 `qwen-vl-max`（含 `qwen-vl-max-latest`、`qwen-vl-max-2025-04-08` 及所有后续版本）：不超过 2 GB。
-          - `qwen-vl-plus` 系列、其他 `qwen-vl-max` 模型、`Qwen2.5-VL` 开源系列和 `QVQ` 系列模型：不超过 1 GB。
+          - `qwen3.8`、`qwen3.7`、`qwen3.6`、`qwen3.5` 系列、`Qwen3-VL` 系列：不超过 2 GB。
+          - `Qwen2.5-VL` 开源系列和 `QVQ` 系列模型：不超过 1 GB。
           - 其他模型：不超过 150 MB。
         - 通过 Base64 编码字符串传入时：编码字符串须小于 10 MB。
         - 通过本地文件路径传入时：视频文件不超过 100 MB。
 
         关于如何压缩文件大小，请参见[如何将图像或视频压缩至所需大小](#常见问题)。
       - **视频时长**：
-        - `qwen3.5` 系列：2 秒至 2 小时。
-        - `qwen3-vl-plus` 系列、`qwen3-vl-flash` 系列、`qwen3-vl-235b-a22b-thinking` 和 `qwen3-vl-235b-a22b-instruct`：2 秒至 1 小时。
-        - 其他 `Qwen3-VL` 开源系列和 `qwen-vl-max`（含 `qwen-vl-max-latest`、`qwen-vl-max-2025-04-08` 及后续版本）：2 秒至 20 分钟。
-        - `qwen-vl-plus` 系列、其他 `qwen-vl-max` 模型、`Qwen2.5-VL` 开源系列和 `QVQ` 系列模型：2 秒至 10 分钟。
+        - `qwen3.8`、`qwen3.7`、`qwen3.6`、`qwen3.5` 系列：2 秒至 2 小时。
+        - `qwen3-vl-plus` 系列：2 秒至 1 小时。
+        - 其他 `Qwen3-VL` 开源系列：2 秒至 20 分钟。
+        - `Qwen2.5-VL` 开源系列和 `QVQ` 系列模型：2 秒至 10 分钟。
         - 其他模型：2 秒至 40 秒。
       - **视频格式**： MP4、AVI、MKV、MOV、FLV、WMV 等。
       - **视频分辨率**： 无特定限制。模型可通过 `max_pixels` 和 `min_pixels` 自动调整视频分辨率，视频文件越大并不意味着理解效果越好。
@@ -2556,6 +2633,10 @@
   为确保模型能够成功下载文件，公共 URL 的请求头中**必须**包含 Content-Length（文件大小）和 Content-Type（媒体类型，例如 image/jpeg）。如果任一字段缺失或不正确，文件下载将失败。
 </Warning>
 
+<Warning>
+  模型无法访问 OSS 内网地址（endpoint 中含 `-internal`），传入内网地址会导致文件下载失败。请使用 OSS 公网域名或临时签名 URL。
+</Warning>
+
 - **以 Base64 编码字符串传入**： 将文件转换为 Base64 编码字符串后传入。
 - **以本地文件路径传入（仅 DashScope SDK）**： 传入本地文件的路径。
 
@@ -2568,7 +2649,30 @@
 - **图像/视频预处理**： 视觉理解模型对输入文件的大小有限制。有关如何压缩文件的详细信息，请参见[图像或视频压缩方法](#常见问题)。
 - **处理文本文件**： 视觉理解模型仅支持处理图像格式的文件，无法直接处理文本文件。请将文本文件转换为图像格式。建议使用图像处理库（例如 `Python` 的 `pdf2image`）将文件逐页转换为多张高质量图像，然后通过[多图像输入](#使用多张图像)方式传入模型。
 - **容错与稳定性**
-  - 超时处理：在非流式调用中，如果模型在 180 秒内未完成输出，通常会触发超时错误。为提升用户体验，超时后响应体会返回已生成的内容。如果响应头包含 `x-dashscope-partialresponse:true`，则表示该响应触发了超时。您可以使用[续写模式](/developer-guides/text-generation/partial-mode)功能（部分模型支持），将已生成的内容添加到 messages 数组后重新发送请求，让大模型继续生成。详情请参见[基于未完成输出继续生成](/developer-guides/text-generation/partial-mode)。
+  - 超时处理：非流式调用的最大超时时间不少于300秒，实际时长因部署区域与选用模型存在差异。为了提升用户体验，超时后响应体中会将已生成的内容返回。如果响应头包含 `x-dashscope-partialresponse:true`，则表示该响应触发了超时。您可以使用[续写模式](/developer-guides/text-generation/partial-mode)功能（部分模型支持），将已生成的内容添加到 messages 数组后重新发送请求，让大模型继续生成。详情请参见[基于未完成输出继续生成](/developer-guides/text-generation/partial-mode)。
+
+  - 客户端超时配置：上述超时是**服务端**限制，SDK 客户端本身也有默认超时时间。处理大尺寸图片（如 4000x4000 像素）时，请求耗时可能超过客户端默认超时时间，从而抛出 `APITimeoutError`。客户端超时与服务端超时是两个独立的限制，需要分别处理。使用 OpenAI Python SDK 时，可通过 `with_options` 延长客户端超时时间：
+
+    ```python
+    client = client.with_options(timeout=1800.0)
+    response = client.chat.completions.create(
+      model="qwen3-vl-plus",
+      messages=[...]
+    )
+    ```
+
+  - 使用流式输出：将 `stream` 参数设置为 `True` 后，内容会逐步返回，避免长时间等待单个完整响应而触发客户端超时：
+
+    ```python
+    stream = client.chat.completions.create(
+      model="qwen3-vl-plus",
+      messages=[...],
+      stream=True
+    )
+    for chunk in stream:
+      print(chunk.choices[0].delta.content)
+    ```
+
   - 重试机制：设计合理的 API 调用重试逻辑（例如指数退避），以应对网络抖动或服务临时不可用的情况。
 
 ## 计费规则
@@ -2584,17 +2688,18 @@
 
       - `h_bar, w_bar`：缩放后图像的高度和宽度。在处理图像之前，模型会将其缩放至特定的像素上限。像素上限取决于 `max_pixels` 和 `vl_high_resolution_images` 参数的值。详情请参见[处理高分辨率图像](#处理高分辨率图像)。
       - `token_pixels`：每个视觉 `token` 对应的像素值。该值因模型而异：
-        - `Qwen3.5`、`Qwen3-VL`、`qwen-vl-max`、`qwen-vl-max-latest`、`qwen-vl-max-2025-08-13`、`qwen-vl-plus`、`qwen-vl-plus-latest`、`qwen-vl-plus-2025-08-15`：每个 `token` 对应 `32x32` 像素。
+        - `Qwen4`、`Qwen3.8`、`Qwen3.7`、`Qwen3.6`、`Qwen3.5`、`Qwen3-VL`：每个 `token` 对应 `32x32` 像素。
         - `QVQ` 及其他 `Qwen2.5-VL` 模型：每个 token 对应 `28x28` 像素。
 
-      以下代码展示了模型内部大致的图像缩放逻辑，可用于估算图像的 token 数。实际计费以 API 响应为准。
+      以下代码以 `qwen4-max` 为例估算图像 Token。`detail`、像素限制及参数优先级请参见 [OpenAI Chat Completions](/api-reference/chat/openai-chat)、[DashScope](/api-reference/chat/dashscope)。
 
       ```python
       import math
       # 使用以下命令安装 Pillow 库：pip install Pillow
       from PIL import Image
 
-      def token_calculate(image_path, max_pixels, vl_high_resolution_images):
+      def token_calculate(image_path, max_pixels=None, vl_high_resolution_images=False,
+                          model="qwen4-max", detail="high", min_pixels=None):
         # 打开指定的图像文件。
         image = Image.open(image_path)
 
@@ -2606,13 +2711,18 @@
         h_bar = round(height / 32) * 32
         w_bar = round(width / 32) * 32
 
-        # 图像 token 数的下限：4 个 token。
-        min_pixels = 4 * 32 * 32
-        # 如果 vl_high_resolution_images 设为 True，输入图像 token 数的上限为 16,386，对应的最大像素值为 16384 * 32 * 32 或 16384 * 28 * 28；否则使用 max_pixels 设定的值。
-        if vl_high_resolution_images:
-          max_pixels = 16384 * 32 * 32
+        # 按模型确定像素上下限，显式传入的 min_pixels、max_pixels 优先。
+        if model == "qwen4-max":
+          min_pixels = 65536 if min_pixels is None else min_pixels
+          if max_pixels is None:
+            max_pixels = 16777216 if detail == "high" else 2621440
         else:
-          max_pixels = max_pixels
+          # 图像 token 数的下限：4 个 token。
+          min_pixels = 4 * 32 * 32 if min_pixels is None else min_pixels
+          # 如果 vl_high_resolution_images 设为 True，输入图像 token 数的上限为 16,386，对应的最大像素值为 16384 * 32 * 32 或 16384 * 28 * 28；否则使用 max_pixels 设定的值。
+          max_pixels = 2621440 if max_pixels is None else max_pixels
+          if vl_high_resolution_images:
+            max_pixels = 16384 * 32 * 32
 
         # 对图像进行缩放，使总像素数处于 [min_pixels, max_pixels] 范围内。
         if h_bar * w_bar > max_pixels:
@@ -2627,7 +2737,7 @@
 
       if __name__ == "__main__":
         # 将 xxx/test.jpg 替换为您本地图像的路径。
-        h_bar, w_bar =  token_calculate("xxx/test.jpg", max_pixels=16384*32*32, vl_high_resolution_images=False)
+        h_bar, w_bar = token_calculate("xxx/test.jpg", model="qwen4-max")
         print(f"缩放后图像尺寸：高 {h_bar}，宽 {w_bar}")
         # 系统会自动添加 <vision_bos> 和 <vision_eos> 视觉标记（各 1 个 token）。
         token = int((h_bar * w_bar) / (32 * 32))+2
@@ -2638,7 +2748,7 @@
     <Tab title="视频">
       - **视频文件**：
 
-      当模型处理视频文件时，会先提取视频帧，再计算所有帧的 token 总数。您可以使用以下代码，通过提供视频路径来估算视频消耗的 token 总数：
+      当模型处理视频文件时，会先提取视频帧，再计算所有帧的 token 总数。您可以使用以下代码，通过提供视频路径来估算视频消耗的 token 总数。以下视频 Token 估算示例使用 `qwen3-vl-plus` 的参数配置。
 
       ```python
       # 使用前请安装：pip install opencv-python
@@ -2657,7 +2767,7 @@
       FPS = 2.0
       FPS_MIN_FRAMES = 4
       FPS_MAX_FRAMES = 2000
-      VIDEO_TOTAL_PIXELS = int(float(os.environ.get('VIDEO_MAX_PIXELS', 131072 * 32 * 32)))
+      VIDEO_TOTAL_PIXELS = int(float(os.environ.get('VIDEO_TOTAL_PIXELS', 131072 * 32 * 32)))
 
       def round_by_factor(number: int, factor: int) -> int:
         return round(number / factor) * factor
@@ -2752,7 +2862,7 @@
 
       - **图像列表**：
 
-      如果您以图像列表的形式传入视频，请使用以下代码计算消耗的 token 数：
+      如果您以图像列表的形式传入视频，请使用以下代码计算消耗的 token 数。以下视频 Token 估算示例使用 `qwen3-vl-plus` 的参数配置。
 
       ```python
       # 使用前请安装：pip install Pillow
@@ -2771,7 +2881,7 @@
       MAX_RATIO = 200
       VIDEO_MIN_PIXELS = 4 * 32 * 32
       VIDEO_MAX_PIXELS = 640 * 32 * 32
-      VIDEO_TOTAL_PIXELS = int(float(os.environ.get('VIDEO_MAX_PIXELS', 131072 * 32 * 32)))
+      VIDEO_TOTAL_PIXELS = int(float(os.environ.get('VIDEO_TOTAL_PIXELS', 131072 * 32 * 32)))
 
       def round_by_factor(number: int, factor: int) -> int:
         return round(number / factor) * factor
@@ -2852,16 +2962,16 @@
 <Accordion title="如何选择文件上传方式？" defaultOpen>
   根据 SDK 类型、文件大小和网络稳定性选择最合适的上传方式。
 
-| **类型** | **规格**             | **DashScope SDK（Python、Java）** | **OpenAI 兼容 / DashScope HTTP** |
-| ------ | ------------------ | ------------------------------ | ------------------------------ |
-| 图像     | 大于 7 MB 且小于 10 MB  | 传入本地路径                         | 仅支持公共 URL，建议使用对象存储服务。          |
-| 图像     | 小于 7 MB            | 传入本地路径                         | Base64 编码                      |
-| 视频     | 大于 100 MB          | 仅支持公共 URL，建议使用对象存储服务。          | 仅支持公共 URL，建议使用对象存储服务。          |
-| 视频     | 大于 7 MB 且小于 100 MB | 传入本地路径                         | 仅支持公共 URL，建议使用对象存储服务。          |
-| 视频     | 小于 7 MB            | 传入本地路径                         | Base64 编码                      |
+| **类型** | **规格**             | **DashScope SDK（Python、Java）** | **OpenAI 兼容 / DashScope HTTP**                |
+| ------ | ------------------ | ------------------------------ | --------------------------------------------- |
+| 图像     | 不超过 10 MB          | 传入本地路径                         | 公网 URL 或 Base64 编码，遵守上述大小限制。公网 URL 可使用对象存储服务。 |
+| 图像     | 超过 10 MB           | 使用公网 URL                       | 公网 URL 或 Base64 编码，遵守上述大小限制。公网 URL 可使用对象存储服务。 |
+| 视频     | 大于 100 MB          | 仅支持公共 URL，建议使用对象存储服务。          | 仅支持公共 URL，建议使用对象存储服务。                         |
+| 视频     | 大于 7 MB 且小于 100 MB | 传入本地路径                         | 仅支持公共 URL，建议使用对象存储服务。                         |
+| 视频     | 小于 7 MB            | 传入本地路径                         | Base64 编码                                     |
 
   <Note>
-    Base64 编码会增加数据大小，因此原始文件必须小于 7 MB。使用 Base64 或本地路径可避免服务端下载超时，提升稳定性。
+    Base64 编码会增加数据大小，请遵守上述单项编码字符串和请求体整体大小限制。使用 Base64 或本地路径可避免服务端下载超时，提升稳定性。
   </Note>
 </Accordion>
 
@@ -2884,6 +2994,23 @@
 
   # 传入本地图像
   compress_image("/xxx/before-large.jpeg","/xxx/after-min.jpeg")
+
+  # 批量压缩目录下的图像
+  import glob
+  import os
+  def batch_compress(input_dir, output_dir, quality=85):
+    files = (
+      glob.glob(os.path.join(input_dir, "*.jpg"))
+      + glob.glob(os.path.join(input_dir, "*.jpeg"))
+      + glob.glob(os.path.join(input_dir, "*.png"))
+    )
+    for i, f in enumerate(files, 1):
+      try:
+        compress_image(f, os.path.join(output_dir, os.path.basename(f)), quality)
+        print(f"[{i}/{len(files)}] {os.path.basename(f)} done")
+      except Exception as e:
+        print(f"[{i}/{len(files)}] {os.path.basename(f)} error: {e}")
+  batch_compress("/xxx/input_dir", "/xxx/output_dir")
   ```
 
   **视频压缩方法**
@@ -2908,7 +3035,7 @@
   视觉理解模型输出目标定位结果后，使用以下代码在原图上绘制边界框及其标签。
 
   - Qwen2.5-VL：以像素绝对值返回坐标，坐标相对于缩放图像的左上角。绘制边界框的代码请参见 [qwen2\_5\_vl\_2d.py](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251103/bgyust/qwen2_5-vl-2d.py)。
-  - Qwen3-VL：返回归一化到 `[0, 999]` 范围内的相对坐标。绘制边界框的代码请参见 [qwen3\_vl\_2d.py](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251103/wpucdo/qwen3-vl-2d.py)（2D 定位）或 [qwen3\_vl\_3d.zip](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251103/mjjrka/qwen3_vl_3d.zip)（3D 定位）。
+  - Qwen3-VL、Qwen3.5、Qwen3.6、Qwen3.7、Qwen3.8 系列（如 qwen3.5-plus、qwen3.6-plus、qwen3.7-plus 等）：返回归一化到 `[0, 999]` 范围内的相对坐标。绘制边界框的代码请参见 [qwen3\_vl\_2d.py](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251103/wpucdo/qwen3-vl-2d.py)（2D 定位）或 [qwen3\_vl\_3d.zip](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/en-US/20251103/mjjrka/qwen3_vl_3d.zip)（3D 定位）。
 </Accordion>
 
 ## 错误码

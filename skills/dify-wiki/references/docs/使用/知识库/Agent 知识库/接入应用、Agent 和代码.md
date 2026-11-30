@@ -20,7 +20,7 @@
 
 ## 在新 Agent 中使用
 
-在 [Agent](../../%E7%BC%96%E6%8E%92/Agent/Agent.md) 的 **配置** 编辑器中，把知识库添加到 **[Agent 知识库](../../%E7%BC%96%E6%8E%92/Agent/%E6%9E%84%E5%BB%BA%20Agent.md#agent-knowledge-base)** 下。
+在 [Agent](../../%E7%BC%96%E6%8E%92/Agent/Agent.md) 的 **配置** 编辑器中，把知识库添加到 **[知识检索](../../%E7%BC%96%E6%8E%92/Agent/%E6%9E%84%E5%BB%BA%20Agent.md#agent-knowledge-base)** 下。
 
 Agent 会根据知识库的名称和描述，自行判断何时检索，并且始终使用「快速」检索深度。
 

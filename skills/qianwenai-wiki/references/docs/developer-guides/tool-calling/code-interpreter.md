@@ -21,11 +21,11 @@
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
 
       response = client.responses.create(
-        model="qwen3-max-2026-01-23",
+        model="qwen3.7-max",
         input="12 的 3 次方是多少？",
         tools=[{"type": "code_interpreter"}],
         extra_body={"enable_thinking": True}
@@ -41,12 +41,12 @@
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function main() {
         const response = await openai.responses.create({
-          model: "qwen3-max-2026-01-23",
+          model: "qwen3.7-max",
           input: "12 的 3 次方是多少？",
           tools: [{ type: "code_interpreter" }],
           enable_thinking: true
@@ -60,11 +60,11 @@
       ```
 
       ```bash curl {7}
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3-max-2026-01-23",
+        "model": "qwen3.7-max",
         "input": "12 的 3 次方是多少？",
         "tools": [{"type": "code_interpreter"}],
         "enable_thinking": true
@@ -84,15 +84,15 @@
 
   <Tab title="Chat Completions">
     <Note>
-      Chat Completions API 不会返回解释器执行的代码。
+      Chat Completions API 无法获取代码解释器运行的代码信息，如需获取请使用 Responses API 或 DashScope 协议。
     </Note>
 
     ```bash curl {12}
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H "Content-Type: application/json" \
     -d '{
-      "model": "qwen3-max",
+      "model": "qwen3.8-max",
       "messages": [
         {
           "role": "user",
@@ -118,33 +118,35 @@
     </Note>
 
     <CodeGroup>
-      ```python Python {10}
+      ```python Python {13}
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-      response = dashscope.Generation.call(
+      client = dashscope.Client(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        model="qwen3-max",
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
+      response = client.multimodal.chat.create(
+        model="qwen3.5-plus",
         messages=[{"role": "user", "content": "123 的 21 次方是多少？"}],
-        enable_code_interpreter=True,
+        # enable_code_interpreter 非 SDK 签名参数，统一通过 parameters 传入
+        parameters={"enable_code_interpreter": True},
         enable_thinking=True,
-        result_format="message",
         stream=True
       )
 
       for chunk in response:
-        print(chunk["output"])
+        print(chunk)
       ```
 
       ```bash curl {16}
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -H "X-DashScope-SSE: enable" \
       -d '{
-        "model": "qwen3-max",
+        "model": "qwen3.7-max",
         "input":{
           "messages":[
             {
@@ -198,25 +200,29 @@
 
 ## 支持的模型
 
+`qwen4-max` 支持此功能。
+
 ### 推荐模型
 
 **Responses API**
 
-- 千问Max：qwen3.8-max、Qwen3.7-Max 系列
+- 千问Max：Qwen4-Max（`qwen4-max`）、Qwen3.8-Max 系列、Qwen3.7-Max 系列
 - 千问Plus：Qwen3.7-Plus 系列、Qwen3.6-Plus 系列、Qwen3.5-Plus 系列
+- 千问Flash：qwen3.8-flash
 - Qwen3.8开源系列
-- DeepSeek：deepseek-v4-pro-0813、deepseek-v4-flash、deepseek-v4-flash-0731
+- DeepSeek：deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro-0813、deepseek-v4-flash-0731
+- Kimi：kimi-k3.1-pro
 
 **Chat Completions API / DashScope**
 
-- 千问Max（思考模式）：Qwen3-Max 系列（需要启用[思考模式](/developer-guides/text-generation/thinking)）
+- 千问Max（思考模式）：Qwen3.7-Max 系列（需要启用[思考模式](/developer-guides/text-generation/thinking)）
 - 千问Plus：Qwen3.5-Plus 系列
 
 ### 其他模型
 
-以下模型也支持此工具调用，但效果不如推荐模型。
+以下模型也支持此工具调用，但效果不如推荐模型。仅支持通过 Responses API 调用。
 
-- 千问Flash：Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
+- 千问Flash：Qwen3.8-Flash 系列、Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
 - Qwen3.6 开源系列（qwen3.6-27b 除外）
 - Qwen3.5 开源系列
 

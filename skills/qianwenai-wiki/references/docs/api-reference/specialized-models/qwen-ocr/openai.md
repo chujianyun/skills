@@ -15,8 +15,8 @@ info:
   description: Qwen-OCR 文字提取模型的 API 参考文档，支持 OpenAI 兼容协议和 DashScope 协议。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
-    description: 北京
+  - url: https://maas.qianwenaiapi.com
+    description: 千问AI平台 API 端点
 security:
   - bearer: []
 paths:
@@ -60,7 +60,7 @@ paths:
               client = OpenAI(
                 # 如果未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
                 api_key=os.getenv("DASHSCOPE_API_KEY"),
-                base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+                base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
               )
               completion = client.chat.completions.create(
                 model="qwen3.5-ocr",
@@ -100,7 +100,7 @@ paths:
             const client = new OpenAI({
               // 如果未配置环境变量，请将下行替换为您的 API Key：apiKey: "sk-xxx",
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+              baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1',
             });
 
             async function main() {
@@ -135,7 +135,7 @@ paths:
           source: |-
             # === 执行前请删除此注释 ===
 
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -170,7 +170,7 @@ paths:
             client = OpenAI(
               # 如果未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             completion = client.chat.completions.create(
               model="qwen3.5-ocr",
@@ -212,7 +212,7 @@ paths:
             const openai = new OpenAI({
               // 如果未配置环境变量，请将下行替换为您的 API Key：apiKey: "sk-xxx",
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1',
+              baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1',
             });
 
             async function main() {
@@ -257,7 +257,7 @@ paths:
           source: |-
             # === 执行前请删除此注释 ===
 
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -294,7 +294,7 @@ components:
       properties:
         model:
           type: string
-          description: 模型名称。支持的模型列表请参见 [Qwen-OCR](#)。
+          description: 模型名称。支持的模型列表请参见 [Qwen-OCR](/developer-guides/multimodal/ocr)。
           example: qwen3.5-ocr
         messages:
           type: array
@@ -342,24 +342,24 @@ components:
                         输入图像的最小像素阈值（单位：像素）。如果输入图像的像素数低于 min_pixels，则图像会被放大，直到总像素数超过 min_pixels。
 
                         **图像 token 与像素的换算关系：**
-                        - qwen3.5-ocr、qwen-vl-ocr-latest：每个 token 对应 32×32 像素。
-                        - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：每个 token 对应 28×28 像素。
+                        - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：每个 token 对应 32×32 像素。
+                        - qwen-vl-ocr 及更早版本：每个 token 对应 28×28 像素。
 
                         **取值范围：**
-                        - qwen3.5-ocr、qwen-vl-ocr-latest：默认值和最小值为 3072（3×32×32）。
-                        - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：默认值和最小值为 3136（4×28×28）。
+                        - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：默认值和最小值为 3072（3×32×32）。
+                        - qwen-vl-ocr 及更早版本：默认值和最小值为 3136（4×28×28）。
                     max_pixels:
                       type: integer
                       description: |-
                         输入图像的最大像素阈值（单位：像素）。如果输入图像的像素数在 [min_pixels, max_pixels] 范围内，模型将直接处理原始图像，不进行缩放。如果像素数超过 max_pixels，则图像会被缩小，直到像素数小于 max_pixels。
 
                         **图像 token 与像素的换算关系：**
-                        - qwen3.5-ocr、qwen-vl-ocr-latest：每个 token 对应 32×32 像素。
-                        - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：每个 token 对应 28×28 像素。
+                        - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：每个 token 对应 32×32 像素。
+                        - qwen-vl-ocr 及更早版本：每个 token 对应 28×28 像素。
 
                         **取值范围：**
-                        - qwen3.5-ocr、qwen-vl-ocr-latest：默认值 8388608（8192×32×32），最大值 30720000（30000×32×32）。
-                        - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：默认值 6422528（8192×28×28），最大值 23520000（30000×28×28）。
+                        - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：默认值 8388608（8192×32×32），最大值 30720000（30000×32×32）。
+                        - qwen-vl-ocr 及更早版本：默认值 6422528（8192×28×28），最大值 23520000（30000×28×28）。
         stream:
           type: boolean
           default: false
@@ -377,8 +377,7 @@ components:
           description: |-
             输出的最大 token 数。如果生成内容超过该值，响应将被截断。
 
-            - 对于 qwen3.5-ocr、qwen-vl-ocr-latest 和 qwen-vl-ocr-2024-10-28，默认值和最大值与模型的最大输出长度相同。
-            - 对于 qwen-vl-ocr、qwen-vl-ocr-2025-04-13 和 qwen-vl-ocr-2025-08-28，默认值和最大值均为 4096。
+            - 对于 qwen3.5-ocr、qwen-vl-ocr-2025-11-20 和 qwen-vl-ocr-2024-10-28，默认值和最大值与模型的最大输出长度相同。
         logprobs:
           type: boolean
           default: false
@@ -656,7 +655,7 @@ components:
       properties:
         model:
           type: string
-          description: 模型名称。支持的模型列表请参见 [Qwen-OCR](#)。
+          description: 模型名称。支持的模型列表请参见 [Qwen-OCR](/developer-guides/multimodal/ocr)。
           example: qwen3.5-ocr
         input:
           type: object
@@ -702,24 +701,24 @@ components:
                             输入图像的最小像素阈值（单位：像素）。如果输入图像的像素数低于 min_pixels，则图像会被放大，直到总像素数超过 min_pixels。
 
                             **图像 token 与像素的换算关系：**
-                            - qwen3.5-ocr、qwen-vl-ocr-latest：每个 token 对应 32×32 像素。
-                            - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：每个 token 对应 28×28 像素。
+                            - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：每个 token 对应 32×32 像素。
+                            - qwen-vl-ocr 及更早版本：每个 token 对应 28×28 像素。
 
                             **取值范围：**
-                            - qwen3.5-ocr、qwen-vl-ocr-latest：默认值和最小值为 3072（3×32×32）。
-                            - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：默认值和最小值为 3136（4×28×28）。
+                            - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：默认值和最小值为 3072（3×32×32）。
+                            - qwen-vl-ocr 及更早版本：默认值和最小值为 3136（4×28×28）。
                         max_pixels:
                           type: integer
                           description: |-
                             输入图像的最大像素阈值（单位：像素）。如果输入图像的像素数在 [min_pixels, max_pixels] 范围内，模型将直接处理原始图像，不进行缩放。如果像素数超过 max_pixels，则图像会被缩小，直到像素数小于 max_pixels。
 
                             **图像 token 与像素的换算关系：**
-                            - qwen3.5-ocr、qwen-vl-ocr-latest：每个 token 对应 32×32 像素。
-                            - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：每个 token 对应 28×28 像素。
+                            - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：每个 token 对应 32×32 像素。
+                            - qwen-vl-ocr 及更早版本：每个 token 对应 28×28 像素。
 
                             **取值范围：**
-                            - qwen3.5-ocr、qwen-vl-ocr-latest：默认值 8388608（8192×32×32），最大值 30720000（30000×32×32）。
-                            - qwen-vl-ocr、qwen-vl-ocr-2025-08-28 及更早版本：默认值 6422528（8192×28×28），最大值 23520000（30000×28×28）。
+                            - qwen3.5-ocr、qwen-vl-ocr-2025-11-20：默认值 8388608（8192×32×32），最大值 30720000（30000×32×32）。
+                            - qwen-vl-ocr 及更早版本：默认值 6422528（8192×28×28），最大值 23520000（30000×28×28）。
         parameters:
           type: object
           description: 模型参数。
@@ -753,8 +752,7 @@ components:
               description: |-
                 输出的最大 token 数。如果生成内容超过该值，响应将被截断。
 
-                - 对于 qwen3.5-ocr、qwen-vl-ocr-latest 和 qwen-vl-ocr-2024-10-28，默认值和最大值与模型的最大输出长度相同。
-                - 对于 qwen-vl-ocr、qwen-vl-ocr-2025-04-13 和 qwen-vl-ocr-2025-08-28，默认值和最大值均为 4096。
+                - 对于 qwen3.5-ocr、qwen-vl-ocr-2025-11-20 和 qwen-vl-ocr-2024-10-28，默认值和最大值与模型的最大输出长度相同。
             seed:
               type: integer
               description: 用于复现结果的随机数种子。取值范围：[0, 2^31−1]。
@@ -788,7 +786,7 @@ components:
             logprobs:
               type: boolean
               default: false
-              description: 是否返回对数概率。支持的版本：qwen-vl-ocr-2025-04-13 及更高版本。
+              description: 是否返回对数概率。支持的版本：qwen3.5-ocr 及更高版本。
             top_logprobs:
               type: integer
               default: 0

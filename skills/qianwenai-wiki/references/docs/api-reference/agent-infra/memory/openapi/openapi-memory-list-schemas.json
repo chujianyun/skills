@@ -1,0 +1,23 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 列出画像模板", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/profile_schemas": {
+      "get": {
+        "operationId": "listProfileSchemas",
+        "summary": "列出画像模板",
+        "description": "分页查询当前用户的所有画像模板。",
+        "parameters": [
+          { "name": "page_size", "in": "query", "required": false, "schema": { "type": "integer" }, "description": "每页数量" },
+          { "name": "page_num", "in": "query", "required": false, "schema": { "type": "integer" }, "description": "页码，从 1 开始" }
+        ],
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

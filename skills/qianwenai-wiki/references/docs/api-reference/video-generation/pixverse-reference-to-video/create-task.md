@@ -14,6 +14,70 @@
 - **音频与水印**：可选生成带音频的视频，支持添加"AI生成"水印。
 - **可复现结果**：通过 `seed` 参数固定随机种子，实现结果复现。
 
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    media = [{'type': 'video_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/qigswt/wan-r2v-role2.mp4', 'ref_name': '参考视频'}, {'type': 'image_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260320/knsple/wan-r2v-role-frame.jpg', 'ref_name': '男人'}, {'type': 'image_url', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260129/wfjikw/wan-r2v-backgroud5.png', 'ref_name': '咖啡厅'}]
+
+    def sample_async_call():
+      # 异步提交视频生成任务
+      # aspect_ratio/audio 为 parameters 段字段，不在具名签名内，经 parameters 透传
+      try:
+        job = client.videos.jobs.create(model='pixverse/pixverse-v6-r2v-omni',
+                        media=media,
+                        prompt='@男人 在@咖啡厅 中弹吉他 参考@参考视频',
+                        resolution='720P',
+                        duration=0,
+                        watermark=False,
+                        parameters={'aspect_ratio': '16:9',
+                              'audio': True})
+        print(job)
+        print("task_id: %s" % job.task_id)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+        return
+
+      # 查询任务状态
+      try:
+        snapshot = client.videos.jobs.fetch(job.task_id)
+        print(snapshot.status)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+      # 等待任务完成
+      try:
+        done = client.videos.jobs.wait(job)
+        print(done)
+        print(done.video_url)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+      sample_async_call()
+    ```
+  </Tab>
+</Tabs>
+
 ## OpenAPI
 
 ````yaml post /services/aigc/video-generation/video-synthesis
@@ -23,7 +87,7 @@ info:
   description: PixVerse 参考生视频模型支持传入多张参考图片或视频，通过文本提示词描述场景，将图片中的主体角色融合生成一段流畅的视频。支持通过 `@ref_name` 语法精确引用参考图中的主体。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -77,7 +141,7 @@ paths:
         - lang: curl
           label: 参考生视频（图片+视频，omni）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -114,7 +178,7 @@ paths:
         - lang: curl
           label: 参考生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -147,7 +211,7 @@ paths:
         - lang: curl
           label: 参考生视频（使用ref_name）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -222,11 +286,11 @@ components:
           example: "@男人 坐在靠窗的椅子上，手持@吉他 ，在@咖啡厅 旁演奏一首舒缓的美国乡村民谣"
         media:
           type: array
-          description: 媒体素材列表，用于指定视频生成所需的参考图像或视频。数组的每个元素为一个媒体对象，包含 type 和 url 字段。图像数量：1～7 张。
+          description: 媒体素材列表，用于指定视频生成所需的参考图像或视频。数组的每个元素为一个媒体对象，包含 type 和 url 字段。图像数量：`pixverse/pixverse-v6-r2v-omni` 最多 10 张，其他模型最多 7 张。视频数量（仅 `pixverse/pixverse-v6-r2v-omni` 支持）：1～2 个。
           items:
             $ref: "#/components/schemas/MediaItem"
           minItems: 1
-          maxItems: 7
+          maxItems: 10
     MediaItem:
       type: object
       required:
@@ -243,7 +307,7 @@ components:
         url:
           type: string
           format: uri
-          description: 媒体文件的 URL 地址，必须为公网可访问的 URL。支持 HTTP 或 HTTPS 协议。图像格式支持 JPG、PNG、WEBP，分辨率宽度和高度均不超过 10000 像素，文件大小不超过 20MB。视频格式支持 MP4。
+          description: 媒体文件的 URL 地址，必须为公网可访问的 URL。支持 HTTP 或 HTTPS 协议。图像格式支持 JPG、PNG、WEBP，分辨率宽度和高度均不超过 10000 像素，文件大小不超过 20MB。视频格式支持 MP4、MOV。
         ref_name:
           type: string
           description: 参考图片中主体的名称标识，用于在 prompt 中通过 `@ref_name` 引用对应的参考图片主体。

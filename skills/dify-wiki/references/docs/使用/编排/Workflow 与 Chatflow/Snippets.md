@@ -62,9 +62,9 @@ Snippet 会以副本形式添加到画布上。在插入的节点中，为每个
 
 | 操作 | 角色 |
 | :- | :- |
-| 查看 Snippet 列表 | Owner、Admin、Editor |
-| 创建、编辑和发布 Snippet | Owner、Admin、Editor |
-| 删除 Snippet | Owner、Admin |
+| 查看 Snippet 列表 | 所有者、管理员、编辑者 |
+| 创建、编辑和发布 Snippet | 所有者、管理员、编辑者 |
+| 删除 Snippet | 所有者、管理员 |
 | 将已发布的 Snippet 添加到工作流 | 任何能编辑目标工作流的人 |
 
-「Normal」角色的用户看不到 Snippet 列表。
+「普通成员」角色的用户看不到 Snippet 列表。

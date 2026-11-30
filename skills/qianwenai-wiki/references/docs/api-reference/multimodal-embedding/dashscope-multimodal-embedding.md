@@ -14,21 +14,40 @@
 
 ## 请求地址
 
-- HTTP：`POST https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding`
-- SDK `base_http_api_url`：`https://dashscope.aliyuncs.com/api/v1`
+- HTTP：`POST https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding`
+- SDK：`dashscope.Client(base_url="https://maas.qianwenaiapi.com/api/v1")`
 
 ## 模型概览
 
-| 模型                            | 支持模态        | 向量维度                         | 单张图片大小 |
-| ----------------------------- | ----------- | ---------------------------- | ------ |
-| tongyi-embedding-vision-plus  | 文本、图像、视频、多图 | 64、128、256、512、1024、1152（默认） | 10 MB  |
-| tongyi-embedding-vision-flash | 文本、图像、视频、多图 | 64、128、256、512、768（默认）       | 5 MB   |
+| 模型                                       | 支持模态        | 向量维度                                | 单张图片大小           |
+| ---------------------------------------- | ----------- | ----------------------------------- | ---------------- |
+| qwen3-vl-embedding                       | 文本、图像、视频    | 2560（默认）、2048、1536、1024、768、512、256 | 10 MB            |
+| qwen2.5-vl-embedding                     | 文本、图像、视频    | 2048、1024（默认）、768、512               | 5 MB             |
+| tongyi-embedding-vision-plus-2026-03-06  | 文本、图像、视频、多图 | 1152（默认）、1024、512、256、128、64        | 建议 5 MB，最大 10 MB |
+| tongyi-embedding-vision-flash-2026-03-06 | 文本、图像、视频、多图 | 768（默认）、512、256、128、64              | 建议 5 MB，最大 10 MB |
+| tongyi-embedding-vision-plus             | 文本、图像、视频、多图 | 1152（默认）、1024、512、256、128、64        | 3 MB             |
+| tongyi-embedding-vision-flash            | 文本、图像、视频、多图 | 768（默认）、512、256、128、64              | 3 MB             |
+| multimodal-embedding-v1                  | 文本、图像、视频    | 1024（固定）                            | 3 MB             |
 
 ## 使用说明
 
 - **图像输入**：公网 URL 或 Base64 数据 URI（`data:image/{format};base64,{data}`）。
-- **多图输入**：使用 `multi_images` 字段，值为图像 URL 列表，最多 8 张。
-- **视频输入**：必须为公网 URL。通过 `parameters` 中的 `fps` 参数控制采样帧率（取值范围 \[0, 1]，默认 1.0）。
+- **多图输入**：使用 `multi_images` 字段，值为图像 URL 列表。`tongyi-embedding-vision-plus`、`tongyi-embedding-vision-flash` 最多支持 8 张，`tongyi-embedding-vision-plus-2026-03-06`、`tongyi-embedding-vision-flash-2026-03-06` 最多支持 64 张。
+- **视频输入**：必须为公网 URL。通过 `parameters` 中的 `fps` 参数控制采样帧率（取值范围 \[0, 1]，默认 1.0）。取值超出该范围时不报错。
+
+## 错误码
+
+本 API 常见的错误码及排查方向如下。完整错误码请参见[通用错误码](/api-reference/preparation/error-messages)。
+
+| 错误码                     | HTTP 状态码 | 触发条件                                                                                                                                                                                        | 排查建议                                                                                         |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------- |
+| `InvalidApiKey`         | 401      | API Key 无效或已过期，返回 `Invalid API-key provided.`                                                                                                                                               | 确认 `Authorization` 请求头为 `Bearer sk-xxx` 格式，且使用的是当前账号下有效的 API Key。                            |
+| `BadRequest.EmptyModel` | 400      | 请求中缺少 `model` 字段，返回 `Required parameter model missing from request.`                                                                                                                        | 在请求体中补充 `model` 字段，取值使用本文模型列表中的模型名称。                                                         |
+| `InvalidParameter`      | 400      | `model` 取值不存在，返回 `Model not exist.`                                                                                                                                                         | 核对 `model` 拼写，确认使用了本文模型列表中的模型名称。                                                             |
+| `InvalidParameter`      | 400      | `input.contents` 缺失或为空数组，返回 `input can not be empty: input.contents` 或 `contents input can not be empty: input.contents`。tongyi-embedding-vision 系列模型（含 2026-03-06 快照版本）不校验该项，返回 200 和空向量数组 | 确认 `input.contents` 存在且为非空数组，数组中每个元素包含有效的 `text`、`image` 或 `video` 键。                        |
+| `InvalidParameter`      | 400      | `dimension` 取值不在所选模型支持的向量维度范围内。                                                                                                                                                             | 按本文模型列表中该模型支持的向量维度取值；`multimodal-embedding-v1` 不支持 `dimension` 参数，固定为 1024 维。                |
+| `BadRequest`            | 400      | `input.contents` 元素取值类型错误，如 `text` 传入数字。                                                                                                                                                    | 按本文请求参数说明修正元素取值类型，例如 `text` 的取值应为字符串。                                                        |
+| `InternalError.Algo`    | 500      | 服务端内部处理失败。                                                                                                                                                                                  | 检查请求体结构，确认 `input` 及 `input.contents` 字段存在且元素格式符合本文请求参数说明；结构无误仍持续报错时，携带 `request_id` 联系技术支持。 |
 
 ## OpenAPI
 
@@ -39,7 +58,7 @@ info:
   description: DashScope 图像 API，涵盖图像生成、图像编辑、专项图像任务及多模态向量嵌入。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -85,7 +104,7 @@ paths:
           label: cURL (Independent Vectors)
           source: |-
             curl --location --request POST \
-              'https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \
+              'https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -102,22 +121,20 @@ paths:
           label: cURL (Fused Vector)
           source: |-
             curl --location --request POST \
-              'https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \
+              'https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
-                "model": "tongyi-embedding-vision-plus",
+                "model": "qwen3-vl-embedding",
                 "input": {
                     "contents": [
-                        {
-                            "text": "Test text for generating a fused multimodal vector",
-                            "image": "https://example.com/image.png",
-                            "video": "https://example.com/video.mp4"
-                        }
+                        {"text": "Test text for generating a fused multimodal vector"},
+                        {"image": "https://example.com/image.png"},
+                        {"video": "https://example.com/video.mp4"}
                     ]
                 },
                 "parameters": {
-                    "dimension": 1024
+                    "enable_fusion": true
                 }
             }'
 components:
@@ -293,7 +310,6 @@ components:
           description: 专项图像任务的模型名称。
           enum:
             - wanx-style-repaint-v1
-            - wanx-background-generation-v2
             - image-expansion
             - wanx-poster-generation-v1
             - image-inpainting
@@ -303,7 +319,6 @@ components:
             - aitryon-v2
             - virtual-model
             - shoe-model
-            - facechain-generation
           example: aitryon-v2
         input:
           type: object
@@ -317,10 +332,10 @@ components:
               description: 服装图像 URL，适用于 `aitryon-v1` 和 `aitryon-v2`。
             base_image_url:
               type: string
-              description: 前景/产品图像 URL，适用于 `wanx-background-generation-v2`。
+              description: 前景/产品图像 URL。
             prompt:
               type: string
-              description: 描述期望输出效果的文本提示词，适用于 `wanx-background-generation-v2` 及其他模型。
+              description: 描述期望输出效果的文本提示词。
         parameters:
           $ref: "#/components/schemas/SpecializedImageParameters"
     SpecializedImageParameters:
@@ -346,9 +361,8 @@ components:
           type: string
           description: 艺术字生成的模型名称。
           enum:
-            - wordart-texture
             - wordart-deformation-v1
-          example: wordart-texture
+          example: wordart-deformation-v1
         input:
           type: object
           required:
@@ -394,8 +408,13 @@ components:
           type: string
           description: 多模态向量嵌入的模型名称。
           enum:
+            - qwen3-vl-embedding
+            - qwen2.5-vl-embedding
             - tongyi-embedding-vision-plus
             - tongyi-embedding-vision-flash
+            - tongyi-embedding-vision-plus-2026-03-06
+            - tongyi-embedding-vision-flash-2026-03-06
+            - multimodal-embedding-v1
           example: tongyi-embedding-vision-plus
         input:
           type: object
@@ -435,7 +454,7 @@ components:
       properties:
         output_type:
           type: string
-          description: 输出格式，目前仅支持 `dense`。
+          description: 输出格式，目前仅支持 `dense`。传入其他取值时不报错，该参数被忽略，按 `dense` 返回。
           enum:
             - dense
           default: dense
@@ -444,13 +463,31 @@ components:
           description: 输出向量维度，支持的值因模型而异，详见模型概览表中的默认值与可选项。
         fps:
           type: number
-          description: 视频帧采样率，范围 [0, 1]，默认值：1.0。
+          description: 视频帧采样率，范围 [0, 1]，默认值：1.0。取值超出该范围时不报错。
           minimum: 0
           maximum: 1
           default: 1
         instruct:
           type: string
           description: 自定义任务指令，建议使用英文，通常可使检索任务效果提升 1-5%。
+        enable_fusion:
+          type: boolean
+          description: 是否生成融合向量。仅 `qwen3-vl-embedding` 模型支持。设置为 `true` 时将 contents 中的所有多模态内容融合为 1 个向量；默认为 `false`，各模态独立生成向量。
+          default: false
+        res_level:
+          type: integer
+          description: 输入分辨率档位（0/1/2/3），对应单图 token 为 127/402/578/1026，默认值 1。仅 `tongyi-embedding-vision-plus-2026-03-06` 和 `tongyi-embedding-vision-flash-2026-03-06` 支持。
+          enum:
+            - 0
+            - 1
+            - 2
+            - 3
+          default: 1
+        max_video_frames:
+          type: integer
+          description: 视频最大采样帧数上限，最大不超过 64，默认值 8。仅 `tongyi-embedding-vision-plus-2026-03-06` 和 `tongyi-embedding-vision-flash-2026-03-06` 支持。
+          maximum: 64
+          default: 8
     SyncImageResponse:
       type: object
       description: 同步图像生成或编辑的响应结果。

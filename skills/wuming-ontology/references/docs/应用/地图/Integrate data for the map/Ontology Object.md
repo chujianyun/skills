@@ -82,13 +82,13 @@ H3 六边形仅在地图上呈现，未被索引用于搜索。如果需要基�
 
 ### 来自媒体集的切片影像 \[测试版]
 
-地理参考光栅影像也可以通过上传 GeoTIFF 影像（`.tiff`，`.tif`）到[媒体集](https://www.palantir.com/docs/foundry/data-integration/media-sets/#media-sets-beta)中，以切片形式显示。然后，具有[媒体引用属性](https://www.palantir.com/docs/foundry/data-integration/media-sets/#ontologize-media-using-media-references)的对象类型可以添加到地图中，并且只有当用户在地图上平移或缩放时，影像的可见部分才会被加载。
+地理参考光栅影像也可以通过上传 GeoTIFF 影像（`.tiff`，`.tif`）到[媒体集](https://www.palantir.com/docs/zh/foundry/data-integration/media-sets/#media-sets-beta)中，以切片形式显示。然后，具有[媒体引用属性](https://www.palantir.com/docs/zh/foundry/data-integration/media-sets/#ontologize-media-using-media-references)的对象类型可以添加到地图中，并且只有当用户在地图上平移或缩放时，影像的可见部分才会被加载。
 
 ### 轨迹
 
 对象可以具有表示对象随时间变化的纬度和经度的数值时间序列属性，允许用户查看对象随时间移动的路径以及其在任何时间点的位置。
 
-要为对象类型配置轨迹，请在对象类型的 **功能** 选项卡的 **地理空间** 部分选择 **轨迹纬度** 和 **轨迹经度** 属性。这两个属性必须是表示对象随时间变化位置的数值时间序列属性。更多信息请参见[时间序列设置](https://www.palantir.com/docs/foundry/time-series/time-series-setup/)。
+要为对象类型配置轨迹，请在对象类型的 **功能** 选项卡的 **地理空间** 部分选择 **轨迹纬度** 和 **轨迹经度** 属性。这两个属性必须是表示对象随时间变化位置的数值时间序列属性。更多信息请参见[时间序列设置](https://www.palantir.com/docs/zh/foundry/time-series/time-series-setup/)。
 
 ![Ontology Manager 中的轨迹纬度和经度配置](../../../../assets/foundry/map/oma-capabilities-track-lat-lon.png)
 
@@ -96,8 +96,8 @@ H3 六边形仅在地图上呈现，未被索引用于搜索。如果需要基�
 
 用户可以在地图中对具有时间序列数据和/或时间序列属性的地理空间对象进行时间和地理时间分析。
 
-* 查看[时间序列概述](https://www.palantir.com/docs/foundry/time-series/time-series-overview/)以了解更多。
-* 查看[时间序列设置](https://www.palantir.com/docs/foundry/time-series/time-series-setup/)以获取关于时间序列属性的更多信息。
+* 查看[时间序列概述](https://www.palantir.com/docs/zh/foundry/time-series/time-series-overview/)以了解更多。
+* 查看[时间序列设置](https://www.palantir.com/docs/zh/foundry/time-series/time-series-setup/)以获取关于时间序列属性的更多信息。
 
 ## 事件
 

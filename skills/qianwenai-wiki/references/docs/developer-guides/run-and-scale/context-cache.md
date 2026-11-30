@@ -6,21 +6,27 @@
 
 > 通过前缀复用降低成本
 
+Qwen4-Max 的显式与隐式缓存均使用独立创建/读取单价；请按[Qwen4-Max 价格](/developer-guides/getting-started/pricing#qwen4-max-pricing)计费，不套用下文旧模型的 10%/20% 通用示例。
+
+`qwen4-max` 的自动断点、手动断点和 5m/1h TTL 见[显式缓存（Qwen4）](/developer-guides/run-and-scale/explicit-cache-qwen4)。
+
 上下文缓存（Context cache）将重叠请求的公共前缀进行缓存，避免重复计算，从而在不影响回答质量的前提下加快响应速度、降低使用成本。
 
 上下文缓存提供三种模式，适用于不同场景。请根据对便捷性、确定性和成本的需求选择合适的模式：
 
-- [显式缓存](#explicit-cache)：需**手动开启**的缓存模式。对指定内容创建缓存，可实现确定性命中。缓存有效期为 5 分钟。创建缓存所用的 token 按标准输入 token 价格的 125% 计费，后续命中按标准价格的 10% 计费。
-- [隐式缓存](#implicit-cache)：无需额外配置、无法关闭的自动模式，适用于追求便捷性的通用场景。系统**自动识别**并缓存请求的**公共前缀**，但**不保证命中**。命中部分按标准输入 token 价格的 20% 计费。
+- [显式缓存](#explicit-cache)：需**手动开启**的缓存模式。对指定内容创建缓存，可实现确定性命中。缓存有效期为 5 分钟。创建缓存所用的 token 通常按标准输入 token 价格的 125% 计费，后续命中通常仅需支付标准价格的 10% 的费用。具体价格请参见[计费](#计费)。
+- [隐式缓存](#implicit-cache)：无需额外配置、无法关闭的自动模式，适用于追求便捷性的通用场景。系统**自动识别**并缓存请求的**公共前缀**，但**不保证命中**。命中部分通常按标准输入 token 价格的 20% 计费。具体价格请参见[计费](#计费-1)。
 - [会话缓存](#session-cache)：专为使用 Responses API 的多轮对话场景设计。只需在请求头中添加 `x-dashscope-session-cache: enable`，服务端即自动缓存对话上下文。计费规则与显式缓存一致：创建缓存按标准输入 token 价格的 125% 计费，命中按 10% 计费。
 
-| **项目**        | **显式缓存**            | **隐式缓存**            | **会话缓存**            |
-| ------------- | ------------------- | ------------------- | ------------------- |
-| 是否影响回答质量      | 无影响                 | 无影响                 | 无影响                 |
-| 缓存创建 token 计费 | 标准输入 token 价格的 125% | 标准输入 token 价格的 100% | 标准输入 token 价格的 125% |
-| 缓存命中 token 计费 | 标准输入 token 价格的 10%  | 标准输入 token 价格的 20%  | 标准输入 token 价格的 10%  |
-| 最少缓存 token 数  | 1024                | 256                 | 1024                |
-| 缓存有效期         | 5 分钟（命中后重置）         | 不保证，系统会定期清理未使用的缓存数据 | 5 分钟（命中后重置）         |
+| **项目**        | **显式缓存**                           | **隐式缓存**                             | **会话缓存**                           |
+| ------------- | ---------------------------------- | ------------------------------------ | ---------------------------------- |
+| 是否影响回答质量      | 无影响                                | 无影响                                  | 无影响                                |
+| 缓存创建 token 计费 | 通常为标准输入 token 价格的 125%             | 标准输入 token 价格的 100%                  | 通常为标准输入 token 价格的 125%             |
+| 缓存命中 token 计费 | 通常为标准输入 token 价格的 10%（详见[计费](#计费)） | 通常为标准输入 token 价格的 20%（详见[计费](#计费-1)） | 通常为标准输入 token 价格的 10%（详见[计费](#计费)） |
+| 最少缓存 token 数  | 1024                               | 1024                                 | 1024                               |
+| 缓存有效期         | 5 分钟（命中后重置）                        | 不保证，系统会定期清理未使用的缓存数据                  | 5 分钟（命中后重置）                        |
+
+两者的最小 Token 数虽然相同，但含义不同：显式缓存由用户主动创建和管理；隐式缓存由系统自动创建和管理，达到 1,024 Token 仅代表具备命中条件，不保证实际命中。
 
 <Note>
   - 使用 Chat Completions API 或 DashScope API 时，显式缓存与隐式缓存互斥，单次请求只能使用其中一种模式。
@@ -29,23 +35,27 @@
 
 <a id="explicit-cache" />
 
+Qwen4-Max 的缓存创建、显式读取与隐式命中按[独立单价](/developer-guides/getting-started/pricing#qwen4-max-pricing)计费，本页旧缓存方案的统一命中折扣不适用于 qwen4-max。
+
 ## 显式缓存
 
 相较于隐式缓存，显式缓存需要手动创建且有额外开销，但能提供更高的缓存命中率和更低的访问延迟。
 
 ### 支持的模型
 
-| 类别       | 模型                                                                                                              |
-| -------- | --------------------------------------------------------------------------------------------------------------- |
-| 千问 Max   | `qwen3.8-max`、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`、`qwen3.6-max-preview`、`qwen3-max` |
-| 千问开源     | `qwen3.8-2.4t-a95b`                                                                                             |
-| 千问 Plus  | `qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.6-plus`、`qwen3.5-plus`、`qwen3.5-plus-2026-04-20`、`qwen-plus`    |
-| 千问 Flash | `qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen3.6-flash`、`qwen3.5-flash`、`qwen-flash`                         |
-| 千问 Coder | `qwen3-coder-plus`、`qwen3-coder-flash`                                                                          |
-| 千问 VL    | `qwen3-vl-plus`、`qwen3-vl-flash`                                                                                |
-| DeepSeek | `deepseek-v3.2`                                                                                                 |
-| Kimi     | `kimi-k2.6`、`kimi-k2.5`、`kimi-k2.7-code`                                                                        |
-| GLM      | `glm-5.1`                                                                                                       |
+| 类别           | 模型                                                                                                           |
+| ------------ | ------------------------------------------------------------------------------------------------------------ |
+| 千问 Max       | `qwen4-max`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20` |
+| 千问开源         | `qwen3.8-2.4t-a95b`、`qwen3.8-27b`                                                                            |
+| 千问 Plus      | `qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.6-plus`、`qwen3.5-plus`、`qwen3.5-plus-2026-04-20`、`qwen-plus` |
+| 千问 Flash     | `qwen3.8-flash`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen3.6-flash`、`qwen3.5-flash`、`qwen-flash`      |
+| 千问 Coder     | `qwen3-coder-flash`                                                                                          |
+| 千问 VL        | `qwen3-vl-plus`                                                                                              |
+| 千问 Character | `qwen-plus-character`                                                                                        |
+| 千问 Doc       | `qwen-doc-turbo`                                                                                             |
+| 对话分析         | `tongyi-xiaomi-analysis-pro`、`tongyi-xiaomi-analysis-flash`                                                  |
+| Kimi         | `kimi-k3.1-pro`、`kimi-k2.7-code`、`kimi-k2.6`、`kimi-k2.5`                                                     |
+| GLM          | `glm-5.3`、`glm-5.1`                                                                                          |
 
 ### 使用方式
 
@@ -109,7 +119,7 @@
   client = OpenAI(
     # 若未配置环境变量，请用 api_key="sk-xxx" 替换下行
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   # 模拟代码仓库内容。最小可缓存的 prompt 长度为 1024 个 token。
@@ -156,8 +166,12 @@
   ```python DashScope
   import os
   import dashscope
-  from dashscope import Generation
-  dashscope.base_http_api_url = "https://dashscope.aliyuncs.com/api/v1"
+
+  client = dashscope.Client(
+    # 若未配置环境变量，请用 api_key="sk-xxx" 替换下行
+    api_key=os.getenv("DASHSCOPE_API_KEY"),
+    base_url="https://maas.qianwenaiapi.com/api/v1",
+  )
 
   # 模拟代码仓库内容。最小可缓存的 prompt 长度为 1024 个 token。
   long_text_content = "<Your Code Here>" * 400
@@ -182,12 +196,9 @@
         "content": user_input,
       },
     ]
-    response = Generation.call(
-      # 若未配置环境变量，请用 api_key="sk-xxx" 替换下行
-      api_key=os.getenv("DASHSCOPE_API_KEY"),
+    response = client.chat.completions.create(
       model="qwen3.7-max",
       messages=messages,
-      result_format="message"
     )
     return response
 
@@ -230,7 +241,7 @@
     }
     private static GenerationResult getCompletion(String userQuestion)
         throws NoApiKeyException, ApiException, InputRequiredException {
-      Generation gen = new Generation("http", "https://dashscope.aliyuncs.com/api/v1");
+      Generation gen = new Generation("http", "https://maas.qianwenaiapi.com/api/v1");
 
       // 构建带缓存控制的 system 消息
       MessageContentText systemContent = MessageContentText.builder()
@@ -288,7 +299,7 @@
   client = anthropic.Anthropic(
     # 若未配置环境变量，请用 api_key="sk-xxx" 替换下行
     api_key=api_key,
-    base_url="https://dashscope.aliyuncs.com/apps/anthropic",
+    base_url="https://maas.qianwenaiapi.com/apps/anthropic",
     default_headers={"Authorization": f"Bearer {api_key}"},
   )
 
@@ -366,7 +377,9 @@
 
 - **其他 token**：未命中任何缓存且未用于创建缓存的 token 按标准价格计费。
 
-- **例外**：qwen3.8-max 的显式缓存命中价格不是标准输入单价的 10%，具体价格请参见[模型市场](https://www.qianwenai.com/models)（缓存创建价格仍为标准单价的 125%）。
+- **例外**：qwen4-max、qwen3.8-max、qwen3.8-flash、qwen3.8-2.4t-a95b 的显式缓存命中价格不是标准输入单价的 10%，具体价格请参见[模型市场](https://www.qianwenai.com/models)。
+
+- kimi-k3.1-pro：缓存有效期可选 5min 或 1h。命中缓存按标准输入单价的 10% 计费；创建缓存 5min 按标准输入单价的 100% 计费，1h 按 200% 计费。
 
 ### 可缓存内容
 
@@ -480,7 +493,7 @@ messages.append({
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   # 模拟代码仓库内容
@@ -555,7 +568,7 @@ messages.append({
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   system_prompt = "你是一个风趣的人。" * 400
@@ -591,34 +604,41 @@ messages.append({
 
 ### 支持的模型
 
+**全模态模型**：`qwen3.8-omni-flash`
+
 **文本生成模型**
 
-| 类别                 | 模型                                                                                                                                                |
-| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 千问 Max             | `qwen3.8-max`、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`、`qwen3-max`、`qwen3-max-preview`、`qwen-max`                          |
-| 千问开源               | `qwen3.8-2.4t-a95b`                                                                                                                               |
-| 千问 Plus            | `qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen-plus`                                                                                              |
-| 千问 Flash           | `qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen-flash`                                                                                           |
-| 千问 Turbo           | `qwen-turbo`                                                                                                                                      |
-| 千问 Coder           | `qwen3-coder-plus`、`qwen3-coder-flash`                                                                                                            |
-| DeepSeek（千问AI平台部署） | `deepseek-v4-pro-0813`、`deepseek-v4-pro`、`deepseek-v4-flash`、`deepseek-v4-flash-0731`、`deepseek-v3.2`、`deepseek-v3.1`、`deepseek-v3`、`deepseek-r1` |
-| DeepSeek（快手万擎部署）   | `vanchin/deepseek-v4-pro`、`vanchin/deepseek-v3.2-think`、`vanchin/deepseek-v3.1-terminus`、`vanchin/deepseek-r1`、`vanchin/deepseek-v3`              |
-| Kimi（千问AI平台部署）     | `kimi-k2.7-code`、`kimi-k2.6`、`kimi-k2.5`、`kimi-k2-thinking`、`Moonshot-Kimi-K2-Instruct`                                                           |
-| Kimi（月之暗面部署）       | `kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`、`kimi/kimi-k2.6`、`kimi/kimi-k2.5`                                            |
-| GLM（千问AI平台部署）      | `glm-5.2`、`glm-5.1`、`glm-5`、`glm-4.7`、`glm-4.6`                                                                                                   |
-| GLM（智谱部署）          | `ZHIPU/GLM-5.2`、`ZHIPU/GLM-5.1`、`ZHIPU/GLM-5`                                                                                                     |
-| MiniMax（千问AI平台部署）  | `MiniMax-M2.5`、`MiniMax-M2.1`                                                                                                                     |
-| MiniMax（稀宇科技部署）    | `MiniMax/MiniMax-M3`、`MiniMax/MiniMax-M2.7`、`MiniMax/MiniMax-M2.5`、`MiniMax/MiniMax-M2.1`                                                         |
-| MiMo（小米部署）         | `xiaomi/mimo-v2.5-pro`                                                                                                                            |
-| Stepfun（阶跃星辰部署）    | `stepfun/step-3.7-flash`                                                                                                                          |
+| 类别                 | 模型                                                                                                                                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 千问 Max             | `qwen4-max`、`qwen3.8-max`、`qwen3.8-max-0902`、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen-max`                                                                                                    |
+| 千问开源               | `qwen3.8-2.4t-a95b`、`qwen3.8-27b`                                                                                                                                                                 |
+| 千问 Plus            | `qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen-plus`                                                                                                                                              |
+| 千问 Flash           | `qwen3.8-flash`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen-flash`                                                                                                                           |
+| 千问 Coder           | `qwen3-coder-flash`                                                                                                                                                                               |
+| 千问 Character       | `qwen-plus-character`、`qwen-flash-character`、`qwen-flash-character-2026-02-26`                                                                                                                    |
+| DeepSeek（千问AI平台部署） | `deepseek-v4.1-flash`、`deepseek-v4.1-flash-1017`、`deepseek-v4-pro-0813`、`deepseek-v4-pro`、`deepseek-v4-flash-0731`                                                                                |
+| DeepSeek（快手万擎部署）   | `vanchin/deepseek-v4.1-flash`、`vanchin/deepseek-v4-pro-0813`、`vanchin/deepseek-v4-pro`、`vanchin/deepseek-v3.2-think`、`vanchin/deepseek-v3.1-terminus`、`vanchin/deepseek-r1`、`vanchin/deepseek-v3` |
+| Kimi（千问AI平台部署）     | `kimi-k3.1-pro`、`kimi-k3.1-pro-prime`、`kimi-k3`、`kimi-k2.7-code`、`kimi-k2.6`、`kimi-k2.5`                                                                                                          |
+| Kimi（月之暗面部署）       | `kimi/kimi-k3.1-pro`、`kimi/kimi-k3.1-pro-highspeed`、`kimi/kimi-k3`、`kimi/kimi-k2.8-preview`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`、`kimi/kimi-k2.6`、`kimi/kimi-k2.5`               |
+| GLM（千问AI平台部署）      | `glm-5.3`、`glm-5.3-prime`、`glm-5.2`、`glm-5.2-fast-preview`、`glm-5.1`、`glm-5`                                                                                                                      |
+| GLM（智谱部署）          | `ZHIPU/GLM-5.3-FlashX`、`ZHIPU/GLM-5.3-Flash`、`ZHIPU/GLM-5.3`、`ZHIPU/GLM-5.2`、`ZHIPU/GLM-5.1`、`ZHIPU/GLM-5`                                                                                        |
+| MiniMax（千问AI平台部署）  | `MiniMax-M2.5`                                                                                                                                                                                    |
+| MiniMax（稀宇科技部署）    | `MiniMax/MiniMax-M3.1-Flash`、`MiniMax/MiniMax-M3`、`MiniMax/MiniMax-M2.7`、`MiniMax/MiniMax-M2.5`、`MiniMax/MiniMax-M2.1`                                                                            |
+| MiMo（小米部署）         | `xiaomi/mimo-v2.6-pro-ultraspeed`、`xiaomi/mimo-v2.5-pro`                                                                                                                                          |
+| Stepfun（阶跃星辰部署）    | `stepfun/step-3.7-flash`、`stepfun/step-5-preview`                                                                                                                                                 |
+| Unisound（云知声部署）    | `unisound/unisound-u2`                                                                                                                                                                            |
+| Ling（蚂蚁数科部署）       | `antdigital/Ling-3.1-flash`                                                                                                                                                                       |
+| Xing（星辰大模型部署）      | `Xing/Xing4.1-Preview`                                                                                                                                                                            |
 
 <Note>
-  智谱部署的 GLM、稀宇科技部署的 MiniMax 模型触发隐式缓存的最少 Token 数为 512，千问AI平台部署的模型为 256（Qwen3.7 系列模型约为 2000）。
+  对于千问AI平台部署的支持隐式缓存的模型，当请求之间存在不少于 1,024 Token 的相同前缀时，该公共前缀具备隐式缓存写入和命中的技术条件。智谱部署的 GLM、稀宇科技部署的 MiniMax 模型为 512。
 </Note>
 
-**视觉理解模型**：`qwen3-vl-plus`、`qwen3-vl-flash`、`qwen-vl-max`、`qwen-vl-plus`
+**视觉理解模型**：`qwen3-vl-plus`
 
 **文档理解模型**：`qwen-doc-turbo`
+
+**对话分析模型**：`tongyi-xiaomi-analysis-pro`、`tongyi-xiaomi-analysis-flash`
 
 ### 工作原理
 
@@ -630,7 +650,7 @@ messages.append({
    - 如果缓存未命中，系统正常处理请求，并将当前 prompt 的前缀存入缓存供后续请求使用。
 
 <Note>
-  系统会定期清理未使用的缓存数据，少于 256 个 token 的内容不会被缓存。命中率不保证为 100%——即使请求上下文完全相同，也可能发生缓存未命中的情况。
+  达到最小 Token 数不代表请求必然命中缓存。实际是否命中还会受到缓存生成状态、缓存有效期及系统调度等因素影响，请以 API 响应中的缓存命中 Token 数为准。
 </Note>
 
 ### 提高命中率
@@ -642,19 +662,29 @@ messages.append({
   - 对**同一张图片或视频**提出多个问题时：将图片或视频放在文本之前，有助于提高命中率。
   - 对**不同图片或视频**提出相同问题时：将文本放在图片或视频之前，有助于提高命中率。
 
+<a id="计费-1" />
+
 ### 计费
 
 隐式缓存无额外费用。
 
 当请求命中缓存时，命中的输入 token 按 `cached_token` 计费，折扣比例因模型来源不同而有差异；未命中缓存的输入 token 按标准 `input_token` 价格计费。输出 token 按标准价格计费。
 
-- 千问AI平台部署的模型（deepseek-v4-pro-0813、deepseek-v4-pro、qwen3.8-max 除外）：`cached_token` 单价为 `input_token` 单价的 **20%**
-- deepseek-v4-pro-0813、deepseek-v4-pro：`cached_token` 单价不是 `input_token` 单价的 20%，具体价格请参见[模型市场](https://www.qianwenai.com/models)
-- qwen3.8-max：`cached_token` 单价不是 `input_token` 单价的 20%，具体价格请参见[模型市场](https://www.qianwenai.com/models)
-- DeepSeek（快手万擎部署）：vanchin/deepseek-v4-pro 为 **8.33%**；vanchin/deepseek-v3.2-think 为 **10%**；vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3 为 **40%**
-- Kimi（月之暗面部署）：kimi/kimi-k3 为 **10%**；kimi/kimi-k2.6 为 **16.9%**；kimi/kimi-k2.5 为 **17.5%**
-- GLM（智谱部署）：ZHIPU/GLM-5.1、ZHIPU/GLM-5 均为 **25%**
-- MiniMax（稀宇科技部署）：MiniMax/MiniMax-M3、MiniMax/MiniMax-M2.7 为 **20%**，MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1 为 **10%**
+- 千问AI平台部署的模型（deepseek-v4.1-flash、deepseek-v4.1-flash-1017、deepseek-v4-pro-0813、deepseek-v4-pro、deepseek-v4-flash-0731、qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b、qwen3.8-omni-flash、GLM 除外）：`cached_token` 单价为 `input_token` 单价的 **20%**
+- qwen3.8-omni-flash：命中缓存的输入 token 按固定单价计费，单价请参见[模型市场](https://www.qianwenai.com/models)
+- deepseek-v4-pro：`cached_token` 单价不是 `input_token` 单价的 20%，具体价格请参见[模型市场](https://www.qianwenai.com/models)
+- deepseek-v4.1-flash、deepseek-v4.1-flash-1017：`cached_token` 单价为 `input_token` 单价的 **2%**。两个模型在忙时、闲时时段均适用，按对应时段的输入单价计算。
+- deepseek-v4-pro-0813、deepseek-v4-flash-0731：`cached_token` 单价为 `input_token` 单价的 **10%**
+- qwen3.8-max、qwen3.8-max-0902、qwen3.8-flash、qwen3.8-2.4t-a95b：`cached_token` 单价不是 `input_token` 单价的 20%，具体价格请参见[模型市场](https://www.qianwenai.com/models)
+- DeepSeek（快手万擎部署）：vanchin/deepseek-v4.1-flash 为 **2%**；vanchin/deepseek-v4-pro-0813 为 **3.33%**；vanchin/deepseek-v4-pro 为 **8.33%**；vanchin/deepseek-v3.2-think 为 **10%**；vanchin/deepseek-v3.1-terminus、vanchin/deepseek-r1、vanchin/deepseek-v3 为 **40%**
+- Kimi（千问AI平台部署）：kimi-k3 为 **10%**
+- Kimi（月之暗面部署）：kimi/kimi-k3.1-pro、kimi/kimi-k3 为 **10%**；kimi/kimi-k3.1-pro-highspeed 为 **5%**；kimi/kimi-k2.6 为 **16.9%**；kimi/kimi-k2.8-preview 为 **26.15%**
+- GLM（千问AI平台部署）：glm-5.3、glm-5.3-prime、glm-5.2、glm-5.2-fast-preview 为 **25%**；glm-5.1、glm-5 为 **20%**
+- MiniMax（稀宇科技部署）：MiniMax/MiniMax-M3.1-Flash、MiniMax/MiniMax-M2.5、MiniMax/MiniMax-M2.1 为 **10%**，MiniMax/MiniMax-M3、MiniMax/MiniMax-M2.7 为 **20%**
+- GLM（智谱部署）：ZHIPU/GLM-5.3、ZHIPU/GLM-5.2、ZHIPU/GLM-5.1、ZHIPU/GLM-5 均为 **25%**；ZHIPU/GLM-5.3-Flash 为 **28.75%**；ZHIPU/GLM-5.3-FlashX 为 **28.5%**
+- Stepfun（阶跃星辰部署）：stepfun/step-5-preview 为 **5%**
+- Ling（蚂蚁数科部署）：antdigital/Ling-3.1-flash 为 **20%**
+- Xing（星辰大模型部署）：Xing/Xing4.1-Preview 为 **2%**
 
 示例：某请求包含 10,000 个输入 token，其中 5,000 个命中缓存：
 
@@ -677,7 +707,7 @@ messages.append({
 
 #### 文本生成
 
-在 `usage.prompt_tokens_details.cached_tokens` 中查看命中缓存的 token 数（属于 OpenAI 兼容的 `usage.prompt_tokens` 或 DashScope 的 `usage.input_tokens` 的一部分）。
+在 OpenAI 兼容返回的 `usage.prompt_tokens_details.cached_tokens` 或 DashScope 返回的 `usage.prompt_tokens_details['cached_tokens']` 中查看命中缓存的 token 数（属于 OpenAI 兼容的 `usage.prompt_tokens` 或 DashScope 的 `usage.input_tokens` 的一部分）。
 
 <CodeGroup>
   ```json OpenAI 兼容
@@ -711,10 +741,7 @@ messages.append({
 
   ```json DashScope
   {
-    "status_code": 200,
     "request_id": "f3acaa33-e248-97bb-96d5-cbeed34699e1",
-    "code": "",
-    "message": "",
     "output": {
       "text": null,
       "finish_reason": null,
@@ -759,10 +786,10 @@ messages.append({
 
 #### 视觉理解
 
-在 `usage.prompt_tokens_details.cached_tokens`（属于 OpenAI 兼容的 `usage.prompt_tokens` 的一部分）或 `usage.cached_tokens`（属于 DashScope 的 `usage.input_tokens` 的一部分）中查看命中缓存的 token 数。
+在 OpenAI 兼容的 `usage.prompt_tokens_details.cached_tokens`、DashScope 的 `usage.prompt_tokens_details['cached_tokens']` 或 `usage.cached_tokens`（属于 DashScope 的 `usage.input_tokens` 的一部分）中查看命中缓存的 token 数。
 
 <Note>
-  当前使用 `usage.cached_tokens` 的模型将来会升级为使用 `usage.prompt_tokens_details.cached_tokens`。
+  当前使用 `usage.cached_tokens` 的模型将来会升级为使用 `usage.prompt_tokens_details['cached_tokens']`。
 </Note>
 
 <CodeGroup>
@@ -804,10 +831,7 @@ messages.append({
 
   ```json DashScope
   {
-    "status_code": 200,
     "request_id": "06a8f3bb-d871-9db4-857d-2c6eeac819bc",
-    "code": "",
-    "message": "",
     "output": {
       "text": null,
       "finish_reason": null,
@@ -848,7 +872,7 @@ messages.append({
     "type": "message",
     "role": "assistant",
     "content": [{"type": "text", "text": "这张图片展示了一位女性和一只狗在海滩上互动的温馨场景。"}],
-    "model": "qwen-vl-max",
+    "model": "qwen3-vl-plus",
     "stop_reason": "end_turn",
     "usage": {
       "input_tokens": 369,
@@ -974,24 +998,21 @@ messages2 = [
 
 ## 会话缓存
 
-### 支持的模型
-
-`qwen3.8-max`、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`、`qwen3-max`、`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`qwen3.6-plus`、`qwen3.5-plus`、`qwen3.6-flash`、`qwen3.5-flash`、`qwen-plus`、`qwen-flash`、`qwen3-coder-plus`、`qwen3-coder-flash`
-
-### 概述
-
-会话缓存是一种面向使用 Responses API 进行多轮对话的缓存模式。与需要手动添加 `cache_control` 标记的显式缓存不同，会话缓存由服务端自动处理缓存逻辑。您只需通过 HTTP 请求头开启或关闭，然后像普通多轮对话一样进行调用即可。
-
-<Note>
-  当您使用 `previous_response_id` 进行多轮对话时，开启会话缓存可让服务端自动缓存对话上下文，从而降低推理延迟和使用成本。
-</Note>
+在多轮对话场景中，开启会话缓存可让服务端自动缓存对话上下文，降低推理延迟与使用成本。您无需手动管理缓存，只需按正常多轮对话方式调用即可。
 
 ### 使用方式
 
 在请求头中添加以下字段来控制会话缓存：
 
 - `x-dashscope-session-cache: enable`：开启会话缓存。
-- `x-dashscope-session-cache: disable`：关闭会话缓存。如果模型支持隐式缓存，则使用隐式缓存。
+- `x-dashscope-session-cache: disable`：关闭会话缓存（默认值）。
+
+### 缓存行为
+
+- **启用会话缓存时**：
+  - 模型支持显式缓存：使用显式缓存，计费和相关约束参照[显式缓存](#explicit-cache)。
+  - 模型不支持显式缓存但支持隐式缓存：使用隐式缓存，计费和相关约束参照[隐式缓存](#implicit-cache)。
+- **不启用会话缓存时**：与正常调用行为一致。支持隐式缓存的模型，隐式缓存仍自动开启，但不享受会话缓存带来的增益。
 
 使用 SDK 时，可通过 `default_headers`（Python）或 `defaultHeaders`（Node.js）参数传递此请求头。使用 curl 时，通过 `-H` 参数传递。
 
@@ -1004,7 +1025,7 @@ messages2 = [
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     # 通过 default_headers 开启会话缓存
     default_headers={"x-dashscope-session-cache": "enable"}
   )
@@ -1039,7 +1060,7 @@ messages2 = [
 
   const openai = new OpenAI({
     apiKey: process.env.DASHSCOPE_API_KEY,
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
     // 通过 defaultHeaders 开启会话缓存
     defaultHeaders: {"x-dashscope-session-cache": "enable"}
   });
@@ -1079,7 +1100,7 @@ messages2 = [
   ```bash curl
   # 第一轮对话
   # 请将 input 替换为超过 1024 个 token 的长文本，以确保触发缓存创建。
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "x-dashscope-session-cache: enable" \
@@ -1089,7 +1110,7 @@ messages2 = [
   }'
 
   # 第二轮对话 - 使用上一轮返回的 id 作为 previous_response_id
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -H "x-dashscope-session-cache: enable" \
@@ -1159,24 +1180,20 @@ messages2 = [
 
 ### 计费
 
-会话缓存的计费规则与显式缓存一致：
+会话缓存的计费规则取决于实际使用的缓存类型：
 
-- **缓存创建**：按标准输入 token 价格的 125% 计费。
-
-- **缓存命中**：按标准输入 token 价格的 10% 计费。
+- 使用显式缓存时，计费规则参照[显式缓存](#explicit-cache)。
+- 使用隐式缓存时，计费规则参照[隐式缓存](#implicit-cache)。
 
   <Note>
     可通过 `usage.input_tokens_details.cached_tokens` 参数查看命中缓存的 token 数。
   </Note>
-
-- **其他 token**：未命中且未用于创建缓存的 token 按标准价格计费。
 
 ### 限制
 
 - 最小可缓存的 prompt 长度为 **1024** 个 token。
 - 缓存有效期为 **5 分钟**，命中后重置。
 - 仅适用于 Responses API，需配合 `previous_response_id` 参数进行多轮对话。
-- 会话缓存与显式缓存、隐式缓存互斥。开启会话缓存时，其他两种模式不生效。
 
 ## FAQ
 
@@ -1188,7 +1205,7 @@ messages2 = [
 - **隐式缓存**：由系统自动管理，无固定有效期。系统会定期清理长期未使用的缓存数据。
 
 <Note>
-  此处的有效期指通过 API 调用时上下文缓存的生命周期，与控制台"模型体验 / 模型调试"页面中展示的历史对话记录不是同一功能。
+  此处的有效期指通过 API 调用时上下文缓存的生命周期，与工作台"模型体验 / 模型调试"页面中展示的历史对话记录不是同一功能。
 </Note>
 
 ### 如何关闭隐式缓存？
@@ -1222,5 +1239,5 @@ messages2 = [
 
 可通过以下方式获取指定时间段内的缓存命中数据：
 
-- **用量分析**：在千问AI平台控制台[用量分析](https://platform.qianwenai.com/home/analytics)页面，选择目标模型和时间范围，查看 `cache_tokens` 指标（支持按分钟/按小时精度统计）。
-- **账单明细**：在千问AI平台控制台导出账单明细，按计费类型筛选“缓存命中”（`cache`）相关记录，按日期分组汇总，可获取每日的缓存命中 Token 计量数据。详细操作请参见[账单查询与费用管理](/resources/bill-query)。
+- **用量分析**：在工作台[按量付费用量](https://platform.qianwenai.com/home/analytics/pay-as-you-go/usage)页面，选择目标模型和时间范围，查看 `cache_tokens` 指标（支持按分钟/按小时精度统计）。
+- **账单明细**：在工作台导出账单明细，按计费类型筛选“缓存命中”（`cache`）相关记录，按日期分组汇总，可获取每日的缓存命中 Token 计量数据。详细操作请参见[账单查询与费用管理](/resources/bill-query)。

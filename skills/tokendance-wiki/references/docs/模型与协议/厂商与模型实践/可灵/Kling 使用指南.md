@@ -26,7 +26,7 @@
 | 能力 | 4.0 | 4.0 Flash | 3.0 | 3.0 Turbo | 3.0 Omni |
 |---|---|---|---|---|---|
 | 生成时长 | 3–30 秒 | 3–20 秒 | 3–15 秒 | 3–15 秒 | 3–15 秒 |
-| 分辨率 | 720p / 1080p | 720p | 720p / 1080p / 4K | 720p / 1080p | 720p / 1080p / 4K |
+| 分辨率 | 720p / 1080p / 4K | 720p | 720p / 1080p / 4K | 720p / 1080p | 720p / 1080p / 4K |
 | 文生 / 图生专用接口 | 支持 | 支持 | 支持 | 支持 | 使用 Omni 接口 |
 | 首尾帧 | 支持 | 仅首帧 | 支持 | 仅首帧 | 支持（Omni） |
 | 多关键帧 | 支持 | 不支持 | 不支持 | 不支持 | 不支持 |
@@ -36,9 +36,63 @@
 
 需要多关键帧或长片段时选择 **4.0**；首帧驱动、优先生成速度时可选 **4.0 Flash** 或 **3.0 Turbo**；已有 3.0 工作流需要多模态参考与编辑时使用 **3.0 Omni**。
 
+## Kling Custom Elements {#主体库}
+
+<!-- kling-subject-management:start -->
+
+[打开可灵主体调用页，创建、查询主体或提交视频](https://tokendance.space/docs/kling/elements)。
+
+以下路径以国内站 Gateway 为根路径。用同一 TokenDance 用户的 API Key 管理主体、生成视频和查询结果。主体上传免费。管理员可在供应商素材配置中选择可灵直连或百度 VOD 实现。将用于生成的副本配置为「标准」，主体任务会等待这些副本就绪。预设列表可通过 `provider` 参数选择供应商。
+
+| 操作 | 方法与路径 |
+|---|---|
+| 创建自定义主体 | `POST /kling/v1/general/advanced-custom-elements` |
+| 按平台创建任务号查询 | `GET /kling/v1/general/advanced-custom-elements/{id}` |
+| 列出当前上游账号的官方预设 | `GET /kling/v1/general/advanced-presets-elements?pageNum=1&pageSize=30` |
+
+### 创建与查询主体
+
+将 `TOKENDANCE_API_KEY` 设为你的 TokenDance API Key，`FRONT_IMAGE` 和 `SIDE_IMAGE` 设为可灵能读取的同一主体正面图与侧面图 URL。创建返回的 `data.task_id` 用于查询。可选的 `external_task_id` 会随任务信息返回，查询路径使用响应中的 `data.task_id`。
+
+```bash title="创建与查询主体"
+GATEWAY=https://tokendance.space/gateway
+auth="Authorization: Bearer $TOKENDANCE_API_KEY"
+library="$GATEWAY/kling/v1/general/advanced-custom-elements"
+task_id=$(jq -n --arg front "$FRONT_IMAGE" --arg side "$SIDE_IMAGE" \
+  '{element_name:"旅行背包",element_description:"带黄色拉链的蓝色背包",reference_type:"image_refer",element_image_list:{frontal_image:$front,refer_images:[{image_url:$side}]}}' |
+  curl -fsS "$library" -H "$auth" -H 'Content-Type: application/json' --data-binary @- |
+  jq -er '.data.task_id')
+curl -fsS "$library/$task_id" -H "$auth"
+```
+
+查询至 `data.task_status` 为 `succeed`，记录 `data.task_result.elements[0].element_id` 返回的平台字符串。
+
+### 查询官方预设
+
+```bash title="查询官方预设"
+curl -fsS 'https://tokendance.space/gateway/kling/v1/general/advanced-presets-elements?pageNum=1&pageSize=30' \
+  -H "Authorization: Bearer $TOKENDANCE_API_KEY"
+```
+
+如使用官方预设，取对应供应商返回的数字 `element_id`。
+
+<!-- kling-subject-management:end -->
+
+将选定的主体 ID 设为 `ELEMENT_ID`。以下示例使用 4.0 Flash Omni：
+
+```bash
+jq -n --arg id "$ELEMENT_ID" \
+  '{model_name:"kling-4.0-flash",contents:[{type:"element",element_id:$id,id:"bag"},{type:"prompt",text:"让 @bag 放在山顶岩石上，镜头缓慢拉远"}],settings:{resolution:"720p",duration:5,aspect_ratio:"16:9"}}' |
+  curl -fsS "$GATEWAY/kling/v2/omni-video" -H "$auth" -H 'Content-Type: application/json' --data-binary @-
+```
+
+3.0 图生、3.0 动作控制、3.0 Omni、4.0 Omni 和 4.0 Flash Omni 使用相同的主体引用格式。图生和动作控制还需提供各自协议要求的输入素材。
+
+视频查询成功后，在 `outputs` 中取 `type` 为 `video` 的结果的 `url`，请及时下载或转存。
+
 ## Video 4.0
 
-4.0 与 Flash 均使用 V2 接口。TokenDance 的 4.0 目前支持 720p、1080p，暂不支持 4K：
+4.0 与 Flash 均使用 V2 接口。4.0 在 1080p 和 4K 下可设置 `settings.dynamic_range="hdr"` 启用 10-bit HDR，按输出秒数加收费用。省略该字段时输出 SDR。
 
 | 能力 | 提交路径 | 关键参数 |
 |---|---|---|
@@ -68,11 +122,24 @@ curl https://tokendance.space/gateway/kling/v2/omni-video \
   }'
 ```
 
-- 4.0 的 `settings.resolution` 可填 `720p` / `1080p`，`duration` 为 3–30 的整数秒数；Flash 使用 `720p`、3–20 秒。不要沿用旧版顶层 `image`、`mode`、`duration` 等视频参数。
+- 4.0 的 `settings.resolution` 可填 `720p` / `1080p` / `4k`，`duration` 为 3–30 的整数秒数；Flash 使用 `720p`、3–20 秒。不要沿用旧版顶层 `image`、`mode`、`duration` 等视频参数。
 - 素材 `id` 保持唯一，在提示词中用 `@id` 明确引用对象；视频素材仅用于 Omni。
 - 4.0 Omni 的 `settings.audio` 为 `native` / `original`。
 
 完整字段与素材约束见文末的 4.0、Flash 官方网页及 Markdown。
+
+### Kling 4.0 视频计费
+
+下表使用可灵官方积分，三个分辨率列的单位均为积分/秒。平台实际费率见 [Kling 4.0 模型页](https://tokendance.space/models/kling-4.0)各服务商的价目。
+
+| 计费场景 | 计费时长 | 720p | 1080p | 4K |
+|---|---|---:|---:|---:|
+| 无输入视频 | 输出时长 | 1.0 | 1.5 | 3.5 |
+| 有输入视频（输入 ≤ 输出） | 输出时长 × 2 | 0.6 | 0.9 | 2.1 |
+| 有输入视频（输入 > 输出） | 输入时长 + 输出时长 | 0.6 | 0.9 | 2.1 |
+| HDR 输出附加费 | 输出时长 | 不支持 | +0.3 | +0.5 |
+
+每次生成使用前三行中的一行。开启 HDR 时再加最后一行。例如 4K HDR 输入 6 秒、输出 5 秒，合计 11 × 2.1 + 5 × 0.5 = 25.6 积分。[可灵官方视频价格表](https://klingai.com/document-api/pricing/base/video)
 
 ## Video 3.0
 
@@ -138,4 +205,4 @@ curl https://tokendance.space/gateway/kling/v2/omni-video \
 | 4.0 自定义音色 | [网页](https://klingai.com/document-api/api/video/4-0/voice-customization) | [Markdown](https://klingai.com/document-api/api/video/4-0/voice-customization.md) |
 | 4.0 提示词与使用手册 | [网页](https://klingai.com/document-api/api/usage-guide/kling-4-0) | [Markdown](https://klingai.com/document-api/api/usage-guide/kling-4-0.md) |
 
-自定义音色、主体等资源 ID 需与所用服务商匹配，官网资源管理接口不代表 TokenDance 已开放同名接口。
+自定义音色 ID 需与所用服务商匹配。主体接口的官方字段见[Kling Custom Elements](https://klingai.com/document-api/api/video/4-0/elements.md)。

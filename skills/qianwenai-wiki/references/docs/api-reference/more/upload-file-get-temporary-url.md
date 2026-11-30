@@ -53,7 +53,7 @@
         **输入参数**
 
         - `api_key`：千问AI平台 API Key。
-        - `model_name`：指定文件将要用于哪个模型，如 `qwen-vl-plus`。
+        - `model_name`：指定文件将要用于哪个模型，如 `qwen3-vl-plus`。
         - `file_path`：待上传的本地文件路径（图片、视频等）。
 
         ```python
@@ -64,7 +64,7 @@
 
         def get_upload_policy(api_key, model_name):
           """获取文件上传凭证"""
-          url = "https://dashscope.aliyuncs.com/api/v1/uploads"
+          url = "https://maas.qianwenaiapi.com/api/v1/uploads"
           headers = {
             "Authorization": f"Bearer {api_key}",
             "Content-Type": "application/json"
@@ -120,7 +120,7 @@
             raise Exception("请设置DASHSCOPE_API_KEY环境变量")
 
           # 设置model名称
-          model_name="qwen-vl-plus"
+          model_name="qwen3-vl-plus"
 
           # 待上传的文件路径
           file_path = "/tmp/cat.png"  # 替换为实际文件路径
@@ -178,7 +178,7 @@
         **输入参数**
 
         - `apiKey`：千问AI平台 API Key。
-        - `modelName`：指定文件将要用于哪个模型，如 `qwen-vl-plus`。
+        - `modelName`：指定文件将要用于哪个模型，如 `qwen3-vl-plus`。
         - `filePath`：待上传的本地文件路径（图片、视频等）。
 
         ```java
@@ -202,7 +202,7 @@
 
         public class PublicUrlHandler {
 
-            private static final String API_URL = "https://dashscope.aliyuncs.com/api/v1/uploads";
+            private static final String API_URL = "https://maas.qianwenaiapi.com/api/v1/uploads";
 
             public static JSONObject getUploadPolicy(String apiKey, String modelName) throws IOException {
                 try (CloseableHttpClient httpClient = HttpClients.createDefault()) {
@@ -267,7 +267,7 @@
                     System.exit(1);
                 }
                 // 模型名称
-                String modelName = "qwen-vl-plus";
+                String modelName = "qwen3-vl-plus";
                 //替换为实际文件路径
                 String filePath = "src/main/resources/tmp/cat.png";
 
@@ -330,13 +330,13 @@
         执行上传命令：
 
         ```shell
-        dashscope oss.upload --model qwen-vl-plus --file cat.png
+        dashscope oss.upload --model qwen3-vl-plus --file cat.png
         ```
 
         输出示例：
 
         ```text
-        Start oss.upload: model=qwen-vl-plus, file=cat.png, api_key=None
+        Start oss.upload: model=qwen3-vl-plus, file=cat.png, api_key=None
         Uploaded oss url: oss://dashscope-instant/xxxx/2025-08-01/xxxx/cat.png
         ```
 
@@ -349,13 +349,13 @@
         执行上传命令：
 
         ```shell
-        dashscope oss.upload --model qwen-vl-plus --file cat.png --api_key sk-xxxxxxx
+        dashscope oss.upload --model qwen3-vl-plus --file cat.png --api_key sk-xxxxxxx
         ```
 
         输出示例：
 
         ```text
-        Start oss.upload: model=qwen-vl-plus, file=cat.png, api_key=sk-xxxxxxx
+        Start oss.upload: model=qwen3-vl-plus, file=cat.png, api_key=sk-xxxxxxx
         Uploaded oss url: oss://dashscope-instant/xxx/2025-08-01/xxx/cat.png
         ```
 
@@ -370,7 +370,7 @@
 | 参数         | 是否必须 | 说明                               | 示例                     |
 | ---------- | ---- | -------------------------------- | ---------------------- |
 | oss.upload | 是    | dashscope 的子命令，用于执行文件上传操作。       | oss.upload             |
-| --model    | 是    | 指定文件将要用于哪个模型。                    | qwen-vl-plus           |
+| --model    | 是    | 指定文件将要用于哪个模型。                    | qwen3-vl-plus          |
 | --file     | 是    | 本地文件的路径。可以是相对路径或绝对路径。            | cat.png, /data/img.jpg |
 | --api\_key | 否    | 千问AI平台 API Key。如已配置环境变量，无需填写此参数。 | sk-ws-xxxx             |
   </Tab>
@@ -396,19 +396,19 @@
 
 <Tabs>
   <Tab title="请求示例">
-    本示例为调用 qwen-vl-plus 模型识别图片内容。
+    本示例为调用 qwen3-vl-plus 模型识别图片内容。
 
     <Note>
       请将 `oss://...` 替换为真实的临时 URL，否则请求将失败。
     </Note>
 
     ```bash
-    curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+    curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
     -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
     -H 'Content-Type: application/json' \
     -H 'X-DashScope-OssResourceResolve: enable' \
     -d '{
-      "model": "qwen-vl-plus",
+      "model": "qwen3-vl-plus",
       "messages": [{
           "role": "user",
           "content":
@@ -441,7 +441,7 @@
       },
       "created": 1739349052,
       "system_fingerprint": null,
-      "model": "qwen-vl-plus",
+      "model": "qwen3-vl-plus",
       "id": "chatcmpl-cfc4f2aa-22a8-9a94-8243-44c5bd9899bc"
     }
     ```
@@ -467,7 +467,7 @@
 
     **示例代码**
 
-    本示例为调用 qwen-vl-plus 模型识别图片内容。此代码示例仅适用于 qwen-vl 和 omni 系列模型。
+    本示例为调用 qwen3-vl-plus 模型识别图片内容。此代码示例仅适用于 qwen-vl 和 omni 系列模型。
 
     <Tabs>
       <Tab title="请求示例">
@@ -478,6 +478,12 @@
         ```python
         import os
         import dashscope
+
+        # 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：api_key="sk-xxx"
+        client = dashscope.Client(
+          api_key=os.getenv('DASHSCOPE_API_KEY'),
+          base_url='https://maas.qianwenaiapi.com/api/v1',
+        )
 
         messages = [
           {
@@ -491,58 +497,40 @@
               {"text": "这是什么"}]
           }]
 
-        # 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：api_key="sk-xxx"
-        api_key = os.getenv('DASHSCOPE_API_KEY')
-
-        response = dashscope.MultiModalConversation.call(
-          api_key=api_key,
-          model='qwen-vl-plus',
+        response = client.multimodal.chat.create(
+          model='qwen3-vl-plus',
           messages=messages
         )
 
-        print(response)
+        print(response.output_text)
         ```
       </Tab>
 
       <Tab title="响应示例">
         ```json
         {
-          "status_code": 200,
           "request_id": "ccd9dcfb-98f0-92bc-xxxxxx",
-          "code": "",
-          "message": "",
-          "output": {
-            "text": null,
-            "finish_reason": null,
-            "choices": [
-              {
-                "finish_reason": "stop",
-                "message": {
-                  "role": "assistant",
-                  "content": [
-                    {
-                      "text": "这是一张一只猫在草地上奔跑的照片。猫的毛色主要是白色，带有浅棕色的斑点，眼睛是蓝色的，显得非常可爱。背景是一个模糊的绿色草地和一些树木，阳光照射下来，给整个画面增添了一种温暖的感觉。猫的姿态显示出它正在快速移动，可能是在追逐什么或只是在享受户外活动的乐趣。整体来看，这是一幅充满活力和生机的图片。"
-                    }
-                  ]
-                }
+          "choices": [
+            {
+              "index": 0,
+              "finish_reason": "stop",
+              "message": {
+                "role": "assistant",
+                "content": "这是一张一只猫在草地上奔跑的照片。猫的毛色主要是白色，带有浅棕色的斑点，眼睛是蓝色的，显得非常可爱。背景是一个模糊的绿色草地和一些树木，阳光照射下来，给整个画面增添了一种温暖的感觉。猫的姿态显示出它正在快速移动，可能是在追逐什么或只是在享受户外活动的乐趣。整体来看，这是一幅充满活力和生机的图片。"
               }
-            ]
-          },
+            }
+          ],
           "usage": {
             "input_tokens": 1112,
             "output_tokens": 91,
+            "total_tokens": 1203,
             "input_tokens_details": {
               "text_tokens": 21,
               "image_tokens": 1091
             },
-            "prompt_tokens_details": {
-              "cached_tokens": 0
-            },
-            "total_tokens": 1203,
             "output_tokens_details": {
               "text_tokens": 91
-            },
-            "image_tokens": 1091
+            }
           }
         }
         ```
@@ -557,7 +545,7 @@
 
     **示例代码**
 
-    本示例为调用 qwen-vl-plus 模型识别图片内容。此代码示例仅适用于 qwen-vl 和 omni 系列模型。
+    本示例为调用 qwen3-vl-plus 模型识别图片内容。此代码示例仅适用于 qwen-vl 和 omni 系列模型。
 
     <Tabs>
       <Tab title="请求示例">
@@ -577,7 +565,7 @@
 
         public class MultiModalConversationUsage {
 
-            private static final String modelName = "qwen-vl-plus";
+            private static final String modelName = "qwen3-vl-plus";
 
             // 若没有配置环境变量，请用千问AI平台 API Key 将下行替换为：api_key="sk-xxx"
             public static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -678,7 +666,7 @@
 **请求接口**
 
 ```http
-GET https://dashscope.aliyuncs.com/api/v1/uploads
+GET https://maas.qianwenaiapi.com/api/v1/uploads
 ```
 
 <Warning>
@@ -692,29 +680,29 @@ GET https://dashscope.aliyuncs.com/api/v1/uploads
 | Header | Content-Type  | string | 是  | 请求类型：application/json 。             | application/json |
 | Header | Authorization | string | 是  | 千问AI平台 API Key，例如：Bearer sk-ws-xxx。 | Bearer sk-ws-xxx |
 | Params | action        | string | 是  | 操作类型，当前场景为 `getPolicy`。             | getPolicy        |
-| Params | model         | string | 是  | 需要调用的模型名称。                          | qwen-vl-plus     |
+| Params | model         | string | 是  | 需要调用的模型名称。                          | qwen3-vl-plus    |
 
 **出参描述**
 
-| 字段                             | 类型     | 描述                                  | 示例值                                                      |
-| ------------------------------ | ------ | ----------------------------------- | -------------------------------------------------------- |
-| request\_id                    | string | 本次请求的系统唯一码。                         | 7574ee8f-...-11c33ab46e51                                |
-| data                           | object | -                                   | -                                                        |
-| data.policy                    | string | 上传凭证。                               | eyJl...1ZSJ9XX0=                                         |
-| data.signature                 | string | 上传凭证的签名。                            | g5K...d40=                                               |
-| data.upload\_dir               | string | 上传文件的目录。                            | dashscope-instant/xxx/2024-07-18/xxxx                    |
-| data.upload\_host              | string | 上传的 host 地址。                        | `https://dashscope-file-xxx.oss-cn-beijing.aliyuncs.com` |
-| data.expire\_in\_seconds       | string | 凭证有效期（单位：秒）。过期后，重新调用本接口获取新的凭证。      | 300                                                      |
-| data.max\_file\_size\_mb       | string | 本次允许上传的最大文件的大小（单位：MB），该值与需要访问的模型相关。 | 100                                                      |
-| data.capacity\_limit\_mb       | string | 同一个主账号每天上传容量限制（单位：MB）。              | 999999999                                                |
-| data.oss\_access\_key\_id      | string | 用于上传的 access key。                   | LTAxxx                                                   |
-| data.x\_oss\_object\_acl       | string | 上传文件的访问权限，`private` 表示私有。           | private                                                  |
-| data.x\_oss\_forbid\_overwrite | string | 文件同名时是否可以覆盖，`true` 表示不可覆盖。          | true                                                     |
+| 字段                             | 类型      | 描述                                  | 示例值                                                      |
+| ------------------------------ | ------- | ----------------------------------- | -------------------------------------------------------- |
+| request\_id                    | string  | 本次请求的系统唯一码。                         | 7574ee8f-...-11c33ab46e51                                |
+| data                           | object  | -                                   | -                                                        |
+| data.policy                    | string  | 上传凭证。                               | eyJl...1ZSJ9XX0=                                         |
+| data.signature                 | string  | 上传凭证的签名。                            | g5K...d40=                                               |
+| data.upload\_dir               | string  | 上传文件的目录。                            | dashscope-instant/xxx/2024-07-18/xxxx                    |
+| data.upload\_host              | string  | 上传的 host 地址。                        | `https://dashscope-file-xxx.oss-cn-beijing.aliyuncs.com` |
+| data.expire\_in\_seconds       | integer | 凭证有效期（单位：秒）。过期后，重新调用本接口获取新的凭证。      | 300                                                      |
+| data.max\_file\_size\_mb       | integer | 本次允许上传的最大文件的大小（单位：MB），该值与需要访问的模型相关。 | 100                                                      |
+| data.capacity\_limit\_mb       | integer | 同一个账号每天上传容量限制（单位：MB）。               | 999999999                                                |
+| data.oss\_access\_key\_id      | string  | 用于上传的 access key。                   | LTAxxx                                                   |
+| data.x\_oss\_object\_acl       | string  | 上传文件的访问权限，`private` 表示私有。           | private                                                  |
+| data.x\_oss\_forbid\_overwrite | string  | 文件同名时是否可以覆盖，`true` 表示不可覆盖。          | true                                                     |
 
 **请求示例**
 
 ```bash
-curl --location 'https://dashscope.aliyuncs.com/api/v1/uploads?action=getPolicy&model=qwen-vl-plus' \
+curl --location 'https://maas.qianwenaiapi.com/api/v1/uploads?action=getPolicy&model=qwen3-vl-plus' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json'
 ```

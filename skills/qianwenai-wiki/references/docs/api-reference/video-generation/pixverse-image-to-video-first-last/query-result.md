@@ -28,7 +28,7 @@ info:
   description: 爱诗-首尾帧生视频模型基于首帧图像、尾帧图像和文本提示词，生成一段平滑过渡的视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API
 security:
   - BearerAuth: []
@@ -107,7 +107,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

@@ -37,6 +37,68 @@
 2. 每 **15 秒**轮询一次[查询视频结果](/api-reference/video-generation/vidu-reference-to-video/query-result)。
 3. 当 `task_status` 为 `SUCCEEDED` 时，从 `output.video_url` 获取视频。
 
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    media = [{'type': 'image', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260713/dtnctw/ad-1.png'}, {'type': 'image', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260713/bspdpd/ad-2.png'}, {'type': 'image', 'url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260713/mhsjyy/ad-3.png'}]
+
+    def sample_async_call():
+      # 异步提交视频生成任务
+      try:
+        job = client.videos.jobs.create(model='vidu/viduq3-ad_reference2video',
+                        prompt='一个瑜伽裤的广告。商品是一条左右各有一个口袋的黑色高腰瑜伽裤。亚洲模特开心地说"我现在再也不穿没有口袋的瑜伽裤了"。画面保持清晰、稳定、容易理解。',
+                        media=media,
+                        size='1080*1920',
+                        resolution='1080P',
+                        duration=8,
+                        watermark=True)
+        print(job)
+        print("task_id: %s" % job.task_id)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+        return
+
+      # 查询任务状态
+      try:
+        snapshot = client.videos.jobs.fetch(job.task_id)
+        print(snapshot.status)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+      # 等待任务完成
+      try:
+        done = client.videos.jobs.wait(job)
+        print(done)
+        print(done.video_url)
+      except DashScopeError as e:
+        print(f"HTTP返回码：{e.status_code}")
+        print(f"错误码：{e.code}")
+        print(f"错误信息：{e.message}")
+        print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+      sample_async_call()
+    ```
+  </Tab>
+</Tabs>
+
 ## OpenAPI
 
 ````yaml post /services/aigc/video-generation/video-synthesis
@@ -46,7 +108,7 @@ info:
   description: Vidu-参考生视频模型支持传入参考图片和文本提示词，将图片中的主体角色融合到提示词描述的场景中，生成流畅的视频内容。API 采用异步调用模式，包含"创建任务"和"查询结果"两个步骤。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -91,7 +153,7 @@ paths:
         - lang: curl
           label: cURL - 仅参考图像
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -124,7 +186,7 @@ paths:
         - lang: curl
           label: cURL - 参考图像+视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -157,7 +219,7 @@ paths:
         - lang: curl
           label: cURL - 广告参考生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -189,7 +251,7 @@ paths:
         - lang: curl
           label: cURL - 精品剧参考生视频
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -253,11 +315,14 @@ components:
             - 通用场景：选择 `viduq2-pro_reference2video` 或 `viduq2_reference2video`（viduq3-mix）
             - 追求速度与性价比：选择 `viduq2_reference2video`（viduq3-turbo）
           enum:
-            - vidu/viduq2_reference2video
-            - vidu/viduq2-pro_reference2video
+            - vidu/viduq3-mix_reference2video
+            - vidu/viduq3_reference2video
+            - vidu/viduq3-turbo_reference2video
             - vidu/viduq3-ad_reference2video
             - vidu/viduq3-drama_reference2video
-          example: vidu/viduq2_reference2video
+            - vidu/viduq2_reference2video
+            - vidu/viduq2-pro_reference2video
+          example: vidu/viduq3-mix_reference2video
         input:
           type: object
           required:
@@ -301,7 +366,7 @@ components:
                 - 格式：mp4、avi、mov
                 - 分辨率：总像素值不小于 128×128
                 - 宽高比：1:4～4:1
-                - 时长：1～5 秒
+                - 时长：传入 1 个参考视频时为 1～8 秒；传入 2 个参考视频时各为 1～5 秒
                 - 文件大小：不超过 50MB
               minItems: 1
               items:
@@ -348,6 +413,7 @@ components:
             各模型默认值：
             - `vidu/viduq3-ad_reference2video`：可选720P、1080P。默认值为720P
             - `vidu/viduq3-drama_reference2video`：可选720P、1080P。默认值为1080P
+            - `vidu/viduq3-mix_reference2video`：可选540P、720P、1080P。默认值为720P
           enum:
             - 540P
             - 720P
@@ -360,7 +426,7 @@ components:
             生成视频的分辨率，格式为 宽*高 的像素值。
 
             默认值根据 resolution 而定：
-            - resolution=540P 时，size 默认为 960*528
+            - resolution=540P 时，size 默认为 1024*576
             - resolution=720P 时，size 默认为 1280*720
             - resolution=1080P 时，size 默认为 1920*1080
 
@@ -374,21 +440,21 @@ components:
 
             | 分辨率 | 宽高比 | size 取值 |
             |--------|--------|----------|
-            | 540P | 16:9 | 960*540 |
-            | 540P | 4:3 | 720*540 |
-            | 540P | 1:1 | 540*540 |
-            | 540P | 3:4 | 540*720 |
-            | 540P | 9:16 | 540*960 |
+            | 540P | 16:9 | 1024*576 |
+            | 540P | 9:16 | 576*1024 |
+            | 540P | 1:1 | 1024*1024 |
+            | 540P | 4:3 | 1024*768 |
+            | 540P | 3:4 | 768*1024 |
             | 720P | 16:9 | 1280*720 |
-            | 720P | 4:3 | 960*720 |
-            | 720P | 1:1 | 720*720 |
-            | 720P | 3:4 | 720*960 |
             | 720P | 9:16 | 720*1280 |
+            | 720P | 1:1 | 1280*1280 |
+            | 720P | 4:3 | 1280*960 |
+            | 720P | 3:4 | 960*1280 |
             | 1080P | 16:9 | 1920*1080 |
-            | 1080P | 4:3 | 1440*1080 |
-            | 1080P | 1:1 | 1080*1080 |
-            | 1080P | 3:4 | 1080*1440 |
             | 1080P | 9:16 | 1080*1920 |
+            | 1080P | 1:1 | 1808*1808 |
+            | 1080P | 4:3 | 1920*1440 |
+            | 1080P | 3:4 | 1440*1920 |
           example: 1280*720
         duration:
           type: integer
@@ -396,6 +462,22 @@ components:
             生成视频的时长，单位为秒。
 
             > duration 直接影响费用，按秒计费，请在调用前确认模型价格。
+
+            **vidu/viduq3-ad_reference2video：**
+            - 取值为[3, 15]之间的整数，默认值为5
+
+            **vidu/viduq3-drama_reference2video：**
+            - 取值为[2, 15]之间的整数，默认值为5
+            - 当分镜数量过多或明显少于 duration 时，模型可能自动调整时长以保障故事完整性，实际视频时长可能多于或少于 duration 设定值。计费按实际输出时长计算。
+
+            **vidu/viduq3-mix_reference2video：**
+            - 取值为[1, 16]之间的整数，默认值为5
+
+            **vidu/viduq3_reference2video：**
+            - 取值为[1, 16]之间的整数，默认值为5
+
+            **vidu/viduq3-turbo_reference2video：**
+            - 取值为[1, 16]之间的整数，默认值为5
 
             **vidu/viduq2-pro_reference2video：**
             - 取值为 [1, 10] 之间的整数，默认值为 5
@@ -405,14 +487,8 @@ components:
 
             **vidu/viduq2_reference2video：**
             - 取值为 [1, 10] 之间的整数，默认值为 5
-
-            **vidu/viduq3-ad_reference2video：**
-            - 取值为[3, 15]之间的整数，默认值为5
-
-            **vidu/viduq3-drama_reference2video：**
-            - 取值为[2, 15]之间的整数，默认值为5
           minimum: 0
-          maximum: 15
+          maximum: 16
           default: 5
           example: 5
         watermark:
@@ -437,17 +513,17 @@ components:
           minimum: 0
           maximum: 2147483647
           example: 12345
-        sound_effect:
+        audio:
           type: boolean
           description: |-
-            是否为生成的视频添加 AI 音效。
+            是否生成有声视频。开启后模型将根据视频内容自动生成匹配的背景音乐或音效。
 
-            - `false`：默认值，输出无声视频
-            - `true`：输出有声视频
+            - `false`：默认值，输出无声视频。
+            - `true`：输出有声视频。
 
-            **支持的模型：** `vidu/viduq3-ad_reference2video`。
+            **支持模型**：vidu/viduq3-ad_reference2video、vidu/viduq3-mix_reference2video、vidu/viduq3_reference2video、vidu/viduq3-turbo_reference2video。
 
-            > `vidu/viduq3-drama_reference2video` 默认生成有声视频，不支持此参数。
+            > vidu/viduq3-drama_reference2video 不支持该参数，默认输出有声视频。
           default: false
           example: false
     AsyncTaskSubmitResponse:
@@ -551,8 +627,8 @@ components:
               example: 5
             size:
               type: string
-              description: 生成视频的分辨率。示例值：960*528。
-              example: 960*528
+              description: 生成视频的分辨率。格式为 宽*高 的像素值。
+              example: 1024*576
             output_video_duration:
               type: integer
               description: 生成视频的实际时长（秒）。

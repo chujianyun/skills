@@ -36,8 +36,8 @@ info:
   description: AI 鞋靴模特上脚效果图生成。上传模特模板图和鞋靴商品图，自动生成模特上脚效果图。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 华北2（北京）
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -106,9 +106,9 @@ paths:
                       image_count: 0
       x-codeSamples:
         - lang: curl
-          label: curl
+          label: cURL
           source: |-
-            curl --location --request GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   schemas:

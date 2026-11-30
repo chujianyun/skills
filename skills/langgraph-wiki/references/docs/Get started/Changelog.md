@@ -4,6 +4,20 @@
 
 **Subscribe**: Our changelog includes an [RSS feed](https://docs.langchain.com/oss/python/releases/changelog/rss.xml) that can integrate with [Slack](https://slack.com/help/articles/218688467-Add-RSS-feeds-to-Slack), [email](https://zapier.com/apps/email/integrations/rss/1441/send-new-rss-feed-entries-via-email), Discord bots like [Readybot](https://readybot.io/) or [RSS Feeds to Discord Bot](https://rss.app/en/bots/rssfeeds-discord-bot), and other subscription tools.
 
+**Nov 11, 2026**
+
+## `langchain` v1.5.0
+
+LangChain 1.5 adds decision models and decision-driven middleware. This entry also highlights recent improvements across core and integration packages since LangChain 1.4.0.
+
+* **Python 3.11 or later required**: `langchain` 1.5 and `langchain-core` 1.8 drop Python 3.10 support. Upgrade Python before upgrading these packages.
+* **Decisions API**: `langchain_core.decisions` introduces `BaseDecisionModel` for typed, probabilistic answers about text, messages, and structured state. Questions support binary judgments (`Noul`), categorical choices (`Choice`), ordinal scores (`Score`), and bounding boxes (`Box`). ([langchain#41765](https://github.com/langchain-ai/langchain/pull/41765))
+* **Decision-driven middleware (beta)**: `ModelRouterMiddleware` selects a model for each run from your configured choices and instructions. `AutoModeMiddleware` classifies configured tool calls and blocks those it judges risky. Versions of these middleware were previously released in `langchain-typesafe`. They now require an explicit decision model through `classifier=`. ([langchain#41766](https://github.com/langchain-ai/langchain/pull/41766))
+* **TypeSafe 0.1**: `TypeSafeClassifier` implements the Decisions API and adds image inputs and `Box` answers. Its experimental middleware imports are deprecated: use `langchain.agents.middleware` with `classifier=TypeSafeClassifier()`. See the [TypeSafe integration guide](https://docs.langchain.com/oss/python/integrations/providers/typesafe) for usage and migration details.
+* **Consistent refusal handling**: OpenAI and Anthropic refusals use standard `refusal` content blocks. See [Handle a model refusal](https://docs.langchain.com/oss/python/langchain/models.md#handle-a-model-refusal).
+* **Summarization improvements**: `SummarizationMiddleware` accepts a separate model or custom callable through `summarizer=`.
+* **Mid-conversation updates**: Supported models accept [Anthropic system and tool updates](https://docs.langchain.com/oss/python/integrations/chat/anthropic#mid-conversation-system-messages), [OpenAI Responses tool additions](https://docs.langchain.com/oss/python/integrations/chat/openai#add-tools-mid-conversation), and [OpenAI reasoning-effort changes](https://docs.langchain.com/oss/python/integrations/chat/openai#changing-reasoning-effort-mid-conversation) without restarting the conversation.
+
 **Oct 22, 2026**
 
 ## `langchain-core` v1.7.0
@@ -172,7 +186,7 @@ Timeouts and error handlers are Python-only; retry policies continue to work in 
 
 ## `deepagents` v0.5.0
 
-* **[Async subagents](https://docs.langchain.com/oss/python/deepagents/async-subagents.md)**: Deep Agents can launch non-blocking background tasks, so users can continue interacting with the agent while subagents work concurrently. Requires [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md) for sub-agents.
+* **[Async subagents](https://docs.langchain.com/oss/python/deepagents/async-subagents.md)**: Deep Agents can launch non-blocking background tasks, so users can continue interacting with the agent while subagents work concurrently. Requires [LangSmith Deployment](https://docs.langchain.com/langsmith/deploy-overview.md) for sub-agents.
 
 * **Multi-modal support**: The `read_file` tool now supports PDFs, audio, and video files in addition to images.
 

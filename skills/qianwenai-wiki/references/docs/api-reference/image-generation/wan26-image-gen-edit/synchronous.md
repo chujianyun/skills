@@ -23,8 +23,8 @@ info:
   description: Wan2.6 图像生成与编辑 API，支持多图输入、图像编辑及图文交织输出。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -56,7 +56,7 @@ paths:
         - lang: curl
           label: cURL (image editing)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --data '{
@@ -90,7 +90,7 @@ paths:
         - lang: curl
           label: cURL (interleaved text-image, streaming)
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'X-DashScope-Sse: enable' \
@@ -120,42 +120,30 @@ paths:
           source: |-
             import os
             import dashscope
-            from dashscope.aigc.image_generation import ImageGeneration
-            from dashscope.api_entities.dashscope_response import Message
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-
-            api_key = os.getenv("DASHSCOPE_API_KEY")
-
-            message = Message(
-              role="user",
-              # 支持本地文件，例如 "image": "file://umbrella1.png"
-              content=[
-                {
-                  "text": "Generate a tomato and egg stir-fry based on the style of image 1 and the background of image 2"
-                },
-                {
-                  "image": "https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png"
-                },
-                {
-                  "image": "https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp"
-                }
-              ]
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
             )
-            print("----sync call, wait a moment----")
-            rsp = ImageGeneration.call(
-                model='wan2.6-image',
-                api_key=api_key,
-                messages=[message],
-                negative_prompt="",
-                prompt_extend=True,
-                watermark=False,
-                n=1,
-                enable_interleave=False,
-                size="1K"
-              )
 
-            print(rsp)
+            print("----sync call, wait a moment----")
+            job = client.images.generate(
+              model='wan2.6-image',
+              prompt="Generate a tomato and egg stir-fry based on the style of image 1 and the background of image 2",
+              # 参考图列表，支持本地文件，例如 "file://umbrella1.png"
+              image_urls=[
+                "https://cdn.wanx.aliyuncs.com/tmp/pressure/umbrella1.png",
+                "https://img.alicdn.com/imgextra/i3/O1CN01SfG4J41UYn9WNt4X1_!!6000000002530-49-tps-1696-960.webp"
+              ],
+              negative_prompt="",
+              prompt_extend=True,
+              watermark=False,
+              n=1,
+              parameters={"enable_interleave": False},
+              size="1K"
+            )
+            print(job)
         - lang: python
           label: Python - interleaved text-image (streaming)
           source: |-
@@ -164,7 +152,7 @@ paths:
             from dashscope.aigc.image_generation import ImageGeneration
             from dashscope.api_entities.dashscope_response import Message
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
             api_key = os.getenv("DASHSCOPE_API_KEY")
 
@@ -216,7 +204,7 @@ paths:
             public class Main {
 
                 static {
-                    Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
 
                 static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -279,7 +267,7 @@ paths:
             public class Main {
 
                 static {
-                    Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
 
                 static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -465,7 +453,7 @@ components:
           default: false
         watermark:
           type: boolean
-          description: 在图像右下角添加固定文本「AI Generated」的水印标识。
+          description: 在图像右下角添加固定文字水印"AI生成"。
           default: false
         seed:
           type: integer

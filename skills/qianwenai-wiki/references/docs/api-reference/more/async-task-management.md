@@ -9,7 +9,7 @@
 本文档介绍异步任务管理 HTTP API 的完整参数与使用方法。在使用前，请确保已[获取 API Key](/api-reference/preparation/api-key)。所有接口的基础路径为：
 
 ```
-https://dashscope.aliyuncs.com/api/v1/tasks
+https://maas.qianwenaiapi.com/api/v1/tasks
 ```
 
 <Note>
@@ -21,7 +21,7 @@ https://dashscope.aliyuncs.com/api/v1/tasks
 查询指定异步任务的执行结果。接口 QPS 限制为 20 次/账号，任务完成后结果保留 24 小时。
 
 ```bash
-curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -82,7 +82,7 @@ curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
 查询当前账号下的异步任务列表及其状态。接口 QPS 限制为 20 次/账号，仅可查询本账号下的任务。
 
 ```bash
-curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/?start_time=xxx&end_time=xxx&status=xxx' \
+curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/?start_time=xxx&end_time=xxx&status=xxx' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -175,7 +175,7 @@ curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/?start_time=xxx&end_tim
 </Note>
 
 ```bash
-curl -X POST 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}/cancel' \
+curl -X POST 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}/cancel' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -222,3 +222,8 @@ curl -X POST 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}/cancel' \
 | HTTP 状态码 | 错误码                  | 错误信息举例                                                                      | 含义             | 处理方式                     |
 | -------- | -------------------- | --------------------------------------------------------------------------- | -------------- | ------------------------ |
 | 400      | UnsupportedOperation | Failed to cancel the task, please confirm if the task is in PENDING status. | 任务当前状态不支持取消操作。 | 确认任务处于 PENDING 状态后再进行取消。 |
+
+## 其他接口
+
+- [查询任务结果](/api-reference/more/async-task-management/query-result)
+- [取消异步任务](/api-reference/more/async-task-management/cancel-task)

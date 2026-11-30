@@ -14,10 +14,6 @@
   请先[获取 API Key](/api-reference/preparation/api-key) 并[设置为环境变量](/api-reference/preparation/export-api-key-env)。
 </Note>
 
-## 模型信息
-
-免费额度详情请参见[免费额度](/resources/free-quota)，限流信息请在[控制台](https://platform.qianwenai.com/home/benefits)查看。
-
 ## 生成模式
 
 | 模式         | 说明                                                      |
@@ -41,7 +37,7 @@ info:
   version: 1.0.0
   description: 创意海报生成 API
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope
 security:
   - BearerAuth: []
@@ -82,7 +78,7 @@ paths:
         - lang: curl
           label: 生成海报（generate 模式）
           source: |-
-            curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis' \
+            curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
@@ -106,7 +102,7 @@ paths:
         - lang: curl
           label: 生成海报（hrf 模式）
           source: |-
-            curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text2image/image-synthesis' \
+            curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/text2image/image-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \

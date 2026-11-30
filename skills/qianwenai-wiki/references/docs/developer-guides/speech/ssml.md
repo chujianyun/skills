@@ -27,16 +27,16 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
 
 ### 使用限制
 
-- **模型**：cosyvoice-v3.5-flash、cosyvoice-v3.5-plus、cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2。
-- **音色**：克隆音色，以及[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)中标注为支持 SSML 的系统音色。
+- **模型**：qwen-audio-3.1-tts-plus、qwen-audio-3.1-tts-flash、qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3.5-flash、cosyvoice-v3.5-plus、cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2。
+- **音色**：仅复刻音色，以及[Qwen-Audio-TTS音色列表](/developer-guides/speech/voice-list/qwen-audio-tts)和[CosyVoice音色列表](/developer-guides/speech/voice-list/cosyvoice)中标注为支持 SSML 的系统音色可用。
 - **接口**：
   - Java SDK（2.20.3 及以上版本）：支持非流式调用和单向流式调用。
-  - Python SDK（1.23.4 及以上版本）：支持非流式调用和单向流式调用。
+  - Python SDK（2.0.1 及以上版本）：支持非流式调用和单向流式调用。
   - WebSocket API：需将参数 `enable_ssml` 设置为 `true`，且只允许发送一次 continue-task 事件。
   - HTTP API：需将参数 `enable_ssml` 设置为 `true`。
 
 <Note>
-  `cosyvoice-v3.5-plus` 和 `cosyvoice-v3.5-flash` 模型专用于声音复刻场景（不提供系统音色）。使用前，请先参见[声音复刻](/developer-guides/speech/voice-cloning)创建目标音色。
+  `cosyvoice-v3.5-plus` 和 `cosyvoice-v3.5-flash` 模型专用于音色复刻场景（不提供系统音色）。使用前，请先参见[音色复刻](/developer-guides/speech/voice-cloning)创建目标音色。
 </Note>
 
 ### 快速开始
@@ -44,7 +44,7 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
 以下示例展示如何使用 SSML 控制语速进行语音合成。运行前，请完成以下准备工作：
 
 1. [获取 API Key](/developer-guides/administration/api-keys)
-2. 安装 DashScope SDK（Python 1.23.4 及以上版本，Java 2.20.3 及以上版本）。详情请参见[安装 SDK](/api-reference/preparation/install-sdk)。
+2. 安装 DashScope SDK（Python 2.0.1 及以上版本，Java 2.20.3 及以上版本）。详情请参见[安装 SDK](/api-reference/preparation/install-sdk)。
 
 <Tabs>
   <Tab title="Java SDK">
@@ -60,13 +60,13 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
       /**
        * SSML功能说明：
        *     1. 只有非流式调用和单向流式调用支持SSML功能
-       *     2. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
+       *     2. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
        */
       public class Main {
           private static String model = "cosyvoice-v3-flash";
           private static String voice = "longanyang";
           public static void main(String[] args) {
-              Constants.baseWebsocketApiUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/inference";
+              Constants.baseWebsocketApiUrl = "wss://maas.qianwenaiapi.com/api-ws/v1/inference";
               streamAudioDataToSpeaker();
               System.exit(0);
           }
@@ -122,13 +122,13 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
       /**
        * SSML功能说明：
        *     1. 只有非流式调用和单向流式调用支持SSML功能
-       *     2. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
+       *     2. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
        */
       public class Main {
           private static String model = "cosyvoice-v3-flash";
           private static String voice = "longanyang";
           public static void main(String[] args) {
-              Constants.baseWebsocketApiUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/inference";
+              Constants.baseWebsocketApiUrl = "wss://maas.qianwenaiapi.com/api-ws/v1/inference";
               streamAudioDataToSpeaker();
               System.out.println("音频已保存到 output.mp3 文件中");
               System.exit(0);
@@ -224,464 +224,74 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
       # coding=utf-8
       # SSML功能说明：
       #     1. 只有非流式调用和单向流式调用支持SSML功能
-      #     2. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
-      import dashscope
-      from dashscope.audio.tts_v2 import *
+      #     2. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
       import os
-      # 若没有配置环境变量，请用API Key将下行替换为：dashscope.api_key = "sk-xxx"
-      dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY')
-      dashscope.base_websocket_api_url='wss://dashscope.aliyuncs.com/api-ws/v1/inference'
+
+      import dashscope
+
+      # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+      client = dashscope.Client(
+          api_key=os.environ.get('DASHSCOPE_API_KEY'),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
       # 模型
       model = "cosyvoice-v3-flash"
       # 音色
       voice = "longanyang"
-      # 实例化SpeechSynthesizer，并在构造方法中传入模型（model）、音色（voice）等请求参数
-      synthesizer = SpeechSynthesizer(model=model, voice=voice)
       # 非流式调用，阻塞直至音频返回
       # 特殊字符需要进行转义
-      audio = synthesizer.call("<speak rate=\"2\">我的语速比正常人快。</speak>")
+      audio = client.audio.tts.synthesize(
+          "<speak rate=\"2\">我的语速比正常人快。</speak>",
+          model=model,
+          voice=voice,
+          enable_ssml=True)
       # 将音频保存至本地
       with open('output.mp3', 'wb') as f:
           f.write(audio)
-      # 首次发送文本时需建立 WebSocket 连接，因此首包延迟会包含连接建立的耗时
-      print('[Metric] requestId为：{}，首包延迟为：{}毫秒'.format(
-          synthesizer.get_last_request_id(),
-          synthesizer.get_first_package_delay()))
       ```
 
       ```python 单向流式调用
       # coding=utf-8
       # SSML功能说明：
       #     1. 只有非流式调用和单向流式调用支持SSML功能
-      #     2. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
-      import dashscope
-      from dashscope.audio.tts_v2 import *
+      #     2. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
       import os
       from datetime import datetime
+
+      import dashscope
+
       def get_timestamp():
           now = datetime.now()
           formatted_timestamp = now.strftime("[%Y-%m-%d %H:%M:%S.%f]")
           return formatted_timestamp
-      # 若没有配置环境变量，请用API Key将下行替换为：dashscope.api_key = "sk-xxx"
-      dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY')
-      dashscope.base_websocket_api_url='wss://dashscope.aliyuncs.com/api-ws/v1/inference'
+
+      # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+      client = dashscope.Client(
+          api_key=os.environ.get('DASHSCOPE_API_KEY'),
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
       # 模型
       model = "cosyvoice-v3-flash"
       # 音色
       voice = "longanyang"
-      # 定义回调接口
-      class Callback(ResultCallback):
-          _player = None
-          _stream = None
-          def on_open(self):
-              # 打开输出文件，准备写入音频数据
-              self.file = open("output.mp3", "wb")
-              print("连接建立：" + get_timestamp())
-          def on_complete(self):
-              print("语音合成完成，所有合成结果已被接收：" + get_timestamp())
-              if hasattr(self, 'file') and self.file:
-                  self.file.close()
-              # 首次发送文本时需建立 WebSocket 连接，因此首包延迟会包含连接建立的耗时
-              print('[Metric] requestId为：{}，首包延迟为：{}毫秒'.format(
-                  self.synthesizer.get_last_request_id(),
-                  self.synthesizer.get_first_package_delay()))
-          def on_error(self, message: str):
-              print(f"语音合成出现异常：{message}")
-              if hasattr(self, 'file') and self.file:
-                  self.file.close()
-          def on_close(self):
-              print("连接关闭：" + get_timestamp())
-              if hasattr(self, 'file') and self.file:
-                  self.file.close()
-          def on_event(self, message):
-              pass
-          def on_data(self, data: bytes) -> None:
-              print(get_timestamp() + " 二进制音频长度为：" + str(len(data)))
-              # 将音频数据写入文件
-              self.file.write(data)
-      callback = Callback()
-      # 实例化SpeechSynthesizer，并在构造方法中传入模型（model）、音色（voice）等请求参数
-      synthesizer = SpeechSynthesizer(
-          model=model,
-          voice=voice,
-          callback=callback,
-      )
-      # 将synthesizer实例赋值给callback，以便在on_complete中使用
-      callback.synthesizer = synthesizer
-      # 单向流式调用，发送待合成文本，在回调接口的on_data方法中实时获取二进制音频
+      # 单向流式调用，发送待合成文本，逐块实时获取二进制音频
       # 特殊字符需要进行转义
-      synthesizer.call("<speak rate=\"2\">我的语速比正常人快。</speak>")
+      with open("output.mp3", "wb") as f:
+          for chunk in client.audio.tts.stream(
+                  "<speak rate=\"2\">我的语速比正常人快。</speak>",
+                  model=model,
+                  voice=voice,
+                  enable_ssml=True):
+              print(get_timestamp() + " 二进制音频长度为：" + str(len(chunk)))
+              # 将音频数据写入文件
+              f.write(chunk)
+      print("语音合成完成，所有合成结果已被接收：" + get_timestamp())
       ```
     </CodeGroup>
   </Tab>
 
   <Tab title="WebSocket API">
     <Tabs>
-      <Tab title="Go">
-        ```go
-        // SSML功能说明：
-        //     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
-        //     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
-        //     3. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
-        package main
-        import (
-            "encoding/json"
-            "fmt"
-            "net/http"
-            "os"
-            "strings"
-            "time"
-            "github.com/google/uuid"
-            "github.com/gorilla/websocket"
-        )
-        const (
-            wsURL      = "wss://dashscope.aliyuncs.com/api-ws/v1/inference/"
-            outputFile = "output.mp3"
-        )
-        func main() {
-            // 若没有配置环境变量，请用API Key将下行替换为：apiKey := "sk-xxx"
-            apiKey := os.Getenv("DASHSCOPE_API_KEY")
-            // 清空输出文件
-            os.Remove(outputFile)
-            os.Create(outputFile)
-            // 连接WebSocket
-            header := make(http.Header)
-            header.Add("X-DashScope-DataInspection", "enable")
-            header.Add("Authorization", fmt.Sprintf("bearer %s", apiKey))
-            conn, resp, err := websocket.DefaultDialer.Dial(wsURL, header)
-            if err != nil {
-                if resp != nil {
-                    fmt.Printf("连接失败 HTTP状态码: %d\n", resp.StatusCode)
-                }
-                fmt.Println("连接失败:", err)
-                return
-            }
-            defer conn.Close()
-            // 生成任务ID
-            taskID := uuid.New().String()
-            fmt.Printf("生成任务ID: %s\n", taskID)
-            // 发送run-task指令
-            runTaskCmd := map[string]interface{}{
-                "header": map[string]interface{}{
-                    "action":    "run-task",
-                    "task_id":   taskID,
-                    "streaming": "duplex",
-                },
-                "payload": map[string]interface{}{
-                    "task_group": "audio",
-                    "task":       "tts",
-                    "function":   "SpeechSynthesizer",
-                    "model":      "cosyvoice-v3-flash",
-                    "parameters": map[string]interface{}{
-                        "text_type":   "PlainText",
-                        "voice":       "longanyang",
-                        "format":      "mp3",
-                        "sample_rate": 22050,
-                        "volume":      50,
-                        "rate":        1,
-                        "pitch":       1,
-                        // 如果enable_ssml设为true，只允许发送一次continue-task指令，否则会报错“Text request limit violated, expected 1.”
-                        "enable_ssml": true,
-                    },
-                    "input": map[string]interface{}{},
-                },
-            }
-            runTaskJSON, _ := json.Marshal(runTaskCmd)
-            fmt.Printf("发送run-task指令: %s\n", string(runTaskJSON))
-            err = conn.WriteMessage(websocket.TextMessage, runTaskJSON)
-            if err != nil {
-                fmt.Println("发送run-task失败:", err)
-                return
-            }
-            textSent := false
-            // 处理消息
-            for {
-                messageType, message, err := conn.ReadMessage()
-                if err != nil {
-                    fmt.Println("读取消息失败:", err)
-                    break
-                }
-                // 处理二进制消息
-                if messageType == websocket.BinaryMessage {
-                    fmt.Printf("收到二进制消息，长度: %d\n", len(message))
-                    file, _ := os.OpenFile(outputFile, os.O_APPEND|os.O_WRONLY|os.O_CREATE, 0644)
-                    file.Write(message)
-                    file.Close()
-                    continue
-                }
-                // 处理文本消息
-                messageStr := string(message)
-                fmt.Printf("收到文本消息: %s\n", strings.ReplaceAll(messageStr, "\n", ""))
-                // 简单解析JSON获取event类型
-                var msgMap map[string]interface{}
-                if json.Unmarshal(message, &msgMap) == nil {
-                    if header, ok := msgMap["header"].(map[string]interface{}); ok {
-                        if event, ok := header["event"].(string); ok {
-                            fmt.Printf("事件类型: %s\n", event)
-                            switch event {
-                            case "task-started":
-                                fmt.Println("=== 收到task-started事件 ===")
-                                if !textSent {
-                                    // 发送 continue-task 指令，使用SSML功能时，该指令只允许发送一次
-                                    continueTaskCmd := map[string]interface{}{
-                                        "header": map[string]interface{}{
-                                            "action":    "continue-task",
-                                            "task_id":   taskID,
-                                            "streaming": "duplex",
-                                        },
-                                        "payload": map[string]interface{}{
-                                            "input": map[string]interface{}{
-                                                // 特殊字符需要进行转义
-                                                "text": "<speak rate=\"2\">我的语速比正常人快。</speak>",
-                                            },
-                                        },
-                                    }
-                                    continueTaskJSON, _ := json.Marshal(continueTaskCmd)
-                                    fmt.Printf("发送continue-task指令: %s\n", string(continueTaskJSON))
-                                    err = conn.WriteMessage(websocket.TextMessage, continueTaskJSON)
-                                    if err != nil {
-                                        fmt.Println("发送continue-task失败:", err)
-                                        return
-                                    }
-                                    textSent = true
-                                    // 延迟发送finish-task
-                                    time.Sleep(500 * time.Millisecond)
-                                    // 发送finish-task指令
-                                    finishTaskCmd := map[string]interface{}{
-                                        "header": map[string]interface{}{
-                                            "action":    "finish-task",
-                                            "task_id":   taskID,
-                                            "streaming": "duplex",
-                                        },
-                                        "payload": map[string]interface{}{
-                                            "input": map[string]interface{}{},
-                                        },
-                                    }
-                                    finishTaskJSON, _ := json.Marshal(finishTaskCmd)
-                                    fmt.Printf("发送finish-task指令: %s\n", string(finishTaskJSON))
-                                    err = conn.WriteMessage(websocket.TextMessage, finishTaskJSON)
-                                    if err != nil {
-                                        fmt.Println("发送finish-task失败:", err)
-                                        return
-                                    }
-                                }
-                            case "task-finished":
-                                fmt.Println("=== 任务完成 ===")
-                                return
-                            case "task-failed":
-                                fmt.Println("=== 任务失败 ===")
-                                if header["error_message"] != nil {
-                                    fmt.Printf("错误信息: %s\n", header["error_message"])
-                                }
-                                return
-                            case "result-generated":
-                                fmt.Println("收到result-generated事件")
-                            }
-                        }
-                    }
-                }
-            }
-        }
-        ```
-      </Tab>
-
-      <Tab title="C#">
-        ```csharp
-        using System.Net.WebSockets;
-        using System.Text;
-        using System.Text.Json;
-        // SSML功能说明：
-        //     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
-        //     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
-        //     3. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
-        class Program {
-            // 若没有配置环境变量，请用API Key将下行替换为：private static readonly string ApiKey = "sk-xxx"
-            private static readonly string ApiKey = Environment.GetEnvironmentVariable("DASHSCOPE_API_KEY") ?? throw new InvalidOperationException("DASHSCOPE_API_KEY environment variable is not set.");
-            private const string WebSocketUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/inference/";
-            // 输出文件路径
-            private const string OutputFilePath = "output.mp3";
-            // WebSocket客户端
-            private static ClientWebSocket _webSocket = new ClientWebSocket();
-            // 取消令牌源
-            private static CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
-            // 任务ID
-            private static string? _taskId;
-            // 任务是否已启动
-            private static TaskCompletionSource<bool> _taskStartedTcs = new TaskCompletionSource<bool>();
-            static async Task Main(string[] args) {
-                try {
-                    // 清空输出文件
-                    ClearOutputFile(OutputFilePath);
-                    // 连接WebSocket服务
-                    await ConnectToWebSocketAsync(WebSocketUrl);
-                    // 启动接收消息的任务
-                    Task receiveTask = ReceiveMessagesAsync();
-                    // 发送run-task指令
-                    _taskId = GenerateTaskId();
-                    await SendRunTaskCommandAsync(_taskId);
-                    // 等待task-started事件
-                    await _taskStartedTcs.Task;
-                    // 发送 continue-task 指令，使用SSML功能时，该指令只允许发送一次
-                    // 特殊字符需要进行转义
-                    await SendContinueTaskCommandAsync("<speak rate=\"2\">我的语速比正常人快。</speak>");
-                    // 发送finish-task指令
-                    await SendFinishTaskCommandAsync(_taskId);
-                    // 等待接收任务完成
-                    await receiveTask;
-                    Console.WriteLine("任务完成，连接已关闭。");
-                } catch (OperationCanceledException) {
-                    Console.WriteLine("任务被取消。");
-                } catch (Exception ex) {
-                    Console.WriteLine($"发生错误：{ex.Message}");
-                } finally {
-                    _cancellationTokenSource.Cancel();
-                    _webSocket.Dispose();
-                }
-            }
-            private static void ClearOutputFile(string filePath) {
-                if (File.Exists(filePath)) {
-                    File.WriteAllText(filePath, string.Empty);
-                    Console.WriteLine("输出文件已清空。");
-                } else {
-                    Console.WriteLine("输出文件不存在，无需清空。");
-                }
-            }
-            private static async Task ConnectToWebSocketAsync(string url) {
-                var uri = new Uri(url);
-                if (_webSocket.State == WebSocketState.Connecting || _webSocket.State == WebSocketState.Open) {
-                    return;
-                }
-                // 设置WebSocket连接的头部信息
-                _webSocket.Options.SetRequestHeader("Authorization", $"bearer {ApiKey}");
-                _webSocket.Options.SetRequestHeader("X-DashScope-DataInspection", "enable");
-                try {
-                    await _webSocket.ConnectAsync(uri, _cancellationTokenSource.Token);
-                    Console.WriteLine("已成功连接到WebSocket服务。");
-                } catch (OperationCanceledException) {
-                    Console.WriteLine("WebSocket连接被取消。");
-                } catch (Exception ex) {
-                    Console.WriteLine($"WebSocket连接失败: {ex.Message}");
-                    throw;
-                }
-            }
-            private static async Task SendRunTaskCommandAsync(string taskId) {
-                var command = CreateCommand("run-task", taskId, "duplex", new {
-                    task_group = "audio",
-                    task = "tts",
-                    function = "SpeechSynthesizer",
-                    model = "cosyvoice-v3-flash",
-                    parameters = new
-                    {
-                        text_type = "PlainText",
-                        voice = "longanyang",
-                        format = "mp3",
-                        sample_rate = 22050,
-                        volume = 50,
-                        rate = 1,
-                        pitch = 1,
-                        // 如果enable_ssml设为true，只允许发送一次continue-task指令，否则会报错“Text request limit violated, expected 1.”
-                        enable_ssml = true
-                    },
-                    input = new { }
-                });
-                await SendJsonMessageAsync(command);
-                Console.WriteLine("已发送run-task指令。");
-            }
-            private static async Task SendContinueTaskCommandAsync(string text) {
-                if (_taskId == null) {
-                    throw new InvalidOperationException("任务ID未初始化。");
-                }
-                var command = CreateCommand("continue-task", _taskId, "duplex", new {
-                    input = new {
-                        text
-                    }
-                });
-                await SendJsonMessageAsync(command);
-                Console.WriteLine("已发送continue-task指令。");
-            }
-            private static async Task SendFinishTaskCommandAsync(string taskId) {
-                var command = CreateCommand("finish-task", taskId, "duplex", new {
-                    input = new { }
-                });
-                await SendJsonMessageAsync(command);
-                Console.WriteLine("已发送finish-task指令。");
-            }
-            private static async Task SendJsonMessageAsync(string message) {
-                var buffer = Encoding.UTF8.GetBytes(message);
-                try {
-                    await _webSocket.SendAsync(new ArraySegment<byte>(buffer), WebSocketMessageType.Text, true, _cancellationTokenSource.Token);
-                } catch (OperationCanceledException) {
-                    Console.WriteLine("消息发送被取消。");
-                }
-            }
-            private static async Task ReceiveMessagesAsync() {
-                while (_webSocket.State == WebSocketState.Open) {
-                    var response = await ReceiveMessageAsync();
-                    if (response != null) {
-                        var eventStr = response.RootElement.GetProperty("header").GetProperty("event").GetString();
-                        switch (eventStr) {
-                            case "task-started":
-                                Console.WriteLine("任务已启动。");
-                                _taskStartedTcs.TrySetResult(true);
-                                break;
-                            case "task-finished":
-                                Console.WriteLine("任务已完成。");
-                                _cancellationTokenSource.Cancel();
-                                break;
-                            case "task-failed":
-                                Console.WriteLine("任务失败：" + response.RootElement.GetProperty("header").GetProperty("error_message").GetString());
-                                _cancellationTokenSource.Cancel();
-                                break;
-                            default:
-                                // result-generated可在此处理
-                                break;
-                        }
-                    }
-                }
-            }
-            private static async Task<JsonDocument?> ReceiveMessageAsync() {
-                var buffer = new byte[1024 * 4];
-                var segment = new ArraySegment<byte>(buffer);
-                try {
-                    WebSocketReceiveResult result = await _webSocket.ReceiveAsync(segment, _cancellationTokenSource.Token);
-                    if (result.MessageType == WebSocketMessageType.Close) {
-                        await _webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", _cancellationTokenSource.Token);
-                        return null;
-                    }
-                    if (result.MessageType == WebSocketMessageType.Binary) {
-                        // 处理二进制数据
-                        Console.WriteLine("接收到二进制数据...");
-                        // 将二进制数据保存到文件
-                        using (var fileStream = new FileStream(OutputFilePath, FileMode.Append)) {
-                            fileStream.Write(buffer, 0, result.Count);
-                        }
-                        return null;
-                    }
-                    string message = Encoding.UTF8.GetString(buffer, 0, result.Count);
-                    return JsonDocument.Parse(message);
-                } catch (OperationCanceledException) {
-                    Console.WriteLine("消息接收被取消。");
-                    return null;
-                }
-            }
-            private static string GenerateTaskId() {
-                return Guid.NewGuid().ToString("N").Substring(0, 32);
-            }
-            private static string CreateCommand(string action, string taskId, string streaming, object payload) {
-                var command = new {
-                    header = new {
-                        action,
-                        task_id = taskId,
-                        streaming
-                    },
-                    payload
-                };
-                return JsonSerializer.Serialize(command);
-            }
-        }
-        ```
-      </Tab>
-
       <Tab title="PHP">
         示例代码目录结构为：
 
@@ -718,7 +328,7 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
         <!-- SSML功能说明： -->
         <!--     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持 -->
         <!--     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令 -->
-        <!--     3. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色） -->
+        <!--     3. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色） -->
         <?php
         require __DIR__ . '/vendor/autoload.php';
         use Ratchet\Client\Connector;
@@ -726,7 +336,7 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
         use React\Socket\Connector as SocketConnector;
         // 若没有配置环境变量，请用API Key将下行替换为：$api_key = "sk-xxx"
         $api_key = getenv("DASHSCOPE_API_KEY");
-        $websocket_url = 'wss://dashscope.aliyuncs.com/api-ws/v1/inference/'; // WebSocket服务器地址
+        $websocket_url = 'wss://maas.qianwenaiapi.com/api-ws/v1/inference/'; // WebSocket服务器地址
         $output_file = 'output.mp3'; // 输出文件路径
         $loop = Loop::get();
         if (file_exists($output_file)) {
@@ -955,13 +565,13 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
         // SSML功能说明：
         //     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
         //     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
-        //     3. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
+        //     3. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
         import fs from 'fs';
         import WebSocket from 'ws';
         import { v4 as uuid } from 'uuid'; // 用于生成UUID
         // 若没有配置环境变量，请用API Key将下行替换为：const apiKey = "sk-xxx"
         const apiKey = process.env.DASHSCOPE_API_KEY;
-        const url = 'wss://dashscope.aliyuncs.com/api-ws/v1/inference/';
+        const url = 'wss://maas.qianwenaiapi.com/api-ws/v1/inference/';
         // 输出文件路径
         const outputFilePath = 'output.mp3';
         // 清空输出文件
@@ -1131,7 +741,7 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
          * SSML功能说明：
          *     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
          *     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
-         *     3. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
+         *     3. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
          */
         public class TTSWebSocketClient extends WebSocketClient {
             private final String taskId = UUID.randomUUID().toString();
@@ -1223,7 +833,7 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
                     }
                     Map<String, String> headers = new HashMap<>();
                     headers.put("Authorization", "bearer " + apiKey);
-                    TTSWebSocketClient client = new TTSWebSocketClient(new URI("wss://dashscope.aliyuncs.com/api-ws/v1/inference/"), headers);
+                    TTSWebSocketClient client = new TTSWebSocketClient(new URI("wss://maas.qianwenaiapi.com/api-ws/v1/inference/"), headers);
                     client.connect();
                     while (!client.isClosed() && !client.taskFinished) {
                         Thread.sleep(1000);
@@ -1256,7 +866,7 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
         # SSML功能说明：
         #     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
         #     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
-        #     3. 只有cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
+        #     3. 只有qwen-audio-3.0-tts-flash、qwen-audio-3.0-tts-plus、cosyvoice-v3-flash、cosyvoice-v3-plus和cosyvoice-v2模型的复刻音色以及音色列表中标记为支持SSML的系统音色支持SSML功能（例如cosyvoice-v3-flash模型的longanyang音色）
         import websocket
         import json
         import uuid
@@ -1414,9 +1024,438 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
         if __name__ == "__main__":
             # 若没有配置环境变量，请用API Key将下行替换为：API_KEY = "sk-xxx"
             API_KEY = os.environ.get("DASHSCOPE_API_KEY")
-            SERVER_URI = "wss://dashscope.aliyuncs.com/api-ws/v1/inference/"
+            SERVER_URI = "wss://maas.qianwenaiapi.com/api-ws/v1/inference/"
             client = TTSClient(API_KEY, SERVER_URI)
             client.run()
+        ```
+      </Tab>
+
+      <Tab title="Go">
+        ```go expandable
+        // SSML功能说明：
+        //     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
+        //     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
+        // 使用支持 SSML 的复刻音色或系统音色（如 cosyvoice-v3-flash 的 longanyang）；适用模型见本页使用限制。
+
+        package main
+
+        import (
+            "encoding/json"
+            "fmt"
+            "net/http"
+            "os"
+            "strings"
+            "time"
+
+            "github.com/google/uuid"
+            "github.com/gorilla/websocket"
+        )
+
+        const (
+            wsURL      = "wss://maas.qianwenaiapi.com/api-ws/v1/inference/"
+            outputFile = "output.mp3"
+        )
+
+        func main() {
+            // 若没有配置环境变量，请用API Key将下行替换为：apiKey := "sk-xxx"
+            apiKey := os.Getenv("DASHSCOPE_API_KEY")
+
+            // 清空输出文件
+            os.Remove(outputFile)
+            os.Create(outputFile)
+
+            // 连接WebSocket
+            header := make(http.Header)
+            header.Add("X-DashScope-DataInspection", "enable")
+            header.Add("Authorization", fmt.Sprintf("bearer %s", apiKey))
+
+            conn, resp, err := websocket.DefaultDialer.Dial(wsURL, header)
+            if err != nil {
+                if resp != nil {
+                    fmt.Printf("连接失败 HTTP状态码: %d\n", resp.StatusCode)
+                }
+                fmt.Println("连接失败:", err)
+                return
+            }
+            defer conn.Close()
+
+            // 生成任务ID
+            taskID := uuid.New().String()
+            fmt.Printf("生成任务ID: %s\n", taskID)
+
+            // 发送run-task指令
+            runTaskCmd := map[string]interface{}{
+                "header": map[string]interface{}{
+                    "action":    "run-task",
+                    "task_id":   taskID,
+                    "streaming": "duplex",
+                },
+                "payload": map[string]interface{}{
+                    "task_group": "audio",
+                    "task":       "tts",
+                    "function":   "SpeechSynthesizer",
+                    "model":      "cosyvoice-v3-flash",
+                    "parameters": map[string]interface{}{
+                        "text_type":   "PlainText",
+                        "voice":       "longanyang",
+                        "format":      "mp3",
+                        "sample_rate": 22050,
+                        "volume":      50,
+                        "rate":        1,
+                        "pitch":       1,
+                        // 如果enable_ssml设为true，只允许发送一次continue-task指令，否则会报错“Text request limit violated, expected 1.”
+                        "enable_ssml": true,
+                    },
+                    "input": map[string]interface{}{},
+                },
+            }
+
+            runTaskJSON, _ := json.Marshal(runTaskCmd)
+            fmt.Printf("发送run-task指令: %s\n", string(runTaskJSON))
+
+            err = conn.WriteMessage(websocket.TextMessage, runTaskJSON)
+            if err != nil {
+                fmt.Println("发送run-task失败:", err)
+                return
+            }
+
+            textSent := false
+
+            // 处理消息
+            for {
+                messageType, message, err := conn.ReadMessage()
+                if err != nil {
+                    fmt.Println("读取消息失败:", err)
+                    break
+                }
+
+                // 处理二进制消息
+                if messageType == websocket.BinaryMessage {
+                    fmt.Printf("收到二进制消息，长度: %d\n", len(message))
+                    file, _ := os.OpenFile(outputFile, os.O_APPEND|os.O_WRONLY|os.O_CREATE, 0644)
+                    file.Write(message)
+                    file.Close()
+                    continue
+                }
+
+                // 处理文本消息
+                messageStr := string(message)
+                fmt.Printf("收到文本消息: %s\n", strings.ReplaceAll(messageStr, "\n", ""))
+
+                // 简单解析JSON获取event类型
+                var msgMap map[string]interface{}
+                if json.Unmarshal(message, &msgMap) == nil {
+                    if header, ok := msgMap["header"].(map[string]interface{}); ok {
+                        if event, ok := header["event"].(string); ok {
+                            fmt.Printf("事件类型: %s\n", event)
+
+                            switch event {
+                            case "task-started":
+                                fmt.Println("=== 收到task-started事件 ===")
+
+                                if !textSent {
+                                    // 发送 continue-task 指令，使用SSML功能时，该指令只允许发送一次
+                                    continueTaskCmd := map[string]interface{}{
+                                        "header": map[string]interface{}{
+                                            "action":    "continue-task",
+                                            "task_id":   taskID,
+                                            "streaming": "duplex",
+                                        },
+                                        "payload": map[string]interface{}{
+                                            "input": map[string]interface{}{
+                                                // 特殊字符需要进行转义
+                                                "text": "<speak rate=\"2\">我的语速比正常人快。</speak>",
+                                            },
+                                        },
+                                    }
+
+                                    continueTaskJSON, _ := json.Marshal(continueTaskCmd)
+                                    fmt.Printf("发送continue-task指令: %s\n", string(continueTaskJSON))
+
+                                    err = conn.WriteMessage(websocket.TextMessage, continueTaskJSON)
+                                    if err != nil {
+                                        fmt.Println("发送continue-task失败:", err)
+                                        return
+                                    }
+
+                                    textSent = true
+
+                                    // 延迟发送finish-task
+                                    time.Sleep(500 * time.Millisecond)
+
+                                    // 发送finish-task指令
+                                    finishTaskCmd := map[string]interface{}{
+                                        "header": map[string]interface{}{
+                                            "action":    "finish-task",
+                                            "task_id":   taskID,
+                                            "streaming": "duplex",
+                                        },
+                                        "payload": map[string]interface{}{
+                                            "input": map[string]interface{}{},
+                                        },
+                                    }
+
+                                    finishTaskJSON, _ := json.Marshal(finishTaskCmd)
+                                    fmt.Printf("发送finish-task指令: %s\n", string(finishTaskJSON))
+
+                                    err = conn.WriteMessage(websocket.TextMessage, finishTaskJSON)
+                                    if err != nil {
+                                        fmt.Println("发送finish-task失败:", err)
+                                        return
+                                    }
+                                }
+
+                            case "task-finished":
+                                fmt.Println("=== 任务完成 ===")
+                                return
+
+                            case "task-failed":
+                                fmt.Println("=== 任务失败 ===")
+                                if header["error_message"] != nil {
+                                    fmt.Printf("错误信息: %s\n", header["error_message"])
+                                }
+                                return
+
+                            case "result-generated":
+                                fmt.Println("收到result-generated事件")
+                            }
+                        }
+                    }
+                }
+            }
+        }
+        ```
+      </Tab>
+
+      <Tab title="C#">
+        ```csharp expandable
+        using System.Net.WebSockets;
+        using System.Text;
+        using System.Text.Json;
+
+        // SSML功能说明：
+        //     1. 在发送run-task指令时，将参数enable_ssml设置为true，以开启SSML支持
+        //     2. 通过continue-task指令发送包含SSML的文本，且只允许发送一次continue-task指令
+        // 使用支持 SSML 的复刻音色或系统音色（如 cosyvoice-v3-flash 的 longanyang）；适用模型见本页使用限制。
+        class Program {
+            // 若没有配置环境变量，请用API Key将下行替换为：private static readonly string ApiKey = "sk-xxx"
+            private static readonly string ApiKey = Environment.GetEnvironmentVariable("DASHSCOPE_API_KEY") ?? throw new InvalidOperationException("DASHSCOPE_API_KEY environment variable is not set.");
+
+            private const string WebSocketUrl = "wss://maas.qianwenaiapi.com/api-ws/v1/inference/";
+            // 输出文件路径
+            private const string OutputFilePath = "output.mp3";
+
+            // WebSocket客户端
+            private static ClientWebSocket _webSocket = new ClientWebSocket();
+            // 取消令牌源
+            private static CancellationTokenSource _cancellationTokenSource = new CancellationTokenSource();
+            // 任务ID
+            private static string? _taskId;
+            // 任务是否已启动
+            private static TaskCompletionSource<bool> _taskStartedTcs = new TaskCompletionSource<bool>();
+
+            static async Task Main(string[] args) {
+                try {
+                    // 清空输出文件
+                    ClearOutputFile(OutputFilePath);
+
+                    // 连接WebSocket服务
+                    await ConnectToWebSocketAsync(WebSocketUrl);
+
+                    // 启动接收消息的任务
+                    Task receiveTask = ReceiveMessagesAsync();
+
+                    // 发送run-task指令
+                    _taskId = GenerateTaskId();
+                    await SendRunTaskCommandAsync(_taskId);
+
+                    // 等待task-started事件
+                    await _taskStartedTcs.Task;
+
+                    // 发送 continue-task 指令，使用SSML功能时，该指令只允许发送一次
+                    // 特殊字符需要进行转义
+                    await SendContinueTaskCommandAsync("<speak rate=\"2\">我的语速比正常人快。</speak>");
+
+                    // 发送finish-task指令
+                    await SendFinishTaskCommandAsync(_taskId);
+
+                    // 等待接收任务完成
+                    await receiveTask;
+
+                    Console.WriteLine("任务完成，连接已关闭。");
+                } catch (OperationCanceledException) {
+                    Console.WriteLine("任务被取消。");
+                } catch (Exception ex) {
+                    Console.WriteLine($"发生错误：{ex.Message}");
+                } finally {
+                    _cancellationTokenSource.Cancel();
+                    _webSocket.Dispose();
+                }
+            }
+
+            private static void ClearOutputFile(string filePath) {
+                if (File.Exists(filePath)) {
+                    File.WriteAllText(filePath, string.Empty);
+                    Console.WriteLine("输出文件已清空。");
+                } else {
+                    Console.WriteLine("输出文件不存在，无需清空。");
+                }
+            }
+
+            private static async Task ConnectToWebSocketAsync(string url) {
+                var uri = new Uri(url);
+                if (_webSocket.State == WebSocketState.Connecting || _webSocket.State == WebSocketState.Open) {
+                    return;
+                }
+
+                // 设置WebSocket连接的头部信息
+                _webSocket.Options.SetRequestHeader("Authorization", $"bearer {ApiKey}");
+                _webSocket.Options.SetRequestHeader("X-DashScope-DataInspection", "enable");
+
+                try {
+                    await _webSocket.ConnectAsync(uri, _cancellationTokenSource.Token);
+                    Console.WriteLine("已成功连接到WebSocket服务。");
+                } catch (OperationCanceledException) {
+                    Console.WriteLine("WebSocket连接被取消。");
+                } catch (Exception ex) {
+                    Console.WriteLine($"WebSocket连接失败: {ex.Message}");
+                    throw;
+                }
+            }
+
+            private static async Task SendRunTaskCommandAsync(string taskId) {
+                var command = CreateCommand("run-task", taskId, "duplex", new {
+                    task_group = "audio",
+                    task = "tts",
+                    function = "SpeechSynthesizer",
+                    model = "cosyvoice-v3-flash",
+                    parameters = new
+                    {
+                        text_type = "PlainText",
+                        voice = "longanyang",
+                        format = "mp3",
+                        sample_rate = 22050,
+                        volume = 50,
+                        rate = 1,
+                        pitch = 1,
+                        // 如果enable_ssml设为true，只允许发送一次continue-task指令，否则会报错“Text request limit violated, expected 1.”
+                        enable_ssml = true
+                    },
+                    input = new { }
+                });
+
+                await SendJsonMessageAsync(command);
+                Console.WriteLine("已发送run-task指令。");
+            }
+
+            private static async Task SendContinueTaskCommandAsync(string text) {
+                if (_taskId == null) {
+                    throw new InvalidOperationException("任务ID未初始化。");
+                }
+
+                var command = CreateCommand("continue-task", _taskId, "duplex", new {
+                    input = new {
+                        text
+                    }
+                });
+
+                await SendJsonMessageAsync(command);
+                Console.WriteLine("已发送continue-task指令。");
+            }
+
+            private static async Task SendFinishTaskCommandAsync(string taskId) {
+                var command = CreateCommand("finish-task", taskId, "duplex", new {
+                    input = new { }
+                });
+
+                await SendJsonMessageAsync(command);
+                Console.WriteLine("已发送finish-task指令。");
+            }
+
+            private static async Task SendJsonMessageAsync(string message) {
+                var buffer = Encoding.UTF8.GetBytes(message);
+                try {
+                    await _webSocket.SendAsync(new ArraySegment<byte>(buffer), WebSocketMessageType.Text, true, _cancellationTokenSource.Token);
+                } catch (OperationCanceledException) {
+                    Console.WriteLine("消息发送被取消。");
+                }
+            }
+
+            private static async Task ReceiveMessagesAsync() {
+                while (_webSocket.State == WebSocketState.Open) {
+                    var response = await ReceiveMessageAsync();
+                    if (response != null) {
+                        var eventStr = response.RootElement.GetProperty("header").GetProperty("event").GetString();
+                        switch (eventStr) {
+                            case "task-started":
+                                Console.WriteLine("任务已启动。");
+                                _taskStartedTcs.TrySetResult(true);
+                                break;
+                            case "task-finished":
+                                Console.WriteLine("任务已完成。");
+                                _cancellationTokenSource.Cancel();
+                                break;
+                            case "task-failed":
+                                Console.WriteLine("任务失败：" + response.RootElement.GetProperty("header").GetProperty("error_message").GetString());
+                                _cancellationTokenSource.Cancel();
+                                break;
+                            default:
+                                // result-generated可在此处理
+                                break;
+                        }
+                    }
+                }
+            }
+
+            private static async Task<JsonDocument?> ReceiveMessageAsync() {
+                var buffer = new byte[1024 * 4];
+                var segment = new ArraySegment<byte>(buffer);
+
+                try {
+                    WebSocketReceiveResult result = await _webSocket.ReceiveAsync(segment, _cancellationTokenSource.Token);
+
+                    if (result.MessageType == WebSocketMessageType.Close) {
+                        await _webSocket.CloseAsync(WebSocketCloseStatus.NormalClosure, "Closing", _cancellationTokenSource.Token);
+                        return null;
+                    }
+
+                    if (result.MessageType == WebSocketMessageType.Binary) {
+                        // 处理二进制数据
+                        Console.WriteLine("接收到二进制数据...");
+
+                        // 将二进制数据保存到文件
+                        using (var fileStream = new FileStream(OutputFilePath, FileMode.Append)) {
+                            fileStream.Write(buffer, 0, result.Count);
+                        }
+
+                        return null;
+                    }
+
+                    string message = Encoding.UTF8.GetString(buffer, 0, result.Count);
+                    return JsonDocument.Parse(message);
+                } catch (OperationCanceledException) {
+                    Console.WriteLine("消息接收被取消。");
+                    return null;
+                }
+            }
+
+            private static string GenerateTaskId() {
+                return Guid.NewGuid().ToString("N").Substring(0, 32);
+            }
+
+            private static string CreateCommand(string action, string taskId, string streaming, object payload) {
+                var command = new {
+                    header = new {
+                        action,
+                        task_id = taskId,
+                        streaming
+                    },
+                    payload
+                };
+
+                return JsonSerializer.Serialize(command);
+            }
+        }
         ```
       </Tab>
     </Tabs>
@@ -1424,18 +1463,17 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
 
   <Tab title="cURL">
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation' \
+    curl -X POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/tts/SpeechSynthesizer' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --header 'Content-Type: application/json' \
-    --header 'X-DashScope-DataInspection: enable' \
     --data '{
         "model": "cosyvoice-v3-flash",
         "input": {
-            "text": "<speak rate=\"2\">我的语速比正常人快。</speak>"
-        },
-        "parameters": {
+            "text": "<speak rate=\"2\">我的语速比正常人快。</speak>",
             "voice": "longanyang",
-            "format": "mp3"
+            "format": "mp3",
+            "sample_rate": 24000,
+            "enable_ssml": true
         }
     }'
     ```
@@ -1468,16 +1506,37 @@ CosyVoice 还支持解析文本中嵌入的 LaTeX 公式，并按照符合中文
 
 **属性**
 
-| 属性                    | 类型     | 必填 | 说明                                                                                                                                                                                                                                                                        |
-| --------------------- | ------ | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| voice                 | String | 否  | 音色名称。覆盖 API 参数 `voice`。参见[音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)。                                                                                                                                                                                    |
-| rate                  | String | 否  | 语速。覆盖 API 参数 `speech_rate`。推荐范围：0.5 \~ 2，默认值 1。大于 1 加速，小于 1 减速。                                                                                                                                                                                                           |
-| pitch                 | String | 否  | 音调。覆盖 API 参数 `pitch_rate`。推荐范围：0.5 \~ 2，默认值 1。大于 1 升高，小于 1 降低。                                                                                                                                                                                                            |
-| volume                | String | 否  | 音量。覆盖 API 参数 `volume`。取值范围：0 \~ 100，默认值 50。                                                                                                                                                                                                                               |
-| effect                | String | 否  | 音效。可选值：`robot`、`lolita`（活泼女声）、`lowpass`、`echo`、`eq`（均衡器，高级）、`lpfilter`（低通滤波器，高级）、`hpfilter`（高通滤波器，高级）。`eq`、`lpfilter`、`hpfilter` 需配合 `effectValue` 使用。每个标签只能设置一种音效。音效会增加延迟。                                                                                               |
-| effectValue           | String | 否  | 自定义 `effect` 参数。`eq`：8 个以空格分隔的整数（-20 \~ 20），分别对应 `["40 Hz", "100 Hz", "200 Hz", "400 Hz", "800 Hz", "1600 Hz", "4000 Hz", "12000 Hz"]` 频段的增益，示例：`"1 1 1 1 1 1 1 1"`。`lpfilter`：整数频率，范围 (0, sample\_rate/2]，示例：`"800"`。`hpfilter`：整数频率，范围 (0, sample\_rate/2]，示例：`"1200"`。 |
-| bgm                   | String | 否  | 背景音乐 URL。文件需存放在 OSS 上，权限至少为公共读。URL 中的 XML 特殊字符需转义。要求：16 kHz 采样率、单声道、WAV 格式、16-bit。如果合成音频长于背景音乐，音乐将循环播放。                                                                                                                                                                   |
-| backgroundMusicVolume | String | 否  | 背景音乐音量。                                                                                                                                                                                                                                                                   |
+<ParamField path="voice" type="String，可选">
+  音色名称。覆盖 API 参数 `voice`。参见[音色列表](/developer-guides/speech/voice-list/cosyvoice)。
+</ParamField>
+
+<ParamField path="rate" type="String，可选">
+  语速。覆盖 API 参数 `rate`。推荐范围：0.5 \~ 2，默认值 1。大于 1 加速，小于 1 减速。
+</ParamField>
+
+<ParamField path="pitch" type="String，可选">
+  音调。覆盖 API 参数 `pitch`。推荐范围：0.5 \~ 2，默认值 1。大于 1 升高，小于 1 降低。
+</ParamField>
+
+<ParamField path="volume" type="String，可选">
+  音量。覆盖 API 参数 `volume`。取值范围：0 \~ 100，默认值 50。
+</ParamField>
+
+<ParamField path="effect" type="String，可选">
+  音效。可选值：`robot`、`lolita`（活泼女声）、`lowpass`、`echo`、`eq`（均衡器，高级）、`lpfilter`（低通滤波器，高级）、`hpfilter`（高通滤波器，高级）。`eq`、`lpfilter`、`hpfilter` 需配合 `effectValue` 使用。每个标签只能设置一种音效。音效会增加延迟。
+</ParamField>
+
+<ParamField path="effectValue" type="String，可选">
+  自定义 `effect` 参数。`eq`：8 个以空格分隔的整数（-20 \~ 20），分别对应 `["40 Hz", "100 Hz", "200 Hz", "400 Hz", "800 Hz", "1600 Hz", "4000 Hz", "12000 Hz"]` 频段的增益，示例：`"1 1 1 1 1 1 1 1"`。`lpfilter`：整数频率，范围 (0, sample\_rate/2]，示例：`"800"`。`hpfilter`：整数频率，范围 (0, sample\_rate/2]，示例：`"1200"`。
+</ParamField>
+
+<ParamField path="bgm" type="String，可选">
+  背景音乐 URL。文件需存放在 OSS 上，权限至少为公共读。URL 中的 XML 特殊字符需转义。要求：16 kHz 采样率、单声道、WAV 格式、16-bit。如果合成音频长于背景音乐，音乐将循环播放。
+</ParamField>
+
+<ParamField path="backgroundMusicVolume" type="String，可选">
+  背景音乐音量。
+</ParamField>
 
 **示例**
 
@@ -1603,9 +1662,9 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 **属性**
 
-| 属性   | 类型     | 必填 | 说明                                                       |
-| ---- | ------ | -- | -------------------------------------------------------- |
-| time | String | 否  | 停顿时长，如 `"2s"` 或 `"50ms"`。秒为单位：1 \~ 10。毫秒为单位：50 \~ 10000。 |
+<ParamField path="time" type="String，可选">
+  停顿时长，如 `"2s"` 或 `"50ms"`。秒为单位：1 \~ 10。毫秒为单位：50 \~ 10000。
+</ParamField>
 
 **示例**
 
@@ -1629,9 +1688,9 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 **属性**
 
-| 属性    | 类型     | 必填 | 说明       |
-| ----- | ------ | -- | -------- |
-| alias | String | 是  | 替代朗读的文本。 |
+<ParamField path="alias" type="String，必填">
+  替代朗读的文本。
+</ParamField>
 
 **示例**
 
@@ -1655,10 +1714,13 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 **属性**
 
-| 属性       | 类型     | 必填 | 说明                                                                                                              |
-| -------- | ------ | -- | --------------------------------------------------------------------------------------------------------------- |
-| alphabet | String | 是  | 发音类型：`"py"`（拼音）或 `"cmu"`（音标）。参见 [The CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict)。 |
-| ph       | String | 是  | 拼音或音标符号。每个汉字的拼音之间用空格分隔，音节数必须与字数一致。每个音节带声调号（1 \~ 5，其中 5 为轻声）。                                                    |
+<ParamField path="alphabet" type="String，必填">
+  发音类型：`"py"`（拼音）或 `"cmu"`（音标）。参见 [The CMU Pronouncing Dictionary](http://www.speech.cs.cmu.edu/cgi-bin/cmudict)。
+</ParamField>
+
+<ParamField path="ph" type="String，必填">
+  拼音或音标符号。每个汉字的拼音之间用空格分隔，音节数必须与字数一致。每个音节带声调号（1 \~ 5，其中 5 为轻声）。
+</ParamField>
 
 **示例**
 
@@ -1686,9 +1748,9 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 **属性**
 
-| 属性  | 类型     | 必填 | 说明                                                                                       |
-| --- | ------ | -- | ---------------------------------------------------------------------------------------- |
-| src | String | 是  | 音频 URL。文件需存放在 OSS 上，权限至少为公共读。URL 中的 XML 特殊字符需转义。要求：16 kHz 采样率、单声道、WAV 格式、16-bit，最大 2 MB。 |
+<ParamField path="src" type="String，必填">
+  音频 URL。文件需存放在 OSS 上，权限至少为公共读。URL 中的 XML 特殊字符需转义。要求：16 kHz 采样率、单声道、WAV 格式、16-bit，最大 2 MB。
+</ParamField>
 
 如果音频不是 WAV 格式，可使用 `ffmpeg` 转换：
 
@@ -1722,13 +1784,28 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 **属性**
 
-| 属性           | 类型     | 必填 | 说明                                                                                                                                                                                       |
-| ------------ | ------ | -- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| interpret-as | String | 是  | 文本类型。可选值：`cardinal`（数字）、`digits`（逐位数字）、`telephone`（电话号码）、`name`（姓名）、`address`（地址）、`id`（账号名/昵称）、`characters`（逐字符）、`punctuation`（标点）、`date`（日期）、`time`（时间）、`currency`（货币）、`measure`（度量单位）。 |
+<ParamField path="interpret-as" type="String，必填">
+  文本类型。可选值：`cardinal`（数字）、`digits`（逐位数字）、`telephone`（电话号码）、`name`（姓名）、`address`（地址）、`id`（账号名/昵称）、`characters`（逐字符）、`punctuation`（标点）、`date`（日期）、`time`（时间）、`currency`（货币）、`measure`（度量单位）。
+</ParamField>
 
 ##### cardinal
 
 `cardinal` 支持的格式：
+
+**中文输出**
+
+| 格式             | 示例      | 中文输出     | 说明                                                                                                 |
+| -------------- | ------- | -------- | -------------------------------------------------------------------------------------------------- |
+| 数字串            | 145     | 一百四十五    | 整数输入范围：20位以内的正负整数，\[-99999999999999999999, 99999999999999999999]。小数输入范围：对小数点后小数的位数没有特殊限制，建议不超过10位。 |
+| 负号+数字串         | -145    | 负一百四十五   |                                                                                                    |
+| 以逗号分隔3位数字串     | 10,000  | 一万       |                                                                                                    |
+| 负号+以逗号分隔3位数字串  | -10,124 | 负一万一百二十四 |                                                                                                    |
+| 数字串+小数点+2个零    | 10.00   | 十        |                                                                                                    |
+| 负号+数字串+小数点+2个零 | -110.00 | 负一百一十    |                                                                                                    |
+| 数字串+小数点+数字串    | 79.090  | 七十九点零九零  |                                                                                                    |
+| 负号+数字串+小数点+数字串 | -79.001 | 负七十九点零零一 |                                                                                                    |
+
+**英文输出**
 
 | 格式                      | 示例        | 英文读法                                           | 说明                                                                      |
 | ----------------------- | --------- | ---------------------------------------------- | ----------------------------------------------------------------------- |
@@ -1770,6 +1847,14 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 `digits` 支持的格式：
 
+**中文输出**
+
+| 格式  | 示例        | 中文输出      | 说明                                           |
+| --- | --------- | --------- | -------------------------------------------- |
+| 数字串 | 129090909 | 一二九零九零九零九 | 对数字串的长度没有特殊限制，建议不超过20位。当数字串超过10位时，每个数字后插入停顿。 |
+
+**英文输出**
+
 | 格式                     | 示例            | 英文读法                                                 | 说明                    |
 | ---------------------- | ------------- | ---------------------------------------------------- | --------------------- |
 | 纯数字                    | 12034         | one two zero three four                              | 无严格长度限制，建议不超过 20 个字符。 |
@@ -1792,6 +1877,61 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 ##### telephone
 
 `telephone` 支持的格式：
+
+**中文输出**
+
+| 格式              | 示例                      | 中文输出                   | 说明                                                                           |
+| --------------- | ----------------------- | ---------------------- | ---------------------------------------------------------------------------- |
+| 座机号             | 4930286                 | 四九三 零二八六               | 支持7\~8位座机号，支持空格和"-"作为分隔符。其中，7位座机号支持"3-4"的数字分隔方式；8位座机号支持"4-4"的数字分隔方式。         |
+|                 | 493 0286                | 四九三 零二八六               |                                                                              |
+|                 | 493-0286                | 四九三 零二八六               |                                                                              |
+|                 | 62552560                | 六二五五 二五六零              |                                                                              |
+|                 | 6255 2560               | 六二五五 二五六零              |                                                                              |
+|                 | 6255-2560               | 六二五五 二五六零              |                                                                              |
+| 座机号+分机号         | 4930286-109             | 四九三 零二八六 转幺零九          | 支持1\~4位分机号。                                                                  |
+|                 | 4930286转109             | 四九三 零二八六 转幺零九          |                                                                              |
+|                 | 4930286分机109            | 四九三 零二八六 分机幺零九         |                                                                              |
+|                 | 4930286分机号109           | 四九三 零二八六 分机号幺零九        |                                                                              |
+| 区号+座机号          | 01062552560             | 零幺零 六二五五 二五六零          | 支持区号：010、02x、03xx、04xx、05xx、07xx、08xx、09xx。                                  |
+|                 | 010 62552560            | 零幺零 六二五五 二五六零          |                                                                              |
+|                 | 010 6255 2560           | 零幺零 六二五五 二五六零          |                                                                              |
+|                 | 010 6255-2560           | 零幺零 六二五五 二五六零          |                                                                              |
+|                 | 010-62552560            | 零幺零 六二五五 二五六零          |                                                                              |
+|                 | 010-6255-2560           | 零幺零 六二五五 二五六零          |                                                                              |
+|                 | (010)62552560           | 零幺零 六二五五 二五六零          |                                                                              |
+|                 | 03198907098             | 零三幺九 八九零 七零九八          |                                                                              |
+|                 | 0319-8907098            | 三幺九 八九零 七零九八           |                                                                              |
+| 区号+座机号+分机号      | 010 62552560-109        | 零幺零 六二五五 二五六零 转幺零九     |                                                                              |
+|                 | 010-62552560-109        | 零幺零 六二五五 二五六零 转幺零九     |                                                                              |
+|                 | (010)62552560-109       | 零幺零 六二五五 二五六零 转幺零九     |                                                                              |
+|                 | (010)62552560转109       | 零幺零 六二五五 二五六零 转幺零九     |                                                                              |
+|                 | (010)62552560分机109      | 零幺零 六二五五 二五六零 分机幺零九    |                                                                              |
+|                 | (010)62552560分机号109     | 零幺零 六二五五 二五六零 分机号幺零九   |                                                                              |
+| 国家代码+区号+座机号     | 86-010-62791627         | 八六 零幺零 六二七九 幺六二七       | 支持国家代码：86、(86)、+86、(+86)、0086，统一读为"八六"。                                      |
+|                 | (86)10-62791627         | 八六 幺零 六二七九 幺六二七        |                                                                              |
+|                 | +86-010-62791627        | 八六 零幺零 六二七九 幺六二七       |                                                                              |
+|                 | 0086-10-62791627        | 八六 幺零 六二七九 幺六二七        |                                                                              |
+|                 | (+86)-10-6279 1627      | 八六 幺零 六二七九 幺六二七        |                                                                              |
+| 国家代码+区号+座机号+分机号 | (86)21-58118818-207     | 八六 二幺 五八幺幺 八八幺八 转二零七   |                                                                              |
+|                 | (86)021-5811-8818-207   | 八六 零二幺 五八幺幺 八八幺八 转二零七  |                                                                              |
+|                 | (86)021-58118818转207    | 八六 零二幺 五八幺幺 八八幺八 转二零七  |                                                                              |
+|                 | (86)21-5811-8818分机207   | 八六 二幺 五八幺幺 八八幺八 分机二零七  |                                                                              |
+|                 | +86-021-58118818分机号207  | 八六 零二幺 五八幺幺 八八幺八分机号二零七 |                                                                              |
+| 手机号             | 139 0000 5678           | 幺三九 零零零零 五六七八          | 支持11位手机号，支持3-3-5、3-4-4两种数字分隔方式。                                              |
+|                 | 139-000-05678           | 幺三九 零零零 零五六七八          |                                                                              |
+|                 | 139 000 05678           | 幺三九 零零零 零五六七八          |                                                                              |
+| 国家代码+手机号        | +86-13900005678         | 八六 幺三九 零零零零 五六七八       |                                                                              |
+|                 | (+86)-139-0000-5678     | 八六 幺三九 零零零零 五六七八       |                                                                              |
+|                 | +8613900005678          | 八六 幺三九 零零零零 五六七八       |                                                                              |
+|                 | 0086-139 000 05678      | 八六 幺三九 零零零 零五六七八       |                                                                              |
+| 服务号             | 123                     | 幺二三                    | 支持常用的服务号。支持以400/800开头的10位服务号，支持以"3-3-4"的数字分隔方式。支持以12530/17951/12593开头的16位号码。 |
+|                 | 95678                   | 九五六七八                  |                                                                              |
+|                 | 4008110510              | 四零零 八幺幺 零五幺零           |                                                                              |
+|                 | 800-810-8888            | 八零零 八幺零 八八八八           |                                                                              |
+|                 | 1253013520638377        | 幺二五三零 幺三五 二零六三 八三七七    |                                                                              |
+| 其他              | (86)(21)9899-80800-0909 | 八六 二幺 九八九九 八零八零零 零九零九  | 支持"数字串+分隔符（左右括号、-）"方式。                                                       |
+
+**英文输出**
 
 | 格式                                     | 示例            | 英文读法                                               | 说明                    |
 | -------------------------------------- | ------------- | -------------------------------------------------- | --------------------- |
@@ -1826,6 +1966,19 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 ##### address
 
+`address` 支持的格式：
+
+**中文输出**
+
+| 格式     | 示例                  | 中文输出                | 说明                     |
+| ------ | ------------------- | ------------------- | ---------------------- |
+| 常用地址格式 | 元和镇嘉元30-9           | 元和镇嘉元三十杠九           | 支持常用地址格式。此处地址指标准的邮寄地址。 |
+|        | 市台路388弄1107-1108号   | 市台路三八八弄幺幺零七杠幺幺零八号   |                        |
+|        | 华润二十四城六期锦云府3-1-3205 | 华润二十四城六期锦云府三杠一杠三二零五 |                        |
+|        | 圣华名都大厦2幢2006室       | 圣华名都大厦二幢二零零六室       |                        |
+|        | 五常街道庭院5幢4单元201      | 五常街道庭院五幢四单元二零幺      |                        |
+|        | 芙蓉江路150弄19号         | 芙蓉江路幺五零弄十九号         |                        |
+
 <Note>
   英文文本不支持该格式。
 </Note>
@@ -1839,6 +1992,14 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 ```
 
 ##### id
+
+`id` 支持的格式：
+
+| 格式  | 示例         | 输出                  | 说明                                                 |
+| --- | ---------- | ------------------- | -------------------------------------------------- |
+| 字符串 | dell0101   | D E L L 零 一 零 一     | 大小写英文字符、阿拉伯数字0\~9、下划线。输出的空格表示每个字符之间插入停顿，即字符一个一个地读。 |
+|     | myid\_1998 | M Y I D 下划线 一 九 九 八 |                                                    |
+|     | AiTest     | A I T E S T         |                                                    |
 
 <Note>
   英文文本的效果与 `characters` 相同。
@@ -1855,6 +2016,21 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 ##### characters
 
 `characters` 支持的格式：
+
+**中文输出**
+
+| 格式  | 示例                  | 中文输出                                | 说明                                                                                          |
+| --- | ------------------- | ----------------------------------- | ------------------------------------------------------------------------------------------- |
+| 字符串 | ISBN 1-001-099098-1 | I S B N 一 杠 零 零 一 杠 零 九 九 零 九 八 杠 一 | 支持中文汉字、大小写英文字符、阿拉伯数字0\~9以及部分全角和半角字符。输出的空格表示每个字符之间插入停顿，即字符一个一个地读。标签内的文本如果包含XML的特殊字符，需要做字符转义。 |
+|     | x10b2345\_u         | x 一 零 b 二 三 四 五 下划线 u               |                                                                                             |
+|     | v1.0.1              | v 一 点 零 点 一                         |                                                                                             |
+|     | 版本号2.0              | 版本号二 点 零                            |                                                                                             |
+|     | 苏M MA000            | 苏M M A 零 零 零                        |                                                                                             |
+|     | 空中客车A330            | 空中客车A 三 三 零                         |                                                                                             |
+|     | 型号s01 s02和s03       | 型号s 零 一 s 零二 和s 零 三                 |                                                                                             |
+|     | 空中客车A330            | 空中客车A 三 三 零                         |                                                                                             |
+
+**英文输出**
 
 | 格式  | 示例             | 英文读法                                                                 | 说明                        |
 | --- | -------------- | -------------------------------------------------------------------- | ------------------------- |
@@ -1876,6 +2052,20 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 ##### punctuation
 
+`punctuation` 支持的格式：
+
+**中文输出**
+
+| 格式   | 示例      | 中文输出                     | 说明                                                                |
+| ---- | ------- | ------------------------ | ----------------------------------------------------------------- |
+| 标点符号 | ...     | 省略号                      | 支持常见中英文标点。输出的空格表示每个字符之间插入停顿，即字符一个一个地读。标签内的文本如果包含XML的特殊字符，需要做字符转义。 |
+|      | ......  | 省略号                      |                                                                   |
+|      | !"#\$%& | 叹号 双引号 井号 dollar 百分号 and |                                                                   |
+|      | '()\*+  | 单引号 左括号 右括号 星号 加号        |                                                                   |
+|      | ,-./:;  | 逗号 杠 点 斜杠 冒号 分号          |                                                                   |
+|      | ?@      | 小于 等号 大于 问号 at           |                                                                   |
+|      | \[]^\_  | 左方括号 反斜线 右方括号 脱字符 下划线    |                                                                   |
+
 <Note>
   英文文本的效果与 `characters` 相同。
 </Note>
@@ -1891,6 +2081,49 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 ##### date
 
 `date` 支持的格式：
+
+**中文输出**
+
+| 格式                   | 示例                      | 中文输出                | 说明                                                                          |
+| -------------------- | ----------------------- | ------------------- | --------------------------------------------------------------------------- |
+| xx年                  | 71年                     | 七一年                 | 支持2位和4位年份。2位年份支持60年~~99年、00年~~09年、10年~~19年。4位年份支持1000年~~1999年、2000年\~2099年。 |
+|                      | 04年                     | 零四年                 |                                                                             |
+|                      | 19年                     | 一九年                 |                                                                             |
+|                      | 1011年                   | 一零一一年               |                                                                             |
+|                      | 1998年                   | 一九九八年               |                                                                             |
+|                      | 2008年                   | 二零零八年               |                                                                             |
+| xx年xx月               | 98年4月                   | 九八年四月               | 当月份为1到9月时，支持开头带"0"和不带"0"两种写法。                                               |
+|                      | 1998年04月                | 一九九八年四月             |                                                                             |
+|                      | 08年8月                   | 零八年八月               |                                                                             |
+|                      | 2008年8月                 | 二零零八年八月             |                                                                             |
+| xx年xx月xx日/xx年xx月xx号  | 98年4月23日                | 九八年四月二十三日           | 当日期为1到9日时，支持开头带"0"和不带"0"两种写法。                                               |
+|                      | 1998年04月23日             | 一九九八年四月二十三日         |                                                                             |
+|                      | 08年8月8号                 | 零八年八月八号             |                                                                             |
+|                      | 2008年08月08号             | 二零零八年八月八号           |                                                                             |
+| xx月xx号               | 3月20日                   | 三月二十日               |                                                                             |
+|                      | 08月07号                  | 八月七号                |                                                                             |
+| 年月缩写                 | 2018/08                 | 二零一八年八月             | 支持"/"、"-"、"."作为缩写的分隔符。                                                      |
+|                      | 2018-08                 | 二零一八年八月             |                                                                             |
+|                      | 2018.08                 | 二零一八年八月             |                                                                             |
+| 年月日缩写                | 2018/08/08              | 二零一八年八月八日           |                                                                             |
+|                      | 2018-8-8                | 二零一八年八月八日           |                                                                             |
+|                      | 2018.08.08              | 二零一八年八月八日           |                                                                             |
+| xx年xx月xx日\~xx年xx月xx日 | 04年9月1日\~30日            | 零四年九月一日至三十日         | 支持"\~"、"-"作为"至"的缩写标志。                                                       |
+|                      | 2004年09月01号-2008年06月08号 | 二零零四年九月一号至二零零八年六月八号 |                                                                             |
+| xx年xx月\~xx年xx月       | 01年04月\~10年04月          | 零一年四月至一零年四月         |                                                                             |
+|                      | 2001年04月\~2010年04月      | 二零零一年四月至二零一零年四月     |                                                                             |
+| xx月xx日\~xx月xx日       | 10月1日\~10月7日            | 十月一日至十月七日           |                                                                             |
+|                      | 10月01号\~10月07号          | 十月一号至十月七号           |                                                                             |
+| xx月xx日\~xx日          | 10月1日\~7日               | 十月一日至七日             |                                                                             |
+|                      | 10月01号\~07号             | 十月一号至七号             |                                                                             |
+| 年月日缩写\~年月日缩写         | 2018/03/03\~2019/01/01  | 二零一八年三月三日至二零一九年一月一日 | 支持"/"、"."作为缩写的分隔符，支持"\~"、"-"作为"至"的缩写标志。                                     |
+|                      | 1997.9.9\~1998.9.9      | 一九九七年九月九日至一九九八年九月九日 |                                                                             |
+| 月日缩写\~月日缩写           | 10/20\~10/31            | 十月二十日至十月三十一日        |                                                                             |
+| xx~~xx月/xx月~~xx月     | 1\~10月                  | 一至十月                |                                                                             |
+|                      | 1月\~10月                 | 一月至十月               |                                                                             |
+| 月日年缩写                | 10/20/2018              | 二零一八年十月二十日          | 仅支持4位的年份，仅支持"/"作为日期的分隔符，仅支持"月/日/年"的书写方式。                                    |
+
+**英文输出**
 
 | 格式                                                    | 示例                 | 英文读法                                                  | 说明                                          |
 | ----------------------------------------------------- | ------------------ | ----------------------------------------------------- | ------------------------------------------- |
@@ -1958,6 +2191,45 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 `time` 支持的格式：
 
+**中文输出**
+
+| 格式     | 示例               | 中文输出             | 说明             |
+| ------ | ---------------- | ---------------- | -------------- |
+| 时刻     | 12:00            | 十二点              | 支持常用时间和时间范围格式。 |
+|        | 12:00:00点        | 十二点              |                |
+|        | 10:20分           | 十点二十分            |                |
+|        | 10:20:30         | 十点二十分三十秒         |                |
+|        | 09:18:14         | 九点十八分十四秒         |                |
+| 时刻\~时刻 | 11:00\~12:00     | 十一点到十二点          |                |
+|        | 09:00-14:00      | 九点到十四点           |                |
+|        | 11:00\~11:30     | 十一点到十一点三十分       |                |
+|        | 11:00-12:18      | 十一点到十二点十八分       |                |
+|        | 10:30\~11:00     | 十点三十分到十一点        |                |
+|        | 09:28-10:00      | 九点二十八分到十点        |                |
+|        | 10:20\~11:20     | 十点二十分到十一点二十分     |                |
+|        | 06:00\~08:00     | 六点到八点            |                |
+|        | 上午10:20\~下午13:30 | 上午十点二十分到下午十三点三十分 |                |
+| 时间缩写   | 5:00 am          | 凌晨五点整            |                |
+|        | 5:30 am          | 凌晨五点半            |                |
+|        | 5:20:12 am       | 凌晨五点二十分十二秒       |                |
+|        | 7:00 am          | 上午七点整            |                |
+|        | 7:30 AM          | 上午七点半            |                |
+|        | 7:20:12 a.m.     | 上午七点二十分十二秒       |                |
+|        | 07:08:12 A.M.    | 上午七点零八分十二秒       |                |
+|        | 5:00 pm          | 下午五点整            |                |
+|        | 5:30 PM          | 下午五点半            |                |
+|        | 5:20:12 p.m.     | 下午五点二十分十二秒       |                |
+|        | 05:09:12 P.M.    | 下午五点零九分十二秒       |                |
+|        | 9:00 pm          | 晚上九点整            |                |
+|        | 9:30 pm          | 晚上九点半            |                |
+|        | 9:20:12 PM       | 晚上九点二十分十二秒       |                |
+|        | 9:02:12 P.M.     | 晚上九点零二分十二秒       |                |
+|        | 12:00 pm         | 中午十二点整           |                |
+|        | 12:30 p.m.       | 中午十二点半           |                |
+|        | 12:20:12 PM      | 中午十二点二十分十二秒      |                |
+
+**英文输出**
+
 | 格式            | 示例                 | 英文读法                             | 说明                                         |
 | ------------- | ------------------ | -------------------------------- | ------------------------------------------ |
 | HH:MM AM 或 PM | 09:00 AM           | nine A M                         | HH = 小时（1-2 位）。MM = 分钟（2 位）。AM/PM = 上午或下午。 |
@@ -1986,6 +2258,32 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 ##### currency
 
 `currency` 支持的格式：
+
+**中文输出**
+
+| 格式       | 示例                | 中文输出           | 说明                                                                                                                                   |
+| -------- | ----------------- | -------------- | ------------------------------------------------------------------------------------------------------------------------------------ |
+| 数字+金额标识符 | 12.00 RMB         | 十二人民币          | 支持AUD（澳元）、CAD（加元）、HKD（港币）、JPY（日元）、USD（美元）、CHF（瑞士法郎）、NOK（挪威克朗）、SEK（瑞典克朗）、GBP（英镑）、RMB（人民币）、CNY（元）和EUR（欧元）。支持的数字格式包括：整数、小数以及以逗号分隔的国际写法。 |
+|          | 12.50 RMB         | 十二点五零人民币       |                                                                                                                                      |
+|          | 12,000,000 RMB    | 一千二百万人民币       |                                                                                                                                      |
+|          | 12,000,000.00 RMB | 一千二百万人民币       |                                                                                                                                      |
+|          | 12,000.35 RMB     | 一万两千点三五人民币     |                                                                                                                                      |
+| 金额标识符+数字 | \$12              | 十二美元           | 支持 CAD（加元）、\$（美元）、Fr（法郎）、kr（丹麦克朗）、£（英镑）、¥（元）和 EUR（欧元）。支持的数字格式包括：整数、小数以及以逗号分隔的国际写法。                                                   |
+|          | \$12.00           | 十二美元           |                                                                                                                                      |
+|          | \$12.12           | 二点一二美元         |                                                                                                                                      |
+|          | \$12,000          | 一万两千美元         |                                                                                                                                      |
+|          | \$12,000.00       | 一万两千美元         |                                                                                                                                      |
+|          | \$12,000.99       | 一万两千点九九美元      |                                                                                                                                      |
+| 其他默认读法   | 1213              | 一千二百一十三        |                                                                                                                                      |
+|          | 1213 KML          | 一千二百一十三K M L   |                                                                                                                                      |
+|          | 1213.00 KML       | 一千二百一十三K M L   |                                                                                                                                      |
+|          | 1213.9 KML        | 一千二百一十三点九K M L |                                                                                                                                      |
+|          | 1,000 KML         | 一千K M L        |                                                                                                                                      |
+|          | 1,000.00 KML      | 一千K M L        |                                                                                                                                      |
+|          | 1,000.98 KML      | 一千点九八K M L     |                                                                                                                                      |
+|          | 12,000            | 一万两千           |                                                                                                                                      |
+
+**英文输出**
 
 | 格式                                | 示例           | 英文读法                                  | 说明                                                            |
 | --------------------------------- | ------------ | ------------------------------------- | ------------------------------------------------------------- |
@@ -2023,6 +2321,33 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 `measure` 支持的格式：
 
+**中文输出**
+
+| 格式           | 示例                   | 中文输出                    | 说明             |
+| ------------ | -------------------- | ----------------------- | -------------- |
+| 数字+中文单位      | 2片                   | 两片                      | 支持常见中文单位及单位缩写。 |
+|              | 120公顷                | 一百二十公顷                  |                |
+|              | 100多毫克               | 一百多毫克                   |                |
+|              | 100来米                | 一百来米                    |                |
+|              | 100余人                | 一百余人                    |                |
+|              | 1厘米20毫米              | 一厘米二十毫米                 |                |
+|              | 120.00平方公里           | 一百二十平方公里                |                |
+| 数字+单位缩写      | 120.56 cm2           | 一百二十点五六平方厘米             |                |
+|              | 100 m 12 cm 6 mm     | 一百米十二厘米六毫米              |                |
+| 范围           | 10\~15 kg            | 十至十五千克                  |                |
+|              | 10.24\~789.82亩       | 十点二四至七百八十九点八二亩          |                |
+|              | 10米\~15米             | 十米至十五米                  |                |
+|              | 10.24 cm\~19.08 cm   | 十点二四厘米至十九点零八厘米          |                |
+| 数字+单位+"/"+单位 | 10元/斤                | 十元每斤                    |                |
+|              | 199\~299元/件          | 一百九十九至二百九十九元每件          |                |
+|              | 299.99元/g\~399.99元/g | 二百九十九点九九元每克至三百九十九点九九元每克 |                |
+| 其他默认读法       | 12扎                  | 十二扎                     |                |
+|              | 30 rm                | 三十r m                   |                |
+|              | 4万万同胞                | 四万万同胞                   |                |
+|              | 12.897微克             | 十二点八九七微克                |                |
+
+**英文输出**
+
 | 格式        | 示例          | 英文读法                                                           | 说明                        |
 | --------- | ----------- | -------------------------------------------------------------- | ------------------------- |
 | 数字 + 度量单位 | 1.0 kg      | one kilogram                                                   | 支持整数、小数和千分位逗号分隔。支持常用单位缩写。 |
@@ -2047,128 +2372,128 @@ ffmpeg -i input_audio -acodec pcm_s16le -ac 1 -ar 16000 output.wav
 
 `<say-as>` 常用符号发音：
 
-| 符号   | 英文读法              |
-| ---- | ----------------- |
-| !    | exclamation mark  |
-| "    | double quote      |
-| #    | pound             |
-| \$   | dollar            |
-| %    | percent           |
-| &    | and               |
-| '    | left quote        |
-| (    | left parenthesis  |
-| )    | right parenthesis |
-| \*   | asterisk          |
-| +    | plus              |
-| ,    | comma             |
-| -    | dash              |
-| .    | dot               |
-| /    | slash             |
-| :    | colon             |
-| ;    | semicolon         |
-| \<   | less than         |
-| =    | equals            |
-| >    | greater than      |
-| ?    | question mark     |
-| @    | at                |
-| \[   | left bracket      |
-| \\   | backslash         |
-| ]    | right bracket     |
-| ^    | caret             |
-| \_   | underscore        |
-| \`   | backtick          |
-| `\{` | left brace        |
-| \    |                   | vertical bar |
-| `\}` | right brace       |
-| \~   | tilde             |
+| 符号   | 中文读法   | 英文读法              |
+| ---- | ------ | ----------------- |
+| !    | 叹号     | exclamation mark  |
+| "    | 双引号    | double quote      |
+| #    | 井号     | pound             |
+| \$   | dollar | dollar            |
+| %    | 百分号    | percent           |
+| &    | and    | and               |
+| '    | 单引号    | left quote        |
+| (    | 左括号    | left parenthesis  |
+| )    | 右括号    | right parenthesis |
+| \*   | 星      | asterisk          |
+| +    | 加      | plus              |
+| ,    | 逗号     | comma             |
+| -    | 杠      | dash              |
+| .    | 点      | dot               |
+| /    | 斜杠     | slash             |
+| :    | 冒号     | colon             |
+| ;    | 分号     | semicolon         |
+| \<   | 小于     | less than         |
+| =    | 等号     | equals            |
+| >    | 大于     | greater than      |
+| ?    | 问号     | question mark     |
+| @    | at     | at                |
+| \[   | 左方括号   | left bracket      |
+| \\   | 反斜线    | backslash         |
+| ]    | 右方括号   | right bracket     |
+| ^    | 脱字符    | caret             |
+| \_   | 下划线    | underscore        |
+| \`   | 反引号    | backtick          |
+| `\{` | 左花括号   | left brace        |
+| \    |        | 竖线                | vertical bar |
+| `\}` | 右花括号   | right brace       |
+| \~   | 波浪线    | tilde             |
 
 全角及特殊符号：
 
-| 符号     | 英文读法                     |
-| ------ | ------------------------ |
-| ！      | exclamation mark         |
-| \u201c | left double quote        |
-| \u201d | right double quote       |
-| \u2018 | left quote               |
-| \u2019 | right quote              |
-| （      | left parenthesis         |
-| ）      | right parenthesis        |
-| ，      | comma                    |
-| 。      | full stop                |
-| —      | em dash                  |
-| ：      | colon                    |
-| ；      | semicolon                |
-| ？      | question mark            |
-| 、      | enumeration comma        |
-| …      | ellipsis                 |
-| ……     | ellipsis                 |
-| 《      | left guillemet           |
-| 》      | right guillemet          |
-| ￥      | yuan                     |
-| ≥      | greater than or equal to |
-| ≤      | less than or equal to    |
-| ≠      | not equal                |
-| ≈      | approximately equal      |
-| ±      | plus or minus            |
-| ×      | times                    |
-| π      | pi                       |
+| 符号 | 中文读法  | 英文读法                     |
+| -- | ----- | ------------------------ |
+| ！  | 叹号    | exclamation mark         |
+| “  | 左双引号  | left double quote        |
+| ”  | 右双引号  | right double quote       |
+| ‘  | 左单引号  | left quote               |
+| ’  | 右单引号  | right quote              |
+| （  | 左括号   | left parenthesis         |
+| ）  | 右括号   | right parenthesis        |
+| ，  | 逗号    | comma                    |
+| 。  | 句号    | full stop                |
+| —  | 杠     | em dash                  |
+| ：  | 冒号    | colon                    |
+| ；  | 分号    | semicolon                |
+| ？  | 问号    | question mark            |
+| 、  | 顿号    | enumeration comma        |
+| …  | 省略号   | ellipsis                 |
+| …… | 省略号   | ellipsis                 |
+| 《  | 左书名号  | left guillemet           |
+| 》  | 右书名号  | right guillemet          |
+| ￥  | 人民币符号 | yuan                     |
+| ≥  | 大于等于  | greater than or equal to |
+| ≤  | 小于等于  | less than or equal to    |
+| ≠  | 不等于   | not equal                |
+| ≈  | 约等于   | approximately equal      |
+| ±  | 加减    | plus or minus            |
+| ×  | 乘     | times                    |
+| π  | 派     | pi                       |
 
 希腊字母（大写）：
 
-| 符号 | 英文读法    |
-| -- | ------- |
-| Α  | alpha   |
-| Β  | beta    |
-| Γ  | gamma   |
-| Δ  | delta   |
-| Ε  | epsilon |
-| Ζ  | zeta    |
-| Θ  | theta   |
-| Ι  | iota    |
-| Κ  | kappa   |
-| ∧  | lambda  |
-| Μ  | mu      |
-| Ν  | nu      |
-| Ξ  | ksi     |
-| Ο  | omicron |
-| ∏  | pi      |
-| Ρ  | rho     |
-| ∑  | sigma   |
-| Τ  | tau     |
-| Υ  | upsilon |
-| Φ  | phi     |
-| Χ  | chi     |
-| Ψ  | psi     |
-| Ω  | omega   |
+| 符号 | 中文读法 | 英文读法    |
+| -- | ---- | ------- |
+| Α  | 阿尔法  | alpha   |
+| Β  | 贝塔   | beta    |
+| Γ  | 伽玛   | gamma   |
+| Δ  | 德尔塔  | delta   |
+| Ε  | 艾普西龙 | epsilon |
+| Ζ  | 捷塔   | zeta    |
+| Θ  | 西塔   | theta   |
+| Ι  | 艾欧塔  | iota    |
+| Κ  | 喀帕   | kappa   |
+| ∧  | 拉姆达  | lambda  |
+| Μ  | 缪    | mu      |
+| Ν  | 拗    | nu      |
+| Ξ  | 克西   | ksi     |
+| Ο  | 欧麦克轮 | omicron |
+| ∏  | 派    | pi      |
+| Ρ  | 柔    | rho     |
+| ∑  | 西格玛  | sigma   |
+| Τ  | 套    | tau     |
+| Υ  | 宇普西龙 | upsilon |
+| Φ  | fai  | phi     |
+| Χ  | 器    | chi     |
+| Ψ  | 普赛   | psi     |
+| Ω  | 欧米伽  | omega   |
 
 希腊字母（小写）：
 
-| 符号 | 英文读法    |
-| -- | ------- |
-| α  | alpha   |
-| β  | beta    |
-| γ  | gamma   |
-| δ  | delta   |
-| ε  | epsilon |
-| ζ  | zeta    |
-| η  | eta     |
-| θ  | theta   |
-| ι  | iota    |
-| κ  | kappa   |
-| λ  | lambda  |
-| μ  | mu      |
-| ν  | nu      |
-| ξ  | ksi     |
-| ο  | omicron |
-| π  | pi      |
-| ρ  | rho     |
-| σ  | sigma   |
-| τ  | tau     |
-| υ  | upsilon |
-| φ  | phi     |
-| χ  | chi     |
-| ψ  | psi     |
-| ω  | omega   |
+| 符号 | 中文读法 | 英文读法    |
+| -- | ---- | ------- |
+| α  | 阿尔法  | alpha   |
+| β  | 贝塔   | beta    |
+| γ  | 伽玛   | gamma   |
+| δ  | 德尔塔  | delta   |
+| ε  | 艾普西龙 | epsilon |
+| ζ  | 捷塔   | zeta    |
+| η  | 依塔   | eta     |
+| θ  | 西塔   | theta   |
+| ι  | 艾欧塔  | iota    |
+| κ  | 喀帕   | kappa   |
+| λ  | 拉姆达  | lambda  |
+| μ  | 缪    | mu      |
+| ν  | 拗    | nu      |
+| ξ  | 克西   | ksi     |
+| ο  | 欧麦克轮 | omicron |
+| π  | 派    | pi      |
+| ρ  | 柔    | rho     |
+| σ  | 西格玛  | sigma   |
+| τ  | 套    | tau     |
+| υ  | 宇普西龙 | upsilon |
+| φ  | fai  | phi     |
+| χ  | 器    | chi     |
+| ψ  | 普赛   | psi     |
+| ω  | 欧米伽  | omega   |
 
 ##### 常用度量单位
 
@@ -2232,23 +2557,19 @@ CosyVoice 可以将文本中的数学公式转换为自然语音，适用于有�
     # coding=utf-8
 
     import os
+
     import dashscope
-    from dashscope.audio.tts_v2 import *
 
-    # 如果未配置环境变量，请将下面一行替换为：dashscope.api_key = "sk-xxx"
-    dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY')
-
-    dashscope.base_websocket_api_url='wss://dashscope.aliyuncs.com/api-ws/v1/inference'
+    # 如果未配置环境变量，请将下面一行替换为：api_key="sk-xxx"
+    client = dashscope.Client(
+        api_key=os.environ.get('DASHSCOPE_API_KEY'),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
     model = "cosyvoice-v3-flash"
     voice = "longanyang"
 
-    synthesizer = SpeechSynthesizer(model=model, voice=voice)
-    audio = synthesizer.call("这是一元二次方程的求根公式：$x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$，请仔细计算。")
-
-    print('[Metric] requestId: {}, first-package delay: {} ms'.format(
-      synthesizer.get_last_request_id(),
-      synthesizer.get_first_package_delay()))
+    audio = client.audio.tts.synthesize("这是一元二次方程的求根公式：$x = \\frac{-b \\pm \\sqrt{b^2-4ac}}{2a}$，请仔细计算。", model=model, voice=voice)
 
     with open('output.mp3', 'wb') as f:
       f.write(audio)

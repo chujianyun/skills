@@ -3,17 +3,17 @@
 本文件由 `scripts/sync_wiki_docs.py` 生成。日常问答优先运行 `scripts/search_docs.py`，需要浏览主题结构时再读取本索引。
 
 - 来源：<https://docs.langchain.com/oss/python/langgraph>
-- 文档数：53
+- 文档数：45
 
 ## 顶层目录
 
 - `(root)`：2 篇
-- `Advanced`：9 篇
+- `Advanced`：2 篇
 - `Build with the Graph API`：8 篇
 - `Capabilities`：10 篇
 - `Deployment`：8 篇
 - `Frontend`：3 篇
-- `Get started`：3 篇
+- `Get started`：2 篇
 - `Learn`：3 篇
 - `Patterns`：1 篇
 - `Reference`：6 篇
@@ -23,15 +23,7 @@
 ```text
 docs/
 ├── Advanced
-│   ├── Build with the Functional API
-│   │   ├── Add human-in-the-loop with the Functional API.md
-│   │   ├── Add memory with the Functional API.md
-│   │   ├── Build checklist for the Functional API.md
-│   │   ├── Compose Functional API workflows.md
-│   │   ├── Configure Functional API tasks.md
-│   │   ├── Functional API overview.md
-│   │   ├── Stream with the Functional API.md
-│   │   └── Thinking in the Functional API.md
+│   ├── Functional API overview.md
 │   └── LangGraph runtime.md
 ├── Build with the Graph API
 │   ├── Build checklist for the Graph API.md
@@ -68,7 +60,6 @@ docs/
 │   └── Overview.md
 ├── Get started
 │   ├── Changelog.md
-│   ├── Choosing between Graph and Functional APIs.md
 │   └── Quickstart.md
 ├── Learn
 │   ├── Additional resources
@@ -94,14 +85,7 @@ docs/
 
 | 路径 | 标题 | 摘要 / 关键词 | 来源 |
 |---|---|---|---|
-| `Advanced/Build with the Functional API/Add human-in-the-loop with the Functional API.md` | Add human-in-the-loop with the Functional API | Pause Functional API workflows for approval and review tool calls with interrupts.；Advanced, Build with the Functional API, api, functional, human, in, loop, the | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api-human-in-the-loop>) |
-| `Advanced/Build with the Functional API/Add memory with the Functional API.md` | Add memory with the Functional API | Use short-term checkpoints and long-term store memory in Functional API workflows.；Advanced, Build with the Functional API, api, functional, memory | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api-memory>) |
-| `Advanced/Build with the Functional API/Build checklist for the Functional API.md` | Build checklist for the Functional API | Decide how to compose entrypoints, tasks, streaming, interrupts, and memory with the Functional API.；Advanced, Build with the Functional API, api, functional, use | [原文](<https://docs.langchain.com/oss/python/langgraph/use-functional-api>) |
-| `Advanced/Build with the Functional API/Compose Functional API workflows.md` | Compose Functional API workflows | Build entrypoints and tasks, run work in parallel, and call graphs or other entrypoints.；Advanced, Build with the Functional API, api, functional, workflows | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api-workflows>) |
-| `Advanced/Build with the Functional API/Configure Functional API tasks.md` | Configure Functional API tasks | Add retries, timeouts, caching, and error recovery to Functional API tasks and entrypoints.；Advanced, Build with the Functional API, api, functional, tasks | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api-tasks>) |
-| `Advanced/Build with the Functional API/Functional API overview.md` | Functional API overview | Learn Functional API entrypoints and tasks, how checkpointing and replay work, and how to avoid common resume pitfalls.；Advanced, Build with the Functional API, api, functional | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api>) |
-| `Advanced/Build with the Functional API/Stream with the Functional API.md` | Stream with the Functional API | Emit custom progress from Functional API entrypoints, or read state snapshots from the values stream.；Advanced, Build with the Functional API, api, functional, streaming | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api-streaming>) |
-| `Advanced/Build with the Functional API/Thinking in the Functional API.md` | Thinking in the Functional API | Learn how to design agents with the LangGraph Functional API using entrypoints, tasks, and ordinary control flow.；Advanced, Build with the Functional API, api, functional, in, thinking | [原文](<https://docs.langchain.com/oss/python/langgraph/thinking-in-functional-api>) |
+| `Advanced/Functional API overview.md` | Functional API overview | Wrap other frameworks with entrypoints and tasks for LangSmith Agent Server. Covers checkpointing, resume rules, and common pitfalls.；Advanced, api, functional | [原文](<https://docs.langchain.com/oss/python/langgraph/functional-api>) |
 | `Advanced/LangGraph runtime.md` | LangGraph runtime | **Note:** The [`Pregel`](https://reference.langchain.com/python/langgraph/pregel/main/Pregel) runtime is named after [Google's Pregel algorithm](https://research.google/pubs/pub37252/), which describes an efficient method for large-scale parallel computation using graphs.；Advanced, pregel | [原文](<https://docs.langchain.com/oss/python/langgraph/pregel>) |
 | `Build with the Graph API/Build checklist for the Graph API.md` | Build checklist for the Graph API | Decide state, control flow, Send, Command, and node options as you build with the Graph API.；Build with the Graph API, api, graph, use | [原文](<https://docs.langchain.com/oss/python/langgraph/use-graph-api>) |
 | `Build with the Graph API/Build sequences, branches, and loops.md` | Build sequences, branches, and loops | Compose sequences, parallel branches, conditional edges, and loops with the LangGraph Graph API.；Build with the Graph API, api, control, flow, graph | [原文](<https://docs.langchain.com/oss/python/langgraph/graph-api-control-flow>) |
@@ -118,7 +102,7 @@ docs/
 | `Capabilities/Memory.md` | Memory | [accordion] Example: using Postgres checkpointer；Capabilities, add, memory | [原文](<https://docs.langchain.com/oss/python/langgraph/add-memory>) |
 | `Capabilities/Persistence.md` | Persistence | LangGraph's persistence layer gives agents short-term memory through checkpointers and long-term memory through stores.；Capabilities, persistence | [原文](<https://docs.langchain.com/oss/python/langgraph/persistence>) |
 | `Capabilities/Stores.md` | Stores | LangGraph stores provide cross-thread long-term memory, complementing per-thread checkpointer persistence.；Capabilities, stores | [原文](<https://docs.langchain.com/oss/python/langgraph/stores>) |
-| `Capabilities/Streaming.md` | Streaming | [!TIP]；Capabilities, streaming | [原文](<https://docs.langchain.com/oss/python/langgraph/streaming>) |
+| `Capabilities/Streaming.md` | Streaming | [accordion] Full example；Capabilities, streaming | [原文](<https://docs.langchain.com/oss/python/langgraph/streaming>) |
 | `Capabilities/Subgraphs.md` | Subgraphs | [!TIP]；Capabilities, subgraphs, use | [原文](<https://docs.langchain.com/oss/python/langgraph/use-subgraphs>) |
 | `Capabilities/Use time-travel.md` | Use time-travel | Replay past executions and fork to explore alternative paths in LangGraph；Capabilities, time, travel, use | [原文](<https://docs.langchain.com/oss/python/langgraph/use-time-travel>) |
 | `Deployment/Agent Chat UI.md` | Agent Chat UI | [!TIP]；Deployment, ui | [原文](<https://docs.langchain.com/oss/python/langgraph/ui>) |
@@ -133,7 +117,6 @@ docs/
 | `Frontend/Graph execution.md` | Graph execution | Visualize multi-step graph pipelines with per-node status and streaming content；Frontend, execution, graph | [原文](<https://docs.langchain.com/oss/python/langgraph/frontend/graph-execution>) |
 | `Frontend/Overview.md` | Overview | Render LangGraph agents to the frontend；Frontend, overview | [原文](<https://docs.langchain.com/oss/python/langgraph/frontend/overview>) |
 | `Get started/Changelog.md` | Changelog | Log of updates and improvements to our Python packages；Get started, changelog, py | [原文](<https://docs.langchain.com/oss/python/langgraph/changelog-py>) |
-| `Get started/Choosing between Graph and Functional APIs.md` | Choosing between Graph and Functional APIs | Prefer the LangGraph Graph API for new workflows. Use the Functional API when wrapping other frameworks for LangSmith Deployment.；Get started, apis, choosing | [原文](<https://docs.langchain.com/oss/python/langgraph/choosing-apis>) |
 | `Get started/Quickstart.md` | Quickstart | [!TIP]；Get started, quickstart | [原文](<https://docs.langchain.com/oss/python/langgraph/quickstart>) |
 | `LangGraph overview.md` | LangGraph overview | Low-level orchestration framework and runtime for long-running, stateful agents；overview | [原文](<https://docs.langchain.com/oss/python/langgraph/overview>) |
 | `LangSmith Studio.md` | LangSmith Studio | [!NOTE]；studio | [原文](<https://docs.langchain.com/oss/python/studio>) |

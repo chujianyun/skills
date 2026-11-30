@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -72,7 +72,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-turbo_start-end2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://wanx.alicdn.com/material/20250318/first_frame.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://wanx.alicdn.com/material/20250318/last_frame.png\"\n      }\n    ],\n    \"prompt\": \"一只小猫从窗台向下跳跃，轻盈地落在沙发上，然后好奇地环顾四周。\"\n  },\n  \"parameters\": {\n    \"resolution\": \"540P\",\n    \"duration\": 5,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-turbo_start-end2video\",\n  \"input\": {\n    \"media\": [\n      {\n        \"type\": \"image\",\n        \"url\": \"https://wanx.alicdn.com/material/20250318/first_frame.png\"\n      },\n      {\n        \"type\": \"image\",\n        \"url\": \"https://wanx.alicdn.com/material/20250318/last_frame.png\"\n      }\n    ],\n    \"prompt\": \"一只小猫从窗台向下跳跃，轻盈地落在沙发上，然后好奇地环顾四周。\"\n  },\n  \"parameters\": {\n    \"resolution\": \"540P\",\n    \"duration\": 5,\n    \"watermark\": true\n  }\n}'"
           }
         ]
       }
@@ -177,7 +177,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -196,7 +196,8 @@
         "type": "object",
         "required": [
           "model",
-          "input"
+          "input",
+          "parameters"
         ],
         "properties": {
           "model": {
@@ -261,6 +262,7 @@
       "ViduStartEndToVideoParameters": {
         "type": "object",
         "description": "视频生成参数。",
+        "required": ["resolution", "duration"],
         "properties": {
           "resolution": {
             "type": "string",

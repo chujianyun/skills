@@ -2,11 +2,11 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Sambert 客户端事件
+# Sambert客户端事件
 
-> Sambert 实时语音合成 WebSocket 客户端事件参考
+> 本文介绍 Sambert 语音合成服务中客户端通过 WebSocket 发送的客户端事件，包括 run-task（一次性提交待合成文本）的字段与发送时机。
 
-**用户指南**： 关于模型介绍和选型建议请参见[语音合成](/developer-guides/speech/tts)。
+\*\*用户指南：\*\*关于模型介绍和选型建议请参见[语音合成](/developer-guides/speech/tts-models)。
 
 ## run-task
 
@@ -16,11 +16,11 @@
 
 **响应事件**：服务端返回 task-started 事件。
 
-<Warning>
+<Tip>
   Sambert 不支持流式输入，待合成文本需要在 run-task 的 `input.text` 中一次性发送。不支持 continue-task 和 finish-task 指令。
-</Warning>
+</Tip>
 
-```json Example
+```json expandable
 {
     "header": {
         "action": "run-task",
@@ -49,90 +49,25 @@
 }
 ```
 
-<ParamField body="header" type="object" required>
-  消息头。
-
-  <Expandable title="属性">
-    <ParamField body="action" type="string" required>
-      指令类型，固定为 `run-task`。
-    </ParamField>
-
-    <ParamField body="task_id" type="string" required>
-      客户端生成的任务 ID（UUID 格式），用于关联后续事件。
-    </ParamField>
-
-    <ParamField body="streaming" type="string" required>
-      固定为 `out`。
-    </ParamField>
-  </Expandable>
-</ParamField>
-
-<ParamField body="payload" type="object" required>
-  请求体。
-
-  <Expandable title="属性">
-    <ParamField body="task_group" type="string" required>
-      任务组，固定为 `audio`。
-    </ParamField>
-
-    <ParamField body="task" type="string" required>
-      任务类型，固定为 `tts`。
-    </ParamField>
-
-    <ParamField body="function" type="string" required>
-      功能类型，固定为 `SpeechSynthesizer`。
-    </ParamField>
-
-    <ParamField body="model" type="string" required>
-      模型名称，如 `sambert-zhichu-v1`。
-    </ParamField>
-
-    <ParamField body="input" type="object" required>
-      输入数据，包含 `text` 字段，直接传入待合成文本。
-
-      <Expandable title="属性">
-        <ParamField body="text" type="string" required>
-          待合成文本。
-        </ParamField>
-      </Expandable>
-    </ParamField>
-
-    <ParamField body="parameters" type="object" required>
-      语音合成参数。
-
-      <Expandable title="属性">
-        <ParamField body="text_type" type="string" required>
-          固定为 `PlainText`。
-        </ParamField>
-
-        <ParamField body="format" type="string">
-          音频编码格式。取值范围：pcm、wav（默认）、mp3。
-        </ParamField>
-
-        <ParamField body="sample_rate" type="integer">
-          音频采样率（Hz）。取值范围：8000, 16000（默认）, 22050, 24000。
-        </ParamField>
-
-        <ParamField body="volume" type="integer">
-          音量。默认值：50。取值范围：\[0, 100]。
-        </ParamField>
-
-        <ParamField body="rate" type="float">
-          语速。默认值：1.0。取值范围：\[0.5, 2.0]。
-        </ParamField>
-
-        <ParamField body="pitch" type="float">
-          音调。默认值：1.0。取值范围：\[0.5, 2.0]。
-        </ParamField>
-
-        <ParamField body="word_timestamp_enabled" type="boolean">
-          是否开启字级别时间戳。默认值：false。适用范围：所有 Sambert 模型。
-        </ParamField>
-
-        <ParamField body="phoneme_timestamp_enabled" type="boolean">
-          是否开启音素级别时间戳。默认值：false。需要先开启 word\_timestamp\_enabled。
-        </ParamField>
-      </Expandable>
-    </ParamField>
-  </Expandable>
-</ParamField>
+| **参数**                                         | **类型**  | **说明**                                                               |
+| ---------------------------------------------- | ------- | -------------------------------------------------------------------- |
+| header                                         | object  | **（必选）**                                                             |
+| header.action                                  | string  | **（必选）** 指令类型，固定为 `run-task`。                                        |
+| header.task\_id                                | string  | **（必选）** 客户端生成的任务 ID（UUID 格式），用于关联后续事件。                              |
+| header.streaming                               | string  | **（必选）** 固定为 `out`                                                   |
+| payload                                        | object  | **（必选）**                                                             |
+| payload.task\_group                            | string  | **（必选）** 任务组，固定为 `audio`。                                            |
+| payload.task                                   | string  | **（必选）** 任务类型，固定为 `tts`。                                             |
+| payload.function                               | string  | **（必选）** 功能类型，固定为 `SpeechSynthesizer`。                               |
+| payload.model                                  | string  | **（必选）** 模型名称，如 `sambert-zhichu-v1`。                                 |
+| payload.input                                  | object  | **（必选）** 输入数据，包含 `text` 字段，直接传入待合成文本。                                |
+| payload.text                                   | string  | **（必选）** 待合成文本。                                                      |
+| payload.parameters                             | object  | **（必选）** 语音合成参数。                                                     |
+| payload.parameters.text\_type                  | string  | **（必选）** 固定为 `PlainText`。                                            |
+| payload.parameters.format                      | string  | （可选） 音频编码格式。 取值范围： <ul><li>pcm</li><li>wav（默认）</li><li>mp3</li></ul> |
+| payload.parameters.sample\_rate                | integer | （可选） 音频采样率（Hz）。 取值范围：8000, 16000（默认）, 22050, 24000。                  |
+| payload.parameters.volume                      | integer | （可选） 音量。 默认值：50。 取值范围：\[0, 100]。                                     |
+| payload.parameters.rate                        | float   | （可选） 语速。 默认值：1.0。 取值范围：\[0.5, 2.0]。                                  |
+| payload.parameters.pitch                       | float   | （可选） 音调。 默认值：1.0。 取值范围：\[0.5, 2.0]。                                  |
+| payload.parameters.word\_timestamp\_enabled    | boolean | （可选） 是否开启字级别时间戳。 默认值：false。 适用范围：所有 Sambert 模型。                      |
+| payload.parameters.phoneme\_timestamp\_enabled | boolean | （可选） 是否开启音素级别时间戳。 默认值：false。 需要先开启 word\_timestamp\_enabled。         |

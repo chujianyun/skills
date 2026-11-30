@@ -10,7 +10,7 @@ There are three categories of compatibility issues to watch for, in roughly the 
 
 1. [Technical compatibility](#technical-compatibility): The most common; the new code must still load and execute against existing State.
 2. [Business compatibility](#business-compatibility): Less common; existing runs should keep following the old business logic even though the code has changed.
-3. [Non-determinism](#non-determinism): Only applies to the [Functional API](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md).
+3. [Non-determinism](#non-determinism): Only applies to the [Functional API](../Advanced/Functional%20API%20overview.md).
 
 > [!TIP]
 >
@@ -53,7 +53,7 @@ Edge topology itself is *not* persisted in the checkpoint. Adding, removing, or 
 
 Before you remove a node, rename a State key, or otherwise make a change that older threads cannot tolerate, you want to know whether any threads are currently parked on the version of the code you are about to drop. LangGraph itself does not maintain a search index over thread state, so the answer depends on where your graph runs.
 
-**If you deploy to [LangSmith](https://docs.langchain.com/langsmith/deployment.md).** Use the Agent Server's thread search to filter by status. The `status` field accepts `idle`, `busy`, `interrupted`, and `error`, so you can bulk-query for `interrupted` or `busy` threads, optionally narrowed with metadata filters. See [Filter by thread status](https://docs.langchain.com/langsmith/use-threads.md#filter-by-thread-status) and [List threads](https://docs.langchain.com/langsmith/use-threads.md#list-threads).
+**If you [deploy to LangSmith](https://docs.langchain.com/langsmith/deploy-overview.md).** Use the Agent Server's thread search to filter by status. The `status` field accepts `idle`, `busy`, `interrupted`, and `error`, so you can bulk-query for `interrupted` or `busy` threads, optionally narrowed with metadata filters. See [Filter by thread status](https://docs.langchain.com/langsmith/use-threads.md#filter-by-thread-status) and [List threads](https://docs.langchain.com/langsmith/use-threads.md#list-threads).
 
 **Anywhere LangGraph runs.** Use [LangSmith tracing](LangSmith%20Observability.md) to monitor which nodes are being entered and exited in production. This is the most reliable signal that a node or state field is no longer reachable in any active code path.
 
@@ -125,14 +125,14 @@ This pattern only works if you set the version *at thread start*, before any bra
 
 ## Non-determinism
 
-This category only applies to the [Functional API](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md) and to [**tasks**](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#task) or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) calls inside a [Graph API](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md) **node**. Plain Graph API **nodes** [re-run from the start of the node function](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md#re-execution-and-idempotency) on resume; design side effects to be idempotent, but you do not need to preserve task call order unless you use **tasks** or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) in that **node**.
+This category only applies to the [Functional API](../Advanced/Functional%20API%20overview.md) and to [**tasks**](../Advanced/Functional%20API%20overview.md#task) or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) calls inside a [Graph API](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md) **node**. Plain Graph API **nodes** [re-run from the start of the node function](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md#re-execution-and-idempotency) on resume; design side effects to be idempotent, but you do not need to preserve task call order unless you use **tasks** or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) in that **node**.
 
 A Functional API **entrypoint** compiles to a single **node** that replays the entrypoint body from the beginning when a run resumes, using cached [`@task`](https://reference.langchain.com/python/langgraph/func/task) results to skip work that has already been done. Two kinds of changes break this model:
 
 * **Adding, removing, or reordering `@task` calls or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) calls** that come *before* the resume point. LangGraph matches cached results and resume values to calls by their position in the replay, so shifting that position can cause the wrong cached value to be replayed against a different call.
 * **Introducing non-deterministic operations outside of a `@task`**, such as `time.time()`, `random.random()`, or a network call inlined in the entrypoint body. On replay these produce different values than they did on the first run, which can change the control flow.
 
-For a deeper treatment with examples, see [Determinism](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#determinism) and [Common pitfalls](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#common-pitfalls) in the Functional API guide.
+For a deeper treatment with examples, see [Determinism](../Advanced/Functional%20API%20overview.md#determinism) and [Common pitfalls](../Advanced/Functional%20API%20overview.md#common-pitfalls) in the Functional API guide.
 
 If you need to make non-trivial code changes to an `@entrypoint` that has in-flight runs, the safest options are:
 

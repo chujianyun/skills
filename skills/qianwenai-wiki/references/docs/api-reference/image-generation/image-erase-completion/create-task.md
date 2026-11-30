@@ -15,7 +15,7 @@ info:
   description: 图像擦除补全（image-erase-completion）API，可根据mask区域对原图进行擦除补全。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope API (Beijing)
 paths:
   /services/aigc/image2image/image-synthesis:
@@ -73,9 +73,9 @@ paths:
                 request_id: xxxxxxxx-xxxx-xxxx-xxxx-xxxxxxxxxxxx
       x-codeSamples:
         - lang: curl
-          label: curl
+          label: cURL
           source: |-
-            curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \

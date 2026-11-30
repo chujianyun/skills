@@ -2,136 +2,91 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Token Plan 个人版
+# 个人版订阅与权益
 
-> Token Plan 个人版是面向个人开发者的 AI 大模型订阅服务，以 Credits 统一计量，支持文本、多模态模型及 Harness 工具，适配主流 AI 编程和智能体工具。
+> Token Plan 个人版的套餐权益、账号权限、升级续费、退订和使用规则。
 
-## 核心特性
+## 套餐档位与定价 <span id="tppo-h-pricing" />
 
-- **Credits 统一计量**：通过 Credits 统一抵扣不同模型和 Harness 工具的费用。
-- **多模态模型支持**：覆盖文本生成、推理、视觉理解、图片生成、语音合成、实时语音对话、语音识别、视频生成等能力。
-- **Harness 工具集成**：支持联网搜索、文搜图、图搜图、网页抓取、代码解释器。
-- **限额重置**：使用限额重置权益，7天限额将立即刷新恢复。
-- **加油包**：超出限额后可购买加油包，不受限制继续使用。
-- **兼容多种工具**：适配 Claude Code、Cursor、Qwen Code、Qoder、Qoder CN、OpenClaw 等主流 AI 编程和智能体工具。
+<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "14%" }} /><col style={{ width: "24%" }} /><col style={{ width: "24%" }} /><col style={{ width: "19%" }} /><col style={{ width: "19%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }} /><th style={{ verticalAlign: "top" }}><p><strong>Lite 套餐</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>Essential 套餐</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>Standard 套餐</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>Pro 套餐</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p><strong>定价</strong></p></td><td style={{ verticalAlign: "top" }}><p style={{ lineHeight: "1.8" }}><strong>39 元/月</strong><br /><span style={{ display: "block", marginTop: "6px" }}><a href="#tpp01-h-new-user-promo" style={{ color: "var(--color-primary, #5266ff)", textDecoration: "underline" }}>新用户限时价</a> <strong>19.5 元/月</strong></span></p></td><td style={{ verticalAlign: "top" }}><p style={{ lineHeight: "1.8" }}><strong>79 元/月</strong><br /><span style={{ display: "block", marginTop: "6px" }}><a href="#tpp01-h-new-user-promo" style={{ color: "var(--color-primary, #5266ff)", textDecoration: "underline" }}>新用户限时价</a> <strong>39.5 元/月</strong></span></p></td><td style={{ verticalAlign: "top" }}><p style={{ lineHeight: "1.8" }}><strong>139 元/月</strong></p></td><td style={{ verticalAlign: "top" }}><p style={{ lineHeight: "1.8" }}><strong>312 元/月</strong></p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>每月限额</strong></p></td><td style={{ verticalAlign: "top" }}><p>20,000 Credits</p></td><td style={{ verticalAlign: "top" }}><p>45,000 Credits</p></td><td style={{ verticalAlign: "top" }}><p>80,000 Credits</p></td><td style={{ verticalAlign: "top" }}><p>200,000 Credits</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>并发 Agent</strong></p></td><td style={{ verticalAlign: "top" }}><p>1-2 个</p></td><td style={{ verticalAlign: "top" }}><p>2-3 个</p></td><td style={{ verticalAlign: "top" }}><p>3-4 个</p></td><td style={{ verticalAlign: "top" }}><p>6-8 个</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p><strong>权益</strong></p></td><td style={{ verticalAlign: "top" }}><p>文本、视觉等模型</p> <p>联网搜索等内置工具</p> <p>适配主流工具</p></td><td style={{ verticalAlign: "top" }}><p>Lite 全部权益</p></td><td style={{ verticalAlign: "top" }}><p>Lite 全部权益</p> <p>赠送 Harness 权益</p></td><td style={{ verticalAlign: "top" }}><p>Standard 全部权益</p> <p>更高的并发上限</p> <p>赠送 Harness 权益</p></td></tr></tbody></table>
 
-## 套餐档位与定价
-
-|              | Lite 套餐                                                      | Standard 套餐                        | Pro 套餐                                             | 加油包                                   |
-| ------------ | ------------------------------------------------------------ | ---------------------------------- | -------------------------------------------------- | ------------------------------------- |
-| **定价**       | ~~原价 60 元/月~~<br />限时 **39 元/月**                             | ~~原价 180 元/月~~<br />限时 **139 元/月** | ~~原价 600 元/月~~<br />限时 **499 元/月**                 | 100 元/个/月<br />20,000 Credits/个       |
-| **每 7 天限额**  | 2,500 Credits                                                | 10,000 Credits                     | 40,000 Credits                                     | 无限制                                   |
-| **并发 Agent** | 1-2 个                                                        | 3-4 个                              | 6-8 个                                              | -                                     |
-| **购买条件**     | -                                                            | -                                  | -                                                  | 需有效订阅，最多 5 个                          |
-| **权益**       | 文本、视觉等多模态模型<br />联网搜索等 Harness 工具<br />限额重置<br />适配主流工具并持续扩展 | 享受 Lite 套餐所有权益<br />4x Lite 套餐用量   | 享受 Standard 套餐所有权益<br />16x Lite 套餐用量<br />更高的并发上限 | 不受限额约束<br />需先订阅套餐后购买<br />最多同时持有 5 个 |
-
-前往 [Token Plan 个人版购买页面](https://platform.qianwenai.com/pricing/token-plan) 选购套餐。加油包的购买入口在 [Token Plan 个人版管理页面](https://platform.qianwenai.com/home/billing/subscription/token-plan-individual)。
-
-- **每 7 天限额**：自首次调用起开启 7 天计时窗口，窗口期内累计消耗达到限额后暂停服务，需等待满 7 天后额度重置。
-
-限额触顶即暂停服务，可使用限额重置权益立即刷新恢复额度，或购买加油包补充额度继续使用，或等待窗口周期结束后额度重置。窗口期内未用完的额度不结转至下一周期。
-
-## Credits 计费机制
+<span id="tpp01-h-new-user-promo" />
 
 <Note>
-  不同模型按分档抵扣系数计费，视频生成等多模态模型的单次消耗明显高于文本对话，使用时需重点关注以下两点：
-
-  - **单次消耗高**：视频生成的 Credits 随时长和分辨率上升，可能在短时间内占用较多限额。建议首次使用时以较短时长、较低分辨率试跑，通过控制台订阅页用量详情确认单次实际消耗后，再决定后续用量。
-  - **异步任务集中结算**：视频生成等异步任务的 Credits 在任务完成后统一结算，而非提交时立即扣除。短时间内提交多个异步任务时，集中结算的 Credits 可能导致限额快速触顶。
+  新用户限时价有效期至 2026 年 11 月 30 日 23:59:59（UTC+8），仅同一用户下全部账号均未购买过 Token Plan 个人版时可享受；账号关联判定见[常见问题](/token-plan/token-plan-faq#tpf-h-new-user-promo)。价格以实际页面为准。
 </Note>
 
-### 计费说明
+- **每月限额**：额度按订阅月计算。额度用尽后的处理见[用量与额度·额度用完了怎么办](/token-plan/token-plan-usage-quota#tpuq-h-exhausted)。
+- **加油包**：定价 100 元/个/月，每个加油包含 20,000 Credits。需先订阅有效套餐后购买，最多同时持有 5 个；不占用、不计入套餐月额度，有效期为 1 个月，到期后未使用的额度自动作废，不支持退款。抵扣顺序见[用量与额度·抵扣顺序](/token-plan/token-plan-usage-quota#tpuq-h-order)。
+- **额度调整**：自 2026 年 11 月 9 日 20:00（UTC+8）起，Token Plan 个人版四档套餐月额度上调，Pro 套餐目录价及官网折扣价下调。存量订阅在当前订阅周期内按新额度补齐，已使用额度不变；Pro 当前订阅周期价格不变，新价格于下一订阅周期生效。详见[Token Plan 个人版套餐降价通知](/changelog/token-plan-credits-1109)。
 
-单次消耗的 Credits 由模型类型、Token 用量、思考模式及工具调用等动态决定，实际消耗以控制台订阅页用量详情为准。
+月额度用满后可购买加油包补充额度。查看剩余额度、重置时间和消耗明细，见[控制台我的订阅](https://platform.qianwenai.com/home/analytics/token-plan/individual)。
 
-### 抵扣顺序
+## 支持的模型 <span id="tppo-h-models" />
 
-1. 每次调用消耗的 Credits 计入每 7 天限额。
-2. 限额触顶后，服务暂停，可使用限额重置权益立即刷新恢复额度，或购买加油包补充额度，或升级至更高档位套餐，或等待窗口周期结束后额度自动重置。
+<Tip>
+  - `qwen4-max-preview` 已于 2026 年 11 月 25 日 10:00（UTC+8）下线。原模型 ID 仍可调用，请求自动路由至 `qwen4-max`，Credits 抵扣和用量统计均按 `qwen4-max` 计算；预览期的限时折扣不再适用，调用按 `qwen4-max` 标准价格计费，费用可能高于预览期。建议将配置中的模型 ID 更新为 `qwen4-max`。
+  - **限时夜间折扣**：每晚 22:00 - 次日 08:00 调用 qwen3.8-max、qwen3.8-flash 享 4 折，调用 deepseek-v4-pro-0813、deepseek-v4-flash-0731、deepseek-v4.1-flash、deepseek-v4.1-flash-1017 享 5 折。
+  - **decision-model-preview 限时免费**：调用不消耗 Credits。接入方法参见[接入决策模型](/token-plan/best-practices/decision-model)。
 
-### 额度重置
+  千问AI平台有权根据运营情况对活动进行变更或调整，包括不限于活动内容和有效期等，请以页面最新内容或平台通知为准。
+</Tip>
 
-可自主使用额度重置功能，将 7 天限额归零重新计算。额度重置后，当前窗口内已消耗的 Credits 清零，限额从零开始重新累计。
+<Tabs>
+  <Tab title="千问">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "65%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>模型能力</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>auto</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p><p>平台提供的智能模型，按请求内容自动匹配底层模型，兼顾效果与成本。</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen4-max</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3.8-max</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3.8-flash</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-max</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3.7-plus</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen3.6-flash</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen-image-3.0-pro</p></td><td style={{ verticalAlign: "top" }}><p>图片生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen-audio-3.0-tts-plus</p></td><td style={{ verticalAlign: "top" }}><p>语音合成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen-audio-3.0-realtime-plus</p></td><td style={{ verticalAlign: "top" }}><p>实时语音对话</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>qwen-audio-3.0-asr-flash</p></td><td style={{ verticalAlign: "top" }}><p>语音识别</p></td></tr></tbody></table>
+  </Tab>
 
-额度重置需消耗重置次数。2026 年 8 月 5 日前订阅的用户，将于 8 月 5 日起获发 1 次 7 天额度重置权益，可在权益有效期内按需使用。后续重置次数请关注官方公告或活动。
+  <Tab title="万相">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "65%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>模型能力</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image</p></td><td style={{ verticalAlign: "top" }}><p>图片生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan2.7-image-pro</p></td><td style={{ verticalAlign: "top" }}><p>图片生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>wan3.0-video</p></td><td style={{ verticalAlign: "top" }}><p>视频生成</p></td></tr></tbody></table>
+  </Tab>
 
-## 支持的模型
+  <Tab title="DeepSeek">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "65%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>模型能力</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>deepseek-v4.1-flash</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>deepseek-v4.1-flash-1017</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、视觉理解、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>deepseek-v4-pro</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>deepseek-v4-pro-0813</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>deepseek-v4-flash-0731</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p></td></tr></tbody></table>
+  </Tab>
 
-<Warning>
-  个人版部分模型享有以下限时权益：
+  <Tab title="智谱 AI">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "65%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>模型能力</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>glm-5.3</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>glm-5.2</p></td><td style={{ verticalAlign: "top" }}><p>推理模型、文本生成</p></td></tr></tbody></table>
+  </Tab>
 
-  1. **qwen3.8-max 限时夜间五折**：每晚 22:00 - 次日 08:00 期间调用 qwen3.8-max 模型，Credits 消耗享 5 折优惠。
-  2. **deepseek-v4-pro-0813 限时夜间五折**：每晚 22:00 - 次日 08:00 期间调用 deepseek-v4-pro-0813 模型，Credits 消耗享 5 折优惠。
+  <Tab title="HappyHorse">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "65%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>模型能力</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>happyhorse-1.1-i2v</p></td><td style={{ verticalAlign: "top" }}><p>视频生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>happyhorse-1.1-t2v</p></td><td style={{ verticalAlign: "top" }}><p>视频生成</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>happyhorse-1.1-r2v</p></td><td style={{ verticalAlign: "top" }}><p>视频生成</p></td></tr></tbody></table>
+  </Tab>
 
-  千问AI平台有权根据运营情况对活动进行变更或调整，包括不限于活动内容和有效期等，请以页面最新内容或通知为准。
-</Warning>
+  <Tab title="领域模型">
+    <table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "35%" }} /><col style={{ width: "65%" }} /></colgroup><thead style={{ verticalAlign: "top" }}><tr><th style={{ verticalAlign: "top" }}><p><strong>模型 ID（Model ID）</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>模型能力</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>decision-model-preview</p></td><td style={{ verticalAlign: "top" }}><p>文本生成</p></td></tr></tbody></table>
+  </Tab>
+</Tabs>
 
-<Note>
-  `qwen3.8-max-preview` 已结束预览并正式下线。原有的模型 ID `qwen3.8-max-preview` 仍可正常调用，请求会自动路由至正式版 `qwen3.8-max`，Credits 抵扣和用量统计均按 `qwen3.8-max` 计算。建议将配置中的模型 ID 更新为 `qwen3.8-max`。
-</Note>
+> `auto` 模型不支持 `tool_choice`、`thinking.budget_tokens`（Anthropic 兼容）和 `thinking_budget`（OpenAI 兼容）参数。
 
-| 品牌         | 模型 ID（Model ID）              | 模型能力           |
-| ---------- | ---------------------------- | -------------- |
-| 千问         | qwen3.8-max                  | 推理模型、视觉理解、文本生成 |
-| 千问         | qwen3.7-max                  | 推理模型、文本生成      |
-| 千问         | qwen3.7-plus                 | 推理模型、视觉理解、文本生成 |
-| 千问         | qwen3.6-flash                | 推理模型、视觉理解、文本生成 |
-| 千问         | qwen-audio-3.0-tts-plus      | 语音合成           |
-| 千问         | qwen-audio-3.0-realtime-plus | 实时语音对话         |
-| 千问         | qwen-audio-3.0-asr-flash     | 语音识别           |
-| 千问         | qwen-image-3.0-pro           | 图片生成           |
-| 智谱 AI      | glm-5.2                      | 推理模型、文本生成      |
-| DeepSeek   | deepseek-v4-pro              | 推理模型、文本生成      |
-| DeepSeek   | deepseek-v4-pro-0813         | 推理模型、文本生成      |
-| DeepSeek   | deepseek-v4-flash-0731       | 推理模型、文本生成      |
-| 万相         | wan2.7-image                 | 图片生成           |
-| 万相         | wan2.7-image-pro             | 图片生成           |
-| HappyHorse | happyhorse-1.1-i2v           | 视频生成           |
-| HappyHorse | happyhorse-1.1-t2v           | 视频生成           |
-| HappyHorse | happyhorse-1.1-r2v           | 视频生成           |
+## 支持的模型内置工具 <span id="tpp01-h-harness" />
 
-## 支持的 Harness 工具
+模型内置工具是模型自带能力，通过 Responses API 调用模型时自动触发，按 Credits 抵扣，无需单独接入。
 
-| 工具能力  | 工具名称              |
-| ----- | ----------------- |
-| 联网搜索  | web\_search       |
-| 文搜图   | t2i\_search       |
-| 图搜图   | i2i\_search       |
-| 网页抓取  | web\_extractor    |
-| 代码解释器 | code\_interpreter |
+<table style={{ display: "table", tableLayout: "fixed", width: "100%", overflowWrap: "anywhere" }}><colgroup><col style={{ width: "40%" }} /><col style={{ width: "60%" }} /></colgroup><thead><tr><th style={{ verticalAlign: "top" }}><p><strong>工具能力</strong></p></th><th style={{ verticalAlign: "top" }}><p><strong>工具名称</strong></p></th></tr></thead><tbody><tr><td style={{ verticalAlign: "top" }}><p>联网搜索</p></td><td style={{ verticalAlign: "top" }}><p>web\_search</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>文搜图</p></td><td style={{ verticalAlign: "top" }}><p>web\_search\_image</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>图搜图</p></td><td style={{ verticalAlign: "top" }}><p>image\_search</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>网页抓取</p></td><td style={{ verticalAlign: "top" }}><p>web\_extractor</p></td></tr><tr><td style={{ verticalAlign: "top" }}><p>代码解释器</p></td><td style={{ verticalAlign: "top" }}><p>code\_interpreter</p></td></tr></tbody></table>
 
-## 订阅管理
+## 订阅管理 <span id="tpp01-h-sub-mgmt" />
 
-### 升级
+### 升级 <span id="tpp01-h-upgrade" />
 
-支持从低档位升级到更高档位。前往 [Token Plan 个人版购买页面](https://platform.qianwenai.com/pricing/token-plan) 选择目标档位完成升级。升级按剩余时长补缴差价，升级后限额立即提升至新档位对应额度。
+支持从低档位升级到更高档位。套餐升级不重置当前订阅周期：按当前订阅周期剩余天数补缴差价，当前周期仅按额度差折算发放新增 Credits，自下一个订阅月起按新档位月额度计量。
 
-升级发放的 Credits 并非新档位的全额周期额度，而是按实付补差金额和当前订阅周期的实际剩余有效时长折算得出，折算公式如下：
+补差金额、新增额度的折算公式和示例见[用量与额度·升级额度计算](/token-plan/token-plan-usage-quota#tpuq-h-upgrade)。
 
-```
-折算 Credits = (升级总差额 / 30 天) x 实际剩余有效时长
-```
+升级后 Harness 权益的剩余额度计算详见[Harness 权益·升级后权益计算](/token-plan/personal/token-plan-harness-benefits#tphb-h-upgrade)。
 
-例如：从 Lite 套餐升级到 Standard 套餐补缴差价 100 元，当前订阅周期剩余 15 天，则本次折算发放的 Credits 对应金额为 (100 / 30) x 15 = 50 元，而非新档位当期的全额 Credits。
+### 续费 <span id="tpp01-h-renew" />
 
-### 续费
-
-续费支持切换续费周期，也可一次续费多个周期。
+个人版支持包月、包季、包年订阅；续费支持切换续费周期，也可一次续费多个周期。
 
 - **手动续费**：支持选择不同续费时长，可续费多个周期。
 - **自动续费**：开启后到期前系统自动扣款续费。
 
-续费仅延长订阅有效期，不会叠加补充至当前计费周期的额度。
+续费不增加当前订阅周期的额度，规则见[用量与额度·额度规则](/token-plan/token-plan-usage-quota#tpuq-h-reset)。
 
-### 其他
+### 其他 <span id="tpp01-h-notice" />
 
 - 个人版暂不支持退订。
-- 订阅到期后重新购买，API Key 会发生变更，需在工具中重新配置。新 API Key 可在[控制台 Token Plan 管理页面](https://platform.qianwenai.com/home/billing/subscription/token-plan)的 API Key 区域获取。
-
-## 订阅前须知
-
-1. **严禁 API 调用**：仅限在编程工具和智能体工具（如 Claude Code、Cursor、Qwen Code、Qoder、Qoder CN、OpenClaw 等）中使用，禁止以 API 调用的形式用于自动化脚本、自定义应用程序后端或任何非交互式批量调用场景。将套餐 API Key 用于允许范围之外的调用将被视为违规或滥用，可能会导致订阅被暂停或 API Key 被封禁。
-2. **数据使用授权**：使用 Token Plan 个人版期间，模型输入以及模型生成的内容将用于服务改进与模型优化。停止使用 Token Plan 个人版服务可终止后续数据授权，但终止授权的范围不涵盖已授权使用的数据。详细条款请参见[千问AI平台产品服务协议](https://terms.alicdn.com/legal-agreement/terms/common_platform_service/20260423145804812/20260423145804812.html)。
-3. **账号使用规范**：套餐为订阅人专享使用，禁止共享。账号共享可能导致订阅权益受限。
-4. **购买限制**：同一实名认证主体限购一份，可同时购买个人版和团队版。
-5. **多设备使用限制**：Token Plan 个人版仅限个人单台设备使用，同一账号在多台电脑上同时登录调用存在被判定为异常并封禁的风险。
+- 个人版不支持降配，如需更换为更低档位，可在订阅到期后重新购买。
+- 订阅到期后 API Key 变为不可用；重新购买成功后，原 API Key 恢复可用，无需在工具中重新配置。

@@ -4,11 +4,11 @@
 
 # 配置 Workshop 标签页
 
-Workshop 标签页使您能够使用[Workshop](https://www.palantir.com/docs/foundry/workshop/overview/)创建具有高级功能和特性的 Object 视图标签页。您可能希望使用 Workshop 标签页来：
+Workshop 标签页使您能够使用[Workshop](https://www.palantir.com/docs/zh/foundry/workshop/overview/)创建具有高级功能和特性的 Object 视图标签页。您可能希望使用 Workshop 标签页来：
 
-* 完全灵活地控制标签页的[设计](https://www.palantir.com/docs/foundry/workshop/concepts-layouts/)。
-* 使用 Workshop [变量](https://www.palantir.com/docs/foundry/workshop/concepts-variables/)灵活动态地加载信息。
-* 使用[场景](https://www.palantir.com/docs/foundry/workshop/scenarios-overview/)显示模拟或模型支持的结果。
+* 完全灵活地控制标签页的[设计](https://www.palantir.com/docs/zh/foundry/workshop/concepts-layouts/)。
+* 使用 Workshop [变量](https://www.palantir.com/docs/zh/foundry/workshop/concepts-variables/)灵活动态地加载信息。
+* 使用[场景](https://www.palantir.com/docs/zh/foundry/workshop/scenarios-overview/)显示模拟或模型支持的结果。
 
 ## 创建新的 Workshop 标签页
 
@@ -23,13 +23,13 @@ Workshop 标签页使您能够使用[Workshop](https://www.palantir.com/docs/fou
 
 要编辑 Workshop 标签页，请在配置侧边栏中选择**编辑模块**。这将会在一个单独的浏览器标签页中打开 Workshop 编辑器，并显示您的新模块。
 
-[官方图片已失效：在 Object 视图中编辑新的 Workshop 模块](https://www.palantir.com/docs/resources/foundry/object-views/edit-workshop-module.png)
+![在 Object 视图中编辑新的 Workshop 模块](../../../../assets/zh/foundry/object-views/edit-workshop-module.png)
 
 保存并发布您的 Workshop 编辑后，刷新 Object 视图或切换到预览模式以查看更改。
 
 如果您正在编辑托管模块，可以直接在 Workshop 标题中保存模块并发布 Object 视图，然后使用预览按钮返回到 Object 视图编辑器。
 
-[官方图片已失效：从 Workshop 保存模块并发布 Object 视图](https://www.palantir.com/docs/resources/foundry/object-views/publish-ov-from-workshop.png)
+![从 Workshop 保存模块并发布 Object 视图](../../../../assets/zh/foundry/object-views/publish-ov-from-workshop.png)
 
 ## 配置参数
 
@@ -53,11 +53,4 @@ Workshop 标签页支持在嵌入的 Workshop 模块中使用传递参数作为�
 
 为确保您拥有模块的正确权限，我们建议将底层 Workshop 模块保存到您有访问权限的项目文件夹中。
 
-[官方图片已失效：由于缺少权限导致的私有模块](https://www.palantir.com/docs/resources/foundry/object-views/private-module.png)
-
-
-> 配图缺失说明：本页有 3 个官方图片地址在抓取及重试时失效（返回 HTML 错误页）。下列地址保留用于溯源，未替换成其他版本的图片。
-
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/object-views/edit-workshop-module.png>
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/object-views/private-module.png>
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/object-views/publish-ov-from-workshop.png>
+![由于缺少权限导致的私有模块](../../../../assets/zh/foundry/object-views/private-module.png)

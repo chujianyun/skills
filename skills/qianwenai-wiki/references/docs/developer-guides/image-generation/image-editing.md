@@ -55,7 +55,9 @@
 
 如需通过 SDK 调用，请先[安装 DashScope SDK](/api-reference/preparation/install-sdk)。SDK 支持 Python 和 Java。
 
-Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-image-3.0`、`qwen-image-edit-max` 和 `qwen-image-edit-plus` 系列可生成一至六张图片，`qwen-image-edit` 仅可生成一张图片。生成图片的 URL **有效期为 24 小时**，请及时下载至本地。
+Qwen 图片编辑模型支持一至三张输入图片，`qwen-image-2.1-pro` 和 `qwen-image-2.1-turbo` 支持一至十张。`qwen-image-2.0`/`qwen-image-3.0`/`qwen-image-2.1` 系列可生成一至六张图片。生成图片的 URL **有效期为 24 小时**，请及时下载至本地。
+
+`qwen-image-2.1-turbo` 是 Qwen-Image 系列中性价比最高的模型，图生图场景最多支持 10 张参考图，可根据提示词自动输出带透明通道的图片，不支持 `negative_prompt`。
 
 <Tabs>
   <Tab title="Python">
@@ -65,7 +67,7 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
     import dashscope
     from dashscope import MultiModalConversation
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+    dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
     # 模型支持一至三张输入图片
     messages = [
@@ -83,7 +85,7 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
     # 如未配置环境变量，请替换为您的 API Key：api_key="sk-xxx"
     api_key = os.getenv("DASHSCOPE_API_KEY")
 
-    # qwen-image-2.0/3.0、qwen-image-edit-max 和 qwen-image-edit-plus 系列支持输出 1 至 6 张图片。本示例输出 2 张。
+    # qwen-image-2.0/3.0 系列支持输出 1 至 6 张图片。本示例输出 2 张。
     response = MultiModalConversation.call(
       api_key=api_key,
       model="qwen-image-3.0-pro",
@@ -171,7 +173,7 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
     public class QwenImageEdit {
 
       static {
-        Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+        Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
       }
 
       // 如未配置环境变量，请替换为您的 API Key：apiKey="sk-xxx"
@@ -189,7 +191,7 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
                 Collections.singletonMap("image", "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250925/gborgw/input3.png"),
                 Collections.singletonMap("text", "Make the girl from Image 1 wear the black dress from Image 2 and sit in the pose from Image 3.")
             )).build();
-        // qwen-image-2.0/3.0、qwen-image-edit-max 和 qwen-image-edit-plus 系列支持输出 1 至 6 张图片。本示例输出 2 张。
+        // qwen-image-2.0/3.0 系列支持输出 1 至 6 张图片。本示例输出 2 张。
         Map<String, Object> parameters = new HashMap<>();
         parameters.put("watermark", false);
         parameters.put("negative_prompt", " ");
@@ -264,7 +266,7 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
 
   <Tab title="curl">
     ```curl
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
     --header 'Content-Type: application/json' \
     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
     --data '{
@@ -405,7 +407,7 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
 
 ### 输入图片（messages）
 
-`messages` 参数为数组，必须包含一个对象。该对象须包含 `role` 和 `content` 属性。`role` 属性必须设为 `user`。`content` 属性须同时包含 `image`（一至三张图片）和 `text`（一条编辑指令）。
+`messages` 参数为数组，必须包含一个对象。该对象须包含 `role` 和 `content` 属性。`role` 属性必须设为 `user`。`content` 属性须同时包含 `image`（一至三张图片，`qwen-image-2.1系列` 为一至十张）和 `text`（一条编辑指令）。
 
 输入图片须满足以下要求：
 
@@ -415,7 +417,9 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
     输出图片为 PNG 格式。动态 GIF 仅处理第一帧。
   </Note>
 
-- 为获得最佳效果，图片分辨率的宽度和高度应在 384 至 3072 像素之间。分辨率过低可能导致输出模糊，过高则会增加处理时间。
+- 图片分辨率的宽度和高度须在 1 至 8000 像素之间，超出将返回 400 错误。为获得最佳效果，建议在 384 至 2048 像素之间：分辨率过低可能导致输出模糊，过高则会增加处理时间。
+
+- 图片宽高比（长边与短边之比）不超过 10:1。
 
 - 单张图片文件大小不超过 10 MB。
 
@@ -506,19 +510,20 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
 
 通过以下**可选**参数调整生成效果：
 
-- **n**：生成图片数量，默认值为 1。qwen-image-2.0/3.0、qwen-image-edit-max 和 qwen-image-edit-plus 系列模型支持生成一至六张图片，`qwen-image-edit` 模型仅支持生成一张图片。
+- **n**：生成图片数量，默认值为 1。qwen-image-2.0/3.0/2.1 系列模型支持生成一至六张图片。 `n` 直接影响费用。
 
-- **negative\_prompt**：描述需要排除的内容，例如"模糊"或"多余的手指"。该参数有助于优化生成图片的质量。
+- **negative\_prompt**：描述需要排除的内容，例如"模糊"或"多余的手指"。该参数有助于优化生成图片的质量。`qwen-image-2.1` 系列不支持此参数。
 
 - **watermark**：是否在图片右下角添加"Qwen-Image"水印。默认值为 `false`。
 
 - **seed**：随机数种子，取值范围为 `[0, 2147483647]` 的整数。未指定时，算法将随机生成种子值。使用相同的种子值有助于保持生成结果的一致性。
 
-以下**可选**参数仅适用于 qwen-image-2.0/3.0、qwen-image-edit-max 和 qwen-image-edit-plus 系列模型：
+以下**可选**参数仅适用于 qwen-image-2.0/3.0/2.1 系列：
 
-- **size**：输出图片的分辨率，格式为 `宽*高`，例如 `"1024*2048"`。对于 qwen-image-2.0/3.0 系列模型，可以自由设置宽度和高度，输出图片的总像素须在 512 x 512 至 2048 x 2048 之间。qwen-image-2.0 系列默认分辨率与输入图片相同（多张图片时取最后一张）；qwen-image-3.0 系列不指定时由模型根据提示词自动推荐分辨率。对于 qwen-image-edit-max 和 qwen-image-edit-plus 系列模型，宽度和高度的取值范围为 512 至 2048 像素。默认输出分辨率接近 `1024*1024`，且宽高比与原图相近。
+- **size**：输出图片的分辨率，格式为 `宽*高`，例如 `"1024*2048"`。对于 qwen-image-2.0/3.0/2.1 系列模型，可以自由设置宽度和高度，输出图片的总像素须在 512 x 512 至 2048 x 2048 之间。qwen-image-2.0 系列默认分辨率与输入图片相同（多张图片时取最后一张）；qwen-image-3.0 和 qwen-image-2.1 系列不指定时由模型根据提示词自动推荐分辨率。 qwen-image-3.0 和 qwen-image-2.1 系列支持的宽高比为 1:8 至 8:1。
 - **prompt\_extend**：是否启用提示词改写功能。默认值为 `true`。启用后，模型会对提示词进行优化。该功能对简短或描述不够详细的提示词效果尤为显著。
-- **prompt\_extend\_mode**：提示词改写方式，仅 qwen-image-3.0 系列支持。图像编辑仅支持默认值 `direct`（直接提示词增强，DPE）；传入 `agent` 将返回 400 错误。
+- **prompt\_extend\_mode**：提示词改写方式，仅 qwen-image-3.0 和 qwen-image-2.1 系列支持。图像编辑仅支持默认值 `direct`（直接提示词增强，DPE）；传入 `agent` 将返回 400 错误。
+- **enable\_thinking**：是否开启思考模式，默认值为 `true`。开启时，模型将增强推理能力以提升出图质量，但会增加生成耗时。仅在 `prompt_extend=true` 时生效，适用于 Direct T2I、Direct I2I 和 Agent T2I，I2I Agent 暂不支持。
 
 完整参数列表请参见 [Qwen-Image-Edit API 参考](/api-reference/image-generation/qwen-image-editing)。
 
@@ -630,15 +635,13 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
 
 ### 创意商品生成
 
+以下示例以小熊 IP 图为输入，生成超写实的手办成品效果图。
+
 <table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
   <thead>
     <tr>
-      <th style={{textAlign: "left", width: "25%", paddingBottom: "8px"}}>**输入图片**</th>
-      <th style={{textAlign: "left", width: "25%", paddingBottom: "8px"}}>**输出图片**</th>
-
-      <th style={{textAlign: "left", width: "25%", paddingBottom: "8px"}} />
-
-      <th style={{textAlign: "left", width: "25%", paddingBottom: "8px"}} />
+      <th style={{textAlign: "left", width: "50%", paddingBottom: "8px"}}>**输入图片**</th>
+      <th style={{textAlign: "left", width: "50%", paddingBottom: "8px"}}>**输出图片**</th>
     </tr>
   </thead>
 
@@ -649,35 +652,13 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
       </td>
 
       <td style={{verticalAlign: "top"}}>
-        <img alt="image23" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/5844029571/p1011685.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} /> 让这只熊坐在月亮下（白色背景上用浅灰色新月轮廓表示），抱着吉他，周围漂浮着小星星和写有"Be Kind"等短语的气泡。
-      </td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="image22" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/5844029571/p1011686.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} /> 将此图案印在 T 恤和纸质手提袋上。一位女模特正在展示这些物品。她还戴着一顶写有"Be kind"的棒球帽。
-      </td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="image21" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/5844029571/p1011687.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} /> 一个超写实的 1/7 比例角色模型，设计为商业成品，放置在带有白色键盘的 iMac 旁的桌面上。模型站在一个干净的圆形透明亚克力底座上，底座无标签或文字。专业摄影棚灯光凸显雕刻细节。背景中 iMac 屏幕上显示同一模型的 ZBrush 建模过程。模型旁边放置一个正面带透明窗口的包装盒，窗口内仅展示透明塑料壳。包装盒略高于模型，尺寸合理。
-      </td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top"}} />
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="image" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/5844029571/p999632.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} /> 这只熊穿着宇航服，手指向远方。
-      </td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="image" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/6844029571/p999633.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} /> 这只熊穿着华丽的礼服裙，双臂展开，呈优雅的舞蹈姿势。
-      </td>
-
-      <td style={{verticalAlign: "top"}}>
-        <img alt="image" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/6844029571/p999630.png" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} /> 这只熊穿着运动装，手持篮球，一条腿弯曲。
+        <img alt="image21" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/5844029571/p1011687.webp" style={{display: "block", width: "100%", margin: "0 0 8px 0"}} />
       </td>
     </tr>
   </tbody>
 </table>
+
+提示词：一个超写实的 1/7 比例角色模型，设计为商业成品，放置在带有白色键盘的 iMac 旁的桌面上。模型站在一个干净的圆形透明亚克力底座上，底座无标签或文字。专业摄影棚灯光凸显雕刻细节。背景中 iMac 屏幕上显示同一模型的 ZBrush 建模过程。模型旁边放置一个正面带透明窗口的包装盒，窗口内仅展示透明塑料壳。包装盒略高于模型，尺寸合理。
 
 ### 深度图生图
 
@@ -952,6 +933,30 @@ Qwen 图片编辑模型支持一至三张输入图片。`qwen-image-2.0`/`qwen-i
   </tbody>
 </table>
 
+## OpenAI 兼容模式
+
+图像编辑同样支持 OpenAI 兼容模式，与文生图**共用** `/images/generations` 接口：传入 `image` 即为图生图（I2I）。**不使用** OpenAI 官方 `/images/edits` 的 multipart 文件上传形式，也不支持 mask。
+
+- HTTP 请求地址：`POST https://maas.qianwenaiapi.com/compatible-mode/v1/images/generations`
+- SDK 的 `base_url`：`https://maas.qianwenaiapi.com/compatible-mode/v1`
+- `image` 传入图像的公网 URL 或 Base64（`data:{MIME_type};base64,{base64_data}`）。单张图像直接传字符串，多张传字符串数组，按数组顺序定义图像顺序。`qwen-image-2.1` 系列支持 1-10 张，`qwen-image-3.0` 系列支持 1-3 张。不能传入 `null` 或空数组，否则返回 400 错误。
+
+```bash
+curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/images/generations' \
+--header 'Content-Type: application/json' \
+--header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+--data '{
+    "model": "qwen-image-3.0-pro",
+    "prompt": "把背景换成午后的咖啡馆，保留人物面部特征与发型",
+    "image": "https://example.com/input.png",
+    "size": "1024x1024",
+    "n": 1,
+    "prompt_extend": true
+}'
+```
+
+完整的参数说明、协议差异与响应结构请参见[文生图 · OpenAI 兼容模式](/api-reference/image-generation/qwen-text-to-image-openai)。
+
 ## 计费与限流
 
 免费额度和计费标准请参见[计费说明](/developer-guides/getting-started/pricing)。
@@ -979,7 +984,7 @@ API 的输入输出参数请参见 [Qwen - image editing](/api-reference/image-g
 
 **Q：如何查看模型调用量？**
 
-模型调用完成一小时后，您可以前往[**用量分析**](https://platform.qianwenai.com/home/analytics)页面查看调用次数、成功率等指标。详情请参见[账单查询与费用管理](/resources/bill-query)。
+模型调用完成一小时后，您可以前往[**按量付费用量**](https://platform.qianwenai.com/home/analytics/pay-as-you-go/usage)页面查看调用次数、成功率等指标。详情请参见[账单查询与费用管理](/resources/bill-query)。
 
 **Q：如何获取图片存储域名白名单？**
 

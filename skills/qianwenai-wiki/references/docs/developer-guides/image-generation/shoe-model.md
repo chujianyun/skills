@@ -85,15 +85,15 @@
 接口返回任务ID，可根据任务ID查询图像生成的结果。
 
 ```bash
-curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \
+curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
 --data '{
   "model": "shoemodel-v1",
   "input": {
-    "template_image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E9%9E%8B%E9%9D%B4%E5%9B%BE.webp",
-    "shoe_image_url": ["https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E9%9E%8B%E9%9D%B4temp.webp"]
+    "template_image_url": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8268778171/p809310.webp",
+    "shoe_image_url": ["https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8268778171/p809301.webp"]
   },
   "parameters": {
     "n": 1
@@ -106,7 +106,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmode
 ```bash
 curl -X GET \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
-https://dashscope.aliyuncs.com/api/v1/tasks/13b1848b-5493-4c0e-8c44-xxxxxxxxxxxx
+https://maas.qianwenaiapi.com/api/v1/tasks/13b1848b-5493-4c0e-8c44-xxxxxxxxxxxx
 ```
 
 ## 输入示例示范

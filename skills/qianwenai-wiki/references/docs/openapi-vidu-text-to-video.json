@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -84,7 +84,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-turbo_text2video\",\n  \"input\": {\n    \"prompt\": \"一只小猫在月光下奔跑\"\n  },\n  \"parameters\": {\n    \"size\": \"960*528\",\n    \"resolution\": \"540P\",\n    \"duration\": 5,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"vidu/viduq3-turbo_text2video\",\n  \"input\": {\n    \"prompt\": \"一只小猫在月光下奔跑\"\n  },\n  \"parameters\": {\n    \"size\": \"1024*576\",\n    \"resolution\": \"540P\",\n    \"duration\": 5,\n    \"watermark\": true\n  }\n}'"
           }
         ]
       }
@@ -138,7 +138,7 @@
                       },
                       "usage": {
                         "duration": 5,
-                        "size": "960*528",
+                        "size": "1024*576",
                         "output_video_duration": 5,
                         "fps": 24,
                         "video_count": 1,
@@ -200,7 +200,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n  --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -268,7 +268,7 @@
           },
           "size": {
             "type": "string",
-            "description": "生成视频的分辨率，格式为宽*高的像素值。默认值根据 resolution 而定：resolution=540P 时默认为 960*528，resolution=720P 时默认为 1280*720，resolution=1080P 时默认为 1920*1080。"
+            "description": "生成视频的分辨率，格式为 宽*高 的像素值。\n\n默认值根据 resolution 而定：\n- resolution=540P 时，size 默认为 1024*576\n- resolution=720P 时，size 默认为 1280*720\n- resolution=1080P 时，size 默认为 1920*1080\n\n> 推荐 resolution 和 size 同时传入，以精准控制生成视频的宽高比。仅传 size 时 size 将被忽略，按 resolution=720P 默认处理；仅传 resolution 时按该档位 16:9 默认比例输出。\n\n**各分辨率档位下 size 的取值：**\n\n| 分辨率 | 宽高比 | size 取值 |\n|--------|--------|----------|\n| 540P | 16:9 | 1024*576 |\n| 540P | 9:16 | 576*1024 |\n| 540P | 1:1 | 1024*1024 |\n| 540P | 4:3 | 1024*768 |\n| 540P | 3:4 | 768*1024 |\n| 720P | 16:9 | 1280*720 |\n| 720P | 9:16 | 720*1280 |\n| 720P | 1:1 | 1280*1280 |\n| 720P | 4:3 | 1280*960 |\n| 720P | 3:4 | 960*1280 |\n| 1080P | 16:9 | 1920*1080 |\n| 1080P | 9:16 | 1080*1920 |\n| 1080P | 1:1 | 1808*1808 |\n| 1080P | 4:3 | 1920*1440 |\n| 1080P | 3:4 | 1440*1920 |"
           },
           "duration": {
             "type": "integer",

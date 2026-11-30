@@ -6,7 +6,7 @@
 
 > 为编程模型添加视觉能力
 
-Token Plan 支持的部分模型（qwen3.7-plus 等）原生支持视觉理解，可直接处理图片输入。对于 glm-5、MiniMax-M2.5 等纯文本模型，可通过添加本地 Skill 使其获得视觉能力。
+Token Plan 支持的部分模型（qwen4-max、qwen3.7-plus 等）原生支持视觉理解，可直接处理图片输入。对于 glm-5.2、deepseek-v4-pro 等纯文本模型，可通过添加本地 Skill 使其获得视觉能力。
 
 <Note>
   运行图片理解 Skill 会消耗 Token Plan Credits，无其他收费项。
@@ -14,43 +14,40 @@ Token Plan 支持的部分模型（qwen3.7-plus 等）原生支持视觉理解�
 
 ## 前提条件
 
-1. 已订阅 [Token Plan](https://platform.qianwenai.com/pricing/token-plan)。
+1. 已订阅 Token Plan（[个人版](https://platform.qianwenai.com/home/analytics/token-plan/individual) 或 [团队版](https://platform.qianwenai.com/home/analytics/token-plan/team)）。
 2. 已在 AI 工具中完成接入配置，且能正常对话，详情请参见[接入客户端/开发工具](/developer-guides/clients-and-developer-tools/claude-code)。
 
 ## 视觉支持情况
 
-| 模型                                                                                | 是否支持视觉 | 说明                           |
-| --------------------------------------------------------------------------------- | ------ | ---------------------------- |
-| qwen3.8-max、qwen3.7-plus、qwen3.6-plus、kimi-k2.5 等                                 | 是      | 无需额外配置，可直接传入图片               |
-| qwen3-max-2026-01-23、qwen3-coder-next、qwen3-coder-plus、glm-5、glm-4.7、MiniMax-M2.5 | 否      | 需通过 Skill 或 Agent 辅助模型获得视觉能力 |
+套餐内各模型是否支持视觉理解，请参见[个人版](/token-plan/personal/token-plan-personal-overview#tppo-h-models)和[团队版](/token-plan/team/token-plan-team-overview#tpto-h-models)支持的模型表格。
 
 ## 方法 1：直接使用视觉模型（推荐）
 
-qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片，直接切换到这些模型是最简单、推荐的做法。
+qwen4-max、qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片，直接切换到这些模型是最简单、推荐的做法。
 
-| 工具          | 模型切换方式                                                                                     |
-| ----------- | ------------------------------------------------------------------------------------------ |
-| Claude Code | `/model qwen3.7-plus` 或 `/model qwen3.6-plus` 或 `/model qwen3.5-plus` 或 `/model kimi-k2.5` |
-| OpenCode    | `/models` 然后搜索并选择 `qwen3.7-plus` 或 `qwen3.6-plus` 或 `qwen3.5-plus` 或 `kimi-k2.5`           |
-| Qwen Code   | `/model` 然后选择 `qwen3.7-plus` 或 `qwen3.6-plus` 或 `qwen3.5-plus` 或 `kimi-k2.5`               |
+| 工具          | 模型切换方式                                                              |
+| ----------- | ------------------------------------------------------------------- |
+| Claude Code | `/model qwen4-max` 或 `/model qwen3.8-flash` 或 `/model qwen3.7-plus` |
+| OpenCode    | `/models` 然后搜索并选择 `qwen4-max` 或 `qwen3.8-flash` 或 `qwen3.7-plus`    |
+| Qwen Code   | `/model` 然后选择 `qwen4-max` 或 `qwen3.8-flash` 或 `qwen3.7-plus`        |
 
 更多编程工具中的模型切换方式请参考[接入客户端/开发工具](/developer-guides/clients-and-developer-tools/claude-code)。切换后可直接在对话中引用图片路径，或拖拽/粘贴图片。
 
 ## 方法 2：通过 Skill 或 Agent 添加视觉能力
 
-如需使用 glm-5、MiniMax-M2.5 等不支持视觉的模型处理图片，可通过配置 Skill 或 Agent 实现。
+如需使用 glm-5.2、deepseek-v4-pro 等不支持视觉的模型处理图片，可通过配置 Skill 或 Agent 实现。
 
 <Tabs>
   <Tab title="Claude Code">
-    ### 添加 Skill
+    1. <strong>添加 Skill</strong>
 
-    1. 在项目目录下的 `.claude` 文件夹中新建 `skills/image-analyzer` 目录：
+       在项目目录下的 `.claude` 文件夹中新建 `skills/image-analyzer` 目录：
 
     ```bash
     mkdir -p .claude/skills/image-analyzer
     ```
 
-    2. 在该目录下创建 `SKILL.md` 文件，并写入以下内容：
+    在该目录下创建 `SKILL.md` 文件，并写入以下内容：
 
     ```markdown
     ---
@@ -61,41 +58,41 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
     qwen3.7-plus具有视觉理解能力，请直接使用qwen3.7-plus模型进行图片理解。
     ```
 
-    3. 创建完成后的目录结构如下：
+    创建完成后的目录结构如下：
 
     ```text
     .claude/
     └── skills/
-      └── image-analyzer/
-        └── SKILL.md
+        └── image-analyzer/
+            └── SKILL.md
     ```
 
-    ### 开始使用
+    2. <strong>开始使用</strong>
 
-    1. 在项目目录下运行 `claude` 启动 Claude Code，并运行 `/model glm-5` 切换到 `glm-5` 模型。
-    2. 在对话中引用图片路径并提问，例如：`请加载image-analyzer skill，描述一下 screenshot.png 中的内容。`
+       1. 在项目目录下运行`claude`启动 Claude Code，并运行`/model deepseek-v4-pro`切换到`deepseek-v4-pro`模型。
+       2. 在对话中引用图片路径并提问，例如：`请加载image-analyzer skill，描述一下 screenshot.png 中的内容。`
   </Tab>
 
   <Tab title="OpenCode">
-    ### 添加 Agent
+    1. <strong>添加 Agent</strong>
 
-    1. 在项目目录下的 `.opencode` 文件夹中新建 `agents` 目录：
+       在项目目录下的 `.opencode` 文件夹中新建 `agents` 目录：
 
     ```bash
     mkdir -p .opencode/agents
     ```
 
-    2. 在该目录下创建 `image-analyzer.md` 文件，并写入以下内容：
+    在该目录下创建`image-analyzer.md`文件，并写入以下内容：
 
     <Note>
-      model 字段必须使用 OpenCode 配置文件中定义的 provider 和模型名称。参考 [OpenCode](/developer-guides/clients-and-developer-tools/opencode) 文档的配置示例，应为 `bailian-token-plan/qwen3.7-plus`。
+      model 字段必须使用 OpenCode 配置文件中定义的 provider 和模型名称。参考 [OpenCode](/developer-guides/clients-and-developer-tools/opencode) 文档的配置示例，应为`qianwen-token-plan/qwen3.7-plus`。
     </Note>
 
     ```markdown
     ---
     description: Analyzes images using a vision-capable model. Use this agent when the user needs to understand image content, extract information from screenshots, diagrams, UI mockups, or any visual content. Invoke with @image-analyzer followed by the image path and your question.
     mode: subagent
-    model: bailian-token-plan/qwen3.7-plus
+    model: qianwen-token-plan/qwen3.7-plus
     tools:
       write: false
       edit: false
@@ -103,18 +100,18 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
     You have vision capabilities. Analyze the provided image and return a clear, structured description focused on what the user is asking about.
     ```
 
-    3. 创建完成后的目录结构如下：
+    创建完成后的目录结构如下：
 
     ```text
     .opencode/
     └── agents/
-      └── image-analyzer.md
+        └── image-analyzer.md
     ```
 
-    ### 开始使用
+    2. <strong>开始使用</strong>
 
-    1. 在项目目录下运行 `opencode` 启动 OpenCode，并切换到 `glm-5` 模型。
-    2. 通过 `@` 唤起 `image-analyzer` 并提问，例如：`@image-analyzer，描述一下 screenshot.png 中的内容。`
+       1. 在项目目录下运行`opencode`启动 OpenCode，并切换到`deepseek-v4-pro`模型。
+       2. 通过 `@` 唤起 `image-analyzer` 并提问，例如：`@image-analyzer，描述一下 screenshot.png 中的内容。`
   </Tab>
 </Tabs>
 
@@ -133,16 +130,16 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
   {
     "$schema": "https://opencode.ai/config.json",
     "provider": {
-      "bailian-token-plan": {
+      "qianwen-token-plan": {
         "npm": "@ai-sdk/anthropic",
-        "name": "Model Studio Token Plan",
+        "name": "Qianwen AI Platform",
         "options": {
-          "baseURL": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+          "baseURL": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
           "apiKey": "sk-sp-xxx"
         },
         "models": {
-          "qwen3.6-plus": {
-            "name": "Qwen3.6 Plus",
+          "qwen3.7-plus": {
+            "name": "Qwen3.7 Plus",
             "modalities": {
               "input": [
                 "text",
@@ -159,8 +156,8 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
               }
             }
           },
-          "qwen3.5-plus": {
-            "name": "Qwen3.5 Plus",
+          "qwen3.8-flash": {
+            "name": "Qwen3.8 Flash",
             "modalities": {
               "input": [
                 "text",
@@ -177,8 +174,8 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
               }
             }
           },
-          "kimi-k2.5": {
-            "name": "Kimi K2.5",
+          "qwen4-max": {
+            "name": "Qwen4 Max",
             "modalities": {
               "input": [
                 "text",
@@ -214,14 +211,14 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
     "models": {
       "mode": "merge",
       "providers": {
-        "bailian": {
-          "baseUrl": "https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1",
+        "qianwen-token-plan": {
+          "baseUrl": "https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1",
           "apiKey": "YOUR_API_KEY",
           "api": "openai-completions",
           "models": [
             {
-              "id": "qwen3.6-plus",
-              "name": "qwen3.6-plus",
+              "id": "qwen3.7-plus",
+              "name": "qwen3.7-plus",
               "reasoning": false,
               "input": ["text", "image"],
               "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -229,8 +226,8 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
               "maxTokens": 65536
             },
             {
-              "id": "qwen3.5-plus",
-              "name": "qwen3.5-plus",
+              "id": "qwen3.8-flash",
+              "name": "qwen3.8-flash",
               "reasoning": false,
               "input": ["text", "image"],
               "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
@@ -238,13 +235,13 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
               "maxTokens": 65536
             },
             {
-              "id": "kimi-k2.5",
-              "name": "kimi-k2.5",
+              "id": "qwen4-max",
+              "name": "qwen4-max",
               "reasoning": false,
               "input": ["text", "image"],
               "cost": { "input": 0, "output": 0, "cacheRead": 0, "cacheWrite": 0 },
-              "contextWindow": 262144,
-              "maxTokens": 32768
+              "contextWindow": 1000000,
+              "maxTokens": 131072
             }
           ]
         }
@@ -253,12 +250,12 @@ qwen3.7-plus 等模型具备视觉理解能力。如果经常需要处理图片�
     "agents": {
       "defaults": {
         "model": {
-          "primary": "bailian/qwen3.6-plus"
+          "primary": "qianwen-token-plan/qwen3.7-plus"
         },
         "models": {
-          "bailian/qwen3.6-plus": {},
-          "bailian/qwen3.5-plus": {},
-          "bailian/kimi-k2.5": {}
+          "qianwen-token-plan/qwen3.7-plus": {},
+          "qianwen-token-plan/qwen3.8-flash": {},
+          "qianwen-token-plan/qwen4-max": {}
         }
       }
     },

@@ -6,7 +6,7 @@
 
 > 提交 HappyHorse 参考生视频任务
 
-传入多张参考图像，通过文本提示词描述场景，将图像中的主体角色融合生成一段流畅的视频，最长 15 秒，支持 1080P 分辨率。在 prompt 中使用 `character1`、`character2` 等标识指代 `media` 数组中对应位置的参考图像。
+传入多张参考图像，通过文本提示词描述场景，将图像中的主体角色融合生成一段流畅的视频，最长 15 秒，支持 1080P 分辨率。在 prompt 中使用 `[Image 1]`、`[Image 2]` 等标识指代 `media` 数组中对应位置的参考图像，顺序与 `media` 数组顺序一致。使用时需要指明参考图中的具体对象，例如"\[Image 1]中身着红色旗袍的女性"。
 
 ## OpenAPI
 
@@ -17,8 +17,8 @@ info:
   description: 使用 HappyHorse 模型传入多张参考图像生成视频。异步提交任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 华北2（北京）
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -59,7 +59,7 @@ paths:
         - lang: curl
           label: cURL - 参考生视频（多图像）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \

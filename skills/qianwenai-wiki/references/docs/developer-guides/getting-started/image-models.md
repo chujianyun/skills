@@ -66,12 +66,16 @@
 | ------------------------------- | --- | -- | ----- | --------- |
 | `qwen-image-3.0-pro`            | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-3.0`                | ✓   | ✓  | 6     | 2048×2048 |
+| `qwen-image-2.1-pro`            | ✓   | ✓  | 6     | 2048×2048 |
+| `qwen-image-2.1-turbo`          | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-2.0-pro`            | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-2.0-pro-2026-06-22` | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-2.0-pro-2026-04-22` | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-2.0-pro-2026-03-03` | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-2.0`                | ✓   | ✓  | 6     | 2048×2048 |
 | `qwen-image-2.0-2026-03-03`     | ✓   | ✓  | 6     | 2048×2048 |
+
+    `qwen-image-2.1系列` 图像编辑最多支持 10 张参考图片，并可根据提示词描述输出带透明通道的图像。
   </Accordion>
 
   <Accordion title="Wan">
@@ -88,12 +92,15 @@
   </Accordion>
 
   <Accordion title="Vidu（生数科技）">
-| 模型 ID                              | 文生图 | 参考图生图 | 编辑 | 最大输出数 | 最大分辨率 |
-| ---------------------------------- | --- | ----- | -- | ----- | ----- |
-| `vidu/vidu-image_reference2image`  | ✓   | ✓     | ✓  | 1     | 4K    |
-| `vidu/viduq3-fast_reference2image` | ✓   | ✓     | ✓  | 1     | 4K    |
-| `vidu/viduq2-pro_reference2image`  | ✓   | ✓     | ✓  | 1     | 4K    |
-| `vidu/viduq2-fast_reference2image` | ✓   | ✓     | ✓  | 1     | 1K    |
+| 模型 ID                                  | 文生图 | 参考图生图 | 编辑 | 最大输出数 | 最大分辨率 |
+| -------------------------------------- | --- | ----- | -- | ----- | ----- |
+| `vidu/vidu-image_reference2image`      | ✓   | ✓     | ✓  | 1     | 4K    |
+| `vidu/vidu-image-pro_reference2image`  | ✓   | ✓     | ✓  | 1     | 4K    |
+| `vidu/vidu-image-lite_reference2image` | ✓   | ✓     | ✓  | 1     | 4K    |
+| `vidu/viduq3-fast_reference2image`     | ✓   | ✓     | ✓  | 1     | 4K    |
+| `vidu/viduq3.1-fast_reference2image`   | ✓   | ✓     | ✓  | 1     | 4K    |
+| `vidu/viduq2-pro_reference2image`      | ✓   | ✓     | ✓  | 1     | 4K    |
+| `vidu/viduq2-fast_reference2image`     | ✓   | ✓     | ✓  | 1     | 1K    |
   </Accordion>
 
   <Accordion title="Legacy">
@@ -109,8 +116,8 @@
 | `wan2.5-i2i-preview` |     | ✓  | 4     | 1280×1280   |
 | `wan2.2-t2i-plus`    | ✓   |    | 4     | \~1440×1440 |
 | `wan2.2-t2i-flash`   | ✓   |    | 4     | \~1440×1440 |
-| `wan2.1-t2i-plus`    | ✓   |    | 4     | \~1440×1440 |
-| `wan2.1-t2i-turbo`   | ✓   |    | 4     | \~1440×1440 |
+| `wanx2.1-t2i-plus`   | ✓   |    | 4     | \~1440×1440 |
+| `wanx2.1-t2i-turbo`  | ✓   |    | 4     | \~1440×1440 |
 | `wanx2.1-t2i-plus`   | ✓   |    | 4     | \~1440×1440 |
 | `wanx2.1-t2i-turbo`  | ✓   |    | 4     | \~1440×1440 |
 | `wanx2.0-t2i-turbo`  | ✓   |    | 4     | \~1440×1440 |
@@ -118,36 +125,18 @@
 | `wanx-v1`            | ✓   |    | 4     | \~1440×1440 |
 
     \* 需设置 `enable_interleave=true` 和 `stream=true`。详见[文生图指南](/developer-guides/image-generation/text-to-image)。
-
-    ### Qwen Image
-
-| 模型 ID                             | 文生图 | 编辑 | 最大输出数 | 最大分辨率     |
-| --------------------------------- | --- | -- | ----- | --------- |
-| `qwen-image-max`                  | ✓   |    | 1     | 1664×928  |
-| `qwen-image-max-2025-12-30`       | ✓   |    | 1     | 1664×928  |
-| `qwen-image-plus`                 | ✓   |    | 1     | 1664×928  |
-| `qwen-image-plus-2026-01-09`      | ✓   |    | 1     | 1664×928  |
-| `qwen-image`                      | ✓   |    | 1     | 1664×928  |
-| `qwen-image-edit-max`             |     | ✓  | 6     | 2048×2048 |
-| `qwen-image-edit-max-2026-01-16`  |     | ✓  | 6     | 2048×2048 |
-| `qwen-image-edit-plus`            |     | ✓  | 6     | 2048×2048 |
-| `qwen-image-edit-plus-2025-12-15` |     | ✓  | 6     | 2048×2048 |
-| `qwen-image-edit-plus-2025-10-30` |     | ✓  | 6     | 2048×2048 |
-| `qwen-image-edit`                 |     | ✓  | 1     | 1024×1024 |
   </Accordion>
 
   <Accordion title="图像处理工具">
     非生成型图像处理 API。
 
-| 模型 ID                           | 功能                  |
-| ------------------------------- | ------------------- |
-| `qwen-mt-image`                 | 图像翻译（自动识别语言并翻译图中文字） |
-| `wanx-background-generation-v2` | 商品图背景生成             |
-| `wanx-sketch-to-image-lite`     | 涂鸦生成图片              |
-| `wanx-style-repaint-v1`         | 人物风格重绘              |
-| `wanx-x-painting`               | 图像局部重绘              |
-| `image-out-painting`            | 画面扩展（外绘）            |
-| `image-instance-segmentation`   | 人物实例分割              |
+| 模型 ID                         | 功能                  |
+| ----------------------------- | ------------------- |
+| `qwen-mt-image`               | 图像翻译（自动识别语言并翻译图中文字） |
+| `wanx-sketch-to-image-lite`   | 涂鸦生成图片              |
+| `wanx-style-repaint-v1`       | 人物风格重绘              |
+| `wanx-x-painting`             | 图像局部重绘              |
+| `image-instance-segmentation` | 人物实例分割              |
   </Accordion>
 </AccordionGroup>
 

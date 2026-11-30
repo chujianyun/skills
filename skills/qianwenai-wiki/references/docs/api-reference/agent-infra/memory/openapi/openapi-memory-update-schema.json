@@ -1,0 +1,37 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 更新画像模板", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/profile_schemas/{profile_schema_id}": {
+      "patch": {
+        "operationId": "updateProfileSchema",
+        "summary": "更新画像模板",
+        "description": "更新画像模板的名称、描述或策略版本。修改 plan_version 后，新写入的记忆遵循新策略版本规则。",
+        "parameters": [
+          { "name": "profile_schema_id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "画像模板 ID" }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "name": { "type": "string", "description": "更新后的模板名称" },
+                  "description": { "type": "string", "description": "更新后的模板描述" },
+                  "plan_version": { "type": "string", "enum": ["Pro", "Lite"], "description": "更新策略版本" }
+                }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "成功" } }
+      }
+    }
+  }
+}

@@ -21,7 +21,7 @@ info:
   description: 视频风格重绘 API。将真实视频转换为多种艺术风格（日式漫画、美式漫画、3D卡通等8种风格）。使用异步任务模式——提交任务后轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -63,7 +63,7 @@ paths:
         - lang: curl
           label: cURL - 720P
           source: |-
-            curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               --header 'X-DashScope-Async: enable' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
               --header 'Content-Type: application/json' \
@@ -87,7 +87,7 @@ paths:
             video_url = "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4"
 
             response = requests.post(
-              "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+              "https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis",
               headers={
                 "Authorization": f"Bearer {DASHSCOPE_API_KEY}",
                 "X-DashScope-Async": "enable"
@@ -106,7 +106,7 @@ paths:
         - lang: curl
           label: cURL - 540P
           source: |-
-            curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               --header 'X-DashScope-Async: enable' \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
               --header 'Content-Type: application/json' \
@@ -131,7 +131,7 @@ paths:
             video_url = "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250704/viwndw/%E5%8E%9F%E8%A7%86%E9%A2%91.mp4"
 
             response = requests.post(
-              "https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis",
+              "https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis",
               headers={
                 "Authorization": f"Bearer {DASHSCOPE_API_KEY}",
                 "X-DashScope-Async": "enable"

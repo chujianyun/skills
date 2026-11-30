@@ -76,19 +76,19 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       # 第一轮
       response1 = client.responses.create(
-        model="qwen3.7-plus",
+        model="qwen3.8-max",
         input="我叫小明，请记住我的名字。"
       )
       print(f"第一轮回复：{response1.output_text}")
 
       # 第二轮 - 使用 previous_response_id 关联上下文
       response2 = client.responses.create(
-        model="qwen3.7-plus",
+        model="qwen3.8-max",
         input="你还记得我的名字吗？",
         previous_response_id=response1.id
       )
@@ -100,20 +100,22 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
       });
 
       async function main() {
         // 第一轮
         const response1 = await openai.responses.create({
-          model: "qwen3.7-plus",
+          model: "qwen4-max",
+          enable_thinking: false,
           input: "我叫小明，请记住我的名字。"
         });
         console.log(`第一轮回复：${response1.output_text}`);
 
         // 第二轮 - 使用 previous_response_id 关联上下文
         const response2 = await openai.responses.create({
-          model: "qwen3.7-plus",
+          model: "qwen4-max",
+          enable_thinking: false,
           input: "你还记得我的名字吗？",
           previous_response_id: response1.id
         });
@@ -125,20 +127,20 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
       ```bash curl
       # 第一轮
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "input": "我叫小明，请记住我的名字。"
       }'
 
       # 第二轮 - 使用第一轮响应中的 id 作为 previous_response_id
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen3.8-max",
         "input": "你还记得我的名字吗？",
         "previous_response_id": "response_id_from_first_round"
       }'
@@ -150,7 +152,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
     ```json
     {
       "id": "f0dbb153-117f-9bbf-8176-5284b47f3xxx",
-      "model": "qwen3.7-plus",
+      "model": "qwen3.8-max",
       "status": "completed",
       "output": [
         {
@@ -183,9 +185,13 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
         client = OpenAI(
           # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
-        completion = client.chat.completions.create(model="qwen3.7-plus", messages=messages)
+        completion = client.chat.completions.create(
+          model="qwen4-max",
+          messages=messages,
+          extra_body={"enable_thinking": False},
+        )
         return completion
 
       # 初始化 messages 数组
@@ -213,7 +219,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       import OpenAI from "openai";
       import { createInterface } from 'readline/promises';
 
-      const BASE_URL = "https://dashscope.aliyuncs.com/compatible-mode/v1";
+      const BASE_URL = "https://maas.qianwenaiapi.com/compatible-mode/v1";
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
         baseURL: BASE_URL
@@ -222,7 +228,8 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       async function getResponse(messages) {
         try {
           const completion = await openai.chat.completions.create({
-            model: "qwen3.7-plus",
+            model: "qwen4-max",
+            enable_thinking: false,
             messages: messages,
           });
           return completion.choices[0].message.content;
@@ -268,11 +275,12 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen4-max",
+        "enable_thinking": false,
         "messages":[
           {
             "role": "system",
@@ -300,17 +308,18 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
     <CodeGroup>
       ```python Python
       import os
-      from dashscope import Generation
       import dashscope
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+
+      client = dashscope.Client(
+        # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       def get_response(messages):
-        response = Generation.call(
-          # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
-          api_key=os.getenv("DASHSCOPE_API_KEY"),
-          model="qwen-plus",
+        response = client.chat.completions.create(
+          model="qwen4-max",
           messages=messages,
-          result_format="message",
         )
         return response
 
@@ -328,7 +337,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
         user_input = input("请输入：")
         # 将用户的提问添加到 messages 列表
         messages.append({"role": "user", "content": user_input})
-        assistant_output = get_response(messages).output.choices[0].message.content
+        assistant_output = get_response(messages).choices[0].message.content
         # 将模型的回复添加到 messages 列表
         messages.append({"role": "assistant", "content": assistant_output})
         print(f"模型输出：{assistant_output}")
@@ -354,13 +363,13 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
           return GenerationParam.builder()
               // 如果没有配置环境变量，请用 API Key 替换下行: .apiKey("sk-xxx")
               .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-              .model("qwen-plus")
+              .model("qwen4-max")
               .messages(messages)
               .resultFormat(GenerationParam.ResultFormat.MESSAGE)
               .build();
         }
         public static GenerationResult callGenerationWithMessages(GenerationParam param) throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           return gen.call(param);
         }
         public static void main(String[] args) {
@@ -392,11 +401,11 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen-plus",
+        "model": "qwen4-max",
         "input":{
           "messages":[
             {
@@ -433,7 +442,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 多模态模型的多轮对话与文本模型有以下区别：
 
 - **用户消息的构造**：多模态模型的用户消息除了文本外，还可以包含图像、音频等多模态信息。
-- **DashScope SDK 接口**：使用 DashScope Python SDK 时，需调用 `MultiModalConversation` 类；使用 DashScope Java SDK 时，同样调用 `MultiModalConversation` 类。
+- **DashScope SDK 接口**：使用 DashScope Python SDK 2.0 时，需调用 `client.multimodal.chat.create` 接口；如需异步调用，请使用 `dashscope.AsyncClient`。使用 DashScope Java SDK 时，需调用 `MultiModalConversation` 类。
 
 <Tabs>
   <Tab title="OpenAI 兼容">
@@ -445,7 +454,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       client = OpenAI(
         # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx"
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
       messages = [
         {
@@ -493,7 +502,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
         {
           // 如果没有配置环境变量，请用 API Key 替换下行: apiKey: "sk-xxx",
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+          baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
         }
       );
 
@@ -523,7 +532,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
@@ -572,9 +581,13 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
     <CodeGroup>
       ```python Python
       import os
-      from dashscope import MultiModalConversation
       import dashscope
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+
+      client = dashscope.Client(
+        # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = [
         {
@@ -587,25 +600,21 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
           ],
         }
       ]
-      response = MultiModalConversation.call(
-        # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
+      response = client.multimodal.chat.create(
         model='qwen3-vl-plus',  # 您可以替换为其他多模态模型，并根据需要修改 messages
         messages=messages
         )
 
-      print(f"模型第一轮输出：{response.output.choices[0].message.content[0]['text']}")
-      messages.append(response['output']['choices'][0]['message'])
+      print(f"模型第一轮输出：{response.output_text}")
+      messages.append(response.choices[0].message.model_dump(exclude_none=True))
       user_msg = {"role": "user", "content": [{"text": "它们是什么风格的？"}]}
       messages.append(user_msg)
-      response = MultiModalConversation.call(
-        # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
+      response = client.multimodal.chat.create(
         model='qwen3-vl-plus',
         messages=messages
         )
 
-      print(f"模型第二轮输出：{response.output.choices[0].message.content[0]['text']}")
+      print(f"模型第二轮输出：{response.output_text}")
       ```
 
       ```java Java
@@ -625,7 +634,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
         }
         private static final String modelName = "qwen3-vl-plus";  // 您可以替换为其他多模态模型，并根据需要修改 messages
         public static void MultiRoundConversationCall() throws ApiException, NoApiKeyException, UploadFileException {
@@ -663,7 +672,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
@@ -694,12 +703,52 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       }'
       ```
     </CodeGroup>
+
+    ### 异步调用
+
+    如需在异步环境中使用多模态多轮对话，请使用 `dashscope.AsyncClient`：
+
+    ```python Python
+    import asyncio
+    import os
+    import dashscope
+
+    aclient = dashscope.AsyncClient(
+      # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
+      api_key=os.getenv('DASHSCOPE_API_KEY'),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    async def main():
+      messages = [
+        {
+          "role": "user",
+          "content": [
+            {"image": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20251031/ownrof/f26d201b1e3f4e62ab4a1fc82dd5c9bb.png"},
+            {"text": "请问图片展现了有哪些商品？"},
+          ],
+        }
+      ]
+      response = await aclient.multimodal.chat.create(
+        model='qwen3-vl-plus',
+        messages=messages)
+      print(f"模型第一轮输出：{response.output_text}")
+      messages.append(response.choices[0].message.model_dump(exclude_none=True))
+      user_msg = {"role": "user", "content": [{"text": "它们属于什么风格？"}]}
+      messages.append(user_msg)
+      response = await aclient.multimodal.chat.create(
+        model='qwen3-vl-plus',
+        messages=messages)
+      print(f"模型第二轮输出：{response.output_text}")
+
+    asyncio.run(main())
+    ```
   </Tab>
 </Tabs>
 
 ## 思考模型
 
-思考模型会返回两个字段：`reasoning_content`（思考过程）和 `content`（最终回复）。更新 messages 数组时，只需保留 `content` 字段，忽略 `reasoning_content` 字段。
+思考模型会返回两个字段：`reasoning_content`（思考过程）和 `content`（最终回复）。更新 messages 数组时，默认只需保留 `content` 字段，忽略 `reasoning_content` 字段。
 
 ```json
 [
@@ -710,7 +759,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 ```
 
 <Note>
-  将助手消息添加到 `messages` 数组时，请不要包含 `reasoning_content` 字段，否则会导致请求报错。
+  将助手消息添加到 `messages` 数组时，默认不要包含 `reasoning_content` 字段，否则可能导致请求报错。`preserve_thinking` 默认开启的模型（如 `qwen4-max`）例外，需完整回传 `reasoning_content`，参见[深度思考](/developer-guides/text-generation/thinking)。
 </Note>
 
 <Note>
@@ -728,7 +777,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       client = OpenAI(
         # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx"
         api_key = os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
 
       messages = []
@@ -739,12 +788,16 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
         is_answering = False   # 判断是否结束思考过程并开始回复
         print("="*20+f"第 {conversation_idx} 轮对话"+"="*20)
         conversation_idx += 1
-        user_msg = {"role": "user", "content": input("请输入：")}
+        user_input = input("请输入（输入 exit 结束对话）：")
+        if user_input.strip().lower() == "exit":
+          print("对话已结束。")
+          break
+        user_msg = {"role": "user", "content": user_input}
         messages.append(user_msg)
         # 创建聊天补全请求
         completion = client.chat.completions.create(
           # 您可以根据需要替换为其他深度思考模型
-          model="qwen3.7-plus",
+          model="qwen4-max",
           messages=messages,
           extra_body={"enable_thinking": True},
           stream=True,
@@ -773,7 +826,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
               print(delta.content, end='', flush=True)
               answer_content += delta.content
         # 将模型回复内容添加到上下文
-        messages.append({"role": "assistant", "content": answer_content})
+        messages.append({"role": "assistant", "content": answer_content, "reasoning_content": reasoning_content})
         print("\n")
       ```
 
@@ -791,7 +844,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       // 初始化 OpenAI 客户端
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY, // 从环境变量读取
-        baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+        baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
       });
 
       let reasoningContent = '';
@@ -806,7 +859,12 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
           conversationIdx++;
 
           // 读取用户输入
-          const userInput = await rl.question("请输入：");
+          const userInput = await rl.question("请输入（输入 exit 结束对话）：");
+          if (userInput.trim().toLowerCase() === "exit") {
+            console.log("对话已结束。");
+            rl.close();
+            break;
+          }
           messages.push({ role: 'user', content: userInput });
 
           // 重置状态
@@ -817,7 +875,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
           try {
             const stream = await openai.chat.completions.create({
               // 您可以根据需要替换为其他深度思考模型
-              model: 'qwen3.7-plus',
+              model: 'qwen4-max',
               messages: messages,
               enable_thinking: true,
               stream: true,
@@ -855,7 +913,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
             }
 
             // 将完整回复添加到消息历史
-            messages.push({ role: 'assistant', content: answerContent });
+            messages.push({ role: 'assistant', content: answerContent, reasoning_content: reasoningContent });
             console.log("\n");
 
           } catch (error) {
@@ -869,11 +927,11 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen4-max",
         "messages": [
           {
             "role": "user",
@@ -902,27 +960,31 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
     <CodeGroup>
       ```python Python
       import os
-      from dashscope import MultiModalConversation
       import dashscope
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+
+      client = dashscope.Client(
+        # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       messages = []
       conversation_idx = 1
       while True:
         print("=" * 20 + f"第 {conversation_idx} 轮对话" + "=" * 20)
         conversation_idx += 1
-        user_msg = {"role": "user", "content": [{"text": input("请输入：")}]}
+        user_input = input("请输入（输入 exit 结束对话）：")
+        if user_input.strip().lower() == "exit":
+          print("对话已结束。")
+          break
+        user_msg = {"role": "user", "content": [{"text": user_input}]}
         messages.append(user_msg)
-        response = MultiModalConversation.call(
-          # 如果没有配置环境变量，请用 API Key 替换下行: api_key="sk-xxx",
-          api_key=os.getenv('DASHSCOPE_API_KEY'),
-          # qwen3.7-plus 需要使用多模态接口。qwen3-max、qwen-plus 等请使用 Generation.call。
-          model="qwen3.7-plus",
+        stream = client.multimodal.chat.create(
+          # 此处以qwen4-max为例，可按需更换为其它深度思考模型
+          model="qwen4-max",
           messages=messages,
           enable_thinking=True,
-          result_format="message",
           stream=True,
-          incremental_output=True
         )
         # 定义完整思考过程
         reasoning_content = ""
@@ -931,26 +993,27 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
         # 判断是否结束思考过程并开始回复
         is_answering = False
         print("=" * 20 + "思考过程" + "=" * 20)
-        for chunk in response:
+        for chunk in stream:
+          # 获取当前chunk的内容（流式输出默认为增量模式）
+          content_text = chunk.choices[0].delta.content or ""
+          reasoning_text = chunk.choices[0].delta.reasoning_content or ""
           # 如果思考过程和回复都为空，则跳过
-          if (chunk.output.choices[0].message.content == "" and
-            chunk.output.choices[0].message.reasoning_content == ""):
+          if (content_text == "" and reasoning_text == ""):
             pass
           else:
             # 如果当前是思考过程
-            if (chunk.output.choices[0].message.reasoning_content != "" and
-              chunk.output.choices[0].message.content == ""):
-              print(chunk.output.choices[0].message.reasoning_content, end="",flush=True)
-              reasoning_content += chunk.output.choices[0].message.reasoning_content
+            if (reasoning_text != "" and content_text == ""):
+              print(reasoning_text, end="",flush=True)
+              reasoning_content += reasoning_text
             # 如果当前是正式回复
-            elif chunk.output.choices[0].message.content != "":
+            elif content_text != "":
               if not is_answering:
                 print("\n" + "=" * 20 + "完整回复" + "=" * 20)
                 is_answering = True
-              print(chunk.output.choices[0].message.content, end="",flush=True)
-              answer_content += chunk.output.choices[0].message.content
+              print(content_text, end="",flush=True)
+              answer_content += content_text
         # 将模型回复内容添加到上下文
-        messages.append({"role": "assistant", "content": answer_content})
+        messages.append({"role": "assistant", "content": [{"text": answer_content}], "reasoning_content": reasoning_content})
         print("\n")
         # 如需打印完整的思考过程和回复，可取消以下代码的注释
         # print("=" * 20 + "完整思考过程" + "=" * 20 + "\n")
@@ -980,7 +1043,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
         }
         private static final Logger logger = LoggerFactory.getLogger(Main.class);
         private static StringBuilder reasoningContent = new StringBuilder();
@@ -1034,8 +1097,8 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
             MultiModalConversationParam param = MultiModalConversationParam.builder()
                 // 如果没有配置环境变量，请用 API Key 替换下行: .apiKey("sk-xxx")
                 .apiKey(System.getenv("DASHSCOPE_API_KEY"))
-                // qwen3.7-plus 需要使用多模态接口。qwen3-max、qwen-plus 等请使用 Generation。
-                .model("qwen3.7-plus")
+                // 此处以 qwen4-max 为例，可按需更换模型名称
+                .model("qwen4-max")
                 .enableThinking(true)
                 .messages(messages)
                 .incrementalOutput(true)
@@ -1055,13 +1118,12 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
       ```
 
       ```bash curl
-      # qwen3.7-plus 需要使用多模态接口。qwen3-max、qwen-plus 等请使用 text-generation/generation。
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation" \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -H "X-DashScope-SSE: enable" \
       -d '{
-        "model": "qwen3.7-plus",
+        "model": "qwen4-max",
         "input":{
           "messages":[
             {
@@ -1104,7 +1166,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
 
   # 创建会话
@@ -1134,7 +1196,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
   const client = new OpenAI({
     apiKey: process.env.DASHSCOPE_API_KEY,
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+    baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
   });
 
   async function main() {
@@ -1165,13 +1227,13 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
 
   ```bash curl
   # 创建会话
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/conversations \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/conversations \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{}'
 
   # 第一轮 - 使用上面返回的 conversation id
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1182,7 +1244,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
   }'
 
   # 第二轮 - 使用相同的 conversation id
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1230,7 +1292,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
   ```
 
   ```bash curl
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/conversations/conv_xxx/items \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx/items \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
@@ -1264,7 +1326,7 @@ Qwen API 是无状态的，不会保存对话历史。要实现多轮对话，�
   ```
 
   ```bash curl
-  curl -X GET "https://dashscope.aliyuncs.com/compatible-mode/v1/conversations/conv_xxx/items?limit=20&order=asc" \
+  curl -X GET "https://maas.qianwenaiapi.com/compatible-mode/v1/conversations/conv_xxx/items?limit=20&order=asc" \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY"
   ```
 </CodeGroup>
@@ -1325,7 +1387,7 @@ c. 将检索到的对话记录与最新的用户输入合并后发送给模型�
 
 #### 2.2. 使用支持上下文缓存的模型
 
-`messages` 数组会被重复处理和计费。[上下文缓存](/developer-guides/run-and-scale/context-cache)（适用于 Qwen-Max、Qwen-Plus、Qwen-Flash 和 Qwen-Coder 等部分 Qwen 模型）可以降低成本并提升响应速度。
+`messages` 数组会被重复处理和计费。[上下文缓存](/developer-guides/run-and-scale/context-cache)（适用于 Qwen-Max、Qwen3.8-Max、Qwen3.8-Flash、Qwen-Flash 和 Qwen-Coder 等部分 Qwen 模型）可以降低成本并提升响应速度。
 
 <Note>
   上下文缓存功能自动启用，无需修改代码。

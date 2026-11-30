@@ -4,243 +4,155 @@
 
 # 实时语音识别（Qwen-ASR-Realtime）客户端事件
 
-> WebSocket 客户端事件参考
+> 本文档介绍在与 Qwen-ASR Realtime API 的 WebSocket 会话中，客户端向服务端发送的事件。
 
-Qwen-ASR Realtime WebSocket 会话中，客户端发送给服务端的事件。
-
-## 连接
-
-连接地址：
-
-```
-wss://dashscope.aliyuncs.com/api-ws/v1/realtime?model={model_name}
-```
-
-认证请求头：
-
-```
-Authorization: Bearer $DASHSCOPE_API_KEY
-OpenAI-Beta: realtime=v1
-```
-
-将 `{model_name}` 替换为 `qwen3-asr-flash-realtime` 等[支持的模型](/developer-guides/speech/speech-to-text-models)，将 `$DASHSCOPE_API_KEY` 替换为您的 [API Key](https://platform.qianwenai.com/home/api-keys)。
-
-功能概述和示例代码请参考[实时语音识别](/developer-guides/speech/asr-realtime)。服务端事件请参考 [Qwen-ASR-Realtime 服务端事件](/api-reference/speech-recognition/qwen-asr-realtime/server-events)。
-
-## 事件生命周期
-
-典型会话流程：
-
-1. 建立 WebSocket 连接。
-2. 发送 `session.update` 设置音频格式、语言和 VAD 选项。
-3. 持续发送 `input_audio_buffer.append` 流式传输音频。
-4. 手动模式下，发送 `input_audio_buffer.commit` 触发识别。VAD 模式下，服务端自动触发识别。
-5. 发送 `session.finish` 结束会话。收到 `session.finished` 后断开连接。
+\*\*用户指南：\*\*模型介绍、功能特性和完整示例代码请参见[实时语音识别](/developer-guides/speech/asr-realtime)
 
 ## session.update
 
-连接成功后立即发送，用于设置音频格式、语言和语音活动检测（VAD）选项。省略时使用默认值。
+用于更新会话配置，建议在 WebSocket 连接建立后首先发送该事件。建议在WebSocket连接建立成功后，立即发送此事件作为交互的第一步。如果未发送，系统将使用默认配置。
 
-设置成功后，服务端返回 [`session.updated`](/api-reference/speech-recognition/qwen-asr-realtime/server-events)。
+服务端成功处理此事件后，会发送`服务端事件`事件作为确认。
 
-```json Example
-{
-  "event_id": "event_123",
-  "type": "session.update",
-  "session": {
-    "input_audio_format": "pcm",
-    "sample_rate": 16000,
-    "input_audio_transcription": {
-      "language": "zh"
-    },
-    "turn_detection": {
-      "type": "server_vad",
-      "threshold": 0.0,
-      "silence_duration_ms": 400
-    }
-  }
-}
-```
+<table style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+  <colgroup>
+    <col style={{ width: "50%" }} />
 
-<ParamField body="type" type="string" required>
-  固定值：`session.update`。
-</ParamField>
+    <col style={{ width: "50%" }} />
+  </colgroup>
 
-<ParamField body="event_id" type="string" required>
-  唯一的事件 ID。
-</ParamField>
+  <tbody>
+    <tr>
+      <td>
+        <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "30.77%" }} /><col style={{ width: "16.59%" }} /><col style={{ width: "19.95%" }} /><col style={{ width: "32.69%" }} /></colgroup><thead><tr><th><p>**参数**</p></th><th><p>**类型**</p></th><th><p>**是否必须**</p></th><th><p>**说明**</p></th></tr></thead><tbody><tr><td><p>type</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件类型。固定为<code>session.update</code>。</p></td></tr><tr><td><p>event\_id</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件ID。</p></td></tr><tr><td><p>session</p></td><td><p>object</p></td><td><p>是</p></td><td><p>包含会话配置的对象。</p></td></tr><tr><td><p>session.input\_audio\_format</p></td><td><p>string</p></td><td><p>否</p></td><td><div><p>音频格式。支持<code>pcm</code>和<code>opus</code>。</p><p>默认值：<code>pcm</code>。</p></div></td></tr><tr><td><p>session.sample\_rate</p></td><td><p>integer</p></td><td><p>否</p></td><td><div><p>音频采样率（Hz）。支持<code>16000</code>和<code>8000</code>。</p><p>默认值：<code>16000</code>。</p><p>设置为 <code>8000</code> 时，服务端会先升采样到16000Hz再进行识别，可能引入微小延迟。建议仅在源音频为8000Hz（如电话线路）时使用。</p></div></td></tr><tr><td><p>session.input\_audio\_transcription</p></td><td><p>object</p></td><td><p>否</p></td><td><p>语音识别相关配置。</p></td></tr><tr><td><p>session.input\_audio\_transcription.language</p></td><td><p>string</p></td><td><p>否</p></td><td><div><p>音频源语言。</p><ul><li><p>zh：中文（普通话、四川话、闽南语、吴语）</p></li><li><p>yue：粤语</p></li><li><p>en：英文</p></li><li><p>ja：日语</p></li><li><p>de：德语</p></li><li><p>ko：韩语</p></li><li><p>ru：俄语</p></li><li><p>fr：法语</p></li><li><p>pt：葡萄牙语</p></li><li><p>ar：阿拉伯语</p></li><li><p>it：意大利语</p></li><li><p>es：西班牙语</p></li><li><p>hi：印地语</p></li><li><p>id：印尼语</p></li><li><p>th：泰语</p></li><li><p>tr：土耳其语</p></li><li><p>uk：乌克兰语</p></li><li><p>vi：越南语</p></li><li><p>cs：捷克语</p></li><li><p>da：丹麦语</p></li><li><p>fil：菲律宾语</p></li><li><p>fi：芬兰语</p></li><li><p>is：冰岛语</p></li><li><p>ms：马来语</p></li><li><p>no：挪威语</p></li><li><p>pl：波兰语</p></li><li><p>sv：瑞典语</p></li></ul></div></td></tr><tr><td><p>session.turn\_detection</p></td><td><p>object</p></td><td><p>否</p></td><td><p>VAD（Voice Activity Detection，语音活动检测）配置。</p><p>它是启用/关闭VAD模式的开关：若将它设为null，则将关闭<a href="/api-reference/speech-recognition/qwen-asr-realtime/websocket-api#vad-模式-默认">VAD 模式</a>，启用<a href="/api-reference/speech-recognition/qwen-asr-realtime/websocket-api#manual-模式">Manual 模式</a>；反之则相反。</p></td></tr><tr><td><p>session.turn\_detection.type</p></td><td><p>string</p></td><td><p>否，<code>turn\_dection</code>存在时必须</p></td><td><p>固定为 <code>server\_vad</code>。</p></td></tr><tr><td><p>session.turn\_detection.threshold</p></td><td><p>float</p></td><td><p>否</p></td><td><div><p>VAD检测阈值。推荐将该值设为<code>0.0</code>。</p><p>默认值：<code>0.2</code>。</p><p>取值范围：<code>\[-1, 1]</code>。</p><p>较低的阈值会提高 VAD 的灵敏度，可能将背景噪音误判为语音。较高的阈值则降低灵敏度，有助于在嘈杂环境中减少误触发。</p></div></td></tr><tr><td><p>session.turn\_detection.silence\_duration\_ms</p></td><td><p>integer</p></td><td><p>否</p></td><td><div><p>VAD断句检测阈值（ms）。静音持续时长超过该阈值将被认为是语句结束。推荐将该值设为<code>400</code>。</p><p>默认值：<code>800</code>。</p><p>取值范围：<code>\[200, 6000]</code>。</p><p>较低的值（如 300ms）可使模型更快响应，但可能导致在自然停顿处发生不合理的断句。较高的值（如 1200ms）可更好地处理长句内的停顿，但会增加整体响应延迟。</p></div></td></tr></tbody></table>
+      </td>
 
-<ParamField body="session" type="object" required>
-  会话配置。
-
-  <Expandable title="properties">
-    <ParamField body="input_audio_format" type="string">
-      音频编码格式。可选值：`pcm`、`opus`。默认值：`pcm`。
-    </ParamField>
-
-    <ParamField body="sample_rate" type="integer">
-      采样率，单位 Hz。可选值：`16000`、`8000`。默认值：`16000`。设置为 `8000` 时，服务端会上采样至 16,000 Hz，会增加少量延迟。仅在原始音频为 8 kHz 的场景（如电话录音）中使用 `8000`。
-    </ParamField>
-
-    <ParamField body="input_audio_transcription" type="object">
-      识别设置。
-
-      <Expandable title="properties">
-        <ParamField body="language" type="string">
-          音频语言。参见[支持的语言](#支持的语言)。
-        </ParamField>
-
-        <ParamField body="corpus" type="object">
-          上下文偏置配置。
-
-          <Expandable title="properties">
-            <ParamField body="text" type="string">
-              用于[上下文偏置](/developer-guides/speech/asr-realtime#core-usage-context-biasing-qwen-asr)的参考文本——可以是背景描述、实体列表或参考资料，帮助提升识别准确率。最大 10,000 个 token。
-            </ParamField>
-          </Expandable>
-        </ParamField>
-      </Expandable>
-    </ParamField>
-
-    <ParamField body="turn_detection" type="object">
-      VAD 设置。设置为 `null` 可禁用 [VAD 模式](/developer-guides/speech/asr-realtime#interaction-flow-qwen-asr-realtime)，改用[手动模式](/developer-guides/speech/asr-realtime#interaction-flow-qwen-asr-realtime)。如果提供此字段，则启用 VAD 模式。
-
-      <Expandable title="properties">
-        <ParamField body="type" type="string" required>
-          固定值：`server_vad`。
-        </ParamField>
-
-        <ParamField body="threshold" type="float">
-          VAD 灵敏度。默认值：`0.2`。取值范围：`[-1, 1]`。值越低灵敏度越高，但可能误触背景噪音；值越高灵敏度越低，可避免噪音环境中的误触发。参见[推荐 VAD 预设](#推荐-vad-预设)。
-        </ParamField>
-
-        <ParamField body="silence_duration_ms" type="integer">
-          标记语音结束的静音时长，单位毫秒。默认值：`800`。取值范围：`[200, 6000]`。较短的值（如 300 ms）可加快响应速度，但可能将句中停顿误判为断句；较长的值（如 1,200 ms）能更好地处理停顿，但会增加延迟。参见[推荐 VAD 预设](#推荐-vad-预设)。
-        </ParamField>
-      </Expandable>
-    </ParamField>
-  </Expandable>
-</ParamField>
-
-### 推荐 VAD 预设
-
-可从以下预设开始，根据实际效果调整：
-
-| 预设     | threshold | silence\_duration\_ms | 适用场景                           |
-| ------ | --------- | --------------------- | ------------------------------ |
-| 低延迟    | `0.0`     | `400`                 | 快速交互场景（语音指令、智能客服），响应速度优先于长停顿处理 |
-| 均衡（默认） | `0.2`     | `800`                 | 通用转写，兼顾速度与准确率                  |
-
-<a id="supported-languages" />
-
-### 支持的语言
-
-| 代码  | 语言                 |
-| --- | ------------------ |
-| zh  | 中文（普通话、四川话、闽南语、吴语） |
-| yue | 粤语                 |
-| en  | 英语                 |
-| ja  | 日语                 |
-| de  | 德语                 |
-| ko  | 韩语                 |
-| ru  | 俄语                 |
-| fr  | 法语                 |
-| pt  | 葡萄牙语               |
-| ar  | 阿拉伯语               |
-| it  | 意大利语               |
-| es  | 西班牙语               |
-| hi  | 印地语                |
-| id  | 印尼语                |
-| th  | 泰语                 |
-| tr  | 土耳其语               |
-| uk  | 乌克兰语               |
-| vi  | 越南语                |
-| cs  | 捷克语                |
-| da  | 丹麦语                |
-| fil | 菲律宾语               |
-| fi  | 芬兰语                |
-| is  | 冰岛语                |
-| ms  | 马来语                |
-| no  | 挪威语                |
-| pl  | 波兰语                |
-| sv  | 瑞典语                |
+      <td>
+        ```json
+        {
+            "event_id": "event_123",
+            "type": "session.update",
+            "session": {
+                "input_audio_format": "pcm",
+                "sample_rate": 16000,
+                "input_audio_transcription": {
+                    "language": "zh"
+                },
+                "turn_detection": {
+                    "type": "server_vad",
+                    "threshold": 0.0,
+                    "silence_duration_ms": 400
+                }
+            }
+        }
+        ```
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## input\_audio\_buffer.append
 
-向服务端缓冲区流式发送音频数据。
+用于将音频数据块追加到服务端的输入缓冲区。这是流式发送音频的核心事件。
 
-不同模式下的行为：
+**不同场景下的区别：**
 
-- **VAD 模式**： 服务端自动监测缓冲区中的语音活动，并自动触发识别。
-- **手动模式**： 您控制语音边界。发送较小的数据块可降低延迟。
+- **VAD 模式**：音频缓冲区用于语音活动检测，服务端会自动决定何时提交音频进行识别。
+- **非VAD模式**：客户端可以控制每个事件中的音频数据量，单个 `input_audio_buffer.append` 事件中的 `audio` 字段内容最大为 15 MiB。建议流式发送较小的音频块以获得更快的响应。
 
-<Warning>
-  `audio` 字段为 Base64 编码。手动模式下，单个事件最大 15 MiB。无论哪种模式，服务端均不确认此事件。
-</Warning>
+**重要提示**：服务端不会对`input_audio_buffer.append`事件发送任何确认响应。
 
-```json Example
-{
-  "event_id": "event_2728",
-  "type": "input_audio_buffer.append",
-  "audio": "<Base64-encoded-audio-data>"
-}
-```
+<table style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+  <colgroup>
+    <col style={{ width: "50%" }} />
 
-<ParamField body="type" type="string" required>
-  固定值：`input_audio_buffer.append`。
-</ParamField>
+    <col style={{ width: "50%" }} />
+  </colgroup>
 
-<ParamField body="event_id" type="string" required>
-  唯一的事件 ID。
-</ParamField>
+  <tbody>
+    <tr>
+      <td style={{ verticalAlign: "top" }}>
+        <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "30.4%" }} /><col style={{ width: "16.86%" }} /><col style={{ width: "19.98%" }} /><col style={{ width: "32.76%" }} /></colgroup><thead><tr><th><p>**参数**</p></th><th><p>**类型**</p></th><th><p>**是否必须**</p></th><th><p>**说明**</p></th></tr></thead><tbody><tr><td><p>type</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件类型。固定为<code>input\_audio\_buffer.append</code>。</p></td></tr><tr><td><p>event\_id</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件ID。</p></td></tr><tr><td><p>audio</p></td><td><p>string</p></td><td><p>是</p></td><td><p>Base64编码的音频数据。</p></td></tr></tbody></table>
+      </td>
 
-<ParamField body="audio" type="string" required>
-  Base64 编码的音频数据。
-</ParamField>
+      <td style={{ verticalAlign: "top" }}>
+        ```json
+        {
+          "event_id": "event_2728",
+          "type": "input_audio_buffer.append",
+          "audio": "<audio> by base64"
+        }
+        ```
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## input\_audio\_buffer.commit
 
-将缓冲区中的所有音频作为一段完整语音触发识别。用于手动模式下由您控制语音边界的场景（如按住说话，松开按钮标记语音结束）。
+非VAD模式下，用于手动触发识别。此事件通知服务端，客户端已发送完一段完整的语音，将当前缓冲区内的所有音频数据作为一个整体进行识别。
 
-VAD 模式下不可用。
+\*\*禁用场景：\*\*VAD模式。
 
-成功后，服务端返回 [`input_audio_buffer.committed`](/api-reference/speech-recognition/qwen-asr-realtime/server-events)。
+服务端成功处理后，会发送`input_audio_buffer.committed`事件作为确认响应。
 
-```json Example
-{
-  "event_id": "event_789",
-  "type": "input_audio_buffer.commit"
-}
-```
+<table style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+  <colgroup>
+    <col style={{ width: "50%" }} />
 
-<ParamField body="type" type="string" required>
-  固定值：`input_audio_buffer.commit`。
-</ParamField>
+    <col style={{ width: "50%" }} />
+  </colgroup>
 
-<ParamField body="event_id" type="string" required>
-  唯一的事件 ID。
-</ParamField>
+  <tbody>
+    <tr>
+      <td>
+        <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "30.02%" }} /><col style={{ width: "17.23%" }} /><col style={{ width: "19.51%" }} /><col style={{ width: "33.24%" }} /></colgroup><thead><tr><th><p>**参数**</p></th><th><p>**类型**</p></th><th><p>**是否必须**</p></th><th><p>**说明**</p></th></tr></thead><tbody><tr><td><p>type</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件类型。固定为<code>input\_audio\_buffer.commit</code>。</p></td></tr><tr><td><p>event\_id</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件ID。</p></td></tr></tbody></table>
+      </td>
+
+      <td>
+        ```json
+        {
+          "event_id": "event_789",
+           "type": "input_audio_buffer.commit"
+        }
+        ```
+      </td>
+    </tr>
+  </tbody>
+</table>
 
 ## session.finish
 
-结束会话。服务端的响应取决于是否检测到语音：
+用于结束当前会话。
 
-- **检测到语音**： 服务端完成识别，先发送 [`conversation.item.input_audio_transcription.completed`](/api-reference/speech-recognition/qwen-asr-realtime/server-events) 返回识别结果，再发送 [`session.finished`](/api-reference/speech-recognition/qwen-asr-realtime/server-events)。
-- **未检测到语音**： 服务端直接发送 [`session.finished`](/api-reference/speech-recognition/qwen-asr-realtime/server-events)。
+服务端响应流程：
 
-收到 `session.finished` 后，断开 WebSocket 连接。
+- 已检测到语音：服务端完成最后的语音识别后，发送包含识别结果的`conversation.item.input_audio_transcription.completed`事件，随后发送[session.finished](/api-reference/speech-recognition/qwen-asr-realtime/server-events#session-finished)事件作为会话结束标识。
+- 未检测到语音：服务端直接发送`session.finished`事件。
 
-```json Example
-{
-  "event_id": "event_341",
-  "type": "session.finish"
-}
-```
+客户端监听到`session.finished`事件后，需主动断开连接。
 
-<ParamField body="type" type="string" required>
-  固定值：`session.finish`。
-</ParamField>
+<table style={{ display: "table", tableLayout: "fixed", width: "100%" }}>
+  <colgroup>
+    <col style={{ width: "50%" }} />
 
-<ParamField body="event_id" type="string" required>
-  唯一的事件 ID。
-</ParamField>
+    <col style={{ width: "50%" }} />
+  </colgroup>
+
+  <tbody>
+    <tr>
+      <td>
+        <table style={{ display: "table", tableLayout: "fixed", width: "100%" }}><colgroup><col style={{ width: "29.62%" }} /><col style={{ width: "17.41%" }} /><col style={{ width: "19.72%" }} /><col style={{ width: "33.25%" }} /></colgroup><thead><tr><th><p>**参数**</p></th><th><p>**类型**</p></th><th><p>**是否必须**</p></th><th><p>**说明**</p></th></tr></thead><tbody><tr><td><p>type</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件类型。固定为<code>session.finish</code>。</p></td></tr><tr><td><p>event\_id</p></td><td><p>string</p></td><td><p>是</p></td><td><p>事件ID。</p></td></tr></tbody></table>
+      </td>
+
+      <td>
+        ```json
+        {
+          "event_id": "event_341",
+          "type": "session.finish",
+        }
+        ```
+      </td>
+    </tr>
+  </tbody>
+</table>

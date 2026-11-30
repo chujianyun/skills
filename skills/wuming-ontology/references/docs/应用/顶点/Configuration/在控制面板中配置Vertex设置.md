@@ -4,7 +4,7 @@
 
 # 在控制面板中配置Vertex设置
 
-可以使用[控制面板](https://www.palantir.com/docs/foundry/administration/control-panel/)配置各种组织范围内的Vertex设置。要修改Vertex设置，您需要`Vertex Admin`角色。
+可以使用[控制面板](https://www.palantir.com/docs/zh/foundry/administration/control-panel/)配置各种组织范围内的Vertex设置。要修改Vertex设置，您需要`Vertex Admin`角色。
 
 ![控制面板中的Vertex部分](../../../../assets/foundry/vertex/control-panel-vertex.png)
 
@@ -15,7 +15,7 @@
 * **活动图标类别：** 控制通过图示模式（测试版）可访问的图标类别。
 
 :::callout{theme="neutral" title="图示模式测试版"}
-图示模式处于[测试版](https://www.palantir.com/docs/foundry/platform-overview/development-life-cycle/)。要了解更多关于图示模式的功能，请联系您的Palantir代表。
+图示模式处于[测试版](https://www.palantir.com/docs/zh/foundry/platform-overview/development-life-cycle/)。要了解更多关于图示模式的功能，请联系您的Palantir代表。
 :::
 
 ## 数据加载

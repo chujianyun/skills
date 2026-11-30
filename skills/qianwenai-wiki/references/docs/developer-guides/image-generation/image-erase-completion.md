@@ -112,7 +112,7 @@
 接口返回任务 ID，可根据任务 ID 查询图像生成的结果。
 
 ```bash
-curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+curl --location --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
@@ -133,7 +133,7 @@ curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/a
 **2、根据任务 ID 查询任务状态与结果**
 
 ```bash
-curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/13b1848b-5493-4c0e-8c44-xxxxxxxxxxxx \
+curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/13b1848b-5493-4c0e-8c44-xxxxxxxxxxxx \
      -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 

@@ -32,13 +32,12 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
 
   <Tab title="DashScope">
     ```python
-    # 导入依赖...
-    response = dashscope.Generation.call(
-      api_key=os.getenv("DASHSCOPE_API_KEY"),
+    # 导入依赖并创建客户端...
+    response = client.chat.completions.create(
       model="qwen-mt-flash",  # 选择模型
       messages=[{"role": "user", "content": "No me reí después de ver este video"}],  # messages：role 为 user，content 为待翻译文本。
-      translation_options={"source_lang": "auto", "target_lang": "English"},  # 配置翻译选项
-      result_format="message"
+      # translation_options 非 SDK 签名参数，统一通过 parameters 传入
+      parameters={"translation_options": {"source_lang": "auto", "target_lang": "English"}},
     )
     ```
   </Tab>
@@ -59,7 +58,6 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
 | ------------- | -------------------------------------- | -- | -- | -- | ----- | -------- |
 | qwen-mt-plus  | 翻译质量要求高的场景，如专业领域、正式文档、学术论文、技术报告        | 最佳 | 标准 | 高  | 92    | 不支持      |
 | qwen-mt-flash | **通用首选。** 适用于网站/应用内容、产品描述、日常沟通、博客文章等场景 | 良好 | 快  | 低  | 92    | 支持       |
-| qwen-mt-turbo | 该模型将不再更新，请使用 flash 替代。                 | 一般 | 快  | 低  | 92    | 不支持      |
 | qwen-mt-lite  | 简单、对延迟敏感的场景，如实时聊天、直播弹幕翻译               | 基础 | 最快 | 最低 | 31    | 支持       |
 
 模型详情、定价和限流，请参见[模型市场](https://www.qianwenai.com/models)。
@@ -80,7 +78,7 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
       client = OpenAI(
         # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       messages = [
         {
@@ -104,7 +102,7 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
@@ -135,7 +133,10 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
       messages = [
         {
           "role": "user",
@@ -146,15 +147,13 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
         "source_lang": "auto",
         "target_lang": "English",
       }
-      response = dashscope.Generation.call(
-        # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model="qwen-mt-turbo",  # 本示例使用 qwen-mt-turbo，您可根据需要替换为其他模型。
+      response = client.chat.completions.create(
+        model="qwen-mt-flash",  # 本示例使用 qwen-mt-flash，您可根据需要替换为其他模型。
         messages=messages,
-        result_format='message',
-        translation_options=translation_options
+        # translation_options 非 SDK 签名参数，统一通过 parameters 传入
+        parameters={"translation_options": translation_options},
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -174,7 +173,7 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
 
       public class Main {
         public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           Message userMsg = Message.builder()
               .role(Role.USER.getValue())
               .content("No me reí después de ver este video")
@@ -208,11 +207,11 @@ Qwen-MT 是基于 Qwen3 微调的机器翻译模型，支持 92 种语言。它�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "input": {
           "messages": [
             {
@@ -265,7 +264,7 @@ for chunk in completion:
 | 模型                          | 增量流式输出                       |
 | --------------------------- | ---------------------------- |
 | qwen-mt-flash, qwen-mt-lite | 支持 — 每个 chunk 仅包含新生成的内容      |
-| qwen-mt-plus, qwen-mt-turbo | 不支持 — 每个 chunk 包含截至目前生成的全部内容 |
+| qwen-mt-plus                | 不支持 — 每个 chunk 包含截至目前生成的全部内容 |
 
 DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可启用增量流式输出。
 
@@ -313,7 +312,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       client = OpenAI(
         # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       messages = [
         {
@@ -330,7 +329,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       }
 
       completion_without_terms = client.chat.completions.create(
-        model="qwen-mt-turbo",
+        model="qwen-mt-flash",
         messages=messages,
         extra_body={
           "translation_options": translation_options_without_terms
@@ -358,7 +357,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       }
 
       completion_with_terms = client.chat.completions.create(
-        model="qwen-mt-turbo",
+        model="qwen-mt-flash",
         messages=messages,
         extra_body={
           "translation_options": translation_options_with_terms
@@ -368,11 +367,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "messages": [
           {
             "role": "user",
@@ -419,7 +418,10 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
       messages = [
         {
           "role": "user",
@@ -440,15 +442,13 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
           }
         ]
       }
-      response = dashscope.Generation.call(
-        # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model="qwen-mt-turbo",  # 本示例使用 qwen-mt-turbo，您可根据需要替换为其他模型。
+      response = client.chat.completions.create(
+        model="qwen-mt-flash",  # 本示例使用 qwen-mt-flash，您可根据需要替换为其他模型。
         messages=messages,
-        result_format='message',
-        translation_options=translation_options
+        # translation_options 非 SDK 签名参数，统一通过 parameters 传入
+        parameters={"translation_options": translation_options},
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -470,7 +470,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
       public class Main {
         public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           Message userMsg = Message.builder()
               .role(Role.USER.getValue())
               .content("Este conjunto de biosensores utiliza grafeno, un material novedoso. Su objetivo son los elementos químicos. Su agudo «sentido del olfato» le permite reflejar el estado de salud del cuerpo de forma más profunda y precisa.")
@@ -510,11 +510,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "input": {
           "messages": [
             {
@@ -584,7 +584,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       client = OpenAI(
         # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       messages = [
         {
@@ -622,11 +622,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "messages": [
           {
             "role": "user",
@@ -661,7 +661,10 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
       messages = [
         {
           "role": "user",
@@ -685,15 +688,13 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
             "target": "You can run the following command in Python Package Index (PyPI) to install Elastic Container Instance SDK for Python:"
           }
         ]}
-      response = dashscope.Generation.call(
-        # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model="qwen-mt-turbo",  # 本示例使用 qwen-mt-turbo，您可根据需要替换为其他模型。
+      response = client.chat.completions.create(
+        model="qwen-mt-flash",  # 本示例使用 qwen-mt-flash，您可根据需要替换为其他模型。
         messages=messages,
-        result_format='message',
-        translation_options=translation_options
+        # translation_options 非 SDK 签名参数，统一通过 parameters 传入
+        parameters={"translation_options": translation_options},
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -715,7 +716,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
       public class Main {
         public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           Message userMsg = Message.builder()
               .role(Role.USER.getValue())
               .content("El siguiente comando muestra la información de la versión de Thrift instalada.")
@@ -759,11 +760,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "input": {
           "messages": [
             {
@@ -812,7 +813,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       client = OpenAI(
         # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       messages = [
         {
@@ -858,11 +859,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "messages": [
           {
             "role": "user",
@@ -899,7 +900,10 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
       messages = [
         {
           "role": "user",
@@ -911,15 +915,13 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
         "target_lang": "English",
         "domains": "The sentence is from a cloud IT domain. It mainly involves computer-related software development and usage methods, including many terms related to computer software and hardware. Pay attention to professional troubleshooting terminologies and sentence patterns when translating. Translate into this IT domain style."
       }
-      response = dashscope.Generation.call(
-        # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
-        model="qwen-mt-turbo",
+      response = client.chat.completions.create(
+        model="qwen-mt-flash",
         messages=messages,
-        result_format='message',
-        translation_options=translation_options
+        # translation_options 非 SDK 签名参数，统一通过 parameters 传入
+        parameters={"translation_options": translation_options},
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -939,7 +941,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
       public class Main {
         public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           Message userMsg = Message.builder()
               .role(Role.USER.getValue())
               .content("La segunda instrucción SELECT devuelve un número que indica la cantidad de filas que habría devuelto la primera instrucción SELECT si no se hubiera utilizado la cláusula LIMIT.")
@@ -972,11 +974,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
       -d '{
-        "model": "qwen-mt-turbo",
+        "model": "qwen-mt-flash",
         "input": {
           "messages": [
             {
@@ -1007,7 +1009,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
 ## 自定义提示词
 
-您可以在 Qwen-MT 中使用自定义提示词来指定语言、风格等细节。此方式与 `translation_options` 参数互斥——如果同时使用，`translation_options` 可能不会生效。
+您可以在 Qwen-MT 中使用自定义提示词来指定语言、风格等细节。自定义提示词与 `translation_options` 参数可以同时传入；两者同时设置时，`translation_options` 中的配置（如 `source_lang`、`target_lang` 等）优先级更高，会覆盖自定义提示词中对应的语种或风格指定。
 
 <Tip>为获得最佳翻译效果，建议使用 `translation_options` 配置翻译设置。</Tip>
 
@@ -1025,7 +1027,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       client = OpenAI(
         # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
       prompt_template = """
       # Role
@@ -1065,7 +1067,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
       const client = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+        baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
       });
 
       const promptTemplate = `
@@ -1120,7 +1122,10 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
       import os
       import dashscope
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        api_key=os.getenv('DASHSCOPE_API_KEY'),
+        base_url='https://maas.qianwenaiapi.com/api/v1',
+      )
       prompt_template = """
       # Role
       You are a professional legal translation expert, proficient in both Spanish and English, with special expertise in handling business contracts and legal documents.
@@ -1151,14 +1156,11 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
         }
       ]
 
-      response = dashscope.Generation.call(
-        # 若未配置环境变量，请将下行替换为您的 API Key：api_key="sk-xxx",
-        api_key=os.getenv('DASHSCOPE_API_KEY'),
+      response = client.chat.completions.create(
         model="qwen-mt-plus",
         messages=messages,
-        result_format='message',
       )
-      print(response.output.choices[0].message.content)
+      print(response.choices[0].message.content)
       ```
 
       ```java Java
@@ -1177,7 +1179,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
       public class Main {
         public static GenerationResult callWithMessage() throws ApiException, NoApiKeyException, InputRequiredException {
-          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://dashscope.aliyuncs.com/api/v1");
+          Generation gen = new Generation(Protocol.HTTP.getValue(), "https://maas.qianwenaiapi.com/api/v1");
           String promptTemplate = "# Role\n" +
               "You are a professional legal translation expert, proficient in both Spanish and English, specializing in business contracts and legal documents.\n\n" +
               "# Task\n" +
@@ -1247,7 +1249,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 <Tip>如果不确定源语言，可以将 `source_lang` 参数设为 `auto` 进行自动检测。</Tip>
 
 <Tabs>
-  <Tab title="qwen-mt-plus/flash/turbo（92 种语言）">
+  <Tab title="qwen-mt-plus/flash（92 种语言）">
 | 语言         | English name           | Code   |
 | ---------- | ---------------------- | ------ |
 | 英语         | English                | en     |
@@ -1383,7 +1385,7 @@ DashScope 接口中，在支持的模型上设置 `incremental_output=True` 可�
 
 ## API 参考
 
-API 参数详情请参见：
+Qwen-MT 模型的输入与输出参数请参考：
 
-- [OpenAI 兼容接口](/api-reference/chat/openai-chat)
-- [DashScope 接口](/api-reference/chat/dashscope)
+- [OpenAI 兼容接口](/api-reference/specialized-models/qwen-mt/openai)
+- [DashScope 接口](/api-reference/specialized-models/qwen-mt/dashscope)

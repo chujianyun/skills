@@ -1,0 +1,488 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Tripo-自动绑骨",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/services/aigc/video-generation/3d-generation": {
+      "post": {
+        "summary": "Tripo-自动绑骨",
+        "operationId": "tripo_auto_rig_api_reference_post__api_v1_services_aigc_video_generation_3d_generation",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "必须设置为enable。缺少此请求头将报错：current user api does not support synchronous calls。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务创建成功。使用返回的task_id查询任务状态和结果。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "description": "任务输出信息。",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。查询有效期24小时。"
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：PENDING（排队中）、RUNNING（处理中）、SUCCEEDED（成功）、FAILED（失败）、CANCELED（取消）、UNKNOWN（不存在或已过期）。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ]
+                        }
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "请求唯一标识。可用于请求明细溯源和问题排查。"
+                    },
+                    "code": {
+                      "type": "string",
+                      "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    },
+                    "message": {
+                      "type": "string",
+                      "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                    }
+                  }
+                },
+                "example": {
+                  "output": {
+                    "task_status": "PENDING",
+                    "task_id": "0385dc79-5ff8-4d82-bcb6-xxxxxx"
+                  },
+                  "request_id": "4909100c-7b5a-9f92-bfe5-xxxxxx"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。根据错误信息检查参数、请求格式和接口要求。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidParameter",
+                  "message": "The parameter is invalid.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 无效或缺失，鉴权失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidApiKey",
+                  "message": "No API-key provided.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "模型名称。固定值：`Tripo/Tripo-AutoRig`。",
+                    "enum": [
+                      "Tripo/Tripo-AutoRig"
+                    ]
+                  },
+                  "input": {
+                    "type": "object",
+                    "description": "输入信息。`original_model_task_id`与`model_url`必须二选一，不能同时传入。",
+                    "properties": {
+                      "original_model_task_id": {
+                        "type": "string",
+                        "description": "前序任务ID。传入前序任务创建时返回的`task_id`，系统会自动使用该任务输出的3D模型。与`model_url`二选一。\n\n前序任务可为任意产出3D模型文件（如GLB）的任务，例如[Tripo-文生/图生3D模型](/api-reference/3d-generation/create-task)。需满足以下条件：\n\n- 前序任务必须已执行成功。\n- 发起本次调用的账号须与前序任务的账号一致，引用其他账号创建的任务将返回400错误。"
+                      },
+                      "model_url": {
+                        "type": "string",
+                        "description": "模型文件的公网URL。与`original_model_task_id`二选一。\n\n模型限制：\n\n- 支持格式：GLB、FBX、OBJ、STL。\n- 文件大小：不超过150MB。"
+                      }
+                    }
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "description": "绑骨参数。传入未列出的字段将返回400错误。",
+                    "properties": {
+                      "out_format": {
+                        "type": "string",
+                        "description": "输出格式。默认值为`glb`。可选值：\n\n- `glb`：二进制glTF格式，适用于Web。\n- `fbx`：FBX格式，适用于DCC工具和游戏引擎。\n\n传入其他值返回400错误。",
+                        "enum": [
+                          "glb",
+                          "fbx"
+                        ],
+                        "default": "glb"
+                      },
+                      "spec": {
+                        "type": "string",
+                        "description": "绑骨规范，即骨骼的命名规范。仅在`rig_type`为`biped`时生效。默认值为`tripo`。可选值：\n\n- `tripo`：Tripo原生骨骼命名。\n- `mixamo`：兼容Mixamo的骨骼命名。使用此规范绑骨的模型不能用于[Tripo-动画重定向](/api-reference/3d-generation/animation-retarget)。",
+                        "enum": [
+                          "tripo",
+                          "mixamo"
+                        ],
+                        "default": "tripo"
+                      },
+                      "rig_type": {
+                        "type": "string",
+                        "description": "骨骼类型。默认值为`biped`。建议先调用[Tripo-可绑骨检查](/api-reference/3d-generation/rig-check)，使用其返回的`rig_type`。可选值：\n\n- `biped`：双足人形。\n- `quadruped`：四足动物。\n- `hexapod`：六足生物。\n- `octopod`：八足生物。\n- `avian`：鸟类或有翼生物。\n- `serpentine`：蛇形生物。\n- `aquatic`：鱼类或水生生物。",
+                        "enum": [
+                          "biped",
+                          "quadruped",
+                          "hexapod",
+                          "octopod",
+                          "avian",
+                          "serpentine",
+                          "aquatic"
+                        ],
+                        "default": "biped"
+                      },
+                      "model_version": {
+                        "type": "string",
+                        "description": "绑骨算法版本。默认值为`v1.0-20240301`。可选值：\n\n- `v1.0-20240301`：仅适用于（且推荐用于）双足人形绑骨，支持90多种预设动画。\n- `v2.5-20260210`：适用于非人形的动物绑骨，包括四足、六足、八足、蛇形、水生和鸟类。",
+                        "enum": [
+                          "v1.0-20240301",
+                          "v2.5-20260210"
+                        ],
+                        "default": "v1.0-20240301"
+                      }
+                    }
+                  }
+                },
+                "required": [
+                  "model",
+                  "input"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "传入前序任务ID",
+                  "value": {
+                    "model": "Tripo/Tripo-AutoRig",
+                    "input": {
+                      "original_model_task_id": "ca51d54a-ffba-4ecc-8e42-xxxxxx"
+                    },
+                    "parameters": {
+                      "rig_type": "biped"
+                    }
+                  }
+                },
+                "example2": {
+                  "summary": "传入模型URL",
+                  "value": {
+                    "model": "Tripo/Tripo-AutoRig",
+                    "input": {
+                      "model_url": "https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260507/ffaaxt/tripo-text-to-3d-result.glb"
+                    },
+                    "parameters": {
+                      "out_format": "fbx",
+                      "rig_type": "quadruped"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "传入前序任务ID",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/3d-generation' \\\n    -H 'X-DashScope-Async: enable' \\\n    -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n    -H 'Content-Type: application/json' \\\n    -d '{\n    \"model\": \"Tripo/Tripo-AutoRig\",\n    \"input\": {\n        \"original_model_task_id\": \"ca51d54a-ffba-4ecc-8e42-xxxxxx\"\n    },\n    \"parameters\": {\n        \"rig_type\": \"biped\"\n    }\n}'"
+          },
+          {
+            "lang": "curl",
+            "label": "传入模型URL",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/3d-generation' \\\n    -H 'X-DashScope-Async: enable' \\\n    -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n    -H 'Content-Type: application/json' \\\n    -d '{\n    \"model\": \"Tripo/Tripo-AutoRig\",\n    \"input\": {\n        \"model_url\": \"https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20260507/ffaaxt/tripo-text-to-3d-result.glb\"\n    },\n    \"parameters\": {\n        \"out_format\": \"fbx\",\n        \"rig_type\": \"quadruped\"\n    }\n}'"
+          }
+        ],
+        "description": "异步创建任务。保存返回的task_id，并通过查询接口获取结果。"
+      }
+    },
+    "/api/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "查询任务结果",
+        "operationId": "tripo_auto_rig_api_reference_get__api_v1_tasks__task_id_",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "任务 ID，使用提交任务返回的 task_id。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "任务状态查询成功。HTTP 200 表示查询请求成功；任务是否执行成功请检查 output.task_status。FAILED 和 UNKNOWN 等状态也通过此响应返回。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "description": "任务输出信息。",
+                      "properties": {
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。查询有效期24小时。"
+                        },
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态：PENDING（排队中）、RUNNING（处理中）、SUCCEEDED（成功）、FAILED（失败）、CANCELED（取消）、UNKNOWN（不存在或已过期）。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "CANCELED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "scheduled_time": {
+                          "type": "string",
+                          "description": "任务执行时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务完成时间。格式为 YYYY-MM-DD HH:mm:ss.SSS。"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "properties": {
+                              "rendered_image_url": {
+                                "type": "string",
+                                "description": "3D模型预览渲染图的URL。"
+                              },
+                              "model_url": {
+                                "type": "string",
+                                "description": "绑骨后3D模型的URL。"
+                              }
+                            }
+                          },
+                          "description": "绑骨结果列表。仅在 task_status 为 SUCCEEDED 时返回。各URL均为带签名的临时链接，有效期2小时，请及时下载。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "请求失败的错误码。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "请求失败的详细信息。请求成功时不会返回此参数，详情请参见[错误码](/api-reference/preparation/error-messages)。"
+                        }
+                      }
+                    },
+                    "usage": {
+                      "type": "object",
+                      "description": "输出信息统计。仅在任务成功时返回，任务失败时不返回。",
+                      "properties": {
+                        "3d_task_type": {
+                          "type": "string",
+                          "description": "任务类型。自动绑骨固定为`auto-rig`。"
+                        },
+                        "credits_consumed": {
+                          "type": "integer",
+                          "description": "本次任务消耗的积分。自动绑骨按次计费，无额外计费参数。"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "summary": "任务执行成功",
+                    "value": {
+                      "request_id": "6b8db7b5-c8bb-95ec-86fc-xxxxxx",
+                      "output": {
+                        "task_id": "0a0d7d32-3e9c-4888-8057-xxxxxx",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2026-10-19 12:22:09.204",
+                        "scheduled_time": "2026-10-19 12:22:09.255",
+                        "end_time": "2026-10-19 12:23:46.598",
+                        "results": [
+                          {
+                            "rendered_image_url": "https://openapi.cdn.tripo3d.com/xxxx/legacy_mesh.webp?auth_key=xxxx",
+                            "model_url": "https://openapi.cdn.tripo3d.com/xxxx/tripo_rigging_xxxx.glb?auth_key=xxxx"
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "3d_task_type": "auto-rig",
+                        "credits_consumed": 25
+                      }
+                    }
+                  },
+                  "example2": {
+                    "summary": "任务执行失败",
+                    "value": {
+                      "request_id": "e5d70b02-ebd3-98ce-9fe8-xxxxxx",
+                      "output": {
+                        "task_id": "86ecf553-d340-4e21-af6e-xxxxxx",
+                        "task_status": "FAILED",
+                        "code": "InvalidParameter",
+                        "message": "The parameter is invalid xxxxxx"
+                      }
+                    }
+                  },
+                  "example3": {
+                    "summary": "任务查询过期",
+                    "value": {
+                      "request_id": "a4de7c32-7057-9f82-8581-xxxxxx",
+                      "output": {
+                        "task_id": "502a00b1-19d9-4839-a82f-xxxxxx",
+                        "task_status": "UNKNOWN"
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效。根据错误信息检查参数、请求格式和接口要求。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidParameter",
+                  "message": "The parameter is invalid.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "API Key 无效或缺失，鉴权失败。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "code": {
+                      "type": "string"
+                    },
+                    "message": {
+                      "type": "string"
+                    },
+                    "request_id": {
+                      "type": "string"
+                    }
+                  }
+                },
+                "example": {
+                  "code": "InvalidApiKey",
+                  "message": "No API-key provided.",
+                  "request_id": "7438d53d-6eb8-4596-8835-xxxxxx"
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "curl",
+            "label": "查询任务结果",
+            "source": "curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+          }
+        ],
+        "description": "首次在提交任务10秒后查询，之后每15～30秒轮询。任务ID有效期24小时；过期后返回UNKNOWN。结果URL有效期2小时，请及时下载。查询接口默认RPS为20。"
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

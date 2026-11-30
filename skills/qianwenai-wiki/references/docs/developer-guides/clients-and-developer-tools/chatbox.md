@@ -8,54 +8,68 @@
 
 Chatbox 是一款跨平台 AI 客户端应用，可以通过 Token Plan 个人版、Token Plan 团队版或按量计费接入千问AI平台。
 
-## 下载安装 Chatbox
+## 快速开始 <span id="cb-config-h" />
 
-前往 [Chatbox 官网](https://chatboxai.app/zh)，根据操作系统下载并安装，或直接使用网页版。
+<Steps>
+  <Step title="获取 API Key">
+    根据计费方案获取对应的 API Key：
 
-## 配置接入凭证
+    - Token Plan 个人版：[创建或查看 API Key](https://platform.qianwenai.com/home/api-keys)
+    - Token Plan 团队版：[分配坐席并获取 API Key](https://platform.qianwenai.com/home/api-keys)
+    - 按量计费：[千问AI平台 API Key](https://platform.qianwenai.com/home/api-keys)
+  </Step>
 
-点击 Chatbox 页面左下方的**设置**，点击**模型提供方**，点击底部的**添加**。在弹窗中填写**名称**，**API 模式**选择 **OpenAI API 兼容**，点击**添加**。然后根据所选方案，填入对应的 API 密钥和 API 主机。
+  <Step title="配置模型">
+    前往 [Chatbox 官网](https://chatboxai.app/zh)，根据操作系统下载并安装，或直接使用网页版。在 Chatbox 中点击左下角的**设置**，点击**模型提供方**，点击底部的**添加**。填写**名称**，**API 模式**选择 **OpenAI API 兼容**，点击**添加**。按计费方案填写配置：
 
-千问AI平台提供以下计费方案，根据需要选择：
+    <Tabs>
+      <Tab title="Token Plan">
+| 配置项    | 值                                                                                                                                                |
+| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| API 主机 | `https://token-plan.maas.qianwenaiapi.com/compatible-mode/v1`                                                                                    |
+| API 密钥 | Token Plan 个人版或团队版专属 API Key                                                                                                                     |
+| 模型     | 填写[个人版](/token-plan/personal/token-plan-personal-overview#tppo-h-models)或[团队版](/token-plan/team/token-plan-team-overview#tpto-h-models)支持的文本生成模型 |
+      </Tab>
 
-- **Token Plan 个人版**：按 token 消耗抵扣个人 Credits。
-- **Token Plan 团队版**：按坐席订阅，按 token 消耗抵扣 Credits。
-- **按量计费**：按实际调用量后付费。
+      <Tab title="按量计费">
+        按实际调用量后付费。
 
-### Token Plan 个人版
+| 配置项    | 值                                                                                                      |
+| ------ | ------------------------------------------------------------------------------------------------------ |
+| API 主机 | `https://maas.qianwenaiapi.com/compatible-mode/v1`                                                     |
+| API 密钥 | 千问AI平台 [API Key](/developer-guides/administration/api-keys)                                            |
+| 模型     | `qwen3.8-max` 或 `qwen3.8-flash`；可用模型见[支持的模型](/developer-guides/getting-started/text-generation-models) |
+      </Tab>
+    </Tabs>
 
-| 配置项        | 说明                                                                                                                     |
-| ---------- | ---------------------------------------------------------------------------------------------------------------------- |
-| **API 密钥** | 填入 Token Plan 个人版专属 [API Key](https://platform.qianwenai.com/home/api-keys)。                                           |
-| **API 主机** | `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`。API 路径无需填写。                                       |
-| **模型**     | 点击**新建**，在**模型 ID**中填入 Token Plan 个人版[支持的模型](/token-plan/personal/token-plan-personal-overview#支持的模型)，如 `qwen3.8-max`。 |
+    API 路径无需填写。
+  </Step>
 
-### Token Plan 团队版
+  <Step title="验证">
+    <span id="cb-verify-h" />
 
-| 配置项        | 说明                                                                               |
-| ---------- | -------------------------------------------------------------------------------- |
-| **API 密钥** | 填入 Token Plan 团队版专属 [API Key](https://platform.qianwenai.com/home/api-keys)。     |
-| **API 主机** | `https://token-plan.cn-beijing.maas.aliyuncs.com/compatible-mode/v1`。API 路径无需填写。 |
-| **模型**     | 点击**新建**，在**模型 ID**中填入模型名称。可用模型请参考 Token Plan 团队版[支持的模型](/token-plan/overview)。  |
+    点击**新建**，在**模型 ID** 填入上表中的模型并保存。在对话框中选择该模型，发送"你好"，模型正常返回响应即配置成功。
+  </Step>
+</Steps>
 
-### 按量计费
+## 错误码 <span id="cb-faq-errorcode-h" />
 
-| 配置项        | 说明                                                                                       |
-| ---------- | ---------------------------------------------------------------------------------------- |
-| **API 密钥** | 填入千问AI平台 [API Key](/developer-guides/administration/api-keys)。                           |
-| **API 主机** | `https://dashscope.aliyuncs.com/compatible-mode/v1`。API 路径无需填写。                          |
-| **模型**     | 点击**新建**，在**模型 ID**中填入[支持的模型](/developer-guides/getting-started/text-generation-models)。 |
+配置过程中遇到报错，参考对应计费方案的常见问题文档：
 
-## 验证配置
-
-完成配置后，在对话框输入"你好"并发送，模型正常返回响应即配置成功。
-
-## 常见问题
-
-### 错误码
-
-配置过程中遇到报错，请参考对应计费方案的常见问题文档：
-
+- Token Plan：[Token Plan 常见问题](/token-plan/token-plan-faq)
 - 按量计费：[错误码排查](/api-reference/preparation/error-messages)
-- Token Plan 个人版：[Token Plan 常见问题](/token-plan/faq)
-- Token Plan 团队版：[Token Plan 团队版常见问题](/token-plan/faq)
+
+## 常见问题 <span id="cb-faq-h" />
+
+<AccordionGroup>
+  <Accordion title="调用时报错 401 Unauthorized">
+    <span id="cb-faq-401-h" />
+
+    可能原因：
+
+    - API Key 与所选计费方案不匹配。Token Plan 和按量计费的 API Key 互不通用。
+    - API Key 复制不完整，或包含多余的空格。
+
+    使用对应方案的专属 API Key，并重新复制完整 Key。
+  </Accordion>
+</AccordionGroup>

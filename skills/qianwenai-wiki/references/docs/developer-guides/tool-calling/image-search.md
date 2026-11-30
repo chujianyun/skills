@@ -24,11 +24,11 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
   )
 
   response = client.responses.create(
-    model="qwen3.7-plus",
+    model="qwen3.8-max",
     input="找一张适合PPT封面的科技主题背景图",
     tools=[
       {
@@ -61,12 +61,12 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
 
   const openai = new OpenAI({
     apiKey: process.env.DASHSCOPE_API_KEY,
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
   });
 
   async function main() {
     const response = await openai.responses.create({
-      model: "qwen3.7-plus",
+      model: "qwen3.8-max",
       input: "找一张适合PPT封面的科技主题背景图",
       tools: [
         { type: "web_search_image" }
@@ -100,11 +100,11 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
   ```
 
   ```bash curl {7}
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "qwen3.7-plus",
+    "model": "qwen3.8-max",
     "input": "找一张适合PPT封面的科技主题背景图",
     "tools": [
       {"type": "web_search_image"}
@@ -168,7 +168,7 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
 
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
   )
 
   input_content = [
@@ -177,7 +177,7 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
   ]
 
   response = client.responses.create(
-    model="qwen3.7-plus",
+    model="qwen3.8-max",
     input=[{"role": "user", "content": input_content}],
     tools=[{"type": "image_search"}]
   )
@@ -206,12 +206,12 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
 
   const openai = new OpenAI({
     apiKey: process.env.DASHSCOPE_API_KEY,
-    baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+    baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
   });
 
   async function main() {
     const response = await openai.responses.create({
-      model: "qwen3.7-plus",
+      model: "qwen3.8-max",
       input: [
         {
           role: "user",
@@ -251,11 +251,11 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
   ```
 
   ```bash curl {15}
-  curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+  curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
   -H "Content-Type: application/json" \
   -d '{
-    "model": "qwen3.7-plus",
+    "model": "qwen3.8-max",
     "input": [
       {
         "role": "user",
@@ -312,6 +312,8 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
 
 ## 支持的模型
 
+`qwen4-max` 支持此功能。
+
 两种图片搜索工具支持相同的模型。仅支持通过 Responses API 调用。
 
 ### 推荐模型
@@ -319,15 +321,14 @@ Responses API 提供两种内置图片搜索工具：**以文搜图**根据文�
 为获得最佳工具调用效果，推荐使用以下模型：
 
 - 千问Plus：Qwen3.7-Plus 系列、Qwen3.6-Plus 系列、Qwen3.5-Plus 系列
-- 千问Max：qwen3.8-max、qwen3.7-max-2026-06-08
+- 千问Max：Qwen4-Max（`qwen4-max`）、Qwen3.8-Max 系列、qwen3.7-max-2026-06-08
+- qwen3.8-27b
 
 ### 其他模型
 
 以下模型也支持此工具调用，但效果不如推荐模型。
 
-- 千问Flash：Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
-- Qwen3.6 开源系列（qwen3.6-27b 除外）
-- Qwen3.5 开源系列
+- 千问Flash：Qwen3.8-Flash 系列、Qwen3.7-Flash 系列、Qwen3.6-Flash 系列、Qwen3.5-Flash 系列
 
 ## 流式输出
 

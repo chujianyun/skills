@@ -16,7 +16,7 @@
       ```python Python {7,8}
       import os
       from openai import OpenAI
-      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://maas.qianwenaiapi.com/compatible-mode/v1")
 
       completion = client.chat.completions.create(
         model="qwen3.7-plus",
@@ -33,7 +33,7 @@
 
       ```javascript Node.js {7,8}
       import OpenAI from "openai";
-      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1" });
+      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1" });
 
       const stream = await client.chat.completions.create({
         model: "qwen3.7-plus",
@@ -50,7 +50,7 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" --no-buffer \
         -d '{"model":"qwen3.7-plus","messages":[{"role":"user","content":"Hi"}],"stream":true,"stream_options":{"include_usage":true}}'
@@ -63,7 +63,7 @@
       ```python Python {6}
       import os
       from openai import OpenAI
-      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://maas.qianwenaiapi.com/compatible-mode/v1")
 
       stream = client.responses.create(
         model="qwen3.7-plus",
@@ -79,7 +79,7 @@
 
       ```javascript Node.js {6}
       import OpenAI from "openai";
-      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1" });
+      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1" });
 
       const stream = await client.responses.create({
         model: "qwen3.7-plus",
@@ -95,7 +95,7 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" --no-buffer \
         -d '{"model":"qwen3.7-plus","input":"Hi","stream":true}'
@@ -107,27 +107,28 @@
     与 OpenAI 兼容（仅在最后一个 chunk 返回用量）不同，DashScope 在**每个 chunk** 中都返回实时 token 用量，便于监控成本或提前终止请求。
 
     <Note>
-      Qwen3.5 和 Qwen3.6 系列模型使用下方示例中的 `multimodal-generation` 端点。qwen-plus、qwen3-max 等早期模型使用 `text-generation` 端点。详见 [DashScope API 参考](/api-reference/chat/dashscope)。
+      Qwen3.5 和 Qwen3.6 系列模型使用下方示例中的 `multimodal-generation` 端点。qwen-plus、qwen-max 等早期模型使用 `text-generation` 端点。详见 [DashScope API 参考](/api-reference/chat/dashscope)。
     </Note>
 
     <CodeGroup>
-      ```python Python {10,11}
-      from http import HTTPStatus
+      ```python Python {10,13}
+      import os
       import dashscope
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-      from dashscope import MultiModalConversation
 
-      responses = MultiModalConversation.call(
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
+      stream = client.multimodal.chat.create(
         model="qwen3.7-plus",
         messages=[{"role": "user", "content": [{"text": "Hi"}]}],
-        stream=True,                # ← 启用流式输出
-        incremental_output=True,    # ← 推荐：每个 chunk 仅返回新增 token
+        stream=True,                # ← 启用流式输出（Python SDK 2.0 默认即为增量模式）
       )
-      for resp in responses:
-        if resp.status_code == HTTPStatus.OK:
-          content = resp.output.choices[0].message.content
-          if content:
-            print(content[0]["text"], end="", flush=True)
+      for chunk in stream:
+        delta = chunk.choices[0].delta
+        if delta.content:
+          print(delta.content, end="", flush=True)
       ```
 
       ```java Java {12,14}
@@ -135,7 +136,7 @@
       import com.alibaba.dashscope.aigc.multimodalconversation.*;
       import com.alibaba.dashscope.common.Role;
       import com.alibaba.dashscope.utils.Constants;
-      Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+      Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
 
       MultiModalConversationParam param = MultiModalConversationParam.builder()
         .apiKey(apiKey).model("qwen3.7-plus")
@@ -150,7 +151,7 @@
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation \
+      curl -X POST https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" -H "Content-Type: application/json" \
         -H "X-DashScope-SSE: enable" \
         -d '{"model":"qwen3.7-plus","input":{"messages":[{"role":"user","content":[{"text":"Hi"}]}]},"parameters":{"incremental_output":true}}'
@@ -198,12 +199,12 @@ data: [DONE]
 
   <Tab title="DashScope">
     ```python
-    for chunk in completion:
-      msg = chunk.output.choices[0].message
-      if msg.reasoning_content:   # ← 阶段 1：思考
-        print(msg.reasoning_content, end="", flush=True)
-      if msg.content:             # ← 阶段 2：回答
-        print(msg.content, end="", flush=True)
+    for chunk in stream:
+      delta = chunk.choices[0].delta
+      if delta.reasoning_content:   # ← 阶段 1：思考
+        print(delta.reasoning_content, end="", flush=True)
+      if delta.content:             # ← 阶段 2：回答
+        print(delta.content, end="", flush=True)
     ```
   </Tab>
 </Tabs>
@@ -257,7 +258,7 @@ data: [DONE]
 - **高并发场景**：合理配置连接池大小，监控文件描述符数量
 - **Web 前端**：使用 `ReadableStream` + `TextDecoderStream` 处理流
 - **输出质量**：流式输出不影响响应质量
-- **仅支持流式输出的模型**：QwQ 和 QVQ 仅支持流式输出，非流式调用会失败或返回空内容。
+- **仅支持流式输出的模型**：Qwen3 开源版、QwQ 商业版与开源版、QVQ，以及 Qwen3.5-Omni、Qwen3-Omni-Flash 仅支持流式输出，非流式调用会失败或返回空内容。
 
 ## 常见问题
 
@@ -265,7 +266,7 @@ data: [DONE]
 
 主要区别如下：
 
-- **超时限制**：非流式调用的最大超时时间固定为 300 秒，如果模型在 300 秒内未完成生成，请求将超时失败。
+- **超时限制**：非流式调用的最大超时时间不少于300秒，实际时长因部署区域与选用模型存在差异。
 - **输出结构**：非流式调用一次性返回完整的响应结果（单个 JSON 对象）。流式调用通过 SSE 协议逐步返回数据块（chunk），每个 chunk 包含部分生成内容，需要客户端拼接。
 - **功能兼容**：两者均支持 JSON Mode、Function Call 等功能特性，功能上没有差异。
 

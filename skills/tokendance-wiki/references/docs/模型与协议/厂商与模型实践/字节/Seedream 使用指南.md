@@ -1,6 +1,6 @@
 # Seedream 使用指南
 
-本页只记录通过 TokenDance Ark 生图协议调用 Seedream 时常见的参数问题。模型能力、价格和完整规格以 TokenDance 模型页及厂商官方资料为准。
+本页介绍如何通过 TokenDance 的 Ark 原生协议调用 Seedream。可用协议和能力以目标模型端点的实际配置为准，调用方式和参数取值以方舟官方文档为准。
 
 ## 调用地址
 
@@ -32,9 +32,9 @@ curl https://tokendance.space/gateway/ark/v3/images/generations \
 
 ### `image` 传字符串还是数组
 
-- 文生图：不传 `image`。
-- 单图生图：传图片 URL 或 Data URL 字符串。
-- 多参考图：传图片数组，并在 `prompt` 中用“图1”“图2”说明各自用途。
+- 文生图可省略 `image`。
+- 单张参考图用一个字符串，传可直接访问的图片 URL 或 `data:image/png;base64,...` 格式的 Data URL。
+- 多张参考图放在 `image` 数组中，并在 `prompt` 中用「图 1」「图 2」说明各自用途。组图是输出多张关联图片，需单独开启。
 
 ```json title="多参考图关键字段"
 {
@@ -60,19 +60,19 @@ curl https://tokendance.space/gateway/ark/v3/images/generations \
 2. 使用像素尺寸时检查宽高顺序和画幅比例。
 3. 图生图出现拉伸时，先把输入图裁剪到目标画幅。
 
-### `response_format` 和 `output_format` 的区别
+### 返回格式、图片格式和水印
 
 | 参数 | 控制内容 |
 |---|---|
-| `response_format` | 结果如何返回：URL 或 Base64 数据 |
+| `response_format` | `url` 返回图片地址，`b64_json` 返回 Base64 数据 |
 | `output_format` | 图片文件格式，例如 PNG 或 JPEG |
-| `watermark` | 是否添加 AI 生成水印 |
+| `watermark` | `true` 在右下角添加「AI 生成」水印，`false` 关闭该可见水印 |
 
-`response_format: "url"` 时读取 `data[0].url`；使用 Base64 返回时读取对应的 Base64 字段。URL 可能有时效，生产环境应及时转存。
+使用 `url` 时读取 `data[].url`，使用 `b64_json` 时读取 `data[].b64_json`。下载地址有时效，生产环境应及时转存。
 
 ### 组图生成参数
 
-支持组图的模型使用：
+目标端点支持组图时，传下面两个字段开启自动组图并设置出图上限。
 
 ```json
 {
@@ -83,11 +83,11 @@ curl https://tokendance.space/gateway/ark/v3/images/generations \
 }
 ```
 
-并非所有 Seedream 模型都支持组图。出现未知字段或能力不支持错误时，先从请求中删除这两个字段，再查看目标模型的协议能力。
+方舟官方文档列出的 Seedream 5.5、5.0 Pro 和 5.0 Flash 在普通生图时输出单图，应省略这两个字段。
 
 ### `stream` 与组图事件
 
-只有支持流式生图的模型才能传 `stream: true`。常见事件包括单张成功、单张失败、整体完成和 `[DONE]`。生产代码不能在收到第一张图后就结束连接，应等待完成事件或流结束。
+目标端点支持流式生图时传 `stream: true`。用 `image_generation.partial_succeeded` 读取单张结果，用 `image_generation.partial_failed` 处理单张失败，并等待 `image_generation.completed` 或流结束。Seedream 5.5、5.0 Pro 和 5.0 Flash 使用非流式出图。
 
 ### 联网搜索工具
 
@@ -131,5 +131,5 @@ curl https://tokendance.space/gateway/ark/v3/images/generations \
 ## 协议资料
 
 - [TokenDance Ark Image Generations 协议参考](../../%E5%A4%9A%E6%A8%A1%E6%80%81%E5%8D%8F%E8%AE%AE/%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91/%E5%AD%97%E8%8A%82%20Ark%20Image%20Generations.md)
-
-具体模型支持的参数与取值范围仍应以 TokenDance 模型页和页面顶部所列官方文档的最新内容为准。
+- [Ark 原生与 OpenAI SDK 的传参对照](../../%E5%A4%9A%E6%A8%A1%E6%80%81%E5%8D%8F%E8%AE%AE/%E5%9B%BE%E5%83%8F%E4%B8%8E%E8%A7%86%E9%A2%91/%E7%94%9F%E5%9B%BE%E5%8D%8F%E8%AE%AE%E5%85%BC%E5%AE%B9%E6%80%A7.md#seedream)
+- 火山方舟图片生成 API · [在线文档](https://console.volcengine.com/ark/region:cn-beijing/docs/image-generation-api) · [Markdown 版](https://ark.volcengine.com/region:cn-beijing/docs/image-generation-api.md)

@@ -21,7 +21,7 @@ info:
   description: 万相数字人图像检测 API。检测输入图像是否符合 wan2.2-s2v 视频生成模型的人物图像规格要求。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -106,7 +106,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2video/face-detect' \
+            curl 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2video/face-detect' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{

@@ -49,7 +49,7 @@ info:
   description: Vidu 文生视频模型基于文本提示词，生成一段流畅的视频。API 采用异步调用模式，包含"创建任务"和"查询结果"两个步骤。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -94,7 +94,7 @@ paths:
                       video_url: https://prod-ss-vidu.s3.cn-northwest-1.amazonaws.com.cn/xxx.mp4?xxx
                     usage:
                       duration: 5
-                      size: 960*528
+                      size: 1024*576
                       output_video_duration: 5
                       fps: 24
                       video_count: 1
@@ -135,7 +135,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -188,7 +188,35 @@ components:
           example: 720P
         size:
           type: string
-          description: 生成视频的分辨率，格式为宽*高的像素值。默认值根据 resolution 而定：resolution=540P 时默认为 960*528，resolution=720P 时默认为 1280*720，resolution=1080P 时默认为 1920*1080。
+          description: |-
+            生成视频的分辨率，格式为 宽*高 的像素值。
+
+            默认值根据 resolution 而定：
+            - resolution=540P 时，size 默认为 1024*576
+            - resolution=720P 时，size 默认为 1280*720
+            - resolution=1080P 时，size 默认为 1920*1080
+
+            > 推荐 resolution 和 size 同时传入，以精准控制生成视频的宽高比。仅传 size 时 size 将被忽略，按 resolution=720P 默认处理；仅传 resolution 时按该档位 16:9 默认比例输出。
+
+            **各分辨率档位下 size 的取值：**
+
+            | 分辨率 | 宽高比 | size 取值 |
+            |--------|--------|----------|
+            | 540P | 16:9 | 1024*576 |
+            | 540P | 9:16 | 576*1024 |
+            | 540P | 1:1 | 1024*1024 |
+            | 540P | 4:3 | 1024*768 |
+            | 540P | 3:4 | 768*1024 |
+            | 720P | 16:9 | 1280*720 |
+            | 720P | 9:16 | 720*1280 |
+            | 720P | 1:1 | 1280*1280 |
+            | 720P | 4:3 | 1280*960 |
+            | 720P | 3:4 | 960*1280 |
+            | 1080P | 16:9 | 1920*1080 |
+            | 1080P | 9:16 | 1080*1920 |
+            | 1080P | 1:1 | 1808*1808 |
+            | 1080P | 4:3 | 1920*1440 |
+            | 1080P | 3:4 | 1440*1920 |
         duration:
           type: integer
           description: 生成视频的时长，单位为秒。duration 直接影响费用，按秒计费，时间越长费用越高。vidu/viduq3-pro_text2video 和 vidu/viduq3-turbo_text2video：取值为 [1, 16] 之间的整数，默认值为 5。vidu/viduq2_text2video：取值为 [1, 10] 之间的整数，默认值为 5。

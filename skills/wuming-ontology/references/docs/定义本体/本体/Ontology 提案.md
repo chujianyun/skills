@@ -6,7 +6,7 @@
 
 Ontology 提案允许您在一个基于该 Ontology 主版本的分支上对 Ontology 进行更改。此过程确保所有修改在合并到主 Ontology 之前都经过审查和批准。
 
-[了解更多关于 Foundry 的分支。](https://www.palantir.com/docs/foundry/data-integration/overview/)
+[了解更多关于 Foundry 的分支。](https://www.palantir.com/docs/zh/foundry/data-integration/overview/)
 
 ## 定义
 
@@ -92,7 +92,7 @@ Ontology 提案允许您在一个基于该 Ontology 主版本的分支上对 Ont
 一旦提案被关闭，它就不能重新打开。
 :::
 
-[官方图片已失效：关闭提案](https://www.palantir.com/docs/resources/foundry/ontologies/close-proposal.png)
+![关闭提案](../../../assets/zh/foundry/ontologies/close-proposal.png)
 
 ## 提案导航
 
@@ -104,13 +104,13 @@ Ontology 提案允许您在一个基于该 Ontology 主版本的分支上对 Ont
 
 * 使用分支选择器选择要导航到的特定分支 (3)
 
-[官方图片已失效：分支导航顶部栏](https://www.palantir.com/docs/resources/foundry/ontologies/annotated-topbar.png)
+![分支导航顶部栏](../../../assets/zh/foundry/ontologies/annotated-topbar.png)
 
 * **选择分支**：直接从 Ontology 管理器首页的分支选择部分选择要编辑或查看的分支。
 
-[官方图片已失效：分支选择关闭](https://www.palantir.com/docs/resources/foundry/ontologies/branch-select-closed.png)
+![分支选择关闭](../../../assets/zh/foundry/ontologies/branch-select-closed.png)
 
-[官方图片已失效：分支选择打开](https://www.palantir.com/docs/resources/foundry/ontologies/branch-select-open.png)
+![分支选择打开](../../../assets/zh/foundry/ontologies/branch-select-open.png)
 
 * **提案标签**：
   从提案标签中，您可以选择查看不同状态的提案。状态定义如下：
@@ -157,7 +157,7 @@ Ontology 提案允许您在一个基于该 Ontology 主版本的分支上对 Ont
 
 变更记录标签显示分支上的详细更改历史。任务可以展开以显示某个用户在某个时间点所做的编辑。您还可以直接导航到相关的 Ontology 资源。
 
-[官方图片已失效：变更记录](https://www.palantir.com/docs/resources/foundry/ontologies/changelog.png)
+![变更记录](../../../assets/zh/foundry/ontologies/changelog.png)
 
 ## 提案权限
 
@@ -195,12 +195,3 @@ Ontology 提案将可供用户使用，如果：
 * `用户 A` 将在 `空间 Z` 的 Ontology，`Ontology Z` 中看到 Ontology 提案。
 * `用户 B` 将**不会**在 `Ontology Z` 中看到 Ontology 提案。
 * 即使 `用户 B` 是 `组织 X` 的访客，他们仍然不会在 `Ontology Z` 中看到 Ontology 提案。
-
-
-> 配图缺失说明：本页有 5 个官方图片地址在抓取及重试时失效（返回 HTML 错误页）。下列地址保留用于溯源，未替换成其他版本的图片。
-
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/ontologies/annotated-topbar.png>
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/ontologies/branch-select-closed.png>
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/ontologies/branch-select-open.png>
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/ontologies/changelog.png>
-- 官方图片已失效：<https://www.palantir.com/docs/resources/foundry/ontologies/close-proposal.png>

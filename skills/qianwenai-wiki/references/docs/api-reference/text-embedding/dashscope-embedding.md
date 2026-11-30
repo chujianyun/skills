@@ -18,22 +18,15 @@
 
 ```python
 import dashscope
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 ```
 
 **Java SDK**：
 
 ```java
 import com.alibaba.dashscope.utils.Constants;
-Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
 ```
-
-## 支持的模型
-
-| 模型                | 向量维度                                  | 最大 Token 数 | 批量大小 | 语言支持   |
-| ----------------- | ------------------------------------- | ---------- | ---- | ------ |
-| text-embedding-v4 | 2048、1536、1024（默认）、768、512、256、128、64 | 8,192      | 10   | 100+ 种 |
-| text-embedding-v3 | 1024（默认）、768、512                      | 8,192      | 10   | 50+ 种  |
 
 关于模型计费，请参见[模型市场](https://www.qianwenai.com/models)。
 
@@ -46,7 +39,7 @@ Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
 ## DashScope 特有功能
 
 - `text_type`：设置为 `query` 或 `document`，适用于检索等非对称任务。
-- `output_type`：返回稀疏向量（`dense&sparse`），用于混合搜索（仅 v3/v4 支持）。
+- `output_type`：返回稀疏向量（`dense&sparse`），用于混合搜索（仅 v3/v4 支持）。稀疏向量输出（`sparse` 和 `dense&sparse`）仅支持通过 DashScope 接口调用。
 - `instruct`：添加任务描述以提升准确率约 1-5%（仅 v4 支持；建议使用英文）。
 
 参见[限流](/developer-guides/administration/rate-limits)。
@@ -60,7 +53,7 @@ info:
   description: 文本向量模型 API 参考文档，支持 OpenAI 兼容协议和 DashScope 协议。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: 服务端点
 security:
   - bearer: []
@@ -95,19 +88,22 @@ paths:
         - lang: python
           label: 输入字符串
           source: |
+            import os
             import dashscope
-            from http import HTTPStatus
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
-            resp = dashscope.TextEmbedding.call(
-              model=dashscope.TextEmbedding.Models.text_embedding_v4,
+            resp = client.embeddings.create(
+              model="text-embedding-v4",
               input='Semantic search finds documents by meaning rather than exact keyword matching. Text embeddings map words and sentences into high-dimensional vector spaces. Retrieval-augmented generation combines search results with language models. Document clustering groups similar texts based on their vector representations.',
               dimension=1024,
               output_type="dense&sparse"
             )
 
-            print(resp) if resp.status_code == HTTPStatus.OK else print(resp)
+            print(resp.model_dump())
         - lang: java
           label: 输入字符串
           source: |-
@@ -123,7 +119,7 @@ paths:
 
             public final class Main {
                 static {
-                    Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+                    Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
                 }
                 public static void basicCall() throws ApiException, NoApiKeyException{
                     TextEmbeddingParam param = TextEmbeddingParam
@@ -183,7 +179,7 @@ paths:
         - lang: bash
           label: 输入字符串
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/embeddings/text-embedding/text-embedding' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/embeddings/text-embedding/text-embedding' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -201,34 +197,40 @@ paths:
         - lang: python
           label: 输入字符串列表
           source: |
+            import os
             import dashscope
-            from http import HTTPStatus
+            from dashscope import DashScopeError
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             DASHSCOPE_MAX_BATCH_SIZE = 10
 
             inputs = ['Semantic search finds documents by meaning rather than exact keyword matching.', 'Text embeddings map words and sentences into high-dimensional vector spaces.', 'Retrieval-augmented generation combines search results with language models.', 'Document clustering groups similar texts based on their vector representations.']
 
             result = None
             batch_counter = 0
-            for i in range(0, len(inputs), DASHSCOPE_MAX_BATCH_SIZE):
-              batch = inputs[i:i + DASHSCOPE_MAX_BATCH_SIZE]
-              resp = dashscope.TextEmbedding.call(
-                model=dashscope.TextEmbedding.Models.text_embedding_v4,
-                input=batch,
-                dimension=1024
-              )
-              if resp.status_code == HTTPStatus.OK:
+            try:
+              for i in range(0, len(inputs), DASHSCOPE_MAX_BATCH_SIZE):
+                batch = inputs[i:i + DASHSCOPE_MAX_BATCH_SIZE]
+                resp = client.embeddings.create(
+                  model="text-embedding-v4",
+                  input=batch,
+                  dimension=1024
+                )
                 if result is None:
                   result = resp
                 else:
-                  for emb in resp.output['embeddings']:
-                    emb['text_index'] += batch_counter
-                    result.output['embeddings'].append(emb)
-                  result.usage['total_tokens'] += resp.usage['total_tokens']
-              else:
-                print(resp)
-              batch_counter += len(batch)
+                  for emb in resp.embeddings:
+                    emb.index += batch_counter
+                    result.embeddings.append(emb)
+                  result.usage.total_tokens += resp.usage.total_tokens
+                batch_counter += len(batch)
+            except DashScopeError as e:
+              print(f"HTTP返回码：{e.status_code}")
+              print(f"错误码：{e.code}")
+              print(f"错误信息：{e.message}")
 
             print(result)
         - lang: java
@@ -245,7 +247,7 @@ paths:
 
             public final class Main {
               static {
-                Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
               }
               private static final int DASHSCOPE_MAX_BATCH_SIZE = 10;
 
@@ -295,7 +297,7 @@ paths:
         - lang: bash
           label: 输入字符串列表
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/embeddings/text-embedding/text-embedding' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/embeddings/text-embedding/text-embedding' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -316,23 +318,22 @@ paths:
         - lang: python
           label: 输入文件
           source: |
+            import os
             import dashscope
-            from http import HTTPStatus
-            from dashscope import TextEmbedding
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             # 请将 'texts_to_embedding.txt' 替换为您自己的文件名或路径。
             with open('texts_to_embedding.txt', 'r', encoding='utf-8') as f:
-              resp = TextEmbedding.call(
-                model=TextEmbedding.Models.text_embedding_v4,
+              resp = client.embeddings.create(
+                model="text-embedding-v4",
                 input=f,
                 dimension=1024
               )
 
-              if resp.status_code == HTTPStatus.OK:
-                print(resp)
-              else:
-                print(resp)
+              print(resp)
         - lang: java
           label: 输入文件
           source: |-
@@ -348,7 +349,7 @@ paths:
 
             public final class Main {
               static {
-                Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
               }
               public static void main(String[] args) {
                 // 请将 'tests_to_embedding.txt' 替换为您文件的完整路径。
@@ -381,7 +382,7 @@ paths:
           label: 输入文件
           source: |
             FILE_CONTENT=$(cat texts_to_embedding.txt | jq -Rs .)
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/embeddings/text-embedding/text-embedding' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/embeddings/text-embedding/text-embedding' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
             --data '{
@@ -409,7 +410,7 @@ components:
       properties:
         model:
           type: string
-          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。
+          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。 text-embedding-v4 支持 100+ 种语言；text-embedding-v3 支持 50+ 种语言。
           example: text-embedding-v4
         input:
           description: 待处理的输入文本。支持字符串、字符串数组或文件。单个字符串最多包含 8,192 个 token；字符串列表或文件最多包含 10 条（行），每条最多 8,192 个 token。
@@ -422,7 +423,7 @@ components:
               description: 字符串数组（最多 10 条）。
         dimensions:
           type: integer
-          description: 向量维度。可选值：2048（仅 text-embedding-v4）、1536（仅 text-embedding-v4）、1024、768、512、256（仅 text-embedding-v4）、128（仅 text-embedding-v4）、64（仅 text-embedding-v4）。默认值：1024。
+          description: 向量维度。text-embedding-v4 支持 2048、1536、1024、768、512、256、128、64；text-embedding-v3 支持 1024、768、512、256、128、64。两个模型的默认值均为 1024。
           default: 1024
           enum:
             - 2048
@@ -506,7 +507,7 @@ components:
       properties:
         model:
           type: string
-          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。
+          description: 调用的模型名称，支持 `text-embedding-v4` 和 `text-embedding-v3`。 text-embedding-v4 支持 100+ 种语言；text-embedding-v3 支持 50+ 种语言。
           example: text-embedding-v4
         input:
           type: object
@@ -536,7 +537,7 @@ components:
                 - document
             dimension:
               type: integer
-              description: 向量维度。可选值：2048（仅 text-embedding-v4）、1536（仅 text-embedding-v4）、1024、768、512、256（仅 text-embedding-v4）、128（仅 text-embedding-v4）、64（仅 text-embedding-v4）。默认值：1024。
+              description: 向量维度。text-embedding-v4 支持 2048、1536、1024、768、512、256、128、64；text-embedding-v3 支持 1024、768、512、256、128、64。两个模型的默认值均为 1024。
               default: 1024
               enum:
                 - 2048

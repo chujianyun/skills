@@ -12,10 +12,10 @@
 openapi: 3.1.0
 info:
   title: 万相 3.0 视频生成 API
-  description: 万相 3.0 是全能参考视频生成模型（All-in-One），统一支持文生视频、图生视频（首帧/首尾帧）、参考生视频和参考文件生视频等多种用法，最长可生成30秒视频。提交异步任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
+  description: 万相 3.0 是全能参考视频生成模型（All-in-One），统一支持文生视频、图生视频（首帧/首尾帧）、参考生视频和参考文件生视频等多种用法，最长可生成30秒视频，输出帧率为30fps。提交异步任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -53,12 +53,13 @@ paths:
                       orig_prompt: A golden retriever running on a sunny beach, waves crashing in the background, cinematic lighting
                       video_url: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/xxx/video.mp4
                     usage:
+                      served_model: wan3.0-video
                       video_count: 1
                       duration: 5
-                      input_video_duration: 0
+                      SR: 480
                       output_video_duration: 5
+                      input_video_duration: 0
                       fps: 30
-                      SR: 720
                       ratio: 16:9
                 FAILED:
                   summary: 任务执行失败
@@ -95,14 +96,14 @@ paths:
         - lang: curl
           label: 查询任务结果
           source: |-
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
                 --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
     BearerAuth:
       type: http
       scheme: bearer
-      description: 千问AI平台 API Key。详见[获取 API Key](/api-reference/preparation/api-key)。
+      description: 千问AI平台 API Key。详见[获取与配置 API Key](/api-reference/preparation/api-key)。
   schemas:
     Wan30VideoRequest:
       type: object
@@ -112,9 +113,10 @@ components:
       properties:
         model:
           type: string
-          description: 模型名称。固定值：`wan3.0-video`。
+          description: 模型名称。可选值：`wan3.0-video`、`wan3.0-video-prime`。
           enum:
             - wan3.0-video
+            - wan3.0-video-prime
           example: wan3.0-video
         input:
           type: object
@@ -122,7 +124,7 @@ components:
           properties:
             prompt:
               type: string
-              description: 文本提示词，用来描述期望生成的视频内容。和 `media` 必填其一。支持中英文，每个汉字/字母占一个字符，不超过 20000 个字符，超过部分会自动截断。在全能参考模式下，prompt 中可以用"图1""视频1"等指代 media 数组中对应顺序的媒体素材。
+              description: 文本提示词，用来描述期望生成的视频内容。和 `media` 必填其一。支持中英文，每个汉字/字母占一个字符，不超过 20000 个字符，超过部分会自动截断。在全能参考模式下，prompt 中可以用"图1""视频1""音频1"等指代 media 数组中对应顺序的媒体素材。
               maxLength: 20000
               example: 一只小猫在月光下的屋顶上奔跑，城市的霓虹灯在远处闪烁，电影级画质，流畅运镜。
             media:
@@ -169,6 +171,7 @@ components:
           description: 生成视频的宽高比。`adaptive` 表示根据输入媒体比例和意图自动推荐合适的长宽比。
           enum:
             - adaptive
+            - 21:9
             - 16:9
             - 4:3
             - 1:1
@@ -185,9 +188,13 @@ components:
           default: true
         seed:
           type: integer
-          description: 随机种子，用于复现生成结果。
-          minimum: 0
+          description: 随机种子，用于复现生成结果。取值范围：-1或[0, 2147483647]。传入-1或未指定时，系统自动生成随机种子。即使使用相同seed，也不能保证每次生成结果完全一致。
+          minimum: -1
           maximum: 2147483647
+        prompt_extend:
+          type: boolean
+          description: 是否开启 prompt 智能改写。开启后使用大模型对输入 prompt 进行智能改写，对于较短的 prompt 生成效果提升明显，但会增加耗时。当传入文档（`file`）或网页（`link`）素材时，`prompt_extend` 取值必须为 `true`。
+          default: true
         watermark:
           type: boolean
           description: 是否添加水印标识。
@@ -260,7 +267,7 @@ components:
             video_url:
               type: string
               format: uri
-              description: 生成视频的 URL 地址。仅在 `task_status` 为 `SUCCEEDED` 时返回。视频 URL 仅保留 24 小时，请及时保存。
+              description: 生成视频的 URL 地址。仅在 `task_status` 为 `SUCCEEDED` 时返回。视频格式为 MP4（H.264 编码）。视频 URL 仅保留 24 小时，请及时保存。
               example: https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/xxx/video.mp4
             code:
               type: string
@@ -272,24 +279,27 @@ components:
           type: object
           description: 输出信息统计。只对成功的结果计数。
           properties:
+            served_model:
+              type: string
+              description: 实际提供服务的模型，用于计量计费，计费按该字段返回的模型计算。请求的模型为 Prime 模型时返回此字段且必有值：未降级时为 wan3.0-video-prime，降级时为 wan3.0-video。
             video_count:
               type: integer
               description: 生成视频的数量。固定为 1。
             duration:
               type: number
-              description: 生成视频的时长，单位为秒。
-            input_video_duration:
-              type: number
-              description: 输入视频的时长，单位为秒。无视频输入时为 0.0。
-            output_video_duration:
-              type: number
-              description: 输出视频的时长，单位为秒。
-            fps:
-              type: integer
-              description: 生成视频的帧率。
+              description: 总视频时长，单位为秒。无输入参考视频时，等于输出视频的时长；有输入参考视频时，等于输入视频时长与输出视频时长之和。
             SR:
               type: integer
               description: 生成视频的分辨率。示例值：720。
+            output_video_duration:
+              type: number
+              description: 输出视频的时长，单位为秒。
+            input_video_duration:
+              type: number
+              description: 输入视频的时长，单位为秒。无视频输入时为 0.0。
+            fps:
+              type: integer
+              description: 生成视频的帧率。默认值为30。
             ratio:
               type: string
               description: 生成视频的宽高比。示例值：16:9。

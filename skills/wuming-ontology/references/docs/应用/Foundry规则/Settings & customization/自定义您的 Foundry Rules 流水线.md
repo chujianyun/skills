@@ -16,7 +16,7 @@ Foundry Rules 不要求用户开箱即用地编写任何流水线逻辑。然而
 
 * 对不同规则子集的运行方式和时间进行细粒度控制。
 * 在运行规则逻辑之前预处理 Foundry Rules 输入的能力。
-* 能够在[增量变换](https://www.palantir.com/docs/foundry/transforms-python/incremental-overview/)中运行 Foundry Rules。这要求规则逻辑与增量数据兼容。
+* 能够在[增量变换](https://www.palantir.com/docs/zh/foundry/transforms-python/incremental-overview/)中运行 Foundry Rules。这要求规则逻辑与增量数据兼容。
 
 :::callout{theme="neutral"}
 Foundry Rules 输出的后处理（例如添加列）可以通过专用的下游变换实现。我们不建议仅为了后处理 Foundry Rules 输出而自定义 Foundry Rules 流水线。

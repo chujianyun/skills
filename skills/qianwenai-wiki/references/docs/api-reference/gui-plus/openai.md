@@ -15,7 +15,7 @@ info:
   description: 通过 OpenAI 兼容接口调用 GUI-Plus 界面交互专用模型，支持流式输出和多模态输入（图片）。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: 中国
 security:
   - BearerAuth: []
@@ -227,7 +227,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
 
             completion = client.chat.completions.create(
@@ -270,7 +270,7 @@ paths:
 
             const client = new OpenAI({
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
             });
 
             const messages = [
@@ -302,7 +302,7 @@ paths:
         - lang: curl
           label: 非流式
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{
@@ -378,7 +378,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
 
             completion = client.chat.completions.create(
@@ -423,7 +423,7 @@ paths:
 
             const openai = new OpenAI({
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
             });
 
             const messages = [
@@ -464,7 +464,7 @@ paths:
         - lang: curl
           label: 流式输出
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H "Content-Type: application/json" \
               -d '{

@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
-      "description": "北京"
+      "url": "https://maas.qianwenaiapi.com/api/v1",
+      "description": "千问AI平台 API 端点"
     }
   ],
   "security": [
@@ -132,12 +132,12 @@
           {
             "lang": "curl",
             "label": "cURL（V1 — wanx-virtualmodel）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"wanx-virtualmodel\",\n  \"input\": {\n    \"base_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E7%9C%9F%E4%BA%BA%E6%A8%A1%E7%89%B9%E5%AE%9E%E6%8B%8D-%E5%A5%B3%20%281%29.jpeg\",\n    \"mask_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/image.jpg\",\n    \"prompt\": \"一名年轻女子，身穿白色短裤，极简风格调色板，长镜头，双色效果（暗银色和浅粉色）\",\n    \"face_prompt\": \"年轻女子，面容姣好，最高品质\"\n  },\n  \"parameters\": {\n    \"short_side_size\": \"512\",\n    \"n\": 1\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"wanx-virtualmodel\",\n  \"input\": {\n    \"base_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E7%9C%9F%E4%BA%BA%E6%A8%A1%E7%89%B9%E5%AE%9E%E6%8B%8D-%E5%A5%B3%20%281%29.jpeg\",\n    \"mask_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/image.jpg\",\n    \"prompt\": \"一名年轻女子，身穿白色短裤，极简风格调色板，长镜头，双色效果（暗银色和浅粉色）\",\n    \"face_prompt\": \"年轻女子，面容姣好，最高品质\"\n  },\n  \"parameters\": {\n    \"short_side_size\": \"512\",\n    \"n\": 1\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL（V2 — virtualmodel-v2）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"virtualmodel-v2\",\n  \"input\": {\n    \"base_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E7%9C%9F%E4%BA%BA%E6%A8%A1%E7%89%B9%E5%AE%9E%E6%8B%8D-%E5%A5%B3%20%281%29.jpeg\",\n    \"mask_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/image.jpg\",\n    \"background_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E8%99%9A%E6%8B%9F%E6%A8%A1%E7%89%B9%E7%94%9F%E6%88%90%E8%83%8C%E6%99%AF%E5%9B%BE.png\",\n    \"prompt\": \"a beautiful chinese woman stands in front of a plain white background\",\n    \"face_prompt\": \"a beautiful chinese woman, good face, best face, best quality\"\n  },\n  \"parameters\": {\n    \"short_side_size\": \"1024\",\n    \"n\": 1\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \\\n--header 'X-DashScope-Async: enable' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"virtualmodel-v2\",\n  \"input\": {\n    \"base_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E7%9C%9F%E4%BA%BA%E6%A8%A1%E7%89%B9%E5%AE%9E%E6%8B%8D-%E5%A5%B3%20%281%29.jpeg\",\n    \"mask_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/image.jpg\",\n    \"background_image_url\": \"https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E8%99%9A%E6%8B%9F%E6%A8%A1%E7%89%B9%E7%94%9F%E6%88%90%E8%83%8C%E6%99%AF%E5%9B%BE.png\",\n    \"prompt\": \"a beautiful chinese woman stands in front of a plain white background\",\n    \"face_prompt\": \"a beautiful chinese woman, good face, best face, best quality\"\n  },\n  \"parameters\": {\n    \"short_side_size\": \"1024\",\n    \"n\": 1\n  }\n}'"
           }
         ]
       }
@@ -249,7 +249,7 @@
           {
             "lang": "curl",
             "label": "cURL — 获取任务结果",
-            "source": "curl --location --request GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl --location --request GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }

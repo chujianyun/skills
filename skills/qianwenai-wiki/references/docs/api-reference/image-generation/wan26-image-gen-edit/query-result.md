@@ -29,8 +29,8 @@ info:
   description: Wan2.6 图像生成与编辑 API，支持多图输入、图像编辑及图文交织输出。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -112,7 +112,7 @@ paths:
           source: |-
             # 将 {task_id} 替换为前一个 API 调用返回的 task_id 值。
             # task_id 有效期为 24 小时。
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -255,7 +255,7 @@ components:
           default: false
         watermark:
           type: boolean
-          description: 在图像右下角添加固定文本「AI Generated」的水印标识。
+          description: 在图像右下角添加固定文字水印"AI生成"。
           default: false
         seed:
           type: integer

@@ -23,8 +23,8 @@ info:
   description: 使用 HappyHorse 模型通过文本指令和参考图片编辑视频。异步提交任务后，通过 `GET /tasks/{task_id}` 轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 华北2（北京）
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -102,7 +102,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -155,7 +155,7 @@ components:
                     description: |-
                       媒体素材的 URL 地址或 Base64 编码数据。
 
-                      **视频**（`type=video`）：MP4、MOV（建议 H.264 编码）。时长：3~60 秒。分辨率：长边不超过 2160 像素，短边不小于 320 像素。宽高比：1:2.5 ~ 2.5:1。文件大小：不超过 100 MB。帧率：8~60 fps（若输入可变帧率视频，需保证帧率变化均在此范围内）。输出视频时长上限 15 秒（超出部分从头自动截取）。
+                      **视频**（`type=video`）：MP4、MOV（建议 H.264 编码）。时长：3~60 秒。分辨率：长边不超过 4096 像素，短边不小于 360 像素。宽高比：1:2.5 ~ 2.5:1。文件大小：不超过 100 MB。帧率：8~60 fps（若输入可变帧率视频，需保证帧率变化均在此范围内）。输出视频时长上限 15 秒（超出部分从头自动截取）。
 
                       **图像**（`type=reference_image`）：JPEG、JPG、PNG、WEBP。分辨率：宽高不小于 300 像素。宽高比：1:2.5 ~ 2.5:1。文件大小：不超过 20 MB。支持公网 URL（HTTP/HTTPS）或 Base64 编码（格式：`data:{MIME_type};base64,{base64_data}`）。
         parameters:

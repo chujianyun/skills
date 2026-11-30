@@ -4,9 +4,18 @@
 
 > 本文档由 AI 自动翻译。如有任何不准确之处，请参考 [英文原版](https://docs.dify.ai/en/api-reference/guides/human-input-flow.md)。
 
-当工作流执行到 [人工介入](../../../%E4%BD%BF%E7%94%A8/%E7%BC%96%E6%8E%92/Workflow%20%E4%B8%8E%20Chatflow/%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5.md) 节点时会暂停，并在流式响应中发出 `human_input_required` 事件。该事件携带 `form_token`，集成方可凭其驱动整个表单生命周期，直到工作流恢复执行。
+当工作流执行到 [人工介入](../../../%E4%BD%BF%E7%94%A8/%E7%BC%96%E6%8E%92/Workflow%20%E4%B8%8E%20Chatflow/%E8%8A%82%E7%82%B9/%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5.md) 节点时会暂停，并在流式响应中发出 `human_input_required` 事件。该事件携带 `form_token`，集成方可凭其驱动整个表单生命周期，直到工作流恢复执行。
 
 各接口的字段参考，详见 [人工介入 API](../%E5%BA%94%E7%94%A8%20API/%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/%E8%8E%B7%E5%8F%96%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E8%A1%A8%E5%8D%95.md)。
+
+## API 可处理哪些表单
+
+要在你的应用中处理表单，人工介入节点必须把表单发给发起运行的终端用户：
+
+* **旧版人工介入节点**：开启了 Web 应用投递。
+* **新版人工介入节点**：收件人中包含 **发起人**。
+
+其他表单的 `form_token` 均为 `null`。用发给其他收件人的令牌调用接口，会返回 404 `not_found`。
 
 ## 流程
 
@@ -15,17 +24,27 @@
 **1. 以流式返回方式启动应用**
 
 1. Workflow 应用调用 [执行工作流](../%E5%BA%94%E7%94%A8%20API/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%BF%90%E8%A1%8C/%E6%89%A7%E8%A1%8C%E5%B7%A5%E4%BD%9C%E6%B5%81.md)，Chatflow 应用调用 [发送对话消息](../%E5%BA%94%E7%94%A8%20API/%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF/%E5%8F%91%E9%80%81%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF.md)，并传入终端用户的 `user` 标识。
-2. 在 SSE 流中关注 `human_input_required` 事件，提取其中的 `form_token`。
+2. 在 SSE 流中关注 `human_input_required` 事件，提取其中的 `form_token`，并保留 `workflow_run_id`，以便第 5 步需要时恢复监听。
 
-   若 `form_token` 为 `null`，说明表单没有通过 Web 应用投递，而 API 只能处理这种投递方式。表单实际的投递方式列在 `approval_channels` 中。此时可以直接跳到第 5 步，等待接收者通过这些方式回复，或者 [停止这次运行](%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%20API%20%E9%9B%86%E6%88%90%E6%B5%81%E7%A8%8B.md#停止已暂停的运行)。
+   若 `form_token` 为 `null`，说明节点没有 [把表单发给你的终端用户](%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%20API%20%E9%9B%86%E6%88%90%E6%B5%81%E7%A8%8B.md#api-可处理哪些表单)：表单由其他收件人通过邮件、IM 或 Dify 控制台回复。此时可直接跳到第 5 步等待回复，或者 [停止这次运行](%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%20API%20%E9%9B%86%E6%88%90%E6%B5%81%E7%A8%8B.md#停止已暂停的运行)。
 
-   `human_input_required` 事件同时携带本次运行的 `workflow_run_id`；请保留它，以便在第 5 步需要时恢复监听。
+   若在拿到 `form_token` 之前流就断开了，可调用 [流式获取工作流事件](../%E5%BA%94%E7%94%A8%20API/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%BF%90%E8%A1%8C/%E6%B5%81%E5%BC%8F%E8%8E%B7%E5%8F%96%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BA%8B%E4%BB%B6.md) 重新连接，传入本次运行先前 `workflow_started` 事件中的 `workflow_run_id`、同一个 `user`，以及 `include_state_snapshot=true`。新的流会为每个仍在等待的表单重放 `human_input_required` 事件，其中的 `form_token` 不变。
 
 **2. 获取表单定义**
 
-使用 `form_token` 调用 [获取人工介入表单](../%E5%BA%94%E7%94%A8%20API/%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/%E8%8E%B7%E5%8F%96%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E8%A1%A8%E5%8D%95.md) 接口。响应包含渲染后的 Markdown、输入字段定义、可用操作、已预填的默认值，以及一个 `expiration_time`，超过该时间后表单将无法再提交。将表单呈现给接收者。
+使用 `form_token` 调用 [获取人工介入表单](../%E5%BA%94%E7%94%A8%20API/%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5/%E8%8E%B7%E5%8F%96%E4%BA%BA%E5%B7%A5%E4%BB%8B%E5%85%A5%E8%A1%A8%E5%8D%95.md) 接口，然后将表单呈现给接收者：`form_content` 是表单的 Markdown 正文，`inputs` 是字段，`user_actions` 是按钮。将每个字段放到正文中对应占位符 `{{#$output.<output_variable_name>#}}` 所在的位置。
 
-若表单在提交前过期，暂停的运行会按节点配置的超时行为处理；恢复后的事件流中携带的是 `human_input_form_timeout`，而非 `human_input_form_filled`。
+预填 `paragraph` 字段时，先看它的 `default`：
+
+* **`default` 为 `null`**：字段留空。
+* **`default.type` 为 `constant`**：预填 `default.value`。
+* **`default.type` 为 `variable`**：预填 `resolved_default_values[output_variable_name]`，即 Dify 为本次运行解析出的值。若为空或不存在，字段留空。
+
+`select` 字段直接提供 `option_source.value` 中的选项；来自变量的选项，Dify 已经解析好。
+
+忽略 `default.selector` 和 `option_source.selector`，两者均已弃用。
+
+若表单在 `expiration_time` 之前没有提交，暂停的运行会按节点配置的超时行为处理。此时，恢复后的事件流中携带的是 `human_input_form_timeout`，而非 `human_input_form_filled`。
 
 **3. （仅文件输入）上传本地文件**
 
@@ -49,11 +68,11 @@
 
 恢复后的事件流会先携带确认提交的 `human_input_form_filled`（表单过期时则是 `human_input_form_timeout`），随后像从未暂停过一样，继续输出其余节点事件直至完成。
 
-如需先重放已执行节点的状态，可附带 `include_state_snapshot=true`。若工作流串联了多个人工介入节点，流默认会在每次暂停时关闭；传入 `continue_on_pause=true` 可让同一条流跨越所有暂停保持连接。
+若工作流串联了多个人工介入节点，流默认会在每次暂停时关闭；传入 `continue_on_pause=true`，流在每次暂停后都不会关闭。
 
 ## 停止已暂停的运行
 
-如果不想回复表单，而是直接结束已暂停的运行，请用运行的 `task_id` 调用 [停止工作流任务](../%E5%BA%94%E7%94%A8%20API/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%BF%90%E8%A1%8C/%E5%81%9C%E6%AD%A2%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BB%BB%E5%8A%A1.md)（Workflow 应用）或 [停止响应](../%E5%BA%94%E7%94%A8%20API/%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF/%E5%81%9C%E6%AD%A2%E5%93%8D%E5%BA%94.md)（Chatflow 应用）。`task_id` 可以从事件流的事件中获取。对于 Chatflow 应用，请传入发起这次运行的 `user`。传入其他 `user` 时，运行不会停止，但调用仍会返回成功。
+如果不想回复表单，而是直接结束已暂停的运行，请用运行的 `task_id` 调用 [停止工作流任务](../%E5%BA%94%E7%94%A8%20API/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%BF%90%E8%A1%8C/%E5%81%9C%E6%AD%A2%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BB%BB%E5%8A%A1.md)（Workflow 应用）或 [停止对话消息生成](../%E5%BA%94%E7%94%A8%20API/%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF/%E5%81%9C%E6%AD%A2%E5%AF%B9%E8%AF%9D%E6%B6%88%E6%81%AF%E7%94%9F%E6%88%90.md)（Chatflow 应用）。`task_id` 可以从事件流的事件中获取。对于 Chatflow 应用，请传入发起这次运行的 `user`。传入其他 `user` 时，运行不会停止，但调用仍会返回成功。
 
 运行会以 `stopped` 状态结束。表单随之过期，`form_token` 也就不再可用。正在监听 [流式获取工作流事件](../%E5%BA%94%E7%94%A8%20API/%E5%B7%A5%E4%BD%9C%E6%B5%81%E8%BF%90%E8%A1%8C/%E6%B5%81%E5%BC%8F%E8%8E%B7%E5%8F%96%E5%B7%A5%E4%BD%9C%E6%B5%81%E4%BA%8B%E4%BB%B6.md) 的客户端会收到状态为 `stopped` 的 `workflow_finished` 事件。
 
@@ -73,10 +92,6 @@
 >
 > 对于需要接收者反馈的交互式表单，优先选择先上传模式。仅当流程完全程序化、无需任何人重新输入时，直接提交模式的代价才能被抵消。
 
-## 提交方式要求
-
-人工介入 API 仅支持通过人工介入节点的 Web 应用提交方式投递的表单。仅通过邮件投递的表单不会向 API 暴露 `form_token`。
-
 ## 示例：带文件的提交
 
 本示例的表单包含一个 `feedback` 段落输入、一个 `attachments` 文件列表输入，以及 `approve` / `reject` 两个操作。
@@ -92,7 +107,7 @@
 
    ```json theme={null}
    {
-     "form_content": "请审阅草稿并确认或提出修改。",
+     "form_content": "请审阅草稿并确认或提出修改。\n\n{{#$output.feedback#}}\n\n如有相关文件，请一并附上：\n\n{{#$output.attachments#}}",
      "inputs": [
        {
          "type": "paragraph",

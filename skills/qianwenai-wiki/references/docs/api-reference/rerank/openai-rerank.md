@@ -6,30 +6,31 @@
 
 > OpenAI 兼容的重排序 API
 
-使用 qwen3-rerank 根据语义相关性对文档进行重排序。
+使用 qwen3-rerank 或 qwen3.7-text-rerank 根据语义相关性对文档进行重排序。
 
 <Note>
   调用 API 前，请先[获取 API Key](/api-reference/preparation/api-key) 并[设置为环境变量](/api-reference/preparation/export-api-key-env)。如果使用 OpenAI SDK，请先[安装 SDK](/api-reference/preparation/install-sdk)。
 </Note>
 
-**支持的模型**： 仅支持 qwen3-rerank。
+**支持的模型**： 支持 qwen3-rerank 和 qwen3.7-text-rerank。gte-rerank-v2 和 qwen3-vl-rerank 不支持此接口，调用时返回 `model_not_supported` 错误。
 
 ## 接入点
 
-- HTTP：`POST https://dashscope.aliyuncs.com/compatible-api/v1/reranks`
-- SDK `base_url`：`https://dashscope.aliyuncs.com/compatible-api/v1`
+- HTTP：`POST https://maas.qianwenaiapi.com/compatible-api/v1/reranks`
+- SDK `base_url`：`https://maas.qianwenaiapi.com/compatible-api/v1`
 
 ## 模型概览
 
-| 模型           | 最大文档数 | 单文档最大 Token 数 | 请求最大 Token 数 | 支持语言     | 适用场景       |
-| ------------ | ----- | ------------- | ------------ | -------- | ---------- |
-| qwen3-rerank | 500   | 4,000         | 120,000      | 100+ 种语言 | 文本语义搜索、RAG |
+| 模型                  | 最大文档数 | 单文档最大 Token 数 | 请求最大 Token 数 | 支持语言         | 适用场景       |
+| ------------------- | ----- | ------------- | ------------ | ------------ | ---------- |
+| qwen3.7-text-rerank | 500   | 30,000        | 120,000      | 201 种主流语种与方言 | 文本语义搜索、RAG |
+| qwen3-rerank        | 500   | 4,000         | 120,000      | 100+ 种语言     | 文本语义搜索、RAG |
 
 关于模型计费，请参见[模型市场](https://www.qianwenai.com/models)。
 
 **参数说明**：
 
-- **单文档最大 Token 数**：单条查询或文档允许的最大 Token 数量。超出此限制的内容将被截断，可能影响排序准确性。
+- **单文档最大 Token 数**：单条查询或文档允许的最大 Token 数量。单条查询或文档的输入超过该限制时，API 会返回 HTTP 400 错误，不会截断输入内容。
 - **最大文档数**：单次请求允许的最大文档数量。
 - **请求最大 Token 数**：计算公式为 `查询 Token 数 x 文档数量 + 所有文档 Token 总数`，不得超过此限制。
 
@@ -42,8 +43,8 @@ info:
   description: 对召回文档按语义相关度重新排序，提升 RAG 和检索系统的搜索精准度。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/compatible-api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/compatible-api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -51,10 +52,7 @@ paths:
     post:
       operationId: createTextRerank
       summary: OpenAI compatible
-      description: |-
-        使用 qwen3-rerank 对文档按语义相关度重新排序。采用扁平请求结构，`query`、`documents`、`top_n`、`instruct` 均位于请求体顶层。
-
-        > 不同模型使用不同的 API 接口：**qwen3-rerank** 使用此接口（`/compatible-api/v1/reranks`）；**qwen3-vl-rerank** 和 **gte-rerank-v2** 使用 DashScope 接口（`/api/v1/services/rerank/text-rerank/text-rerank`）。
+      description: 使用 qwen3-rerank 或 qwen3.7-text-rerank 对文档按语义相关度重新排序。采用扁平请求结构，`query`、`documents`、`top_n`、`instruct` 均位于请求体顶层。`gte-rerank-v2` 和 `qwen3-vl-rerank` 不支持此接口，调用时返回 `model_not_supported` 错误。
       requestBody:
         required: true
         content:
@@ -91,7 +89,7 @@ paths:
           label: qwen3-rerank
           source: |-
             curl --request POST \
-              --url https://dashscope.aliyuncs.com/compatible-api/v1/reranks \
+              --url https://maas.qianwenaiapi.com/compatible-api/v1/reranks \
               --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
               --header "Content-Type: application/json" \
               --data '{
@@ -123,9 +121,8 @@ components:
           type: string
           enum:
             - qwen3-rerank
-            - qwen3-vl-rerank
-            - gte-rerank-v2
-          description: 模型名称。可选值：`qwen3-rerank`、`qwen3-vl-rerank`、`gte-rerank-v2`（将于 2026-05-30 下线，推荐使用 qwen3-rerank）。
+            - qwen3.7-text-rerank
+          description: 模型名称。此接口支持 `qwen3-rerank` 和 `qwen3.7-text-rerank`。`gte-rerank-v2` 和 `qwen3-vl-rerank` 不支持此接口，调用时返回 `model_not_supported` 错误，请使用 DashScope 接口（`/api/v1/services/rerank/text-rerank/text-rerank`）。
           example: qwen3-rerank
         query:
           type: string
@@ -158,9 +155,11 @@ components:
         model:
           type: string
           enum:
+            - qwen3.7-text-rerank
+            - qwen3-rerank
             - qwen3-vl-rerank
             - gte-rerank-v2
-          description: 模型名称。可选值：`qwen3-vl-rerank`、`gte-rerank-v2`（将于 2026-05-30 下线，推荐使用 qwen3-rerank）。
+          description: 模型名称。可选值：`qwen3.7-text-rerank`、`qwen3-rerank`、`qwen3-vl-rerank`、`gte-rerank-v2`（将于 2026-05-30 下线，推荐使用 qwen3-rerank）。
           example: qwen3-vl-rerank
         input:
           type: object
@@ -172,7 +171,17 @@ components:
             query:
               oneOf:
                 - type: string
+                  title: 文本字符串
                 - type: object
+                  title: 多模态查询
+                  description: qwen3-vl-rerank支持的对象格式。具体输入要求请参见父字段说明。
+                  properties:
+                    text:
+                      type: string
+                      description: 文本内容。
+                    image:
+                      type: string
+                      description: 图片的公网URL。
               description: '查询内容。最大 4,000 个 token。字符串格式或对象格式（`qwen3-vl-rerank` 支持 `{"text": "..."}` 或 `{"image": "URL"}`）。'
               example: What is a reranking model
             documents:
@@ -180,7 +189,20 @@ components:
               items:
                 oneOf:
                   - type: string
+                    title: 文本字符串
                   - type: object
+                    title: 多模态文档
+                    description: qwen3-vl-rerank支持的对象格式。具体输入要求请参见父字段说明。
+                    properties:
+                      text:
+                        type: string
+                        description: 文本内容。
+                      image:
+                        type: string
+                        description: 图片的公网URL。
+                      video:
+                        type: string
+                        description: 视频的公网URL；帧采样比例由parameters.fps控制。
               description: 待排序的文档列表。`gte-rerank-v2` 使用字符串数组；`qwen3-vl-rerank` 使用对象数组，支持 `text`、`image`、`video` 三种模态。最多 100 篇文档（`qwen3-vl-rerank`）或 500 篇文档（`gte-rerank-v2`）。
         parameters:
           type: object
@@ -194,16 +216,16 @@ components:
             return_documents:
               type: boolean
               default: false
-              description: 是否在结果中返回原始文档内容。默认值：`false`。支持的模型：`gte-rerank-v2`、`qwen3-vl-rerank`。
+              description: 是否在结果中返回原始文档内容。默认值：`false`。支持的模型：`gte-rerank-v2`、`qwen3-vl-rerank`、`qwen3-rerank`。
               example: true
             instruct:
               type: string
-              description: 自定义排序任务指令，建议使用英文。仅 `qwen3-vl-rerank` 支持。默认行为为问答检索：`"Given a web search query, retrieve relevant passages that answer the query."`
+              description: 自定义排序任务指令，建议使用英文。仅 `qwen3.7-text-rerank` 和 `qwen3-vl-rerank` 支持。默认行为为问答检索：`"Given a web search query, retrieve relevant passages that answer the query."`
               example: Given a web search query, retrieve relevant passages that answer the query.
             fps:
               type: number
               format: float
-              description: 仅 `qwen3-vl-rerank` 支持。控制视频的帧采样比例，范围为 [0, 1]。默认值：`1.0`。值越小，实际抽取的帧数越少。
+              description: 仅 `qwen3-vl-rerank` 模型支持此参数。控制每秒从视频中抽取的帧数，值越小，抽取的帧数越少。取值范围为 (0, 5]，默认值为 1.0。
               default: 1
               example: 1
     TextRerankResponse:
@@ -248,9 +270,12 @@ components:
           type: object
           description: Token 用量统计。
           properties:
+            prompt_tokens:
+              type: integer
+              description: 仅 `qwen3.7-text-rerank` 返回。表示本次请求输入内容的 Token 总数。
             total_tokens:
               type: integer
-              description: 本次请求消耗的 token 总数。
+              description: 本次请求消耗的 Token 总数，用于计量计费和审计。
         request_id:
           type: string
           description: 请求的唯一标识符。

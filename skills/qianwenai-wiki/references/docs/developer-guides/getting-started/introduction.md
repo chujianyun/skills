@@ -6,8 +6,6 @@
 
 > 千问AI平台提供文本、视觉、语音及图像视频生成的 AI 模型，兼容 OpenAI SDK，支持函数调用与结构化输出，快速构建智能体应用。
 
-{/* 核心改动区域：外层增加卡片容器，并使用垂直居中对齐 */}
-
 <div style={{ padding: "16px 0 48px 0" }}>
   <div style={{display: "flex", flexWrap: "wrap", gap: "2rem", alignItems: "center"}}>
     <div style={{flex: "1 1 280px"}}>
@@ -17,7 +15,7 @@
         几分钟内完成首次 API 调用。可直接使用任意 OpenAI SDK 或客户端无缝接入。
       </p>
 
-      [开始使用 →](/developer-guides/getting-started/first-api-call)
+      [开始使用 →](/api-reference/preparation/api-key)
     </div>
 
     <div style={{flex: "2 1 420px"}}>
@@ -27,10 +25,10 @@
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
       )
       completion = client.chat.completions.create(
-        model="qwen3.8-max",
+        model="qwen4-max",
         messages=[{"role": "user", "content": "Summarize the benefits of solar energy in three bullet points."}]
       )
       print(completion.choices[0].message.content)
@@ -39,14 +37,10 @@
   </div>
 </div>
 
-{/* 卡片区域结束 */}
-
 ## 模型
 
-推荐使用 **qwen3.7-plus** 兼顾质量与速度。选择旗舰模型 **qwen3.8-max** 应对最复杂的推理和编程任务，或使用 **qwen3.7-flash** 获得更高性价比。所有模型共用同一套 API，只需更改 `model` 参数即可切换。[查看全部模型 →](/developer-guides/getting-started/model-selection)
-
 <CardGroup cols={3}>
-  <Card title="qwen3.8-max" icon="Qwen" href="https://www.qianwenai.com/models/qwen3.8-max">
+  <Card title="qwen4-max" icon="Qwen" href="https://www.qianwenai.com/models/qwen4-max">
     复杂推理与编程
   </Card>
 
@@ -54,7 +48,7 @@
     质量、速度与成本均衡
   </Card>
 
-  <Card title="qwen3.7-flash" icon="Qwen" href="https://www.qianwenai.com/models/qwen3.7-flash">
+  <Card title="qwen3.8-flash" icon="Qwen" href="https://www.qianwenai.com/models/qwen3.8-flash">
     快速且高性价比
   </Card>
 </CardGroup>

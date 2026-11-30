@@ -62,7 +62,7 @@ Object Storage v2（OSv2）以Palantir优化的增强索引格式存储Objects�
 * 对于Object Storage v1后端中的Objects，每个查询有固定的`16`计算秒开销。
 * 对于Object Storage v2后端中的Objects，每个查询有固定的`4`计算秒开销。Object Storage v2的优化结构需要的开销比Object Storage v1少，因此固定计算秒开销减少。
 * 当通过查询的剪枝过程进行计算工作时，需要额外的计算秒。额外的计算秒随着索引中的Object数量以及查询类型而扩展。
-* 在Object Storage v2（OSv2）中，索引剪枝同样需要额外的计算秒。然而，当在超过100,000个Objects上运行搜索范围，或在单个请求中对超过10,000个Objects进行数据输出操作时，OSv2还支持按需Spark集群搜索。这些Spark集群与平台上所有其他基于Spark的应用程序使用方式相同。请参阅[并行化计算文档](https://www.palantir.com/docs/foundry/resource-management/usage-types/)以获取描述。
+* 在Object Storage v2（OSv2）中，索引剪枝同样需要额外的计算秒。然而，当在超过100,000个Objects上运行搜索范围，或在单个请求中对超过10,000个Objects进行数据输出操作时，OSv2还支持按需Spark集群搜索。这些Spark集群与平台上所有其他基于Spark的应用程序使用方式相同。请参阅[并行化计算文档](https://www.palantir.com/docs/zh/foundry/resource-management/usage-types/)以获取描述。
 * 写回Ontology的操作有最低开销。每个操作有`18`计算秒开销。操作也随着在写回请求中编辑的Objects数量进行扩展，每多编辑一个Object实例则额外增加`1`计算秒。
 * 通过Functions运行的函数在Objects上有最低开销。具体来说，每个函数执行有固定的`4`计算秒开销。
 

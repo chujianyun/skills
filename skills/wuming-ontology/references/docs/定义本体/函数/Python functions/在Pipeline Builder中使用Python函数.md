@@ -14,7 +14,7 @@ Python函数目前处于测试状态，可能并非所有注册用户都能使�
 
 ## 架构
 
-Python函数在Pipeline Builder管道中作为一个sidecar容器运行。这意味着函数无需部署，并且可以根据管道的规模动态扩展。嵌入的函数可以类似于Pipeline Builder中的其他变换[预览](https://www.palantir.com/docs/foundry/pipeline-builder/outputs-preview-pipeline/)。
+Python函数在Pipeline Builder管道中作为一个sidecar容器运行。这意味着函数无需部署，并且可以根据管道的规模动态扩展。嵌入的函数可以类似于Pipeline Builder中的其他变换[预览](https://www.palantir.com/docs/zh/foundry/pipeline-builder/outputs-preview-pipeline/)。
 
 ## 在Pipeline Builder管道中使用您的函数
 

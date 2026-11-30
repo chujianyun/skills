@@ -10,15 +10,15 @@
 
 1. 通过位于**Ontology Manager**右上角的Ontology切换器导航到拥有资源的Ontology。
 
-   ![Ontology选择下拉菜单的截图](../../../assets/foundry/ontologies/ontology-switcher.png)
+   ![Ontology选择下拉菜单的截图.](../../../assets/zh/foundry/ontologies/ontology-switcher.png)
 
 2. 在同一个Ontology中点击**迁移资源**以开始迁移过程。然后，使用Ontology选择下拉菜单在顶行中选择目标Ontology。
 
-   ![Ontology迁移目标选择的截图](../../../assets/foundry/ontologies/ontology-migration-switcher.png)
+   ![Ontology迁移目标选择的截图.](../../../assets/zh/foundry/ontologies/ontology-migration-switcher.png)
 
 3. 选择要迁移的Object类型、链接类型、操作类型和工作流。要迁移资源的选择预览显示在其当前的Ontology（左侧）和目标Ontology（右侧）。请注意，无法将Object类型从私人Ontology迁移到默认Ontology，除非该Object类型最初是在默认Ontology中创建的。
 
-   ![本体迁移对话框的截图。](../../../assets/foundry/ontologies/ontology-migration.png)
+   ![本体迁移对话框的截图.](../../../assets/zh/foundry/ontologies/ontology-migration.png)
 
 :::callout{theme="warning" title="迁移到默认Ontology"}
 确保您正在迁移连接的资源。如果选择中缺少相关的本体资源，迁移将失败。

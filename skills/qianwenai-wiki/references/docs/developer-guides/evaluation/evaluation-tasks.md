@@ -6,13 +6,13 @@
 
 > 在千问AI平台上创建评测任务，选择数据来源、评测模型和评测维度，量化模型输出质量。
 
-评测任务将评测维度应用于具体的数据和模型，生成量化的评测结果。您可以在[评测任务](https://platform.qianwenai.com/home/model-production/evaluations/tasks)控制台页面创建和管理评测任务。
+评测任务将评测维度应用于具体的数据和模型，生成量化的评测结果。您可以在[模型评测](https://platform.qianwenai.com/home/model-production/evaluations/tasks)页面的**评测任务**页签创建和管理评测任务，在**评测维度**页签管理评测维度。
 
 ## 创建评测任务
 
 <Steps>
   <Step title="进入创建页面">
-    在评测任务列表页，点击**创建**。系统会自动生成任务名称（格式：`eval_YYYYMMDD_HHMMSS`），您也可以自行修改。
+    在评测任务列表页，点击**创建评测任务**。系统会自动生成任务名称（格式：`eval_YYYYMMDD_HHMMSS`），您也可以自行修改。
   </Step>
 
   <Step title="选择数据来源">
@@ -44,7 +44,7 @@
   </Step>
 
   <Step title="提交任务">
-    点击**创建**提交评测任务。
+    按页面提示提交评测任务。
   </Step>
 </Steps>
 

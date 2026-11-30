@@ -1,0 +1,530 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Qwen-Audio-ASR-Filetrans HTTP API",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/services/audio/asr/transcription": {
+      "post": {
+        "summary": "Qwen-Audio-ASR-Filetrans非实时语音识别HTTP API参考",
+        "operationId": "qwen_audio_filetrans_fun_asr_recorded_speech_recognition_http_api_post__api_v1_services_audio_asr_transcription",
+        "parameters": [
+          {
+            "name": "X-DashScope-Async",
+            "in": "header",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "enum": [
+                "enable"
+              ]
+            },
+            "description": "异步任务标识。仅提交任务接口需要传入，固定为`enable`，请勿遗漏，否则无法提交任务。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态。提交成功时返回`PENDING`。\n\n被查询任务的状态。 **说明：** 当任务包含多个子任务时，只要存在任一子任务成功，整个任务状态将标记为`SUCCEEDED`，需通过`subtask_status`字段判断具体子任务结果。\n\n被查询任务的状态。\n\n\n\n\n当任务包含多个子任务时，只要存在任一子任务成功，整个任务状态将标记为`SUCCEEDED`，需通过`subtask_status`字段判断具体子任务结果。"
+                        },
+                        "task_id": {
+                          "type": "string",
+                          "description": "任务ID。该ID在[查询任务接口](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api#查询任务接口)中作为string传入。\n\n被查询任务的ID。\n\n任务ID。该ID在[查询任务接口](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api)中作为[string](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api)传入。"
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。"
+                        },
+                        "scheduled_time": {
+                          "type": "string",
+                          "description": "任务被调度执行的时间。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务结束时间，日期时间字符串。下载识别结果中的句/词 end_time 是以毫秒计的音频时间戳，二者不同。"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "file_url": {
+                                "type": "string",
+                                "description": "文件转写任务中所处理的文件URL。"
+                              },
+                              "transcription_url": {
+                                "type": "string",
+                                "description": "获取识别结果对应的链接。该链接有效期为24小时，超时后无法查询任务或通过先前查询结果中的URL下载结果。 识别结果保存为JSON文件，您可以通过上述链接下载该文件或直接通过HTTP请求读取该文件中的内容。JSON数据中各字段含义请参见[识别结果说明](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api#识别结果说明)。\n\n获取识别结果对应的链接。该链接有效期为24小时，超时后无法查询任务或通过先前查询结果中的URL下载结果。 识别结果保存为JSON文件，您可以通过上述链接下载该文件或直接通过HTTP请求读取该文件中的内容。JSON数据中各字段含义请参见[识别结果说明](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api)。\n\n获取识别结果对应的链接。该链接有效期为24小时，超时后无法查询任务或通过先前查询结果中的URL下载结果。\n\n识别结果保存为JSON文件，您可以通过上述链接下载该文件或直接通过HTTP请求读取该文件中的内容。JSON数据中各字段含义请参见[识别结果说明](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api)。"
+                              },
+                              "subtask_status": {
+                                "type": "string",
+                                "description": "子任务状态。"
+                              },
+                              "code": {
+                                "type": "string",
+                                "description": "**提示：** 仅当子任务失败时返回。 子任务失败的错误码。\n\n仅当子任务失败时返回。\n\n\n\n\n子任务失败的错误码。"
+                              },
+                              "message": {
+                                "type": "string",
+                                "description": "**提示：** 仅当子任务失败时返回。 子任务失败的错误信息。\n\n仅当子任务失败时返回。\n\n\n\n\n子任务失败的错误信息。"
+                              }
+                            }
+                          },
+                          "description": "每个待识别音频文件对应的子任务结果列表。"
+                        },
+                        "task_metrics": {
+                          "type": "object",
+                          "properties": {
+                            "TOTAL": {
+                              "type": "integer",
+                              "description": "子任务总数。"
+                            },
+                            "SUCCEEDED": {
+                              "type": "integer",
+                              "description": "成功的子任务数。"
+                            },
+                            "FAILED": {
+                              "type": "integer",
+                              "description": "失败的子任务数。"
+                            }
+                          },
+                          "description": "任务整体执行情况统计。"
+                        }
+                      },
+                      "description": "提交任务返回的数据。\n\n查询任务返回的数据。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "duration": {
+                          "type": "integer"
+                        }
+                      }
+                    }
+                  }
+                },
+                "examples": {
+                  "example1": {
+                    "value": {
+                      "output": {
+                        "task_status": "PENDING",
+                        "task_id": "c2e5d63b-96e1-4607-bb91-************"
+                      },
+                      "request_id": "77ae55ae-be17-97b8-9942--************"
+                    }
+                  },
+                  "example2": {
+                    "value": {
+                      "request_id": "f9e1afad-94d3-997e-a83b-************",
+                      "output": {
+                        "task_id": "f86ec806-4d73-485f-a24f-************",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2024-09-12 15:11:40.041",
+                        "scheduled_time": "2024-09-12 15:11:40.071",
+                        "end_time": "2024-09-12 15:11:40.903",
+                        "results": [
+                          {
+                            "file_url": "{YOUR_AUDIO_URL}",
+                            "transcription_url": "https://dashscope-result-bj.oss-cn-beijing.aliyuncs.com/pre/filetrans-16k/20240912/15%3A11/409a4b92-445b-4dd8-8c1d-f110954d82d8-1.json?Expires=1726211500&OSSAccessKeyId=YOUR_ACCESS_KEY_ID&Signature=YOUR_SIGNATURE",
+                            "subtask_status": "SUCCEEDED"
+                          }
+                        ],
+                        "task_metrics": {
+                          "TOTAL": 1,
+                          "SUCCEEDED": 1,
+                          "FAILED": 0
+                        }
+                      },
+                      "usage": {
+                        "duration": 9
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "model": {
+                    "type": "string",
+                    "description": "**（必选）** 指定模型名。支持Qwen-Audio-ASR-Filetrans系列模型，详情请参见[支持的模型](/developer-guides/speech/speech-to-text-models)。"
+                  },
+                  "input": {
+                    "type": "object",
+                    "properties": {
+                      "file_urls": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "**（必选）** 音视频文件转写的URL列表，支持HTTP / HTTPS协议，单次请求仅支持1个URL。关于支持的音频格式、文件大小限制、时长限制等输入要求，请参见[音频规格](/developer-guides/speech/speech-to-text-models#音频规格)。 若录音文件存储在阿里云OSS，使用RESTful API方式支持使用以`oss://`为前缀的临时 URL，使用SDK方式不支持使用以 oss://为前缀的临时 URL。 **提示：** - 临时 URL 有效期48小时，过期后无法使用，**请勿用于生产环境。** \n- 文件上传凭证接口限流为 100 QPS 且不支持扩容，**请勿用于生产环境、高并发及压测场景。**\n- 生产环境建议使用阿里云OSS 等稳定存储，确保文件长期可用并规避限流问题。\n- 录音文件URL设置成OSS临时公网访问不通该如何处理？请求头中将`X-DashScope-OssResourceResolve`设为`enable`（不推荐该方式）。 SDK不支持对请求头进行配置。"
+                      },
+                      "context": {
+                        "type": "array",
+                        "items": {
+                          "type": "object",
+                          "properties": {
+                            "role": {
+                              "type": "string",
+                              "description": "**（必选）** 消息角色。取值范围： \n- `user`：前几轮的识别结果或领域相关的词表。\n- `assistant`：前几轮大语言模型的回复内容。"
+                            },
+                            "content": {
+                              "type": "array",
+                              "items": {
+                                "type": "object",
+                                "properties": {
+                                  "type": {
+                                    "type": "string",
+                                    "description": "**（必选）** 内容类型。取值范围： \n- `input_text`（可选，上下文）：前几轮用户语音的识别结果或领域相关的词表（role为user），需同时传入`text`字段。\n- `text`（可选，上下文）：前几轮大语言模型的回复内容（role为assistant），需同时传入`text`字段。"
+                                  },
+                                  "text": {
+                                    "type": "string",
+                                    "description": "**（条件必选）** 当`type`为`input_text`时，填入前几轮用户语音的识别结果或领域相关的词表；当`type`为`text`时，填入前几轮大语言模型的回复内容。文本按字符数计算，每个字符计为 1。每轮上下文中所有消息的 `text` 字段长度之和不超过 400 个字符，超出部分从末尾截断。"
+                                  }
+                                },
+                                "required": [
+                                  "type"
+                                ]
+                              },
+                              "description": "**（必选）** 消息内容列表。"
+                            }
+                          },
+                          "required": [
+                            "role",
+                            "content"
+                          ]
+                        },
+                        "description": "（可选） 消息列表。包含可选的对话上下文（用于提升识别效果）。 **提示：** SDK暂不支持该功能。 **提示：** 上下文功能用于提升专有词汇的识别准确率，使用方法详见[上下文增强](/developer-guides/speech/improve-recognition-accuracy#ctx_enhance_h2)。 **约束**：上下文消息（`input_text` 和 `text` 类型）各最多 5 条，超出时保留最近的 5 条。每轮上下文文本总长度（`user` 和 `assistant` 的 `text` 字段长度之和）不超过 400 个字符（按字符数计算，每个字符计为 1），超出部分从末尾截断。 **提示：** 携带上下文时，`messages` 中的消息顺序有要求：上下文消息必须按对话轮次排列，每轮中 `user`（`input_text` 类型）必须在对应的 `assistant`（`text` 类型）之前；包含 `input_audio` 的 `user` 消息必须放在 `messages` 数组的最后。"
+                      }
+                    },
+                    "description": "**（必选）** 输入参数对象。",
+                    "required": [
+                      "file_urls"
+                    ]
+                  },
+                  "parameters": {
+                    "type": "object",
+                    "properties": {
+                      "channel_id": {
+                        "type": "array",
+                        "items": {
+                          "type": "integer"
+                        },
+                        "description": "（可选） 指定在多音轨音频文件中需要识别的音轨索引，索引从 0 开始。例如，[0] 表示识别第一个音轨，[0, 1] 表示同时识别第一和第二个音轨。如果省略此参数，则默认处理第一个音轨。 **提示：** 指定的每一个音轨都将独立计费。例如，为单个文件请求 [0, 1] 会产生两笔独立的费用。 默认值：[0]。"
+                      },
+                      "keep_dialect": {
+                        "type": "boolean",
+                        "description": "（可选） 仅 `qwen-audio-3.1-asr-flash-filetrans` 支持。是否保留方言表达，默认值为 `false`。`false`：将方言转写为普通话文本；`true`：保留方言表达。"
+                      },
+                      "vocabulary_id": {
+                        "type": "string",
+                        "description": "（可选） 预编译热词列表 ID。 需预先调用创建热词列表接口生成，识别时传入该 ID 即可使用列表中的热词。 适用于词汇已知且相对稳定、需要跨请求复用同一词表的场景。 使用方法请参见[预编译热词](/developer-guides/speech/improve-recognition-accuracy#预编译热词)。"
+                      },
+                      "vocabulary": {
+                        "type": "object",
+                        "description": "（可选） 即时热词。 以键值对形式传入，键为热词文本（`string`），值为热词权重（`integer`），无需预先创建热词列表。权重取值范围为 [1, 5] 或 50：取 [1, 5] 时值越大模型越倾向输出该词；取 50 时为超级热词，召回率大幅提升，但超级热词数量最多不超过 50 个。 适用于临时性、会话级别的热词优化。 与预编译热词同时配置时，系统会合并两类热词；合并后超过 2000 个时，随机选择 2000 个使用。使用方法请参见[即时热词](/developer-guides/speech/improve-recognition-accuracy#即时热词)。 **提示：** 仅`qwen-audio-3.1-asr-flash-filetrans`、`qwen-audio-3.0-asr-flash-filetrans`支持即时热词。"
+                      },
+                      "special_word_filter": {
+                        "type": "string",
+                        "description": "（可选） 配置需要替换或移除的词语。参数值为 JSON 字符串，包含以下字段： <ul><li>`filter_with_signed.word_list`：字符串数组，将匹配词替换为等长的 `*`。</li><li>`filter_with_empty.word_list`：字符串数组，将匹配词从结果中移除。</li><li>`system_reserved_filter`：布尔值，默认 `true`，控制是否同时使用系统预置词表；设为 `false` 时，自定义规则仍生效。</li></ul> 未传入该参数时，使用系统内置的敏感词表，将匹配词替换为等长的 `*`。示例请参见[敏感词过滤](/developer-guides/speech/asr#敏感词过滤)。"
+                      },
+                      "diarization_enabled": {
+                        "type": "boolean",
+                        "description": "（可选） 是否启用说话人分离，默认关闭。 仅适用于单声道音频，多声道音频不支持说话人分离。 启用该功能后，识别结果中将显示`speaker_id`字段，用于区分不同说话人。 **说明：** 如果启用说话人分离功能，建议音频时长不超过2小时，否则可能导致识别失败或超时。 有关`speaker_id`的示例，请参见[识别结果说明](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api#识别结果说明)。 默认值：false。"
+                      },
+                      "speaker_count": {
+                        "type": "integer",
+                        "description": "（可选） **提示：** 仅在开启说话人分离功能（`diarization_enabled`设置为`true`）时生效。 说话人数量参考值。取值范围为2至100的整数（包含2和100）。 默认自动判断说话人数量，如果配置此项，只能辅助算法尽量输出指定人数，无法保证一定会输出此人数。 无默认值。"
+                      },
+                      "language_hints": {
+                        "type": "array",
+                        "items": {
+                          "type": "string"
+                        },
+                        "description": "（可选） 设置待识别语言代码。如果无法提前确定语种，可不设置，模型会自动识别语种。 最多支持设置 4 个值，超出时仅前 4 个生效。 \n- zh: 中文\n- en: 英文\n- ja: 日语\n- ko：韩语\n- vi：越南语\n- th：泰语\n- id：印尼语\n- ms：马来语\n- tl：菲律宾语\n- hi：印地语\n- ar：阿拉伯语\n- fr：法语\n- de：德语\n- es：西班牙语\n- pt：葡萄牙语\n- ru：俄语\n- it：意大利语\n- nl：荷兰语\n- sv：瑞典语\n- da：丹麦语\n- fi：芬兰语\n- no：挪威语\n- el：希腊语\n- pl：波兰语\n- cs：捷克语\n- hu：匈牙利语\n- ro：罗马尼亚语\n- bg：保加利亚语\n- hr：克罗地亚语\n- sk：斯洛伐克语"
+                      }
+                    },
+                    "description": "**（必选）** 请求参数对象。必须传入 `parameters`；无需设置参数时传入空对象 `{}`。省略该字段会导致已提交的任务识别失败。"
+                  }
+                },
+                "title": "提交任务接口",
+                "required": [
+                  "model",
+                  "input",
+                  "parameters"
+                ]
+              },
+              "examples": {
+                "example1": {
+                  "summary": "提交任务接口 / 请求参数 / 普通调用",
+                  "value": {
+                    "model": "qwen-audio-3.1-asr-flash-filetrans",
+                    "input": {
+                      "file_urls": [
+                        "{YOUR_AUDIO_URL}"
+                      ]
+                    },
+                    "parameters": {
+                      "channel_id": [
+                        0
+                      ]
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "普通调用",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/audio/asr/transcription' \\\n     --header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n     --header \"Content-Type: application/json\" \\\n     --header \"X-DashScope-Async: enable\" \\\n     --data '{\n    \"model\": \"qwen-audio-3.1-asr-flash-filetrans\",\n    \"input\": {\n        \"file_urls\": [\n            \"{YOUR_AUDIO_URL}\"\n        ]\n    },\n    \"parameters\": {\n        \"channel_id\": [0]\n    }\n}'"
+          }
+        ],
+        "description": "HTTP 调用流程和补充说明见[Qwen-Audio-ASR-Filetrans HTTP API参考](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api)。"
+      }
+    },
+    "/api/v1/tasks/{task_id}": {
+      "get": {
+        "summary": "查询任务结果",
+        "operationId": "qwen_audio_filetrans_fun_asr_recorded_speech_recognition_http_api_get__api_v1_tasks__task_id_",
+        "parameters": [
+          {
+            "name": "task_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            },
+            "description": "提交任务时返回的 `output.task_id`，填入请求 URL 的 `{task_id}` 路径段。"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功响应；异步任务的业务状态需检查 task_status。",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "output": {
+                      "type": "object",
+                      "properties": {
+                        "task_status": {
+                          "type": "string",
+                          "description": "任务状态。\n\n- `PENDING`：排队中。\n- `RUNNING`：执行中。\n- `SUCCEEDED`：当任务包含多个子任务时，只要其中一个子任务成功，整个任务的状态就会标记为 `SUCCEEDED`。请查看 `results[].subtask_status` 判断各文件的转写状态。\n- `FAILED`：失败。查看 `code` 和 `message`。\n- `UNKNOWN`：任务不存在或状态未知。",
+                          "enum": [
+                            "PENDING",
+                            "RUNNING",
+                            "SUCCEEDED",
+                            "FAILED",
+                            "UNKNOWN"
+                          ]
+                        },
+                        "task_id": {
+                          "type": "string",
+                          "description": "被查询任务的ID。"
+                        },
+                        "submit_time": {
+                          "type": "string",
+                          "description": "任务提交时间。"
+                        },
+                        "scheduled_time": {
+                          "type": "string",
+                          "description": "任务被调度执行的时间。"
+                        },
+                        "end_time": {
+                          "type": "string",
+                          "description": "任务结束时间，日期时间字符串。下载识别结果中的句/词 end_time 是以毫秒计的音频时间戳，二者不同。"
+                        },
+                        "results": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "file_url": {
+                                "type": "string",
+                                "description": "文件转写任务中所处理的文件URL。"
+                              },
+                              "transcription_url": {
+                                "type": "string",
+                                "description": "成功子任务的 JSON 结果文件地址，有效期为 24 小时。下载方式和数据结构见[下载识别结果](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api#下载识别结果)。"
+                              },
+                              "subtask_status": {
+                                "type": "string",
+                                "description": "子任务状态。"
+                              },
+                              "code": {
+                                "type": "string",
+                                "description": "子任务失败的错误码。仅当子任务失败时返回。"
+                              },
+                              "message": {
+                                "type": "string",
+                                "description": "子任务失败的错误信息。仅当子任务失败时返回。"
+                              }
+                            }
+                          },
+                          "description": "每个待识别音频文件对应的子任务结果列表。"
+                        },
+                        "task_metrics": {
+                          "type": "object",
+                          "properties": {
+                            "TOTAL": {
+                              "type": "integer",
+                              "description": "子任务总数。"
+                            },
+                            "SUCCEEDED": {
+                              "type": "integer",
+                              "description": "成功的子任务数。"
+                            },
+                            "FAILED": {
+                              "type": "integer",
+                              "description": "失败的子任务数。"
+                            }
+                          },
+                          "description": "任务整体执行情况统计。"
+                        },
+                        "code": {
+                          "type": "string",
+                          "description": "任务失败时返回的错误码。"
+                        },
+                        "message": {
+                          "type": "string",
+                          "description": "任务失败时返回的错误信息。"
+                        }
+                      },
+                      "description": "查询任务返回的数据。"
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次调用的唯一标识符。"
+                    },
+                    "usage": {
+                      "type": "object",
+                      "properties": {
+                        "duration": {
+                          "type": "integer",
+                          "description": "已处理的音频时长，单位为秒。`qwen-audio-3.0-asr-flash-filetrans` 仅对识别为语音的部分计费，静音等非语音片段不计费。"
+                        },
+                        "input_tokens": {
+                          "type": "integer",
+                          "description": "本次调用消耗的输入 Token 数。"
+                        },
+                        "output_tokens": {
+                          "type": "integer",
+                          "description": "本次调用消耗的输出 Token 数。"
+                        },
+                        "total_tokens": {
+                          "type": "integer",
+                          "description": "本次调用消耗的总 Token 数，等于 `input_tokens` 与 `output_tokens` 之和。"
+                        }
+                      },
+                      "description": "用量信息。任务成功后返回。\n\n- `qwen-audio-3.0-asr-flash-filetrans` 按识别的语音时长计费（`duration`）。\n- `qwen-audio-3.1-asr-flash-filetrans` 按输入和输出 Token 计费（`input_tokens`、`output_tokens`），总数见 `total_tokens`。"
+                    }
+                  }
+                },
+                "examples": {
+                  "success": {
+                    "summary": "成功",
+                    "value": {
+                      "request_id": "b0f27e9b-5edf-985b-9d9c-b00261806e85",
+                      "output": {
+                        "task_id": "e5e1c28f-b60b-423f-a007-e73e92c4affe",
+                        "task_status": "SUCCEEDED",
+                        "submit_time": "2026-11-26 23:40:27.017",
+                        "scheduled_time": "2026-11-26 23:40:27.065",
+                        "end_time": "2026-11-26 23:40:27.788",
+                        "results": [
+                          {
+                            "file_url": "{YOUR_AUDIO_URL}",
+                            "subtask_status": "SUCCEEDED",
+                            "transcription_url": "https://example.com/result.json"
+                          }
+                        ]
+                      },
+                      "usage": {
+                        "duration": 6,
+                        "total_tokens": 94,
+                        "output_tokens": 16,
+                        "input_tokens": 78
+                      }
+                    }
+                  },
+                  "failure": {
+                    "summary": "失败",
+                    "value": {
+                      "request_id": "a7ec39f3-becd-9927-9fac-cc0808100a00",
+                      "output": {
+                        "task_id": "70c92287-64f1-4bb5-b2fb-5717ff0f5cc0",
+                        "task_status": "FAILED",
+                        "submit_time": "2026-11-26 23:40:27.757",
+                        "scheduled_time": "2026-11-26 23:40:27.803",
+                        "end_time": "2026-11-26 23:40:28.418",
+                        "code": "FILE_403_FORBIDDEN",
+                        "message": "FILE_403_FORBIDDEN",
+                        "results": [
+                          {
+                            "file_url": "{YOUR_AUDIO_URL}",
+                            "subtask_status": "FAILED"
+                          }
+                        ]
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "x-codeSamples": [
+          {
+            "lang": "bash",
+            "label": "查询任务结果",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n     --header \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer"
+      }
+    }
+  }
+}

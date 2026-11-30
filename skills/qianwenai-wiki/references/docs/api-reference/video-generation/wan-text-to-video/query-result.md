@@ -28,7 +28,7 @@ info:
   description: Wan 文本生成视频 API。支持多模态输入（文字、图像、音频），可生成最长 15 秒、分辨率高达 1080P 的视频。采用异步任务模式——先提交任务，再轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -103,7 +103,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交响应中返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -125,8 +125,8 @@ components:
             - wan2.6-t2v
             - wan2.5-t2v-preview
             - wan2.2-t2v-plus
-            - wan2.1-t2v-turbo
-            - wan2.1-t2v-plus
+            - wanx2.1-t2v-turbo
+            - wanx2.1-t2v-plus
           example: wan2.6-t2v
         input:
           type: object
@@ -138,6 +138,9 @@ components:
               type: string
               description: "描述目标视频内容的文字提示词。生成多镜头视频（wan2.6）时，请使用以下格式：`Shot 1 [0–3 s]: 内容描述。Shot 2 [3–6 s]: 内容描述。` 以此类推。"
               example: A thrilling detective chase story with cinematic storytelling.
+            negative_prompt:
+              type: string
+              description: 反向提示词，用来描述不希望在视频画面中看到的内容，可以对视频画面进行限制。支持中英文，长度不超过 500 个字符，超过部分会自动截断。
             audio_url:
               type: string
               format: uri
@@ -155,8 +158,8 @@ components:
             - **wan2.6-t2v**：`1280*720`（720P）、`1920*1080`（1080P）
             - **wan2.5-t2v-preview**：`832*480`（480P）、`1280*720`（720P）、`1920*1080`（1080P）
             - **wan2.2-t2v-plus**：`832*480`（480P）、`1920*1080`（1080P）
-            - **wan2.1-t2v-turbo**：`832*480`（480P）、`1280*720`（720P）
-            - **wan2.1-t2v-plus**：`1280*720`（720P）
+            - **wanx2.1-t2v-turbo**：`832*480`（480P）、`1280*720`（720P）
+            - **wanx2.1-t2v-plus**：`1280*720`（720P）
           example: 1280*720
         duration:
           type: integer
@@ -168,20 +171,19 @@ components:
           example: 15
         shot_type:
           type: string
-          description: 镜头构成模式。设置为 `"multi"` 可启用多镜头叙事，自动进行镜头切换。**仅 wan2.6 系列支持。**
+          description: 指定生成视频的镜头类型。`single`：输出单镜头视频（默认）；`multi`：输出多镜头视频。仅当 `prompt_extend` 为 `true` 时生效。**仅 wan2.6 系列支持。**
           enum:
+            - single
             - multi
+          default: single
         prompt_extend:
           type: boolean
           description: 启用提示词优化。`true`（默认）：模型对提示词进行优化以提升生成效果。`false`：直接使用原始提示词。生成多镜头视频时建议启用。
           default: true
         watermark:
           type: boolean
-          description: 在生成的视频上添加水印。默认值：`true`。
-          default: true
-        negative_prompt:
-          type: string
-          description: 描述不希望出现在视频中的内容。
+          description: 在生成的视频上添加水印。默认值：`false`。
+          default: false
         seed:
           type: integer
           description: 随机数种子，用于结果复现。取值范围：[0, 2147483647]。在相同参数下使用相同种子可获得更一致（但不完全相同）的结果。

@@ -1,0 +1,319 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Managed Agent API — 发送 Event",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://maas.qianwenaiapi.com"
+    }
+  ],
+  "security": [
+    {
+      "BearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/v1/agentstudio/sessions/{session_id}/events": {
+      "post": {
+        "operationId": "sendEvent",
+        "summary": "发送 Event",
+        "description": "向会话写入事件：用户消息、中断、工具审批、回填函数结果、声明本轮成功标准。请求体顶层只有 input，为事件数组（长度 1-50）。",
+        "responses": {
+          "200": {
+            "description": "事件已受理（异步），仅表示入队成功，不代表已处理或裁决生效。实际结果经 SSE 事件流或 GET /events 观察。待审批期间的混合输入错误处理见工具审批",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "data": {
+                      "type": "array",
+                      "description": "已受理事件的回显数组，与请求 input 顺序对齐；回显仅表示入队成功，不代表已被处理或裁决已生效",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "object": {
+                            "type": "string",
+                            "description": "对象类型，固定为 message"
+                          },
+                          "id": {
+                            "type": "string",
+                            "description": "服务端分配的消息 ID，格式 msg_<ULID>"
+                          },
+                          "created_at": {
+                            "type": "string",
+                            "description": "服务端写入时间，ISO 8601"
+                          },
+                          "role": {
+                            "type": "string",
+                            "description": "事件角色，回显请求中的 user"
+                          },
+                          "type": {
+                            "type": "string",
+                            "description": "事件类型，回显请求中所发事件的 type（如发送 message 则回显 message，发送 tool_approval_response 则回显 tool_approval_response），并非固定为 message"
+                          },
+                          "status": {
+                            "type": "string",
+                            "description": "写入状态，固定为 completed"
+                          },
+                          "content": {
+                            "type": "array",
+                            "description": "ContentBlock 数组，结构同请求",
+                            "items": {
+                              "type": "object",
+                              "additionalProperties": true
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "request_id": {
+                      "type": "string",
+                      "description": "本次请求的唯一标识"
+                    }
+                  }
+                },
+                "example": {
+                  "data": [
+                    {
+                      "object": "message",
+                      "id": "msg_8f2a1c...",
+                      "created_at": "2025-10-24T08:15:30.123Z",
+                      "role": "user",
+                      "type": "message",
+                      "status": "completed",
+                      "content": [
+                        {
+                          "type": "text",
+                          "text": "..."
+                        }
+                      ]
+                    }
+                  ],
+                  "request_id": "req_01K8ZQX..."
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "请求参数无效",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "InvalidParameter",
+                  "status_code": 400,
+                  "message": "Required parameter missing or invalid.",
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          },
+          "401": {
+            "description": "鉴权失败",
+            "content": {
+              "application/json": {
+                "example": {
+                  "code": "InvalidApiKey",
+                  "status_code": 401,
+                  "message": "Invalid API-key provided.",
+                  "request_id": "req_xxx"
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": [
+                  "input"
+                ],
+                "properties": {
+                  "input": {
+                    "type": "array",
+                    "description": "事件数组（长度 1-50）。每个事件至少含 role 与 type",
+                    "minItems": 1,
+                    "maxItems": 50,
+                    "items": {
+                      "type": "object",
+                      "description": "事件对象，按 type 判别；5 类变体（message/interrupt/tool_approval_response/function_call_output/tool_call_output）见正文事件类型表"
+                    }
+                  }
+                }
+              },
+              "example": {
+                "input": [
+                  {
+                    "role": "user",
+                    "type": "message",
+                    "content": [
+                      {
+                        "type": "text",
+                        "text": "总结这份报告，并对比图中的趋势"
+                      },
+                      {
+                        "type": "file",
+                        "file_id": "file_01HKDPQ3MNPQRSTVWXYZABCD",
+                        "filename": "report.pdf"
+                      },
+                      {
+                        "type": "image",
+                        "image_url": "https://example.com/trend.jpg"
+                      }
+                    ]
+                  }
+                ]
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "session_id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ]
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "BearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "description": "DashScope API Key"
+      }
+    },
+    "schemas": {
+      "ContentBlock": {
+        "description": "ContentBlock：消息内容。每个块按 type 区分，必须严格选其中一种载体",
+        "oneOf": [
+          {
+            "type": "object",
+            "title": "text",
+            "description": "纯文本",
+            "required": [
+              "type",
+              "text"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "text"
+                ]
+              },
+              "text": {
+                "type": "string"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "title": "image",
+            "description": "图片：公网 URL 或已上传文件 ID，进入模型多模态视觉通道。image_url | file_id 二选一；file_id 经平台解引用为临时 URL 仅供本轮渲染，不持久化",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "image"
+                ]
+              },
+              "image_url": {
+                "type": "string",
+                "description": "公网图片 URL"
+              },
+              "file_id": {
+                "type": "string",
+                "description": "已上传文件 ID，经平台解引用为临时 URL 仅供本轮渲染"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "title": "video",
+            "description": "视频：公网 URL 或已上传文件 ID，进入模型多模态视觉通道。video_url | file_id 二选一；file_id 经平台解引用为临时 URL 仅供本轮渲染，不持久化。不支持 base64 输入",
+            "required": [
+              "type"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "video"
+                ]
+              },
+              "video_url": {
+                "type": "string",
+                "description": "公网视频 URL"
+              },
+              "file_id": {
+                "type": "string",
+                "description": "已上传文件 ID，经平台解引用为临时 URL 仅供本轮渲染"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "title": "file",
+            "description": "文件/文档：需携带 file_id 与 filename。文件不直送模型，由平台物化到会话沙箱文件系统，system prompt 注入文件清单（filename/path/size/MIME），模型通过 read/bash/skill 按需读取。file_id 为持久化真相源。不支持 base64 输入",
+            "required": [
+              "type",
+              "file_id",
+              "filename"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "file"
+                ]
+              },
+              "file_id": {
+                "type": "string",
+                "description": "已上传文件 ID，由平台直接物化到沙箱，为持久化真相源"
+              },
+              "filename": {
+                "type": "string",
+                "description": "文件名，用于沙箱路径与文件清单展示"
+              }
+            }
+          },
+          {
+            "type": "object",
+            "title": "data",
+            "description": "结构化数据（JSON）。服务端状态事件也用此承载",
+            "required": [
+              "type",
+              "data"
+            ],
+            "properties": {
+              "type": {
+                "type": "string",
+                "enum": [
+                  "data"
+                ]
+              },
+              "data": {
+                "type": "object",
+                "additionalProperties": true
+              }
+            }
+          }
+        ]
+      }
+    }
+  }
+}

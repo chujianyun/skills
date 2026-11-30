@@ -12,6 +12,65 @@
 
 wan2.2-s2v 模型能基于单张图片和音频，生成动作自然的说话、唱歌或表演视频。
 
+<Tabs>
+  <Tab title="Python SDK">
+    ```python expandable
+    import dashscope
+    import os
+    from dashscope import DashScopeError
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    # 获取API Key：https://platform.qianwenai.com/home/api-keys
+    client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    def sample_async_call():
+        # 异步提交视频生成任务
+        try:
+            # audio_url 为 input 段字段，不在具名签名内，经 extra_input 透传
+            job = client.videos.jobs.create(
+                model='wan2.2-s2v',
+                image_url='https://img.alicdn.com/imgextra/i3/O1CN011FObkp1T7Ttowoq4F_!!6000000002335-0-tps-1440-1797.jpg',
+                extra_input={'audio_url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250825/iaqpio/input_audio.MP3'},
+                resolution='480P')
+            print(job)
+            print("task_id: %s" % job.task_id)
+        except DashScopeError as e:
+            print(f"HTTP返回码：{e.status_code}")
+            print(f"错误码：{e.code}")
+            print(f"错误信息：{e.message}")
+            print("请参考文档：/api-reference/preparation/error-messages")
+            return
+
+        # 查询任务状态
+        try:
+            snapshot = client.videos.jobs.fetch(job.task_id)
+            print(snapshot.status)
+        except DashScopeError as e:
+            print(f"HTTP返回码：{e.status_code}")
+            print(f"错误码：{e.code}")
+            print(f"错误信息：{e.message}")
+            print("请参考文档：/api-reference/preparation/error-messages")
+
+        # 等待任务完成（指数退避轮询，默认总预算24小时）
+        try:
+            done = client.videos.jobs.wait(job)
+            print(done)
+            print(done.video_url)
+        except DashScopeError as e:
+            print(f"HTTP返回码：{e.status_code}")
+            print(f"错误码：{e.code}")
+            print(f"错误信息：{e.message}")
+            print("请参考文档：/api-reference/preparation/error-messages")
+
+    if __name__ == '__main__':
+        sample_async_call()
+    ```
+  </Tab>
+</Tabs>
+
 ## OpenAPI
 
 ````yaml post /services/aigc/image2video/video-synthesis
@@ -21,7 +80,7 @@ info:
   description: 数字人 wan2.2-s2v 模型能基于单张图片和音频，生成动作自然的说话、唱歌或表演视频。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -75,7 +134,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2video/video-synthesis/' \
+            curl 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2video/video-synthesis/' \
              --header 'X-DashScope-Async: enable' \
              --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
              --header 'Content-Type: application/json' \

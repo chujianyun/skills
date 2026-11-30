@@ -1,0 +1,38 @@
+{
+  "openapi": "3.1.0",
+  "info": { "title": "记忆库 API — 获取用户画像", "version": "1.0.0" },
+  "servers": [{ "url": "https://maas.qianwenaiapi.com/api/v2/apps/memory" }],
+  "security": [{ "BearerAuth": [] }],
+  "components": {
+    "securitySchemes": { "BearerAuth": { "type": "http", "scheme": "bearer" } }
+  },
+  "paths": {
+    "/profile_schemas/{profile_schema_id}/user_profile": {
+      "get": {
+        "operationId": "getUserProfile",
+        "summary": "获取用户画像",
+        "description": "获取指定用户的画像属性。需在调用 AddMemory 后等待约 3 秒。",
+        "parameters": [
+          { "name": "profile_schema_id", "in": "path", "required": true, "schema": { "type": "string" }, "description": "画像模板 ID" },
+          { "name": "user_id", "in": "query", "required": true, "schema": { "type": "string" }, "description": "记忆实体 ID" }
+        ],
+        "responses": {
+          "200": {
+            "description": "成功",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "request_id": { "type": "string" },
+                    "profile": { "type": "object", "properties": { "attributes": { "type": "array", "items": { "type": "object", "properties": { "name": { "type": "string" }, "value": { "type": "string" } } } } } }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

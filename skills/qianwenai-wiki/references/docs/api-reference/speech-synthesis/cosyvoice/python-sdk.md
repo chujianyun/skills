@@ -2,469 +2,287 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# 实时语音合成 Qwen-Audio-TTS/CosyVoice Python SDK
+# CosyVoice Python SDK
 
-> Qwen-Audio-TTS/CosyVoice 实时语音合成 Python SDK 参考文档
+> 本文介绍通过DashScope Python SDK进行CosyVoice实时语音合成的类定义、请求参数和示例代码。
 
-**使用指南**： 模型概览和音色选择请参见[语音合成模型](/developer-guides/speech/tts-models)。
+## 接口地址
 
-## 服务端点
+SDK 的接口地址通过调用时的 `ws_url` 参数指定为下方地址（未指定时由 SDK 推导默认端点）。
 
-SDK 默认服务端点为 `wss://dashscope.aliyuncs.com/api-ws/v1/inference`。如需修改，可在初始化前设置 `dashscope.base_websocket_api_url`。
+`wss://maas.qianwenaiapi.com/api-ws/v1/inference`
 
-## 文本与格式限制
+## 核心资源（`client.audio.tts`）
 
-### 文本长度限制
+**资源路径**：`client.audio.tts`
 
-- [非流式](#非流式)和[单向流式](#单向流式)：单次请求最多 20,000 字符。
-- [双向流式](#双向流式)：单次请求最多 20,000 字符，累计不超过 200,000 字符。
+**功能**：基于WebSocket的语音合成，提供一次性合成（`synthesize`）、流式合成（`stream`）与双向流式会话（`connect`）三种调用形态。
 
-### 字符计数规则
-
-- 中文字符（简体/繁体、日文汉字、韩文汉字）计为 2 个字符，其他字符（标点、字母、数字、假名、韩文字母）计为 1 个字符。
-- SSML 标签不计入字符数。
-- 示例：
-  - `"你好"` → 2（中文字符）+ 2（中文字符）= 4 个字符
-  - `"中A文123"` → 2（中文字符）+ 1（A）+ 2（中文字符）+ 1（1）+ 1（2）+ 1（3）= 8 个字符
-  - `"中文。"` → 2（中文字符）+ 2（中文字符）+ 1（。）= 5 个字符
-  - `"中 文。"` → 2（中文字符）+ 1（空格）+ 2（中文字符）+ 1（。）= 6 个字符
-  - `"<speak>你好</speak>"` → 2（中文字符）+ 2（中文字符）= 4 个字符
-
-### 编码格式
-
-使用 UTF-8 编码。
-
-### 数学表达式支持
-
-cosyvoice-v3-flash 和 cosyvoice-v3-plus 支持数学表达式解析（基本运算、代数、几何），适用于中小学数学表达式。
-
-<Note>
-  该功能仅支持中文。
-</Note>
-
-详见 [LaTeX 公式转语音（仅中文）](/developer-guides/speech/ssml#latex-公式转语音)。
-
-### [SSML](/developer-guides/speech/ssml) 支持
-
-cosyvoice-v3-flash 和 v3-plus 的自定义音色（声音设计/克隆）以及[Qwen-Audio-TTS音色列表](/api-reference/speech-synthesis/qwen-audio-tts/voice-list)、[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)中标注支持的系统音色均可使用 [SSML](/developer-guides/speech/ssml)。
-
-- 需要 [DashScope SDK](/api-reference/preparation/install-sdk) 1.23.4 或更高版本。
-- 支持的调用方式：[非流式](#非流式)和[单向流式](#单向流式)（仅 `call` 方法）。不支持[双向流式](#双向流式)（`streaming_call`）。
-- 将 SSML 文本传入 `call` 方法即可，用法与普通文本相同。
-
-## 快速开始
-
-[SpeechSynthesizer](#speechsynthesizer-类) 类支持三种调用方式：
-
-- **非流式**：阻塞调用。发送完整文本，返回完整音频。适合短文本。
-- **单向流式**：非阻塞。发送完整文本，通过回调接收音频。适合对延迟敏感的短文本场景。
-- **双向流式**：非阻塞。增量发送文本片段，通过回调实时接收音频。适合对延迟敏感的长文本场景。
-
-三种方式的完整代码示例请参见[实时语音合成](/developer-guides/speech/realtime-streaming)。
-
-### 非流式
-
-一次性发送完整文本，无需回调。返回完整音频数据。
-
-![image](https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/9332072771/CAEQUxiBgIDPub6m4hkiIGMwYWZjOGRmODQ1YTQ3ZmU5YzkzYjM0ZGVhNWIwNGUw4709861_20241015153444.149.svg)
-
-使用[请求参数](#请求参数)实例化 [SpeechSynthesizer](#speechsynthesizer-类)，然后调用 `call` 获取二进制音频数据。
-
-单次最多 20,000 字符（详见 [SpeechSynthesizer](#speechsynthesizer-类) 的 `call` 方法）。
-
-<Warning>
-  每次调用 `call` 前，必须重新初始化 `SpeechSynthesizer` 实例。
-</Warning>
-
-### 单向流式
-
-发送完整文本，通过 `ResultCallback` 流式接收音频，实时获取合成结果。
-
-![image](https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/9332072771/CAEQUxiBgMC23sGm4hkiIDdkY2FhYzg1MDVlYzRhMzRiZWRiM2JmMTZkNGI5NjI44709861_20241015153444.149.svg)
-
-使用[请求参数](#请求参数)和[回调接口（ResultCallback）](#回调接口-resultcallback)实例化 [SpeechSynthesizer](#speechsynthesizer-类)，然后调用 `call`。通过 `on_data` 回调接收结果。
-
-单次最多 20,000 字符（详见 [SpeechSynthesizer](#speechsynthesizer-类) 的 `call` 方法）。
-
-<Warning>
-  每次调用 `call` 前，必须重新初始化 `SpeechSynthesizer` 实例。
-</Warning>
-
-### 双向流式
-
-在单个任务中分多次提交文本，通过回调实时接收合成结果。
-
-<Note>
-  - 多次调用 `streaming_call` 按顺序提交文本片段。服务端自动断句：
-
-    - 完整句子：立即合成
-    - 不完整句子：缓存等待补全后再合成
-
-    调用 `streaming_complete` 可强制合成所有剩余片段。
-
-  - 片段提交间隔不超过 23 秒（服务端固定超时，不可配置）。超时会抛出 "request timeout after 23 seconds" 错误。文本发送完毕后应立即调用 `streaming_complete`。
-</Note>
-
-![image](https://help-static-aliyun-doc.aliyuncs.com/assets/img/en-US/9332072771/CAEQUxiBgMDY1qPC4hkiIDlmZDQ0MjEyN2MxYzQxYzg5YTQ1ZTkzZjc5YjFkMmI04709861_20241015153444.149.svg)
-
-<Steps>
-  <Step title="实例化 SpeechSynthesizer">
-    使用[请求参数](#请求参数)和[回调接口（ResultCallback）](#回调接口-resultcallback)实例化 [SpeechSynthesizer](#speechsynthesizer-类)。
-  </Step>
-
-  <Step title="流式发送文本">
-    多次调用 `streaming_call` 提交文本片段，服务端通过 `on_data` 回调实时返回音频。
-
-    每个片段不超过 20,000 字符，累计不超过 200,000 字符。
-  </Step>
-
-  <Step title="完成合成">
-    调用 `streaming_complete` 结束合成。该方法会阻塞直到 `on_complete` 或 `on_error` 触发。
-
-    必须调用此方法，否则末尾文本可能无法转为语音。
-  </Step>
-</Steps>
-
-## 请求参数
-
-通过 [SpeechSynthesizer](#speechsynthesizer-类) 构造函数设置参数。
-
-| 参数                       | 类型             | 必选 | 说明                                                                                                                                                                                                                                                                                                                                         |
-| ------------------------ | -------------- | -- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| model                    | str            | 是  | [语音合成模型](/developer-guides/speech/tts-models)。所有可选值参见[Qwen-Audio-TTS音色列表](/api-reference/speech-synthesis/qwen-audio-tts/voice-list)、[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)。                                                                                                                                |
-| voice                    | str            | 是  | 合成音色。可用的系统音色参见[Qwen-Audio-TTS音色列表](/api-reference/speech-synthesis/qwen-audio-tts/voice-list)、[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)。                                                                                                                                                                       |
-| format                   | enum           | 否  | 音频格式和采样率。默认：MP3，22.05 kHz。<br /><br />**说明**： 默认采样率是所选音色的最佳值。支持降采样和升采样。<br /><br />所有模型支持 WAV、MP3 和 PCM，采样率可选 8/16/22.05/24/44.1/48 kHz。OPUS（OGG\_OPUS）支持 8/16/24/48 kHz，可配置比特率（需 SDK 1.24.0+）。详见[格式参考](#格式参考)。                                                                                                                            |
-| volume                   | int            | 否  | 音量。默认：50。范围：\[0, 100]。线性缩放（0 = 静音，50 = 默认，100 = 最大）。<br /><br />**注意**： SDK 1.20.10 及以上版本字段名为 `volume`。                                                                                                                                                                                                                                    |
-| speech\_rate             | float          | 否  | 语速。默认：1.0。范围：\[0.5, 2.0]。小于 1.0 减慢语速，大于 1.0 加快语速。                                                                                                                                                                                                                                                                                          |
-| pitch\_rate              | float          | 否  | 音调倍率。音调倍率与感知音高之间是非线性关系，建议通过测试确定合适的值。默认：1.0。范围：\[0.5, 2.0]。>1.0 = 音调升高，\<1.0 = 音调降低。                                                                                                                                                                                                                                                        |
-| bit\_rate                | int            | 否  | 音频比特率，单位 kbps。MP3 或 Opus 格式可通过 `bit_rate` 调整。默认：32。范围：\[6, 510]。通过 `additional_params` 设置（见下方示例）。                                                                                                                                                                                                                                          |
-| word\_timestamp\_enabled | bool           | 否  | 启用字级时间戳。默认：False。适用于 cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash、cosyvoice-v3-plus 和 cosyvoice-v2 模型的复刻音色，以及[Qwen-Audio-TTS音色列表](/api-reference/speech-synthesis/qwen-audio-tts/voice-list)、[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)中标注支持的系统音色。时间戳仅通过回调接口获取。通过 `additional_params` 设置（见下方示例）。 |
-| seed                     | int            | 否  | 随机种子。不同种子产生不同结果。模型、文本、音色和其他参数相同时，相同种子可复现相同输出。默认：0。范围：\[0, 65535]。                                                                                                                                                                                                                                                                          |
-| language\_hints          | list\[str]     | 否  | 目标语言。可选值：zh、en、fr、de、ja、ko、ru、pt、th、id、vi、es、it、ms、fil、ar。数组参数，仅使用第一个元素。                                                                                                                                                                                                                                                                   |
-| instruction              | str            | 否  | 控制方言、情感或说话风格。仅适用于[Qwen-Audio-TTS音色列表](/api-reference/speech-synthesis/qwen-audio-tts/voice-list)、[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)中标注支持 Instruct 的系统音色。**最大长度**：100 字符。详见 [instruction 示例](#instruction-示例)。                                                                                           |
-| enable\_aigc\_tag        | bool           | 否  | 为生成的音频添加不可见的 AIGC 标识。设为 True 时，标识嵌入支持的格式（WAV、MP3、OPUS）。默认：False。支持 qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2。通过 `additional_params` 设置（见下方示例）。                                                                                                                                    |
-| aigc\_propagator         | str            | 否  | 设置 AIGC 标识中的 `ContentPropagator` 字段。仅在 `enable_aigc_tag` 为 `True` 时生效。默认：UID。支持 qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2。通过 `additional_params` 设置。                                                                                                                              |
-| aigc\_propagate\_id      | str            | 否  | 设置 AIGC 标识中的 `PropagateID` 字段。仅在 `enable_aigc_tag` 为 `True` 时生效。默认：请求 ID。支持 qwen-audio-3.0-tts-plus、qwen-audio-3.0-tts-flash、cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2。通过 `additional_params` 设置。                                                                                                                                  |
-| hot\_fix                 | dict           | 否  | 文本热修正。自定义特定词语的发音或在合成前替换文本。仅适用于 cosyvoice-v3-flash。详见 [hot\_fix 示例](#hot-fix-示例)。                                                                                                                                                                                                                                                           |
-| enable\_markdown\_filter | bool           | 否  | 启用 Markdown 过滤。启用后，合成前会移除输入文本中的 Markdown 符号。仅适用于 cosyvoice-v3-flash。默认：False。通过 `additional_params` 设置。                                                                                                                                                                                                                                    |
-| callback                 | ResultCallback | 否  | [回调接口（ResultCallback）](#回调接口-resultcallback)。                                                                                                                                                                                                                                                                                              |
-
-### `additional_params` 示例
-
-**设置 `bit_rate`**：
+### 调用入口
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="qwen-audio-3.0-tts-flash",
-  voice="longanhuan_v3.6",
-  format=AudioFormat.OGG_OPUS_16KHZ_MONO_16KBPS,
-  additional_params={"bit_rate": 32}
+# 一次性合成：返回完整音频 bytes
+audio = client.audio.tts.synthesize(
+    text,                      # text 必填（位置参数）
+    model="cosyvoice-v3-plus", # 音色所属模型
+    voice="longanyang",        # 音色
+    format="mp3",              # 音频编码格式，默认 "mp3"
+    sample_rate=22050,         # 采样率，默认 22050
+)
+
+# 流式合成：逐块产出音频 bytes（边收边写/播）
+for chunk in client.audio.tts.stream(text, model=..., voice=...):
+    ...
+
+# 双向流式会话：逐段输入文本，进入 with 上下文时自动建立连接
+with client.audio.tts.connect(model=..., voice=...) as session:
+    session.send_text(text)    # 可多次调用追加文本
+    session.stop()             # 通知服务端输入结束
+    for chunk in session.audio_chunks():
+        ...
+```
+
+### synthesize() - 非流式调用
+
+**方法签名**：
+
+```python
+def synthesize(self, text: str, *, model: str = "cosyvoice-v1",
+               voice: str = "longxiaochun", format: str = "mp3",
+               sample_rate: int = 22050, volume: int = None,
+               rate: float = None, pitch: float = None,
+               language_hints: list = None, enable_ssml: bool = None,
+               parameters: Dict = None, ...) -> bytes
+```
+
+**参数说明**：
+
+| **参数** | **类型** | **必填** | **说明**                  |
+| ------ | ------ | ------ | ----------------------- |
+| `text` | `str`  | 是      | 待合成的完整文本，长度不得超过20000字符。 |
+
+**返回值**：`bytes`，完整音频数据。
+
+**说明**：非流式调用，阻塞等待并一次性返回完整音频数据。适用于短文本、对实时性无严格要求的场景。`synthesize`与`stream`每次调用自建会话，无需复用实例。
+
+### stream() - 流式调用
+
+**方法签名**：
+
+```python
+def stream(self, text: str, *, model: str, voice: str,
+           format: str = "mp3", sample_rate: int = 22050, ...) -> Iterator[bytes]
+```
+
+**参数说明**：
+
+| **参数** | **类型** | **必填** | **说明**                  |
+| ------ | ------ | ------ | ----------------------- |
+| `text` | `str`  | 是      | 待合成的完整文本，长度不得超过20000字符。 |
+
+**返回值**：`Iterator[bytes]`，逐块产出的音频数据。
+
+**说明**：流式合成，一次性发送完整文本并逐块产出音频（`Iterator[bytes]`）。适用于对实时性要求高的短文本语音合成场景。需要分片提交文本时请使用[双向流式会话（`connect`）](#send-text-流式输入-会话方法)。
+
+### send\_text() - 流式输入（会话方法）
+
+双向流式会话（`client.audio.tts.connect(...)`）中分片提交文本。
+
+**方法签名**：
+
+```python
+def send_text(self, text: str) -> None
+```
+
+**参数说明**：`text`为当前待合成的文本片段。可多次调用`send_text`以追加文本，单次不超过20000字符，累计不超过20万字符。发送文本与接收音频需并发进行（配合`audio_chunks()`/`events()`和`stop`使用）。
+
+### stop() - 结束流式输入（会话方法）
+
+**方法签名**：
+
+```python
+def stop(self) -> None
+```
+
+**说明**：通知服务端所有文本已发送完毕。调用后不阻塞当前线程，接收线程需继续消费`audio_chunks()`/`events()`直到剩余文本合成完成并返回所有音频数据。未调用此方法可能导致尾部文本无法转换为语音。
+
+### cancel() - 取消流式合成（会话方法）
+
+**方法签名**：
+
+```python
+def cancel(self) -> None
+```
+
+**说明**：取消当前轮次的流式语音合成任务。调用后，SDK 会立即结束当前任务。取消后当前会话不能再发送文本，如需继续合成请新建会话。
+
+<Tip>
+  **模型限制**：
+
+  - CosyVoice 系列模型仅 v2 及以上版本支持该功能。
+</Tip>
+
+### 会话指标与响应（会话属性）
+
+```python
+session.first_package_delay
+session.usage
+session.last_response
+```
+
+- `first_package_delay`：`float`，从发送文本到收到第一块音频数据的延迟时间（毫秒）。需在合成完成后读取。
+- `usage`：`dict`，最近一次合成任务的用量信息。
+- `last_response`：`dict`，最近一次合成任务的响应消息（含 `header`/`payload` 键）。最近一次请求的request\_id可从`session.last_response`的`header`中获取，可用于问题排查和日志关联。
+
+### 请求参数
+
+以下参数通过`client.audio.tts`的`synthesize`/`stream`/`connect`方法设置，用于控制合成音频的模型、音色、格式和音频特征（`model`、`voice`、`format`、`sample_rate`、`volume`、`rate`、`pitch`、`language_hints`、`enable_ssml`为具名参数，其余参数通过`parameters`字典传入）。
+
+| **参数**                   | **类型**      | **是否必须** | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ------------------------ | ----------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `model`                  | `str`       | 是        | 模型名称。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `voice`                  | `str`       | 是        | 语音合成所使用的音色。 <ul><li>**系统音色**：参见[CosyVoice音色列表](/developer-guides/speech/voice-list/cosyvoice)</li><li>**复刻音色**：通过声音复刻功能定制</li><li>**声音设计音色**：通过声音设计功能定制</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `format`                 | `str`       | 否        | 音频编码格式。 默认值：mp3。 支持mp3、wav、pcm等格式；采样率通过`sample_rate`参数设置，默认22050。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `sample_rate`            | `int`       | 否        | 音频采样率（Hz）。默认值：22050。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| `volume`                 | `int`       | 否        | 音量。 默认值：50。 取值范围：\[0, 100]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `rate`                   | `float`     | 否        | 语速。 默认值：1.0。 取值范围：\[0.5, 2.0]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `pitch`                  | `float`     | 否        | 音调。 默认值：1.0。 取值范围：\[0.5, 2.0]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `bit_rate`               | `int`       | 否        | 音频码率（kbps）。音频格式为mp3或opus时，支持通过`bit_rate`参数调整码率。 默认值：32。 取值范围：\[6, 510]。 `bit_rate`需要通过`parameters`字典进行设置： 示例 1 请参见表格下方                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `word_timestamp_enabled` | `bool`      | 否        | 是否开启字级别时间戳。 默认值：false。 仅在流式输出模式下可用。支持的音色范围：cosyvoice-v3.5-plus、cosyvoice-v3.5-flash、cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2模型的复刻音色，以及[CosyVoice音色列表](/developer-guides/speech/voice-list/cosyvoice)中标记为支持的系统音色。其他模型的复刻音色不支持此功能。 `word_timestamp_enabled`需要通过`parameters`字典进行设置： 示例 2 请参见表格下方                                                                                                                                                                                                                                                                                                                                                                               |
+| `seed`                   | `int`       | 否        | 生成时使用的随机数种子，使合成的效果产生变化。在模型版本、文本、音色及其他参数均相同的前提下，使用相同的seed可复现相同的合成结果。 默认值0。 取值范围：\[0, 65535]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `language_hints`         | `list[str]` | 否        | **提示：** - 此参数为数组，但当前版本仅处理第一个元素，因此建议只传入一个值。 <ul><li>此参数用于指定语音合成的目标语言，该设置与声音复刻时的样本音频的语种无关。如需设置复刻任务的源语言，请参见[声音复刻API参考](/api-reference/speech-synthesis/voice-cloning/http-api#创建音色)。</li></ul> 指定语音合成的目标语言，提升合成效果。 **说明：** 当数字、缩写、符号等朗读方式或者小语种合成效果不符合预期时使用，例如： <ul><li>数字朗读方式不符合预期，“hello, this is 110”读成“hello, this is one one zero”而非“hello, this is 幺幺零”</li><li>符号朗读不准确，“@”读成“艾特”而非“at”</li><li>小语种合成效果差，合成不自然</li></ul> <ul><li>zh：中文</li><li>en：英语</li><li>fr：法语</li><li>de：德语</li><li>ja：日语</li><li>ko：韩语</li><li>ru：俄语</li><li>pt：葡萄牙语</li><li>th：泰语</li><li>id：印尼语</li><li>vi：越南语</li><li>es：西班牙语</li><li>it：意大利语</li><li>ms：马来西亚语</li><li>fil：菲律宾语</li><li>ar：阿拉伯语</li></ul> |
+| `instruction`            | `str`       | 否        | 设置指令，用于控制方言、情感或角色等合成效果。 使用说明请参见[指令控制](/developer-guides/speech/realtime-streaming#指令控制)。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `enable_aigc_tag`        | `bool`      | 否        | 是否在生成的音频中添加AIGC隐性标识。设置为true时，会将隐性标识嵌入到支持格式（wav/mp3/opus）的音频中。 默认值：false。 **说明：** 仅cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2支持该功能。 `enable_aigc_tag`、`aigc_propagator`和`aigc_propagate_id`需要通过`parameters`字典进行设置： 示例 3 请参见表格下方                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `aigc_propagator`        | `str`       | 否        | 设置AIGC隐性标识中的 `ContentPropagator` 字段，用于标识内容的传播者。仅在 `enable_aigc_tag` 为 `true` 时生效。 默认值：千问AI平台账号。 **说明：** 仅cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2支持该功能。 需要通过`parameters`字典进行设置，参见`enable_aigc_tag`的示例。                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `aigc_propagate_id`      | `str`       | 否        | 设置AIGC隐性标识中的 `PropagateID` 字段，用于唯一标识一次具体的传播行为。仅在 `enable_aigc_tag` 为 `true` 时生效。 默认值：本次语音合成请求Request ID。 **说明：** 仅cosyvoice-v3-flash、cosyvoice-v3-plus、cosyvoice-v2支持该功能。 需要通过`parameters`字典进行设置，参见`enable_aigc_tag`的示例。                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `hot_fix`                | `dict`      | 否        | 文本热修复配置，用于自定义指定词语的发音或对待合成文本进行替换。 **说明：** cosyvoice-v2不支持该功能。 参数介绍： <ul><li>pronunciation：自定义发音。指定词语的拼音标注，用于纠正默认发音不准确的情况。</li><li>replace：文本替换。在语音合成前将指定词语替换为目标文本，替换后的文本将作为实际合成内容。</li></ul> 示例： 示例 4 请参见表格下方                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `enable_markdown_filter` | `bool`      | 否        | **说明：** 仅cosyvoice-v3-flash复刻音色支持该功能。 是否启用 Markdown 过滤。启用该功能后，系统在合成语音前自动过滤输入文本中的 Markdown 标记符号，避免将其朗读为文字内容。 默认值：false。 取值范围： <ul><li>true：启用Markdown过滤</li><li>false：禁用Markdown过滤</li></ul> `enable_markdown_filter`需要通过`parameters`字典进行设置： 示例 5 请参见表格下方                                                                                                                                                                                                                                                                                                                                                                                                                             |
+
+**示例 1（说明）**：
+
+```python
+audio = client.audio.tts.synthesize(
+    "待合成文本",
+    model="cosyvoice-v3-plus",
+    voice="longanyang",
+    parameters={"bit_rate": 128},
 )
 ```
 
-**设置 `word_timestamp_enabled`**：
+**示例 2（说明）**：
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="qwen-audio-3.0-tts-flash",
-  voice="longanhuan_v3.6",
-  callback=callback, # 时间戳仅通过回调接口获取
-  additional_params={'word_timestamp_enabled': True}
+for chunk in client.audio.tts.stream(
+    "待合成文本",
+    model="cosyvoice-v3-flash",
+    voice="your_voice",  # 支持字级别时间戳的系统音色或复刻音色
+    parameters={"word_timestamp_enabled": True},
+):
+    ...
+```
+
+**示例 3（说明）**：
+
+```python
+audio = client.audio.tts.synthesize(
+    "待合成文本",
+    model="cosyvoice-v3-plus",
+    voice="longanyang",
+    parameters={
+        "enable_aigc_tag": True,
+        "aigc_propagator": "your_propagator",
+        "aigc_propagate_id": "your_propagate_id",
+    },
 )
 ```
 
-<Accordion title="查看字级时间戳完整示例代码">
-  ```python
-  # coding=utf-8
-
-  import os
-  import dashscope
-  from dashscope.audio.tts_v2 import *
-  import json
-  from datetime import datetime
-
-  def get_timestamp():
-    now = datetime.now()
-    formatted_timestamp = now.strftime("[%Y-%m-%d %H:%M:%S.%f]")
-    return formatted_timestamp
-
-  # 如果未在环境变量中配置 API Key，请取消注释并替换为实际的 Key
-  # dashscope.api_key = os.getenv("DASHSCOPE_API_KEY")
-
-  model = "qwen-audio-3.0-tts-flash"
-  # 音色
-  voice = "longanhuan_v3.6"
-
-  # 定义回调接口
-  class Callback(ResultCallback):
-    _player = None
-    _stream = None
-
-    def on_open(self):
-      self.file = open("output.mp3", "wb")
-      print("连接已建立：" + get_timestamp())
-
-    def on_complete(self):
-      print("语音合成完成，已接收全部结果：" + get_timestamp())
-
-    def on_error(self, message: str):
-      print(f"语音合成错误：{message}")
-
-    def on_close(self):
-      print("连接已关闭：" + get_timestamp())
-      self.file.close()
-
-    def on_event(self, message):
-      json_data = json.loads(message)
-      if json_data['payload'] and json_data['payload']['output'] and json_data['payload']['output']['sentence']:
-        sentence = json_data['payload']['output']['sentence']
-        print(f'sentence: {sentence}')
-        # 获取句子索引
-        # index = sentence['index']
-        words = sentence['words']
-        if words:
-          for word in words:
-            print(f'word: {word}')
-            # 示例：word: {'text': 'T', 'begin_index': 0, 'end_index': 1, 'begin_time': 80, 'end_time': 200}
-
-    def on_data(self, data: bytes) -> None:
-      print(get_timestamp() + " 二进制音频长度：" + str(len(data)))
-      self.file.write(data)
-
-  callback = Callback()
-
-  # 实例化 SpeechSynthesizer，通过构造函数传入 model、voice 等请求参数
-  synthesizer = SpeechSynthesizer(
-    model=model,
-    voice=voice,
-    callback=callback,
-    additional_params={'word_timestamp_enabled': True}
-  )
-
-  # 发送文本进行合成，通过回调接口的 on_data 方法实时获取二进制音频
-  synthesizer.call("今天天气怎么样？")
-  # 首次请求包含 WebSocket 连接建立时间
-  print('[Metric] requestId: {}, 首包延迟: {} ms'.format(
-    synthesizer.get_last_request_id(),
-    synthesizer.get_first_package_delay()))
-  ```
-</Accordion>
-
-**设置 `enable_aigc_tag`**：
+**示例 4（说明）**：
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="qwen-audio-3.0-tts-flash",
-  voice="longanhuan_v3.6",
-  format=AudioFormat.OGG_OPUS_16KHZ_MONO_16KBPS,
-  additional_params={"enable_aigc_tag": True}
+audio = client.audio.tts.synthesize(
+    "待合成文本",
+    model="cosyvoice-v3-plus",
+    voice="longanyang",  # 音色
+    parameters={
+        "hot_fix": {
+            "pronunciation": [{"天气": "tian1 qi4"}],
+            "replace": [{"今天": "金天"}],
+        }
+    },
 )
 ```
 
-**设置 `aigc_propagator`**：
+**示例 5（说明）**：
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="qwen-audio-3.0-tts-flash",
-  voice="longanhuan_v3.6",
-  format=AudioFormat.OGG_OPUS_16KHZ_MONO_16KBPS,
-  additional_params={"enable_aigc_tag": True, "aigc_propagator": "xxxx"}
+audio = client.audio.tts.synthesize(
+    "待合成文本",
+    model="cosyvoice-v3-flash",
+    voice="your_voice",  # cosyvoice-v3-flash复刻音色
+    parameters={"enable_markdown_filter": True},
 )
 ```
 
-**设置 `aigc_propagate_id`**：
+## 会话与事件迭代
+
+流式合成不再使用回调接口：音频与服务端事件通过会话的迭代方法接收。`stream()`/`synthesize()`无需会话管理；双向流式会话（`client.audio.tts.connect(...)`）的生命周期为：进入`with`上下文自动建立连接 → 多次`send_text()` → `stop()` → 读完全部结果 → 退出上下文自动关闭。
+
+### audio\_chunks() - 迭代音频数据
+
+**方法签名**：
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="qwen-audio-3.0-tts-flash",
-  voice="longanhuan_v3.6",
-  format=AudioFormat.OGG_OPUS_16KHZ_MONO_16KBPS,
-  additional_params={"enable_aigc_tag": True, "aigc_propagate_id": "xxxx"}
-)
+def audio_chunks(self) -> Iterator[bytes]
 ```
 
-**设置 `enable_markdown_filter`**：
+**返回值**：`Iterator[bytes]`，逐块产出的音频二进制数据片段，格式由`format`参数指定。
+
+**说明**：在接收线程中迭代，逐块接收音频数据，合成过程中会产出多块。可将数据写入文件或送入播放设备。同一会话只允许一个`events()`或`audio_chunks()`读取者。
+
+### events() - 迭代服务端事件
+
+**方法签名**：
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="cosyvoice-v3-flash",
-  voice="longanhuan_v3.6", # 音色
-  additional_params={"enable_markdown_filter": True}
-)
+def events(self) -> Generator[Union[Dict, bytes], None, None]
 ```
 
-### hot\_fix 示例
+**返回值**：同时产出服务端响应事件（`dict`，包含`header`（请求信息）和`payload`（输出信息））与音频`bytes`。其中`payload.output`包含事件类型、原始文本等信息，详见[events()事件中的output字段](#events-事件中的output字段)。
+
+**说明**：在接收线程中迭代服务端回复，包含合成事件的输出信息（事件类型、原始文本、句子信息等），可直接访问`payload.output`获取详细信息。
+
+### 错误处理
+
+合成过程中发生错误时，ws层会以`DashScopeError`异常抛出，异常触发后连接将自动关闭。可在发送/接收处使用try/except捕获并记录错误日志以便排查问题：
 
 ```python
-synthesizer = SpeechSynthesizer(
-  model="cosyvoice-v3-flash",
-  voice="longanhuan_v3.6", # 音色
-  hot_fix={
-    "pronunciation": [{"weather": "tian1 qi4"}],
-    "replace": [{"today": "jin1 tian1"}]
-  }
-)
+from dashscope import DashScopeError
+
+try:
+    ...
+except DashScopeError as e:
+    print(e.code, e.message, e.request_id)
 ```
 
-### Instruction 示例
+### 会话生命周期
 
-<Tabs>
-  <Tab title="cosyvoice-v3-flash（克隆音色）">
-    使用任意自然语言指令控制合成效果。
+- 进入`with`上下文时自动建立连接（可在此前初始化音频输出流或打开文件等资源）。
+- 所有文本合成完成且音频数据已全部产出后，`events()`/`audio_chunks()`迭代结束；此后可读取`first_package_delay`等性能指标。
+- 退出`with`上下文时自动关闭连接（可在此后释放音频播放设备等资源）。
 
-    ```plaintext
-    请用粤语说话。（支持的方言：粤语、东北话、甘肃话、贵州话、河南话、湖北话、江西话、闽南话、宁夏话、山西话、陕西话、山东话、上海话、四川话、天津话、云南话。）
-    请尽量大声地说一句话。
-    请尽量慢地说一句话。
-    请尽量快地说一句话。
-    请非常轻柔地说一句话。
-    你能说慢一点吗？
-    你能说得非常快吗？
-    你能说得非常慢吗？
-    你能说快一点吗？
-    请非常愤怒地说一句话。
-    请非常开心地说一句话。
-    请非常恐惧地说一句话。
-    请非常悲伤地说一句话。
-    请非常惊讶地说一句话。
-    请尽量坚定地说话。
-    请尽量愤怒地说话。
-    请用亲切的语气说话。
-    请用冷淡的语气说话。
-    请用威严的语气说话。
-    我想听自然的语气。
-    我想听你表达威胁。
-    我想听你表达智慧。
-    我想听你表达诱惑。
-    我想听你活泼地说话。
-    我想听你充满激情地说话。
-    我想听你沉稳地说话。
-    我想听你自信地说话。
-    你能用兴奋的语气和我说话吗？
-    你能展示一下傲慢的情绪吗？
-    你能展示一下优雅的情绪吗？
-    你能开心地回答问题吗？
-    你能展示一下温柔的情绪吗？
-    你能用平静的语气和我说话吗？
-    你能用深沉的方式回答我吗？
-    你能用粗犷的态度和我说话吗？
-    用阴森的声音告诉我答案。
-    用坚韧的声音告诉我答案。
-    用自然亲切的聊天风格来叙述。
-    用广播剧播客的语气说话。
-    ```
-  </Tab>
+## events()事件中的output字段
 
-  <Tab title="cosyvoice-v3-flash（系统音色）">
-    使用[Qwen-Audio-TTS音色列表](/api-reference/speech-synthesis/qwen-audio-tts/voice-list)、[CosyVoice音色列表](/api-reference/speech-synthesis/cosyvoice/voice-list)中指定的固定格式。
-  </Tab>
-</Tabs>
+会话`events()`迭代产出的事件`dict`中，`payload.output`包含合成事件的输出信息，可用于跟踪合成进度和获取逐句信息。以下为`output`字段的结构说明：
 
-### 格式参考
-
-所有模型支持以下格式和采样率：
-
-- `AudioFormat.WAV_8000HZ_MONO_16BIT`：WAV 格式，8 kHz 采样率
-- `AudioFormat.WAV_16000HZ_MONO_16BIT`：WAV 格式，16 kHz 采样率
-- `AudioFormat.WAV_22050HZ_MONO_16BIT`：WAV 格式，22.05 kHz 采样率
-- `AudioFormat.WAV_24000HZ_MONO_16BIT`：WAV 格式，24 kHz 采样率
-- `AudioFormat.WAV_44100HZ_MONO_16BIT`：WAV 格式，44.1 kHz 采样率
-- `AudioFormat.WAV_48000HZ_MONO_16BIT`：WAV 格式，48 kHz 采样率
-- `AudioFormat.MP3_8000HZ_MONO_128KBPS`：MP3 格式，8 kHz 采样率
-- `AudioFormat.MP3_16000HZ_MONO_128KBPS`：MP3 格式，16 kHz 采样率
-- `AudioFormat.MP3_22050HZ_MONO_256KBPS`：MP3 格式，22.05 kHz 采样率
-- `AudioFormat.MP3_24000HZ_MONO_256KBPS`：MP3 格式，24 kHz 采样率
-- `AudioFormat.MP3_44100HZ_MONO_256KBPS`：MP3 格式，44.1 kHz 采样率
-- `AudioFormat.MP3_48000HZ_MONO_256KBPS`：MP3 格式，48 kHz 采样率
-- `AudioFormat.PCM_8000HZ_MONO_16BIT`：PCM 格式，8 kHz 采样率
-- `AudioFormat.PCM_16000HZ_MONO_16BIT`：PCM 格式，16 kHz 采样率
-- `AudioFormat.PCM_22050HZ_MONO_16BIT`：PCM 格式，22.05 kHz 采样率
-- `AudioFormat.PCM_24000HZ_MONO_16BIT`：PCM 格式，24 kHz 采样率
-- `AudioFormat.PCM_44100HZ_MONO_16BIT`：PCM 格式，44.1 kHz 采样率
-- `AudioFormat.PCM_48000HZ_MONO_16BIT`：PCM 格式，48 kHz 采样率
-
-OPUS 格式可通过 `bit_rate` 参数调整比特率，需要 DashScope SDK 1.24.0 或更高版本：
-
-- `AudioFormat.OGG_OPUS_8KHZ_MONO_32KBPS`：OPUS 格式，8 kHz 采样率，32 kbps 比特率
-- `AudioFormat.OGG_OPUS_16KHZ_MONO_16KBPS`：OPUS 格式，16 kHz 采样率，16 kbps 比特率
-- `AudioFormat.OGG_OPUS_16KHZ_MONO_32KBPS`：OPUS 格式，16 kHz 采样率，32 kbps 比特率
-- `AudioFormat.OGG_OPUS_16KHZ_MONO_64KBPS`：OPUS 格式，16 kHz 采样率，64 kbps 比特率
-- `AudioFormat.OGG_OPUS_24KHZ_MONO_16KBPS`：OPUS 格式，24 kHz 采样率，16 kbps 比特率
-- `AudioFormat.OGG_OPUS_24KHZ_MONO_32KBPS`：OPUS 格式，24 kHz 采样率，32 kbps 比特率
-- `AudioFormat.OGG_OPUS_24KHZ_MONO_64KBPS`：OPUS 格式，24 kHz 采样率，64 kbps 比特率
-- `AudioFormat.OGG_OPUS_48KHZ_MONO_16KBPS`：OPUS 格式，48 kHz 采样率，16 kbps 比特率
-- `AudioFormat.OGG_OPUS_48KHZ_MONO_32KBPS`：OPUS 格式，48 kHz 采样率，32 kbps 比特率
-- `AudioFormat.OGG_OPUS_48KHZ_MONO_64KBPS`：OPUS 格式，48 kHz 采样率，64 kbps 比特率
-
-## 核心接口
-
-### `SpeechSynthesizer` 类
-
-通过 `from dashscope.audio.tts_v2 import *` 导入 `SpeechSynthesizer`。该类提供语音合成的核心接口。
-
-| 方法                                                                 | 参数                                                                      | 返回值                                        | 说明                                                                                                                                                                                                                                                                        |
-| ------------------------------------------------------------------ | ----------------------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `def call(self, text: str, timeout_millis=None)`                   | `text`：待合成文本。`timeout_millis`：超时时间（毫秒）。未设置或为 0 时无效。                     | 未设置 `ResultCallback` 时返回二进制音频数据；否则返回 None。 | 将文本（纯文本或 [SSML](/developer-guides/speech/ssml)）转为语音。<br /><br />**无回调**：阻塞直到完成，返回二进制音频。详见[非流式](#非流式)。<br /><br />**有回调**：立即返回 None，通过 `on_data` 传递结果。详见[单向流式](#单向流式)。<br /><br />**注意**： 每次调用前必须重新初始化 `SpeechSynthesizer`。                                                |
-| `def streaming_call(self, text: str)`                              | `text`：待合成的文本片段                                                         | None                                       | 流式提交文本片段进行合成（不支持 SSML）。可多次调用发送片段。结果通过 [ResultCallback](#回调接口-resultcallback) 的 `on_data` 传递。详见[双向流式](#双向流式)。                                                                                                                                                              |
-| `def streaming_complete(self, complete_timeout_millis=600000)`     | `complete_timeout_millis`：等待时间（毫秒）                                      | None                                       | 结束流式合成。阻塞 `complete_timeout_millis` 毫秒直到任务结束。0 = 无限等待。默认：10 分钟。详见[双向流式](#双向流式)。<br /><br />**注意**： 双向流式必须调用此方法，否则可能丢失末尾语音。                                                                                                                                                |
-| `def streaming_cancel(self, complete_timeout_millis: int = 10000)` | `complete_timeout_millis`：等待服务端返回 `task-finished` 事件的超时时间（毫秒），默认 10000。 | None                                       | 取消当前轮次的流式语音合成任务。调用后 SDK 立即结束当前任务，可在当前连接上继续发起新的合成任务，无需重新初始化 `SpeechSynthesizer` 实例。需 Python SDK 版本不低于 1.26.4。Qwen-Audio-TTS 系列模型的所有模型都支持该功能，CosyVoice 系列模型仅 v2 及以上版本支持该功能。                                                                                                 |
-| `def get_last_request_id(self)`                                    | 无                                                                       | 请求 ID                                      | 获取上一次任务的请求 ID。                                                                                                                                                                                                                                                            |
-| `def get_first_package_delay(self)`                                | 无                                                                       | 首包延迟（毫秒）                                   | 获取首包延迟（从发送文本到收到第一个音频包的时间）。需在任务完成后调用。单向流式场景请在 `on_complete` 触发后调用；提前调用可能返回无效值。<br /><br />**影响因素**：WebSocket 连接建立（首次调用）、音色加载、服务负载、网络延迟。<br /><br />**典型范围**：约 500 ms（复用连接/音色），1,500-2,000 ms（首次连接或切换音色）。<br /><br />**持续超过 2,000 ms 时**：1. 高并发场景使用连接池。2. 检查网络质量。3. 避开高峰时段。 |
-| `def get_response(self)`                                           | 无                                                                       | 最后一条消息（JSON）                               | 获取最后一条消息，可用于检测任务失败错误。                                                                                                                                                                                                                                                     |
-
-<a id="回调接口-resultcallback" />
-
-### 回调接口（`ResultCallback`）
-
-[单向流式](#单向流式)或[双向流式](#双向流式)模式下，服务端通过回调返回过程信息和数据。实现以下方法来处理服务端响应。
-
-通过 `from dashscope.audio.tts_v2 import *` 导入。
-
-<Accordion title="查看示例">
-  ```python
-  class Callback(ResultCallback):
-    def on_open(self) -> None:
-      print('连接成功')
-
-    def on_data(self, data: bytes) -> None:
-      # 实现二进制音频数据处理逻辑
-      pass
-
-    def on_complete(self) -> None:
-      print('合成完成')
-
-    def on_error(self, message) -> None:
-      print('错误：', message)
-
-    def on_close(self) -> None:
-      print('连接已关闭')
-
-  callback = Callback()
-  ```
-</Accordion>
-
-| 方法                                         | 参数                        | 返回值 | 说明                                                                                                                                                        |
-| ------------------------------------------ | ------------------------- | --- | --------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `def on_open(self) -> None`                | 无                         | 无   | 客户端连接到服务端时触发。                                                                                                                                             |
-| `def on_event(self, message: str) -> None` | `message`：服务端消息（JSON 字符串） | 无   | 服务端发送消息时触发。消息包含 `header`（请求信息）和 `payload`（输出信息）。解析 `payload.output` 可获取事件类型、原始文本和句子信息。详见下方 `on_event` 消息中的 output 字段说明。                                   |
-| `def on_complete(self) -> None`            | 无                         | 无   | 所有音频数据返回完毕时触发。                                                                                                                                            |
-| `def on_error(self, message) -> None`      | `message`：错误信息            | 无   | 发生错误时触发。                                                                                                                                                  |
-| `def on_data(self, data: bytes) -> None`   | `data`：二进制音频数据            | 无   | 收到合成音频时触发。将二进制数据拼接为完整文件或使用流式播放器播放。**注意**： 压缩格式（MP3、Opus）需使用流式播放器（FFmpeg、PyAudio、AudioFormat、MediaSource），不可逐帧播放，否则会导致解码失败。写入文件时使用追加模式。WAV 和 MP3 仅首帧包含头信息。 |
-| `def on_close(self) -> None`               | 无                         | 无   | 服务端关闭连接时触发。                                                                                                                                               |
-
-### on\_event 消息中的 output 字段
-
-`on_event` 回调接收的 JSON 消息中，`payload.output` 包含合成事件的输出信息，可用于跟踪合成进度和获取逐句信息。
-
-| 字段             | 类型   | 说明                                                                                     |
-| -------------- | ---- | -------------------------------------------------------------------------------------- |
-| type           | str  | 事件类型。取值为 `sentence-begin`（句子合成开始）、`sentence-synthesis`（句子合成中）或 `sentence-end`（句子合成结束）。 |
-| original\_text | str  | 当前句子的原始文本。在 `sentence-begin` 和 `sentence-end` 事件中返回。                                   |
-| sentence       | dict | 句子信息。包含 `index`（句子序号）和 `words`（词列表，开启 `word_timestamp_enabled` 时返回时间戳信息）。              |
+| **字段**          | **类型** | **说明**                                                                               |
+| --------------- | ------ | ------------------------------------------------------------------------------------ |
+| `type`          | `str`  | 事件类型。取值为`sentence-begin`（句子合成开始）、`sentence-synthesis`（句子合成中）或`sentence-end`（句子合成结束）。 |
+| `original_text` | `str`  | 当前句子的原始文本。在`sentence-begin`和`sentence-end`事件中返回。                                     |
+| `sentence`      | `dict` | 句子信息。包含`index`（句子序号）和`words`（词列表，开启`word_timestamp_enabled`时返回时间戳信息）。                |
 
 **消息示例**：
 
-```json
+```json expandable
 {
   "header": {
     "task_id": "xxx",
@@ -487,24 +305,233 @@ OPUS 格式可通过 `bit_rate` 参数调整比特率，需要 DashScope SDK 1.2
 **解析示例**：
 
 ```python
-import json
-
-def on_event(self, message):
-  data = json.loads(message)
-  output = data.get('payload', {}).get('output', {})
-  event_type = output.get('type', '')
-  original_text = output.get('original_text', '')
-  if event_type:
-    print(f'事件类型: {event_type}, 原始文本: {original_text}')
+def handle_event(event):
+    output = (event.get('payload') or {}).get('output') or {}
+    event_type = output.get('type', '')
+    original_text = output.get('original_text', '')
+    if event_type:
+        print(f'事件类型: {event_type}, 原始文本: {original_text}')
 ```
 
-## 响应
+## 示例代码
 
-服务端返回二进制音频数据：
+SDK提供了语音合成的关键接口，支持以下几种调用方式：
 
-- [非流式](#非流式)：处理 [SpeechSynthesizer](#speechsynthesizer-类) 的 `call` 返回的二进制数据。
-- [单向流式](#单向流式)或[双向流式](#双向流式)：处理 [ResultCallback](#回调接口-resultcallback) 的 `on_data` 中的 `data` 参数（bytes）。
+- 非流式调用：阻塞式，一次性发送完整文本，直接返回完整音频。适合短文本语音合成场景。
+- 单向流式调用：非阻塞式，一次性发送完整文本，通过迭代`stream`返回的音频分片接收数据。适用于对实时性要求高的短文本语音合成场景。
+- 双向流式调用：非阻塞式，可分多次发送文本片段，通过会话的`audio_chunks()`/`events()`迭代实时接收增量合成的音频流。适合实时性要求高的长文本语音合成场景。
 
-## 更多示例
+更多示例，请参见[GitHub](https://github.com/aliyun/alibabacloud-bailian-speech-demo)。
 
-更多示例请参见 [GitHub](https://github.com/aliyun/alibabacloud-bailian-speech-demo)。
+<Tabs>
+  <Tab title="非流式调用">
+    <a id="8341058094tc3" />
+
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/6892567871/CAEQURiBgMDRr9T4phkiIGNmYzBiZjFkZjQ4MDQzZGU4NDIyZDU2NWJjYjkyZTQ04709861_20241015153444.149.svg" alt="image" width="560" />
+
+    单次调用发送的文本长度不得超过20000字符，超出限制将触发 `DashScopeError` 异常。
+
+    <Tip>
+      `synthesize`与`stream`每次调用自建会话，无需复用实例。
+    </Tip>
+
+    ```python height="500" expandable
+    # coding=utf-8
+
+    import os
+
+    import dashscope
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    client = dashscope.Client(api_key=os.environ.get('DASHSCOPE_API_KEY'))
+
+    # 模型
+    model = "cosyvoice-v3-plus"
+    # 音色
+    voice = "longanyang"
+
+    # 发送待合成文本，获取二进制音频
+    audio = client.audio.tts.synthesize(
+        "今天天气怎么样？",
+        model=model,
+        voice=voice,
+        ws_url="wss://maas.qianwenaiapi.com/api-ws/v1/inference",
+    )
+
+    # 将音频保存至本地
+    with open('output.mp3', 'wb') as f:
+        f.write(audio)
+    ```
+
+    <Tabs>
+      <Tab title="dashscope CLI">
+        ```bash
+        export DASHSCOPE_API_KEY="REDACTED"
+        export DASHSCOPE_HTTP_BASE_URL="https://maas.qianwenaiapi.com/api/v1"
+        dashscope speech-synthesis create -m cosyvoice-v2 -t "你好世界" --voice longxiaochun_v2
+        ```
+      </Tab>
+    </Tabs>
+  </Tab>
+
+  <Tab title="单向流式调用">
+    <a id="cc2a504f344s2" />
+
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/6892567871/CAEQVRiBgIDv9fShrBkiIDhmNTk5YmQ1ZDgwNzRjZjRiN2VlMTU5YzI1ZGMwMTlm4709861_20241015153444.149.svg" alt="image" width="560" />
+
+    单次调用发送的文本长度不得超过20000字符，超出限制将触发 `DashScopeError` 异常。
+
+    <Tip>
+      `synthesize`与`stream`每次调用自建会话，无需复用实例。
+    </Tip>
+
+    ```python height="500" expandable
+    # coding=utf-8
+
+    import os
+    from datetime import datetime
+
+    import dashscope
+
+    def get_timestamp():
+        now = datetime.now()
+        formatted_timestamp = now.strftime("[%Y-%m-%d %H:%M:%S.%f]")
+        return formatted_timestamp
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    client = dashscope.Client(api_key=os.environ.get('DASHSCOPE_API_KEY'))
+
+    # 模型
+    model = "cosyvoice-v3-plus"
+    # 音色
+    voice = "longanyang"
+
+    # 一次性发送待合成文本，逐块接收二进制音频
+    with open("output.mp3", "wb") as f:
+        for chunk in client.audio.tts.stream(
+            "今天天气怎么样？",
+            model=model,
+            voice=voice,
+            ws_url="wss://maas.qianwenaiapi.com/api-ws/v1/inference",
+        ):
+            print(get_timestamp() + " 二进制音频长度为：" + str(len(chunk)))
+            f.write(chunk)
+    print("语音合成完成，所有合成结果已被接收：" + get_timestamp())
+    ```
+  </Tab>
+
+  <Tab title="双向流式调用">
+    <a id="ba023aacfbr84" />
+
+    <img src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/6892567871/CAEQVRiBgMDb7PahrBkiIDVkNjEwOTMxYjEwOTRmOWFhMmI1OTRiY2Q3ZDgzZmE54709861_20241015153444.149.svg" alt="image" width="560" />
+
+    单次发送文本长度不得超过 20000 字符，且累计发送文本总长度不得超过 20 万字符。
+
+    - 流式输入时可多次调用会话的`send_text`按顺序提交文本片段。服务端接收文本片段后自动进行分句：
+
+      - 完整语句立即合成
+      - 不完整语句缓存至完整后合成
+
+      调用 `stop` 时，服务端会强制合成所有已接收但未处理的文本片段（包括未完成的句子）。
+    - 发送文本片段的间隔不得超过23秒，否则触发“request timeout after 23 seconds”异常。
+
+      若无待发送文本，需及时调用 `stop`结束任务。
+
+      <Tip>
+        请务必确保调用`stop`方法，否则可能会导致结尾部分的文本无法成功转换为语音。
+      </Tip>
+
+      > 服务端强制设定23秒超时机制，客户端无法修改该配置。
+
+    ```python height="500" expandable
+    # coding=utf-8
+    #
+    # pyaudio安装说明：
+    # 如果是macOS操作系统，执行如下命令：
+    #   brew install portaudio
+    #   pip install pyaudio
+    # 如果是Debian/Ubuntu操作系统，执行如下命令：
+    #   sudo apt-get install python-pyaudio python3-pyaudio
+    #   或者
+    #   pip install pyaudio
+    # 如果是CentOS操作系统，执行如下命令：
+    #   sudo yum install -y portaudio portaudio-devel && pip install pyaudio
+    # 如果是Microsoft Windows，执行如下命令：
+    #   python -m pip install pyaudio
+
+    import os
+    import time
+    from concurrent.futures import ThreadPoolExecutor
+    from datetime import datetime
+
+    import dashscope
+    import pyaudio
+
+    def get_timestamp():
+        now = datetime.now()
+        formatted_timestamp = now.strftime("[%Y-%m-%d %H:%M:%S.%f]")
+        return formatted_timestamp
+
+    # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+    client = dashscope.Client(api_key=os.environ.get('DASHSCOPE_API_KEY'))
+
+    # 模型
+    model = "cosyvoice-v3-plus"
+    # 音色
+    voice = "longanyang"
+
+    test_text = [
+        "流式文本语音合成SDK，",
+        "可以将输入的文本",
+        "合成为语音二进制数据，",
+        "相比于非流式语音合成，",
+        "流式合成的优势在于实时性",
+        "更强。用户在输入文本的同时",
+        "可以听到接近同步的语音输出，",
+        "极大地提升了交互体验，",
+        "减少了用户等待时间。",
+        "适用于调用大规模",
+        "语言模型（LLM），以",
+        "流式输入文本的方式",
+        "进行语音合成的场景。",
+    ]
+
+    # 创建双向流式合成会话：进入 with 上下文时自动建立连接
+    with client.audio.tts.connect(
+        model=model,
+        voice=voice,
+        format="pcm",
+        sample_rate=22050,
+        ws_url="wss://maas.qianwenaiapi.com/api-ws/v1/inference",
+    ) as session:
+        # 初始化播放器
+        player = pyaudio.PyAudio()
+        stream = player.open(format=pyaudio.paInt16, channels=1, rate=22050, output=True)
+
+        # 接收线程：迭代音频数据，实时播放
+        def receive_audio():
+            for chunk in session.audio_chunks():
+                print(get_timestamp() + " 二进制音频长度为：" + str(len(chunk)))
+                stream.write(chunk)
+
+        with ThreadPoolExecutor(max_workers=1) as pool:
+            receiver = pool.submit(receive_audio)
+            # 流式发送待合成文本
+            for text in test_text:
+                session.send_text(text)
+                time.sleep(0.1)
+            # 结束流式语音合成
+            session.stop()
+            receiver.result()
+
+        print("语音合成完成，所有合成结果已被接收：" + get_timestamp())
+        # 停止播放器
+        stream.stop_stream()
+        stream.close()
+        player.terminate()
+
+        # 首次发送文本时需建立 WebSocket 连接，因此首包延迟会包含连接建立的耗时
+        print('[Metric] 首包延迟为：{}毫秒'.format(session.first_package_delay))
+    ```
+  </Tab>
+</Tabs>

@@ -4,6 +4,10 @@
 
 # 上传文件
 
+<Tip>
+  当前接口主要用于兼容历史场景，推荐优先使用 OpenAI 兼容的 File 接口。
+</Tip>
+
 ## OpenAPI
 
 ````yaml post /files
@@ -13,7 +17,7 @@ info:
   description: 上传并管理文件，用于文档解析或批量处理。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/compatible-mode/v1
+  - url: https://maas.qianwenaiapi.com/compatible-mode/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -55,7 +59,7 @@ paths:
 
             client = OpenAI(
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
 
             # 上传文件用于文档解析
@@ -72,7 +76,7 @@ paths:
 
             const client = new OpenAI({
               apiKey: process.env.DASHSCOPE_API_KEY,
-              baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1",
+              baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1",
             });
 
             const fileObject = await client.files.create({
@@ -83,7 +87,7 @@ paths:
         - lang: curl
           label: cURL
           source: |-
-            curl -X POST "https://dashscope.aliyuncs.com/compatible-mode/v1/files" \
+            curl -X POST "https://maas.qianwenaiapi.com/compatible-mode/v1/files" \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -F 'file=@"test.txt"' \
               -F 'purpose="file-extract"'
@@ -144,7 +148,7 @@ components:
           example: file-extract
         status:
           type: string
-          description: 文件当前状态。
+          description: 文件当前状态。`uploaded`：已上传，等待处理；`processing`：处理中；`processed`：已上传完成、可用于引用，但不代表解析已完成；`error`：处理失败。解析完成前调用可能返回 `File parsing in progress`，请稍后重试。
           example: processed
         status_details:
           type: string

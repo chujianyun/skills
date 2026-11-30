@@ -15,7 +15,7 @@ info:
   description: 可灵图像生成模型支持文生图、参考图生图两种任务。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
 paths:
   /tasks/{task_id}:
     get:
@@ -80,7 +80,7 @@ paths:
         - lang: curl
           label: 查询任务结果
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:

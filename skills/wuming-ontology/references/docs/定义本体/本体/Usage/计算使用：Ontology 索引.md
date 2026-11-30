@@ -10,7 +10,7 @@ Foundry 的 Ontology 将对象存储在 Ontology 索引中，这是一种为快�
 
 Ontology 索引使用并行化的 Spark 后端读取任意大小的数据集并将其转变为 Ontology 格式。运行索引任务所使用的计算量基于计算资源（驱动程序和执行器）的数量以及索引任务本身的总墙钟时间。
 
-有关 Spark 使用如何转换为计算秒的更多信息，请参阅主要[使用类型](https://www.palantir.com/docs/foundry/resource-management/usage-types/)文档。您可以在下面找到[Ontology 索引使用的计算秒计算示例](#example-indexing-compute-calculation)。
+有关 Spark 使用如何转换为计算秒的更多信息，请参阅主要[使用类型](https://www.palantir.com/docs/zh/foundry/resource-management/usage-types/)文档。您可以在下面找到[Ontology 索引使用的计算秒计算示例](#example-indexing-compute-calculation)。
 
 ## 调查 Ontology 索引的使用情况
 

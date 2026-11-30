@@ -29,7 +29,7 @@
     **首帧特效**：对首帧图像生成特效视频。
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
       -H 'X-DashScope-Async: enable' \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \
@@ -55,7 +55,7 @@
     - 若仅提供 last\_frame\_url、template，请求将报错。
 
     ```bash
-    curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2video/video-synthesis' \
+    curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2video/video-synthesis' \
       -H 'X-DashScope-Async: enable' \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H 'Content-Type: application/json' \

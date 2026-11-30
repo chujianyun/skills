@@ -30,7 +30,7 @@ info:
   description: Wan 2.7 参考内容生视频 API。基于参考图片或视频生成表演视频，支持多模态输入（文本、图像、视频）。采用新协议，通过 media 数组传入参考内容，支持分辨率和比例参数配置，并提供增强版响应元数据。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -110,7 +110,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -171,19 +171,6 @@ components:
             $ref: "#/components/schemas/MediaItem"
           minItems: 1
           maxItems: 5
-        reference_voice:
-          type: string
-          format: uri
-          description: |-
-            用于音色参考的音频文件 URL。配合 `reference_image` 或 `reference_video` 使用，为主角指定音色。该音频仅用于音色参考，与说话内容无关。
-
-            支持格式：WAV、MP3。时长：1-10 秒。文件大小上限：15 MB。
-
-            **默认行为**：若 `reference_video` 包含音频且未指定 `reference_voice`，则使用视频原音作为音色参考。
-
-            **优先级**：若同时提供了 `reference_video` 音频和 `reference_voice`，则以 `reference_voice` 为准。
-
-            为获得最佳效果，参考音频的语言应与提示词语言一致。
     MediaItem:
       type: object
       required:
@@ -206,6 +193,17 @@ components:
           type: string
           format: uri
           description: 参考媒体文件的 URL。
+        reference_voice:
+          type: string
+          format: uri
+          description: |-
+            音频 URL，用于指定该参考素材中主体角色的音色。与 `reference_image` 或 `reference_video` 搭配使用，该音频仅参考音色，与说话内容无关。建议参考音频语种与提示词语种保持一致。
+
+            支持格式：WAV、MP3。时长：1-10 秒。文件大小上限：15 MB。
+
+            **默认行为**：若 `reference_video` 本身包含音频，但未指定 `reference_voice`，默认使用视频原声。
+
+            **优先级**：若同时传入 `reference_video`（含音频）和 `reference_voice`，则优先使用 `reference_voice` 的音色，覆盖视频原声。
     Wan27RefToVideoParameters:
       type: object
       description: Wan 2.7 参考内容生视频的生成参数。

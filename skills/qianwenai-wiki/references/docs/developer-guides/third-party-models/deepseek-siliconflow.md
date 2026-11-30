@@ -10,14 +10,14 @@
 
 ## 服务开通
 
-1. 前往[千问AI平台控制台](https://www.qianwenai.com/models)，搜索 deepseek，找到 SiliconFlow DeepSeek 模型卡片，单击立即开通；
+1. 前往[模型市场](https://www.qianwenai.com/models)，搜索 deepseek，找到 SiliconFlow DeepSeek 模型卡片，单击立即开通；
 2. 在弹窗内确认开通及授权。
 
 完成以上步骤即可调用硅基流动提供的 DeepSeek 模型服务。
 
 ## 快速开始
 
-deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参数设置思考与非思考模式。运行以下代码快速调用思考模式的 deepseek-v3.2 模型。
+siliconflow/deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参数设置思考与非思考模式。运行以下代码快速调用思考模式的 siliconflow/deepseek-v3.2 模型。
 
 需要已获取API Key并完成安装SDK。如果通过SDK调用，需要配置API Key到环境变量。
 
@@ -39,7 +39,7 @@ deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参
         client = OpenAI(
           # 如果没有配置环境变量，请用千问AI平台API Key替换：api_key="sk-xxx"
           api_key=os.getenv("DASHSCOPE_API_KEY"),
-          base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+          base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
         )
 
         messages = [{"role": "user", "content": "你是谁"}]
@@ -114,11 +114,11 @@ deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参
         import OpenAI from "openai";
         import process from 'process';
 
-        // ��始化OpenAI客户端
+        // 初始化OpenAI客户端
         const openai = new OpenAI({
           // 如果没有配置环境变量，请用千问AI平台API Key替换：apiKey: "sk-xxx"
           apiKey: process.env.DASHSCOPE_API_KEY,
-          baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+          baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
         });
 
         let reasoningContent = ''; // 完整思考过程
@@ -211,7 +211,7 @@ deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参
         ### 示例代码
 
         ```bash
-        curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+        curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -d '{
@@ -391,10 +391,10 @@ deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参
         ```text
         ====================思考过程====================
 
-        唔，用户问了一个简单的自我介绍问题。这种问题很常见，需要快速清晰地表明身份和功能。考虑用轻松友好的语气介绍自己是DeepSeek-V3，并说明由深度求索公司创造。可以加上能提供的帮助类型，比如解答问题、聊天、学习辅导等，最后用表情符号增加亲和力。不需要过多解释，保持简洁明了就好。
+        唔，用户问了一个简单的自我介绍问题。这种问题很常见，需要快速清晰地表明身份和功能。考虑用轻松友好的语气介绍自己是DeepSeek，并说明由深度求索公司创造。可以加上能提供的帮助类型，比如解答问题、聊天、学习辅导等，最后用表情符号增加亲和力。不需要过多解释，保持简洁明了就好。
         ====================完整回复====================
 
-        DeepSeek-V3，一个由深度求索公司创造的智能助手！我可以帮助你解答各种问题、提供建议、进行知识查询，甚至陪你聊天！无论是学习、工作还是日常生活中的疑问，尽管问我吧~有什么我可以帮你的吗？
+        DeepSeek，一个由深度求索公司创造的智能助手！我可以帮助你解答各种问题、提供建议、进行知识查询，甚至陪你聊天！无论是学习、工作还是日常生活中的疑问，尽管问我吧~有什么我可以帮你的吗？
         ```
       </Tab>
 
@@ -402,7 +402,7 @@ deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参
         ### 示例代码
 
         ```bash
-        curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/text-generation/generation" \
+        curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/text-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "X-DashScope-SSE: enable" \
@@ -458,7 +458,7 @@ deepseek-v3.2 是 DeepSeek 系列最新模型，支持通过`enable_thinking`参
 
 siliconflow/deepseek-v3.2 模型在代码和数学等任务上表现优异，且价格最低，推荐优先使用。
 
-模型上下文长度与价格信息请参见[千问AI平台控制台](https://www.qianwenai.com/models)。
+模型上下文长度与价格信息请参见[模型市场](https://www.qianwenai.com/models)。
 
 按照模型的输入与输出 Token 计费。
 

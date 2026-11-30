@@ -29,8 +29,8 @@ info:
   description: Wan2.7 图像生成与编辑 API，支持文生图、多图编辑、边界框交互式编辑以及图像集生成。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
-    description: 北京
+  - url: https://maas.qianwenaiapi.com/api/v1
+    description: 千问AI平台 API 端点
 security:
   - BearerAuth: []
 paths:
@@ -106,7 +106,7 @@ paths:
           source: |-
             # 将 {task_id} 替换为上一次 API 调用返回的 task_id 值。
             # task_id 在 24 小时内有效。
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -213,11 +213,11 @@ components:
 
             **注意：** `n` 的值直接影响费用。费用 = 单价 × 成功生成的图像数量。
 
-            - 未启用图像集模式（`enable_sequential=false`）：表示生成图像的数量，范围 1–4，默认为 4。
+            - 未启用图像集模式（`enable_sequential=false`）：表示生成图像的数量，范围 1–4，默认为 1。
             - 启用图像集模式（`enable_sequential=true`）：表示最多生成的图像数量，范围 1–12，默认为 12。实际数量由模型决定，不超过 `n`。
           minimum: 1
           maximum: 12
-          default: 4
+          default: 1
         enable_sequential:
           type: boolean
           description: |-
@@ -274,7 +274,7 @@ components:
               ratio: 15.00%
         watermark:
           type: boolean
-          description: 在图像右下角添加固定文字水印"AI Generated"。
+          description: 在图像右下角添加固定文字水印"AI生成"。
           default: false
         seed:
           type: integer

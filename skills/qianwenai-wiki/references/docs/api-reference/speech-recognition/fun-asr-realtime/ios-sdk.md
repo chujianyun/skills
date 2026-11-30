@@ -2,91 +2,69 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Fun-ASR 实时语音识别 iOS SDK
+# Fun-ASR-Realtime实时语音识别iOS SDK
 
-> 本文档提供了Fun-ASR实时语音识别iOS SDK的详细使用指南，帮助您将语音转换为文本。
-
-**使用指南**： 模型选择请参见[实时语音识别](/developer-guides/speech/asr-realtime)。
+> 本文档提供了Fun-ASR-Realtime实时语音识别iOS SDK的详细使用指南，帮助您将语音转换为文本。
 
 ## 快速开始
 
-### 前提条件
+1. **获取API Key：**[获取与配置 API Key](/api-reference/preparation/api-key)
+2. **下载SDK并运行示例代码：**
 
-- 已[获取API Key](/api-reference/preparation/api-key)并[配置到环境变量](/api-reference/preparation/export-api-key-env)
-- 已下载iOS SDK（请联系服务支持获取下载链接）
+   - [下载最新SDK整合包](/api-reference/realtime-api/sdk-download)。
+   - 解压 ZIP 包，将其中的 nuisdk.xcframework 添加到工程。
+   - 在 Build Phases → Link Binary With Libraries 中添加 nuisdk.xcframework。
+   - 在 General → Frameworks, Libraries, and Embedded Content 中将 nuisdk.xcframework 设置为 Embed & Sign。
+   - 用 Xcode 打开示例工程。示例代码位于`DashFunAsrSpeechTranscriberViewController.m`，替换 API Key 后体验功能。
 
-### SDK集成
+### 调用步骤
 
-1. 解压下载的压缩包，找到 `nuisdk.framework`
-2. 将 `nuisdk.framework` 拖入Xcode项目中，在 **Build Phases** → **Link Binary With Libraries** 中添加该framework
-3. 在 **General** → **Frameworks, Libraries, and Embedded Content** 中将 `nuisdk.framework` 设置为 **Embed & Sign**
-4. 打开 `example` 目录下的示例项目进行参考
+1. 初始化 SDK
+2. 按业务需求设置参数：通过`nui_initialize`接口设置连接与控制参数；通过`nui_set_params`接口设置语音识别效果参数。
+3. 调用`nui_dialog_start`启动识别流程。
+4. 在`onNuiAudioStateChanged`回调中，根据音频状态开启录音设备。
+5. 在`onNuiNeedAudioData`回调中持续提供录音数据，或者通过`nui_update_audio_data`持续推送录音数据。
+6. 在`onNuiEventCallback`回调中监听事件并获取语音识别结果。
+7. 调用`nui_dialog_cancel`停止识别，并通过监听EVENT\_TRANSCRIBER\_COMPLETE事件确认识别已结束。
+8. 当识别功能不再使用时，调用`nui_release`接口释放 SDK 资源。
 
-示例代码中的主要类为 `DashFunAsrSpeechTranscriberViewController`。
+## 请求参数
 
-### 调用流程
+### 连接与控制参数
 
-<Steps>
-  <Step title="初始化 SDK">
-    调用 `nui_initialize` 完成SDK初始化，传入连接与控制参数。
-  </Step>
+通过在`nui_initialize`接口的`parameters`参数中传入一个JSON字符串来配置。
 
-  <Step title="设置参数">
-    调用 `nui_set_params` 设置语音识别效果参数（模型、采样率、音频格式等）。
-  </Step>
-
-  <Step title="启动识别流程">
-    调用 `nui_dialog_start` 启动识别流程。
-  </Step>
-
-  <Step title="开启录音设备">
-    在 `onNuiAudioStateChanged` 回调中监听 `STATE_OPEN` 状态，收到后开启录音设备。
-  </Step>
-
-  <Step title="持续提供录音数据">
-    在 `onNuiNeedAudioData` 回调中持续将录音数据填入提供的缓冲区。
-  </Step>
-
-  <Step title="监听事件并获取识别结果">
-    在 `onNuiEventCallback` 回调中监听各类事件，并通过 `asr_result` 参数获取语音识别结果。
-  </Step>
-
-  <Step title="停止识别">
-    调用 `nui_dialog_cancel` 停止识别，并监听 `EVENT_TRANSCRIBER_COMPLETE` 事件确认结束。
-  </Step>
-
-  <Step title="释放SDK资源">
-    调用 `nui_release` 释放SDK资源。
-  </Step>
-</Steps>
-
-## 连接与控制参数
-
-通过 `nui_initialize` 方法传入以下JSON格式的连接参数：
+\*\*参数示例：\*\*以下为 JSON 字符串示例，参数未完整列出。请按实际需求在编码时补充：
 
 ```json
 {
-    "url": "wss://dashscope.aliyuncs.com/api-ws/v1/inference",
+    "url": "wss://maas.qianwenaiapi.com/api-ws/v1/inference",
     "apikey": "st-****",
     "device_id": "my_device_id",
     "service_mode": "1"
 }
 ```
 
-| 参数                   | 类型     | 必须 | 说明                                                                        |
-| -------------------- | ------ | -- | ------------------------------------------------------------------------- |
-| url                  | String | 是  | 固定为 `wss://dashscope.aliyuncs.com/api-ws/v1/inference`                    |
-| apikey               | String | 是  | API Key，建议使用[临时API Key](/api-reference/more/generate-a-temporary-api-key) |
-| service\_mode        | String | 是  | 实时语音识别固定为 `"1"`                                                           |
-| device\_id           | String | 是  | 唯一终端用户标识字符串                                                               |
-| debug\_path          | String | 否  | 日志文件路径，`save_log=YES` 时生效，本地最多保留两个日志文件                                    |
-| save\_wav            | String | 否  | 是否保存调试音频。默认 `"false"`                                                     |
-| max\_log\_file\_size | int    | 否  | 日志文件最大字节数。默认 `104857600`（100 MiB）                                         |
-| log\_track\_level    | int    | 否  | 日志回调过滤级别。默认 `2`。取值：`0`=VERBOSE \~ `5`=NONE                                |
+**参数说明**
 
-## 语音识别效果参数
+| **参数**                  | **类型**   | **是否必须** | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| ----------------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `url`                   | `String` | 是        | 服务地址，固定为 `wss://maas.qianwenaiapi.com/api-ws/v1/inference`。                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `apikey`                | `String` | 是        | API Key。                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `service_mode`          | `String` | 是        | 运行模式。实时语音识别固定为 `"1"`。                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
+| `device_id`             | `String` | 是        | 用于标识终端用户的唯一字符串，可设为应用内用户ID或客户端生成的设备唯一标识符。此ID主要用于日志追踪和问题排查。                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `audio_update_manually` | `String` | 否        | 是否启用主动推送音频数据模式。默认值：`"false"`。 设为 `"true"`，且 SDK 版本支持端侧音频能力（如 AEC、VAD）时，默认启用端侧音频能力。                                                                                                                                                                                                                                                                                                                                                                                             |
+| `workspace`             | `String` | 否        | 端侧资源文件的存储路径。当 `audio_update_manually` 设为 `"true"` 且启用端侧音频能力（如 AEC、VAD）时，必须设置此参数。                                                                                                                                                                                                                                                                                                                                                                                               |
+| `debug_path`            | `String` | 否        | 日志文件的存储路径。 此参数仅在调用`nui_initialize`接口时将`save_log`设为`YES`时生效。此时必须设置日志文件路径，否则将报错。 本地最多保留两个日志文件。                                                                                                                                                                                                                                                                                                                                                                                   |
+| `save_wav`              | `String` | 否        | 是否保存调试用的音频文件。音频文件保存于`debug_path`下。 默认值："false"。 取值范围： <ul><li> "true"：是 </li><li> "false"：否 </li></ul> 此参数仅在调用`nui_initialize`接口时将`save_log`设为true时生效。 同时，`debug_path`也必须被设置。                                                                                                                                                                                                                                                                                                  |
+| `max_log_file_size`     | `int`    | 否        | 设定日志文件的最大字节数。 此参数仅在调用`nui_initialize`接口时将`save_log`设为`YES`时生效。 默认值：104857600（100 \* 1024 \* 1024 字节, 即 100MiB）。                                                                                                                                                                                                                                                                                                                                                                |
+| `log_track_level`       | `int`    | 否        | 控制通过日志回调（`onNuiLogTrackCallback`）对外发送的日志内容的过滤级别。 默认值：2。 取值范围： <ul><li> 0：LOG\_LEVEL\_VERBOSE </li><li> 1：LOG\_LEVEL\_DEBUG </li><li> 2：LOG\_LEVEL\_INFO </li><li> 3：LOG\_LEVEL\_WARNING </li><li> 4：LOG\_LEVEL\_ERROR </li><li> 5：LOG\_LEVEL\_NONE（表示关闭此功能） </li></ul> 注意：`log_track_level`与`level`（通过`nui_initialize`接口设置）共同决定最终回调的日志。一条日志的级别数值必须同时大于或等于`log_track_level`和`level`的值，才会被回调。例如，`log_track_level`设为2 (INFO)，`level`设为3 (WARNING)，则只有WARNING及以上级别（数值>=3）的日志才会被回调。 |
 
-通过 `nui_set_params` 方法传入以下JSON格式的识别参数：
+### 语音识别效果参数
+
+通过在`nui_set_params`接口的`params`参数中传入一个JSON字符串来配置。
+
+\*\*参数示例：\*\*以下为 JSON 字符串示例，参数未完整列出。请按实际需求在编码时补充：
 
 ```json
 {
@@ -94,33 +72,28 @@
     "nls_config": {
         "model": "fun-asr-realtime",
         "sr_format": "pcm",
-        "sample_rate": "16000",
-        "parameters": {
-            "speech_noise_threshold": 0.0
-        }
+        "sample_rate": "16000"
     }
 }
 ```
 
-| 参数                                              | 类型             | 必须 | 说明                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| ----------------------------------------------- | -------------- | -- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| service\_type                                   | int            | 是  | 固定为 `4`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| nls\_config                                     | object         | 是  | 语音识别核心配置对象                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
-| nls\_config.model                               | string         | 是  | 语音识别模型名称                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-| nls\_config.sr\_format                          | string         | 是  | 音频格式，支持 `pcm` / `wav` / `opus`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
-| nls\_config.sample\_rate                        | int            | 是  | 采样率（Hz）。8k 模型仅支持 8000 Hz，其他模型支持任意采样率。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| nls\_config.semantic\_punctuation\_enabled      | boolean        | 否  | 断句模式。默认 `false`（VAD断句）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
-| nls\_config.max\_sentence\_silence              | int            | 否  | VAD静音阈值（ms）。默认 `800`，范围 `[200, 6000]`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
-| nls\_config.multi\_threshold\_mode\_enabled     | boolean        | 否  | 防过长切割模式。默认 `false`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
-| nls\_config.heartbeat                           | boolean        | 否  | 保持长连接。默认 `false`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
-| nls\_config.vocabulary\_id                      | string         | 否  | 热词词表ID。参见[自定义热词](/developer-guides/speech/improve-recognition-accuracy)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| nls\_config.language\_hints                     | array\[string] | 否  | 识别语言代码。不设置时自动检测语言。不同模型支持的语言代码如下：<br /> **fun-asr-realtime、fun-asr-realtime-2025-11-07**：`zh`（中文）、`en`（英文）、`ja`（日语）、`ko`（韩语）、`vi`（越南语）、`th`（泰语）、`id`（印尼语）、`ms`（马来语）、`tl`（菲律宾语）、`hi`（印地语）、`ar`（阿拉伯语）、`fr`（法语）、`de`（德语）、`es`（西班牙语）、`pt`（葡萄牙语）、`ru`（俄语）、`it`（意大利语）、`nl`（荷兰语）、`sv`（瑞典语）、`da`（丹麦语）、`fi`（芬兰语）、`no`（挪威语）、`el`（希腊语）、`pl`（波兰语）、`cs`（捷克语）、`hu`（匈牙利语）、`ro`（罗马尼亚语）、`bg`（保加利亚语）、`hr`（克罗地亚语）、`sk`（斯洛伐克语）<br /> **fun-asr-realtime-2026-02-28**：`zh`（中文）、`en`（英文）、`ja`（日语）<br /> **fun-asr-realtime-2025-09-15**：`zh`（中文）、`en`（英文）<br /> **fun-asr-flash-8k-realtime、fun-asr-flash-8k-realtime-2026-01-28**：`zh`（中文） |
-| nls\_config.parameters                          | object         | 否  | 配置其他参数，内容为JSON Object格式                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
-| nls\_config.parameters.speech\_noise\_threshold | float          | 否  | 语音噪声检测阈值，用于调节VAD灵敏度。取值范围：`[-1.0, 1.0]`。接近 -1：更多噪声可能被识别为语音；接近 +1：部分语音可能被过滤为噪声                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+**参数说明**
 
-<Warning>
-  `speech_noise_threshold` 是高级参数，微小的调整会显著影响识别质量。建议以 0.1 为步长逐步调整，并充分测试。
-</Warning>
+| **一级参数**                                  | **类型**          | **是否必须** | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| ----------------------------------------- | --------------- | -------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `service_type`                            | `int`           | 是        | 语音服务类型。实时语音识别固定为 `4`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `nls_config`                              | `object`        | 是        | 语音识别核心配置对象，包含模型选择、识别效果控制等关键参数。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `nls_config.model`                        | `string`        | 是        | 模型名称。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `nls_config.sr_format`                    | `string`        | 是        | 音频格式。 取值范围： <ul><li>`pcm`</li><li>`opus`</li></ul> **提示：** 传入 PCM 格式的音频数据时，如果将该参数设为 `opus`，SDK 会在内部完成 Opus 编码。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
+| `nls_config.sample_rate`                  | `int`           | 是        | 采样率（Hz）。 取值范围：8k模型仅支持 8000 Hz，其他模型支持任意采样率。 **提示：** 启用端侧音频能力（如 AEC、VAD）时，不支持 8000 Hz。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `nls_config.max_sentence_silence`         | `int`           | 否        | VAD 断句静音阈值（ms）。当一段语音后的静音时长超过该阈值时，系统会判定该句子已结束。 默认值：1300。 取值范围：\[200, 6000]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `nls_config.multi_threshold_mode_enabled` | `boolean`       | 否        | 是否启用多阈值模式。启用后可防止 VAD 断句切割过长。 默认值：false。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| `nls_config.heartbeat`                    | `boolean`       | 否        | 是否启用心跳包。 默认值：false。 <ul><li>true：在持续发送静音音频的情况下，可保持与服务端的连接不中断。</li><li>false（默认）：即使持续发送静音音频，连接也将在一定时间后因超时而断开。</li></ul> 静音音频指的是在音频文件或数据流中没有声音信号的内容。静音音频可以通过多种方法生成，例如使用音频编辑软件如Audacity或Adobe Audition，或者通过命令行工具如FFmpeg。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `nls_config.vocabulary_id`                | `string`        | 否        | 预编译热词列表 ID。 需预先调用创建热词列表接口生成，识别时传入该 ID 即可使用列表中的热词。 适用于词汇已知且相对稳定、需要跨请求复用同一词表的场景。 使用方法请参见[预编译热词](/developer-guides/speech/improve-recognition-accuracy#预编译热词)。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `nls_config.language_hints`               | `array[string]` | 否        | 待识别音频语种。无默认值，不设置时模型自动识别。 仅支持设置 1 个值，设置多个时仅第一个生效。 <ul><li>fun-asr-realtime：</li></ul> <ul><li>zh: 中文</li><li>en: 英文</li><li>ja: 日语</li><li>ko：韩语</li><li>vi：越南语</li><li>th：泰语</li><li>id：印尼语</li><li>ms：马来语</li><li>tl：菲律宾语</li><li>hi：印地语</li><li>ar：阿拉伯语</li><li>fr：法语</li><li>de：德语</li><li>es：西班牙语</li><li>pt：葡萄牙语</li><li>ru：俄语</li><li>it：意大利语</li><li>nl：荷兰语</li><li>sv：瑞典语</li><li>da：丹麦语</li><li>fi：芬兰语</li><li>no：挪威语</li><li>el：希腊语</li><li>pl：波兰语</li><li>cs：捷克语</li><li>hu：匈牙利语</li><li>ro：罗马尼亚语</li><li>bg：保加利亚语</li><li>hr：克罗地亚语</li><li>sk：斯洛伐克语</li><li>fun-asr-realtime-2026-02-28：</li></ul> <ul><li>zh: 中文</li><li>en: 英文</li><li>ja: 日语</li><li>fun-asr-flash-8k-realtime、fun-asr-flash-8k-realtime-2026-01-28：</li></ul> <ul><li>zh: 中文</li></ul> |
+| `nls_config.speech_noise_threshold`       | `float`         | 否        | 语音与噪音的判定阈值，用于调整语音活动检测（VAD）的灵敏度。 取值范围：\[-1.0, 1.0]。 取值说明： <ul><li>取值越接近 -1：降低噪音判定阈值，噪音被识别为语音的概率增大，可能导致更多噪音被转写</li><li>取值越接近 +1：提高噪音判定阈值，语音被误判为噪音的概率增大，可能导致部分语音被过滤</li></ul> 此参数为高级配置参数，调整可能显著影响识别效果，建议： <ul><li>调整前充分测试验证效果</li><li>根据实际音频环境小幅度调整（建议步长 0.1）</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| `nls_config.special_word_filter`          | `object`        | 否        | 指定在语音识别过程中需要处理的敏感词，并支持对不同敏感词设置不同的处理方式。详情请参见[敏感词过滤](/developer-guides/speech/asr-realtime#敏感词过滤)。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| `nls_config.enable_connection_fast_check` | `BOOL`          | 否        | 是否启用快速网络检测，以便尽快反馈断网情况。默认值：`NO`。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
 
 ## 关键接口
 
@@ -128,111 +101,196 @@
 
 #### nui\_initialize
 
-初始化SDK，传入连接参数。
+初始化语音识别SDK实例。SDK为单例模式，在调用 `nui_release` 前禁止重复初始化。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(NuiResultCode) nui_initialize:(const char *)parameters
                        logLevel:(NuiSdkLogLevel)level
                         saveLog:(BOOL)save_log;
 ```
 
-| 参数         | 类型             | 说明             |
-| ---------- | -------------- | -------------- |
-| parameters | const char\*   | JSON格式的连接参数字符串 |
-| level      | NuiSdkLogLevel | 日志级别           |
-| save\_log  | BOOL           | 是否保存日志到本地文件    |
+**参数说明**
 
-返回值：`NuiResultCode` 错误码。
+| **参数**       | **类型**           | **说明**                                                                      |
+| ------------ | ---------------- | --------------------------------------------------------------------------- |
+| `parameters` | `char*`          | JSON字符串，包含鉴权、连接和调试参数。参见连接与控制参数。                                             |
+| `level`      | `NuiSdkLogLevel` | 控制SDK自身日志的打印级别。                                                             |
+| `save_log`   | `BOOL`           | 是否保存本地日志。若为`YES`，须在连接与控制参数通过`debug_path`指定路径，并可通过`max_log_file_size`设置文件大小。 |
 
 #### nui\_set\_params
 
-设置语音识别效果参数。
+以JSON格式设置语音识别效果参数。在 `nui_dialog_start` 之前调用。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(NuiResultCode) nui_set_params:(const char *)params;
 ```
 
-| 参数     | 类型           | 说明             |
-| ------ | ------------ | -------------- |
-| params | const char\* | JSON格式的识别参数字符串 |
+**参数说明**
 
-返回值：`NuiResultCode` 错误码。
+| **参数**   | **类型**  | **说明**    |
+| -------- | ------- | --------- |
+| `params` | `char*` | 语音识别效果参数。 |
 
 #### nui\_dialog\_start
 
-启动语音识别流程。
+开始识别。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(NuiResultCode) nui_dialog_start:(NuiVadMode)vad_mode
                       dialogParam:(const char *)dialog_params;
 ```
 
-| 参数             | 类型           | 说明                           |
-| -------------- | ------------ | ---------------------------- |
-| vad\_mode      | NuiVadMode   | 固定使用 `MODE_P2T`              |
-| dialog\_params | const char\* | 可在此传入更新后的 apikey（临时Key过期时使用） |
+**参数说明**
 
-`dialog_params` 示例：
+| **参数**          | **类型**       | **说明**                                                                                                                                                     |
+| --------------- | ------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `vad_mode`      | `NuiVadMode` | VAD模式。固定为`MODE_P2T`。                                                                                                                                       |
+| `dialog_params` | `char*`      | 如果连接与控制参数的`apikey`参数使用的是[临时API Key](/api-reference/more/generate-a-temporary-api-key)，当其过期时，可在此处更新。如果需要通过上下文增强来提升识别准确率，也可在此处传入上下文。 内容为JSON格式： 示例 1 请参见表格下方 |
 
-```json
+**示例 1（说明）**：
+
+```json expandable
 {
-  "apikey": "st-****"
+  "apikey": "st-****",
+  "input_context": [
+    {
+      "role": "user",
+      "content": [
+        {
+          "text": "xxxxx",
+          "type": "input_text"
+        }
+      ]
+    }
+  ]
 }
 ```
 
-返回值：`NuiResultCode` 错误码。
-
 #### nui\_dialog\_cancel
 
-停止语音识别。
+结束识别或者立即取消当前交互。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(NuiResultCode) nui_dialog_cancel:(BOOL)force;
 ```
 
-| 参数    | 类型   | 说明                                    |
-| ----- | ---- | ------------------------------------- |
-| force | BOOL | `YES`：立即结束，不等待最终识别结果；`NO`：等待完整识别结果后结束 |
+**参数说明**
 
-返回值：`NuiResultCode` 错误码。
+| **参数**  | **类型** | **说明**                                                                                           |
+| ------- | ------ | ------------------------------------------------------------------------------------------------ |
+| `force` | `BOOL` | 是否强制结束而忽略最终结果。 <ul><li> `YES`：不等待服务端返回最终识别结果就立即结束任务。 </li><li> `NO`：结束任务，但是会等待完整结果返回。 </li></ul> |
+
+#### nui\_dialog\_action
+
+发送运行时动作，通知端侧 AEC 播放状态。
+
+**方法签名**
+
+```objectc
+-(NuiResultCode) nui_dialog_action:(const char *)action_params;
+```
+
+**参数说明**
+
+| **参数**                  | **类型**   | **说明**                                                                                                        |
+| ----------------------- | -------- | ------------------------------------------------------------------------------------------------------------- |
+| `action_params`         | `char*`  | 包含运行时动作的 JSON 字符串。                                                                                            |
+| `action_params.type`    | `String` | 固定为 `"action"`。                                                                                               |
+| `action_params.command` | `String` | <ul><li>`play_start`：使用端侧 AEC 时，通知 SDK 播放器开始播放音频。</li><li>`play_over`：使用端侧 AEC 时，通知 SDK 播放器已结束播放音频。</li></ul> |
+
+#### nui\_update\_audio\_data
+
+当 `audio_update_manually` 设为 `"true"` 时，录音数据不再通过 `onNuiNeedAudioData` 填入，而是通过此接口主动推送。
+
+**方法签名**
+
+```objectc
+-(NuiResultCode) nui_update_audio_data:(const char *)data
+                                    Len:(int)length
+                              FirstPack:(BOOL)first_pack;
+```
+
+**参数说明**
+
+| **参数**       | **类型**         | **说明**       |
+| ------------ | -------------- | ------------ |
+| `data`       | `const char *` | 推送的音频数据。     |
+| `length`     | `int`          | 推送的音频数据的字节数。 |
+| `first_pack` | `BOOL`         | 无需关注此参数。     |
+
+#### nui\_push\_reference\_data
+
+当 `audio_update_manually` 设为 `"true"` 且启用端侧 AEC 回声消除能力时，需要通过此接口推送播放器播放的音频数据作为参考信号。
+
+**方法签名**
+
+```objectc
+-(NuiResultCode) nui_push_reference_data:(const char *)data
+                                     Len:(int)length
+                               FirstPack:(BOOL)first_pack;
+```
+
+**参数说明**
+
+| **参数**       | **类型**         | **说明**       |
+| ------------ | -------------- | ------------ |
+| `data`       | `const char *` | 推送的音频数据。     |
+| `length`     | `int`          | 推送的音频数据的字节数。 |
+| `first_pack` | `BOOL`         | 无需关注此参数。     |
 
 #### nui\_release
 
-释放SDK资源。
+释放SDK所有内部资源，并强制终止所有正在进行的任务。此方法调用后，SDK实例将变为不可用状态，如需再次使用，必须重新调用 `nui_initialize` 进行初始化。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(NuiResultCode) nui_release;
 ```
 
-返回值：`NuiResultCode` 错误码。
-
 #### nui\_get\_version
 
-获取SDK版本号。
+获得当前SDK版本信息。此接口需在 `nui_initialize` 之后调用才有返回值。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(const char*) nui_get_version;
 ```
 
-返回值：当前SDK版本字符串。
+**返回值说明**
+
+当前SDK版本信息。
 
 #### nui\_get\_all\_response
 
-获取完整的事件信息。
+获得当前事件回调的完整信息。
 
-```objectivec
+**方法签名**
+
+```objectc
 -(const char*) nui_get_all_response;
 ```
 
-返回值：包含完整事件信息的JSON字符串。
+**返回值说明**
 
-### NeoNuiSdkDelegate
+JSON字符串格式的完整事件信息。
 
-#### onNuiEventCallback
+### NeoNuiSdkDelegate：监听回调
 
-监听识别事件并获取识别结果。
+#### onNuiEventCallback：监听事件和语音识别结果
 
-```objectivec
+**方法签名**
+
+```objectc
 -(void) onNuiEventCallback:(NuiCallbackEvent)nuiEvent
                     dialog:(long)dialog
                  kwsResult:(const char *)wuw
@@ -241,65 +299,95 @@
                    retCode:(int)code;
 ```
 
-| 参数          | 类型               | 说明                                                                               |
-| ----------- | ---------------- | -------------------------------------------------------------------------------- |
-| nuiEvent    | NuiCallbackEvent | 事件类型，见下方事件列表                                                                     |
-| dialog      | long             | 会话标识，可忽略                                                                         |
-| wuw         | const char\*     | 唤醒词，实时识别场景可忽略                                                                    |
-| asr\_result | const char\*     | 语音识别结果                                                                           |
-| finish      | BOOL             | 是否为最终结果                                                                          |
-| code        | int              | 错误码，仅在 `EVENT_ASR_ERROR` 时有效，参见[错误信息](/api-reference/preparation/error-messages) |
+**参数说明**
 
-#### onNuiAudioStateChanged
+| **参数**       | **类型**             | **说明**                        |
+| ------------ | ------------------ | ----------------------------- |
+| `nuiEvent`   | `NuiCallbackEvent` | 回调事件。                         |
+| `dialog`     | `long`             | 会话编码，无需关注该参数。                 |
+| `wuw`        | `char*`            | 语音唤醒功能。无需关注该参数。               |
+| `asr_result` | `char*`            | 语音识别结果。                       |
+| `finish`     | `BOOL`             | 本轮识别是否结束标志。                   |
+| `code`       | `int`              | 仅在出现 `EVENT_ASR_ERROR` 事件时有效。 |
 
-监听录音设备状态变化。
+#### onNuiAudioStateChanged：监听音频状态
 
-```objectivec
+SDK 通过此回调通知何时应该开始或停止录音。
+
+**方法签名**
+
+```objectc
 -(void) onNuiAudioStateChanged:(NuiAudioState)state;
 ```
 
-| NuiAudioState 取值 | 说明                |
-| ---------------- | ----------------- |
-| STATE\_OPEN      | 需要开启录音设备并开始录音     |
-| STATE\_PAUSE     | 需要停止录音（暂停）        |
-| STATE\_CLOSE     | SDK已释放，需要完全关闭录音设备 |
+**NuiAudioState状态说明**
 
-#### onNuiNeedAudioData
+| **参数**        | **说明**                |
+| ------------- | --------------------- |
+| `STATE_OPEN`  | 交互启动，可以打开录音设备进行录音。    |
+| `STATE_PAUSE` | 交互停止，可以停止录音。          |
+| `STATE_CLOSE` | SDK 实例已释放，可以彻底关闭录音设备。 |
 
-SDK请求录音数据时触发，需将录音数据填入提供的缓冲区。
+#### onNuiNeedAudioData：填充待识别音频数据
 
-```objectivec
+开始识别后，该回调被连续触发，需在其中提供待识别音频数据。
+
+**方法签名**
+
+```objectc
 -(int) onNuiNeedAudioData:(char *)audioData length:(int)len;
 ```
 
-| 参数        | 类型     | 说明           |
-| --------- | ------ | ------------ |
-| audioData | char\* | 需要填充的音频数据缓冲区 |
-| len       | int    | 需要填充的字节数     |
+**参数说明**
 
-#### onNuiLogTrackCallback
+| **参数**      | **类型**   | **说明**       |
+| ----------- | -------- | ------------ |
+| `audioData` | `char *` | 填充的音频数据。     |
+| `len`       | `int`    | 填充的音频数据的字节数。 |
 
-接收SDK日志回调。
+#### onNuiAssistEventCallback：辅助数据和信息结果
 
-```objectivec
+此回调用于接收 SDK 内部的辅助事件和相关数据。
+
+**方法签名**
+
+```objectc
+-(void) onNuiAssistEventCallback:(NuiCallbackEvent)nuiEvent
+                            info:(char*)info
+                         infoLen:(int)info_len
+                          buffer:(char*)buffer
+                             len:(int)len;
+```
+
+**参数说明**
+
+| **参数**     | **类型**             | **说明**                  |
+| ---------- | ------------------ | ----------------------- |
+| `nuiEvent` | `NuiCallbackEvent` | 回调事件。                   |
+| `info`     | `char *`           | 无需关注此参数。                |
+| `info_len` | `int`              | 无需关注此参数。                |
+| `buffer`   | `char *`           | 辅助数据，例如 AEC 回声消除后的音频数据。 |
+| `len`      | `int`              | 辅助数据的字节数。               |
+
+#### onNuiLogTrackCallback：监听追踪日志
+
+此回调用于接收 SDK 内部的详细日志，方便进行问题定位和调试。
+
+```objectc
 -(void) onNuiLogTrackCallback:(NuiSdkLogLevel)level
                    logMessage:(const char *)log;
 ```
 
-| 参数    | 类型             | 说明   |
-| ----- | -------------- | ---- |
-| level | NuiSdkLogLevel | 日志级别 |
-| log   | const char\*   | 日志内容 |
+### NuiCallbackEvent：事件类型
 
-### NuiCallbackEvent 事件说明
-
-| 事件                           | 说明                  |
-| ---------------------------- | ------------------- |
-| EVENT\_TRANSCRIBER\_STARTED  | 任务启动成功              |
-| EVENT\_VAD\_START            | 任务启动后即触发，不代表检测到人声起点 |
-| EVENT\_VAD\_END              | 检测到人声终点             |
-| EVENT\_ASR\_PARTIAL\_RESULT  | 语音识别中间结果            |
-| EVENT\_ASR\_ERROR            | 语音识别过程中出现错误         |
-| EVENT\_MIC\_ERROR            | 因连续2秒未收到任何音频数据而触发   |
-| EVENT\_SENTENCE\_END         | 检测到一句话结束，返回完整识别结果   |
-| EVENT\_TRANSCRIBER\_COMPLETE | 语音识别结束              |
+| **事件**                       | **说明**                   |
+| ---------------------------- | ------------------------ |
+| `EVENT_TRANSCRIBER_STARTED`  | 任务启动成功。                  |
+| `EVENT_VAD_START`            | 任务启动后即触发该事件。不代表检测到人声起点。  |
+| `EVENT_VAD_END`              | 检测到人声终点。                 |
+| `EVENT_ASR_PARTIAL_RESULT`   | 语音识别中间结果。                |
+| `EVENT_ASR_ERROR`            | 语音识别过程中出现错误。             |
+| `EVENT_MIC_ERROR`            | 因连续2秒未收到任何音频数据而触发。       |
+| `EVENT_SENTENCE_END`         | 检测到一句话结束，此时会返回一句完整的识别结果。 |
+| `EVENT_TRANSCRIBER_COMPLETE` | 语音识别结束。                  |
+| `EVENT_AEC_DATA`             | AEC 回声消除后的音频数据。          |

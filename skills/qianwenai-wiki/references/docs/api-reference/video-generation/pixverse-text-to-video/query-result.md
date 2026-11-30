@@ -16,7 +16,8 @@
 
 ## 注意事项
 
-- **URL 有效期**：视频 URL 在任务完成后 **24 小时**过期，请及时下载保存。
+- **视频 URL**：`video_url` 暂无过期时间，但不建议将其作为长期存储，请及时下载。
+- **任务查询有效期**：`task_id` 查询有效期为 **24 小时**，超时后将无法查询结果，返回状态为 `UNKNOWN`。
 - **状态流转**：`PENDING` → `RUNNING` → `SUCCEEDED` 或 `FAILED`。`CANCELED` 表示任务已取消。`UNKNOWN` 表示任务不存在或已过期（超过 24 小时）。
 
 ## OpenAPI
@@ -28,7 +29,7 @@ info:
   description: 爱诗 PixVerse 文生视频模型基于文本提示词，生成一段流畅的视频。API 采用异步调用方式：先 POST 创建任务获取 task_id，再 GET 轮询查询任务状态与结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -109,7 +110,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为创建任务接口返回的 task_id
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -129,10 +130,12 @@ components:
           type: string
           description: |-
             模型名称。可选值：
+            - `pixverse/pixverse-v6-max-t2v`：新一代旗舰模型，推荐使用
             - `pixverse/pixverse-c1-t2v`：针对打斗、法术特效及高速运动等动态场景
             - `pixverse/pixverse-v6-t2v`：通用场景
             - `pixverse/pixverse-v5.6-t2v`：建议升级至 v6
           enum:
+            - pixverse/pixverse-v6-max-t2v
             - pixverse/pixverse-c1-t2v
             - pixverse/pixverse-v6-t2v
             - pixverse/pixverse-v5.6-t2v
@@ -145,21 +148,41 @@ components:
           properties:
             prompt:
               type: string
-              description: 文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-c1-t2v 和 pixverse-v6-t2v 不超过 5000 个字符，pixverse-v5.6-t2v 不超过 2048 个字符，超过部分会自动截断。
+              description: 文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-v6-max-t2v、pixverse-c1-t2v 和 pixverse-v6-t2v 不超过 5000 个字符，pixverse-v5.6-t2v 不超过 2048 个字符，超过部分会自动截断。
               example: 下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。
         parameters:
           $ref: "#/components/schemas/PixVerseTextToVideoParameters"
     PixVerseTextToVideoParameters:
       type: object
       required:
-        - size
         - duration
       description: 视频生成参数。如设置视频分辨率、时长、是否生成音频等。
       properties:
+        resolution:
+          type: string
+          description: 生成视频的分辨率档位。使用 `pixverse/pixverse-v6-max-t2v` 时必选；该模型通过 resolution 与 aspect_ratio 确定视频分辨率，无需设置 size。resolution 直接影响费用，请在调用前确认模型价格。
+          enum:
+            - 360P
+            - 540P
+            - 720P
+            - 1080P
+        aspect_ratio:
+          type: string
+          description: 生成视频的宽高比，仅在设置 `resolution` 时生效。
+          enum:
+            - 16:9
+            - 4:3
+            - 1:1
+            - 3:4
+            - 9:16
+            - 3:2
+            - 2:3
+            - 21:9
+          default: 16:9
         size:
           type: string
           description: |-
-            生成视频的分辨率，格式为 `宽*高` 的像素值。size 直接影响费用，请在调用前确认模型价格。
+            生成视频的分辨率，格式为 `宽*高` 的像素值。使用 `pixverse/pixverse-c1-t2v`、`pixverse/pixverse-v6-t2v`、`pixverse/pixverse-v5.6-t2v` 时必选。size 直接影响费用，请在调用前确认模型价格。
 
             **c1 / v6 模型支持的分辨率**（按档位）：
             - 360P：640*360、640*480、640*640、480*640、360*640、640*432、432*640、640*288
@@ -171,13 +194,13 @@ components:
             - 360P：640*360、640*480、640*640、480*640、360*640
             - 540P：1024*576、1024*768、1024*1024、768*1024、576*1024
             - 720P：1280*720、1280*960、1280*1280、960*1280、720*1280
-            - 1080P：1808*1018、1808*1356、1808*1808、1356*1808、1018*1808
+            - 1080P：1920*1080、1920*1440、1808*1808、1440*1920、1080*1920
           example: 1280*720
         duration:
           type: integer
           description: |-
             生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。
-            - pixverse-c1-t2v 和 pixverse-v6-t2v：取值范围 [1, 15] 之间的整数
+            - pixverse-v6-max-t2v、pixverse-c1-t2v 和 pixverse-v6-t2v：取值范围 [1, 15] 之间的整数
             - pixverse-v5.6-t2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8
           minimum: 1
           maximum: 15

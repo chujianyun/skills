@@ -15,7 +15,7 @@ info:
   description: 通过 OpenAI 兼容接口或 DashScope 原生接口调用 Qwen-MT 翻译模型。支持基础翻译、术语干预、翻译记忆和领域提示。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com
+  - url: https://maas.qianwenaiapi.com
     description: DashScope
 security:
   - BearerAuth: []
@@ -27,11 +27,11 @@ paths:
       description: |-
         通过 OpenAI 兼容的对话补全接口使用 Qwen-MT 模型翻译文本。支持基础翻译、术语干预、翻译记忆和领域提示。
 
-        支持的模型：`qwen-mt-plus`、`qwen-mt-turbo`、`qwen-mt-flash`、`qwen-mt-lite`。
+        支持的模型：`qwen-mt-plus`、`qwen-mt-flash`、`qwen-mt-lite`。
 
         非标准参数（`top_k`、`repetition_penalty`、`translation_options`）在 Python SDK 中需通过 `extra_body` 传入，在 Node.js SDK 或 HTTP 调用时作为顶级字段传入。
 
-        > **流式输出行为**：`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出。`qwen-mt-plus` 和 `qwen-mt-turbo` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
+        > **流式输出行为**：`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出。`qwen-mt-plus` 和 `qwen-mt-flash` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
       requestBody:
         required: true
         content:
@@ -127,7 +127,7 @@ paths:
             client = OpenAI(
               # If you have not configured the environment variable, replace the following line with your API key: api_key="sk-xxx",
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             messages = [
               {
@@ -158,7 +158,7 @@ paths:
               {
                 // If you have not configured the environment variable, replace the following line with your API key: apiKey: "sk-xxx",
                 apiKey: process.env.DASHSCOPE_API_KEY,
-                baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
             );
             const completion = await openai.chat.completions.create({
@@ -175,7 +175,7 @@ paths:
         - lang: curl
           label: 基础用法
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -195,7 +195,7 @@ paths:
             client = OpenAI(
               # If you have not configured the environment variable, replace the following line with your API key: api_key="sk-xxx",
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             messages = [
               {
@@ -244,7 +244,7 @@ paths:
               {
                 // If you have not configured the environment variable, replace the following line with your API key: apiKey: "sk-xxx",
                 apiKey: process.env.DASHSCOPE_API_KEY,
-                baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
             );
             const completion = await openai.chat.completions.create({
@@ -279,7 +279,7 @@ paths:
         - lang: curl
           label: 术语干预
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -322,7 +322,7 @@ paths:
             client = OpenAI(
               # If you have not configured the environment variable, replace the following line with your API key: api_key="sk-xxx",
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             messages = [
               {
@@ -367,7 +367,7 @@ paths:
               {
                 // If you have not configured the environment variable, replace the following line with your API key: apiKey: "sk-xxx",
                 apiKey: process.env.DASHSCOPE_API_KEY,
-                baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
             );
             const completion = await openai.chat.completions.create({
@@ -398,7 +398,7 @@ paths:
         - lang: curl
           label: 翻译记忆
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -428,7 +428,7 @@ paths:
             client = OpenAI(
               # If you have not configured the environment variable, replace the following line with your API key: api_key="sk-xxx",
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             messages = [
               {
@@ -460,7 +460,7 @@ paths:
               {
                 // If you have not configured the environment variable, replace the following line with your API key: apiKey: "sk-xxx",
                 apiKey: process.env.DASHSCOPE_API_KEY,
-                baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
             );
             const completion = await openai.chat.completions.create({
@@ -479,7 +479,7 @@ paths:
         - lang: curl
           label: 领域提示
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -505,7 +505,7 @@ paths:
             client = OpenAI(
               # If you have not configured the environment variable, replace the following line with your API key: api_key="sk-xxx",
               api_key=os.getenv("DASHSCOPE_API_KEY"),
-              base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+              base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
             )
             messages = [
               {
@@ -538,7 +538,7 @@ paths:
               {
                 // If you have not configured the environment variable, replace the following line with your API key: apiKey: "sk-xxx",
                 apiKey: process.env.DASHSCOPE_API_KEY,
-                baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1"
+                baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1"
               }
             );
 
@@ -563,7 +563,7 @@ paths:
         - lang: curl
           label: 流式输出
           source: |-
-            curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+            curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
             -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
             -H "Content-Type: application/json" \
             -d '{
@@ -593,7 +593,6 @@ components:
           type: string
           enum:
             - qwen-mt-plus
-            - qwen-mt-turbo
             - qwen-mt-flash
             - qwen-mt-lite
           description: 模型名称。
@@ -606,7 +605,7 @@ components:
         stream:
           type: boolean
           default: false
-          description: 是否以流式模式返回响应。为 `true` 时，以服务器发送事件（SSE）数据块形式返回响应。`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出；`qwen-mt-plus` 和 `qwen-mt-turbo` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
+          description: 是否以流式模式返回响应。为 `true` 时，以服务器发送事件（SSE）数据块形式返回响应。`qwen-mt-flash` 和 `qwen-mt-lite` 返回增量输出；`qwen-mt-plus` 和 `qwen-mt-flash` 返回非增量输出（每个数据块包含截至当前已生成的完整内容）。
         stream_options:
           type: object
           description: 流式输出配置。仅在 `stream` 为 `true` 时生效。
@@ -650,7 +649,6 @@ components:
           type: string
           enum:
             - qwen-mt-plus
-            - qwen-mt-turbo
             - qwen-mt-flash
             - qwen-mt-lite
           description: 模型名称。
@@ -703,11 +701,11 @@ components:
       properties:
         source_lang:
           type: string
-          description: 源语言的完整英文名称（如 `Spanish`、`Chinese`、`Japanese`）。设为 `auto` 可自动检测语言。完整列表请参阅[支持的语言](#)。
+          description: 源语言的完整英文名称（如 `Spanish`、`Chinese`、`Japanese`）。设为 `auto` 可自动检测语言。完整列表请参阅[支持的语言](/developer-guides/text-generation/qwen-mt#supported-languages)。
           example: auto
         target_lang:
           type: string
-          description: 目标语言的完整英文名称（如 `English`、`Chinese`、`French`）。完整列表请参阅[支持的语言](#)。
+          description: 目标语言的完整英文名称（如 `English`、`Chinese`、`French`）。完整列表请参阅[支持的语言](/developer-guides/text-generation/qwen-mt#supported-languages)。
           example: English
         terms:
           type: array
@@ -866,7 +864,7 @@ components:
               description: 当前固定为 `null`。
     OpenAIChatChunkResponse:
       type: object
-      description: 对话补全数据块（流式）。`qwen-mt-flash`/`qwen-mt-lite` 返回增量内容；`qwen-mt-plus`/`qwen-mt-turbo` 返回非增量内容（截至当前已生成的完整内容）。
+      description: 对话补全数据块（流式）。`qwen-mt-flash`/`qwen-mt-lite` 返回增量内容；`qwen-mt-plus`/`qwen-mt-flash` 返回非增量内容（截至当前已生成的完整内容）。
       properties:
         id:
           type: string

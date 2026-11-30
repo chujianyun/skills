@@ -49,7 +49,7 @@ When you call [`interrupt`](https://reference.langchain.com/python/langgraph/typ
 
 After an interrupt pauses execution, you resume the graph by invoking it again with a `Command` that contains the resume value. The resume value is passed back to the `interrupt` call, allowing the node to continue execution with the external input.
 
-The recommended way to drive a graph that may interrupt is [event streaming](Event%20streaming.md) — it surfaces interrupts via `stream.interrupts` and `stream.interrupted`, and exposes the final state through `stream.output`.
+With `version="v2"`, `graph.invoke(...)` returns a [`GraphOutput`](https://reference.langchain.com/python/langgraph/types/GraphOutput). Its `interrupts` field holds the payloads passed to `interrupt()`, and its `value` field holds the graph state.
 
 ```python
 from langgraph.types import Command
@@ -57,21 +57,16 @@ from langgraph.types import Command
 # Initial run - hits the interrupt and pauses
 # thread_id is the persistent pointer (stores a stable ID in production)
 config = {"configurable": {"thread_id": "thread-1"}}
-stream = graph.stream_events({"input": "data"}, config=config, version="v3")
+result = graph.invoke({"input": "data"}, config=config, version="v2")
 
-# Drain the stream to drive the run; stream.output awaits the final state.
-final = stream.output
-
-# stream.interrupted is True when the run paused for human input, and
-# stream.interrupts contains the payloads passed to interrupt().
-if stream.interrupted:
-    print(stream.interrupts)
-    # > (Interrupt(value='Do you approve this action?'),)
+# result is a GraphOutput with .value and .interrupts
+# .interrupts contains the payloads passed to interrupt()
+print(result.interrupts)
+# > (Interrupt(value='Do you approve this action?'),)
 
 # Resume with the human's response
 # The resume payload becomes the return value of interrupt() inside the node
-resumed = graph.stream_events(Command(resume=True), config=config, version="v3")
-final = resumed.output
+resumed = graph.invoke(Command(resume=True), config=config, version="v2")
 ```
 
 > [card] [View example trace](https://smith.langchain.com/public/cd7406ad-294e-4d98-b0ae-d9ed7930e117/r)
@@ -80,7 +75,7 @@ final = resumed.output
 
 > [!NOTE]
 >
-> The default `graph.invoke(...)` API still works and surfaces interrupts under `result["__interrupt__"]`. Use it when you don't need streamed projections; otherwise prefer `graph.stream_events(..., version="v3")`.
+> Without `version="v2"`, `graph.invoke(...)` surfaces interrupts under `result["__interrupt__"]`.
 
 **Key points about resuming:**
 
@@ -860,6 +855,7 @@ As an example, you might have an API call to update a record inside of a node. I
 * ✅ Use idempotent operations before [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt)
 * ✅ Place side effects after [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) calls
 * ✅ Separate side effects into separate nodes when possible
+* ✅ After a long interrupt, re-read external state (price, inventory, policy) before the mutating side effect. Do not assume the pre-pause world is still valid.
 
 In the post-approval examples below, side effects run only when approval succeeds. If a node fails after committing a side effect but before completing, retrying the node can repeat the effect. Use idempotent operations or deduplicate writes in the external system.
 
@@ -939,6 +935,14 @@ def node_a(state: State):
 
     return {"approved": approved}
 ```
+
+### When approval lives outside the graph
+
+Some workflows use an external system for approval and job execution. In that case, treat the resume value as acknowledgement that the operator returned, not as the approval decision itself.
+
+* Submit the governed job in one node and checkpoint its identifier before a separate interrupt.
+* On resume, observe that job's status in the external system. If approval is still pending, call [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt) again instead of submitting a new job.
+* Keep authorization and request edits at their own boundaries. A changed request needs a new governed job, not a resume payload that rewrites the original.
 
 ## Using with subgraphs called as functions
 

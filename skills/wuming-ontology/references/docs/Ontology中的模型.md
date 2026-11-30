@@ -12,11 +12,11 @@ Foundry提供了弥合这一差距的关键能力：一个可靠的数据基础�
 
 从高层次上看，这些是在Foundry中实现AI/ML运营化所需的端到端步骤：
 
-1. 创建一个[建模目标](https://www.palantir.com/docs/foundry/model-integration/objectives/)来描述ML项目的组织案例。
-2. 模型被创建并提交到目标；模型可以是[在Foundry中开发](https://www.palantir.com/docs/foundry/integrate-models/integrate-overview/)的，也可以是[从外部来源集成](https://www.palantir.com/docs/foundry/integrate-models/external-model-connection/)的。
-3. 模型被[评估](https://www.palantir.com/docs/foundry/evaluate-models/model-evaluation-automatic/)以满足定量和定性要求，然后被[部署](https://www.palantir.com/docs/foundry/manage-models/set-up-live/)，以便可以进行交互式查询。
-4. 模型输入和输出通过简单的点击界面[映射到Ontology概念](https://www.palantir.com/docs/foundry/model-integration/objectives/)。
-5. 完成Ontology映射后，模型无缝可用于[应用程序开发](https://www.palantir.com/docs/foundry/workshop/scenarios-overview/)，使模型结果可以直接呈现给最终用户。模型也可以在[系统级场景](%E5%BA%94%E7%94%A8/%E9%A1%B6%E7%82%B9/Scenarios/%E6%A6%82%E8%A7%88.md)中进行探索，使分析师能够模拟整个组织的更改。
+1. 创建一个[建模目标](https://www.palantir.com/docs/zh/foundry/model-integration/objectives/)来描述ML项目的组织案例。
+2. 模型被创建并提交到目标；模型可以是[在Foundry中开发](https://www.palantir.com/docs/zh/foundry/integrate-models/integrate-overview/)的，也可以是[从外部来源集成](https://www.palantir.com/docs/zh/foundry/integrate-models/external-model-connection/)的。
+3. 模型被[评估](https://www.palantir.com/docs/zh/foundry/evaluate-models/model-evaluation-automatic/)以满足定量和定性要求，然后被[部署](https://www.palantir.com/docs/zh/foundry/manage-models/set-up-live/)，以便可以进行交互式查询。
+4. 模型输入和输出通过简单的点击界面[映射到Ontology概念](https://www.palantir.com/docs/zh/foundry/model-integration/objectives/)。
+5. 完成Ontology映射后，模型无缝可用于[应用程序开发](https://www.palantir.com/docs/zh/foundry/workshop/scenarios-overview/)，使模型结果可以直接呈现给最终用户。模型也可以在[系统级场景](%E5%BA%94%E7%94%A8/%E9%A1%B6%E7%82%B9/Scenarios/%E6%A6%82%E8%A7%88.md)中进行探索，使分析师能够模拟整个组织的更改。
 
 ## 优势
 

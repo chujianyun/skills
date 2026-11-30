@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
+      "url": "https://maas.qianwenaiapi.com/api/v1",
       "description": "千问AI平台"
     }
   ],
@@ -71,18 +71,23 @@
         "x-codeSamples": [
           {
             "lang": "curl",
+            "label": "cURL - 文生视频（v6-max）",
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-v6-max-t2v\",\n  \"input\": {\n    \"prompt\": \"下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。\"\n  },\n  \"parameters\": {\n    \"resolution\": \"720P\",\n    \"aspect_ratio\": \"16:9\",\n    \"duration\": 5,\n    \"audio\": true,\n    \"watermark\": true\n  }\n}'"
+          },
+          {
+            "lang": "curl",
             "label": "cURL - 文生视频（c1）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-t2v\",\n  \"input\": {\n    \"prompt\": \"下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-t2v\",\n  \"input\": {\n    \"prompt\": \"下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 文生视频多镜头（c1，prompt 方式）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-t2v\",\n  \"input\": {\n    \"prompt\": \"镜头1：模特面向镜头平稳向前漫步；镜头2：快速切换至中景，展示腰线裁剪与蓝白格纹棉质面料的清爽质感；镜头3：远景捕捉微风吹拂裙摆的自然动态，画面干净明亮。\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"audio\": true,\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-c1-t2v\",\n  \"input\": {\n    \"prompt\": \"镜头1：模特面向镜头平稳向前漫步；镜头2：快速切换至中景，展示腰线裁剪与蓝白格纹棉质面料的清爽质感；镜头3：远景捕捉微风吹拂裙摆的自然动态，画面干净明亮。\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"audio\": true,\n    \"watermark\": true\n  }\n}'"
           },
           {
             "lang": "curl",
             "label": "cURL - 文生视频多镜头（v6，shot_type 参数）",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-v6-t2v\",\n  \"input\": {\n    \"prompt\": \"镜头1：模特面向镜头平稳向前漫步；镜头2：快速切换至中景，展示腰线裁剪与蓝白格纹棉质面料的清爽质感；镜头3：远景捕捉微风吹拂裙摆的自然动态，画面干净明亮。\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"audio\": true,\n    \"shot_type\": \"multi\",\n    \"watermark\": true\n  }\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \\\n  -H 'X-DashScope-Async: enable' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json' \\\n  -d '{\n  \"model\": \"pixverse/pixverse-v6-t2v\",\n  \"input\": {\n    \"prompt\": \"镜头1：模特面向镜头平稳向前漫步；镜头2：快速切换至中景，展示腰线裁剪与蓝白格纹棉质面料的清爽质感；镜头3：远景捕捉微风吹拂裙摆的自然动态，画面干净明亮。\"\n  },\n  \"parameters\": {\n    \"size\": \"1280*720\",\n    \"duration\": 5,\n    \"audio\": true,\n    \"shot_type\": \"multi\",\n    \"watermark\": true\n  }\n}'"
           }
         ]
       }
@@ -189,7 +194,7 @@
           {
             "lang": "curl",
             "label": "cURL - 查询任务结果",
-            "source": "# 将 {task_id} 替换为创建任务接口返回的 task_id\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "# 将 {task_id} 替换为创建任务接口返回的 task_id\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -214,8 +219,9 @@
         "properties": {
           "model": {
             "type": "string",
-            "description": "模型名称。可选值：\n- `pixverse/pixverse-c1-t2v`：针对打斗、法术特效及高速运动等动态场景\n- `pixverse/pixverse-v6-t2v`：通用场景\n- `pixverse/pixverse-v5.6-t2v`：建议升级至 v6",
+            "description": "模型名称。可选值：\n- `pixverse/pixverse-v6-max-t2v`：新一代旗舰模型，推荐使用\n- `pixverse/pixverse-c1-t2v`：针对打斗、法术特效及高速运动等动态场景\n- `pixverse/pixverse-v6-t2v`：通用场景\n- `pixverse/pixverse-v5.6-t2v`：建议升级至 v6",
             "enum": [
+              "pixverse/pixverse-v6-max-t2v",
               "pixverse/pixverse-c1-t2v",
               "pixverse/pixverse-v6-t2v",
               "pixverse/pixverse-v5.6-t2v"
@@ -231,7 +237,7 @@
             "properties": {
               "prompt": {
                 "type": "string",
-                "description": "文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-c1-t2v 和 pixverse-v6-t2v 不超过 5000 个字符，pixverse-v5.6-t2v 不超过 2048 个字符，超过部分会自动截断。",
+                "description": "文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-v6-max-t2v、pixverse-c1-t2v 和 pixverse-v6-t2v 不超过 5000 个字符，pixverse-v5.6-t2v 不超过 2048 个字符，超过部分会自动截断。",
                 "example": "下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。"
               }
             }
@@ -244,19 +250,43 @@
       "PixVerseTextToVideoParameters": {
         "type": "object",
         "required": [
-          "size",
           "duration"
         ],
         "description": "视频生成参数。如设置视频分辨率、时长、是否生成音频等。",
         "properties": {
+          "resolution": {
+            "type": "string",
+            "description": "生成视频的分辨率档位。使用 `pixverse/pixverse-v6-max-t2v` 时必选；该模型通过 resolution 与 aspect_ratio 确定视频分辨率，无需设置 size。resolution 直接影响费用，请在调用前确认模型价格。",
+            "enum": [
+              "360P",
+              "540P",
+              "720P",
+              "1080P"
+            ]
+          },
+          "aspect_ratio": {
+            "type": "string",
+            "description": "生成视频的宽高比，仅在设置 `resolution` 时生效。",
+            "enum": [
+              "16:9",
+              "4:3",
+              "1:1",
+              "3:4",
+              "9:16",
+              "3:2",
+              "2:3",
+              "21:9"
+            ],
+            "default": "16:9"
+          },
           "size": {
             "type": "string",
-            "description": "生成视频的分辨率，格式为 `宽*高` 的像素值。size 直接影响费用，请在调用前确认模型价格。\n\n**c1 / v6 模型支持的分辨率**（按档位）：\n- 360P：640*360、640*480、640*640、480*640、360*640、640*432、432*640、640*288\n- 540P：1024*576、1024*768、1024*1024、768*1024、576*1024、1024*688、688*1024、1024*448\n- 720P：1280*720、1108*832、960*960、832*1108、720*1280、1200*800、800*1200、1280*560\n- 1080P：1920*1080、1664*1248、1440*1440、1248*1664、1080*1920、1776*1184、1184*1776、1920*832\n\n**v5.6 模型支持的分辨率**：\n- 360P：640*360、640*480、640*640、480*640、360*640\n- 540P：1024*576、1024*768、1024*1024、768*1024、576*1024\n- 720P：1280*720、1280*960、1280*1280、960*1280、720*1280\n- 1080P：1808*1018、1808*1356、1808*1808、1356*1808、1018*1808",
+            "description": "生成视频的分辨率，格式为 `宽*高` 的像素值。使用 `pixverse/pixverse-c1-t2v`、`pixverse/pixverse-v6-t2v`、`pixverse/pixverse-v5.6-t2v` 时必选。size 直接影响费用，请在调用前确认模型价格。\n\n**c1 / v6 模型支持的分辨率**（按档位）：\n- 360P：640*360、640*480、640*640、480*640、360*640、640*432、432*640、640*288\n- 540P：1024*576、1024*768、1024*1024、768*1024、576*1024、1024*688、688*1024、1024*448\n- 720P：1280*720、1108*832、960*960、832*1108、720*1280、1200*800、800*1200、1280*560\n- 1080P：1920*1080、1664*1248、1440*1440、1248*1664、1080*1920、1776*1184、1184*1776、1920*832\n\n**v5.6 模型支持的分辨率**：\n- 360P：640*360、640*480、640*640、480*640、360*640\n- 540P：1024*576、1024*768、1024*1024、768*1024、576*1024\n- 720P：1280*720、1280*960、1280*1280、960*1280、720*1280\n- 1080P：1920*1080、1920*1440、1808*1808、1440*1920、1080*1920",
             "example": "1280*720"
           },
           "duration": {
             "type": "integer",
-            "description": "生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。\n- pixverse-c1-t2v 和 pixverse-v6-t2v：取值范围 [1, 15] 之间的整数\n- pixverse-v5.6-t2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8",
+            "description": "生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。\n- pixverse-v6-max-t2v、pixverse-c1-t2v 和 pixverse-v6-t2v：取值范围 [1, 15] 之间的整数\n- pixverse-v5.6-t2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8",
             "minimum": 1,
             "maximum": 15
           },

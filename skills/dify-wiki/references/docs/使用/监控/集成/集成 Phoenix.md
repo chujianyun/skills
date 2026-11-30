@@ -10,11 +10,13 @@
 
 如需面向生产环境团队、AI 原生公司和企业的全功能平台，可改用 [Arize 集成](%E9%9B%86%E6%88%90%20Arize.md) 接入 [Arize AX](https://arize.com/products/ax/)。
 
-追踪数据接入后，可参考 Arize 的 [Agent 评估指南](https://arize.com/guides/ai-agent-handbook/agent-evaluation/) 和 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，了解如何用追踪数据调试故障、评估 Agent 行为、监控模型质量。
+追踪数据接入后，可参考 Arize 的 [Agent 评估指南](https://arize.com/ai-agents/agent-evaluation/) 和 [LLM 评估指南](https://arize.com/resources/llm-evaluation/)，了解如何用追踪数据调试故障、评估 Agent 行为、监控模型质量。
 
 ### 配置 Phoenix
 
 本章节将指引你注册 Phoenix 并将其集成至 Dify 平台内。
+
+如果自部署的 Phoenix 实例未启用身份验证，可跳过以下账户和 API 密钥步骤，并将 **API Key** 留空。
 
 #### 1. 注册/登录 [Phoenix](https://app.arize.com/auth/phoenix/signup)
 
@@ -30,7 +32,7 @@
 
 ![](../../../../assets/images/0064eeee767c6cc9705f4b36.png)
 
-点击配置后，将在 Phoenix 中创建的 **API Key** 和 **项目名称**粘贴到配置中并保存。
+点击配置后，输入 **项目** 名称；若启用了身份验证，还需填写 **API Key**。在 **Endpoint** 中填写 Phoenix 实例的基础 URL，然后保存。不要添加 `/v1/traces`，Dify 会自动补全数据接入路径。
 
 ![](../../../../assets/images/7f88a5118c20eb357fea7590.png)
 
@@ -66,7 +68,7 @@
 
 ![](../../../../assets/images/0064eeee767c6cc9705f4b36.png)
 
-点击配置后，粘贴从 Phoenix Cloud 中获取的 API 密钥、项目名称 和 空间主机名 到配置项中并保存。
+点击配置后，粘贴 **API Key** 和 **项目** 名称，并在 **Endpoint** 中填写完整的 Phoenix Cloud 空间 URL（例如 `https://app.phoenix.arize.com/s/<space>`），然后保存。
 
 ![](../../../../assets/images/7f88a5118c20eb357fea7590.png)
 
@@ -74,7 +76,21 @@
 
 ![](../../../../assets/images/50e276fc3a38e2b4db921beb.png)
 
+> [!NOTE]
+>
+> 保存配置并启用追踪后，重新运行应用，在监控服务中确认是否出现新的追踪记录。追踪数据会异步发送，仅保存配置不能确认追踪数据已送达。
+>
+> 新版 Agent 应用和使用 [新版 Agent 节点](../../%E7%BC%96%E6%8E%92/Workflow%20%E4%B8%8E%20Chatflow/%E8%8A%82%E7%82%B9/Agent.md#new-agent) 的工作流默认关闭 **采集内容**：整个工作流的输入、输出和大部分元数据会被移除，错误文本也会被脱敏。开启该设置后才会发送这些内容。经典 `agent-chat` 应用和仅使用经典 Agent 节点的工作流仍使用常规追踪。
+
 ## 监控数据列表
+
+以下数据说明适用于常规追踪。新版 Agent 应用或包含新版 Agent 节点的工作流的追踪会使用新的 UUIDv7 追踪 ID，源 ID 和追踪运行 ID 则保留在 `dify.source.id` 和 `dify.tracing.run_id` 属性中。对于新版 Agent 应用，开启 **采集 Agent 内部过程** 后，包含内部模型和工具调用的 `Agent attempt` span 会替代常规 `llm` span。通过此方式采集的运行不会单独导出审核、建议问题和命名记录。
+
+Dify 会按父子层级导出执行操作：消息包含 `llm` 调用，Chatflow 消息包含工作流及其节点操作。对于消息 ID、工作流运行 ID 或调用方传入的 ID，追踪 ID 会保留非零 UUID 或 32 位十六进制 ID 的值，其他值则通过哈希转换。span ID 通过派生生成。提供的 `X-Trace-Id` 优先于消息 ID 或工作流运行 ID。只有模型调用会填充监控服务的原生 token 用量字段。
+
+每个 span 的 `user.id` 优先使用 `end_user_session_id`，不可用时使用 `user_id`。独立的 `metadata.user_id` 字段仍保留 Dify 用户记录的 ID。
+
+以下明细列出 Dify 的源记录和元数据。实际导出时仅发送相关且可用的值，不会完整发送原始记录。
 
 ### **Workflow/Chatflow 追踪信息**
 
@@ -82,18 +98,17 @@
 
 | 工作流 | Phoenix 追踪 |
 | - | - |
-| workflow\_app\_log\_id/workflow\_run\_id | id |
-| user\_session\_id | - 放置在元数据中 |
-| `workflow_{id}` | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
-| Model token consumption | usage\_metadata |
+| workflow\_run\_id | metadata.workflow\_run\_id |
+| user\_id | user.id（回退值）；metadata.user\_id |
+| workflow | name |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| outputs | output.value |
+| 模型 token 消耗（LLM 调用） | llm.token\_count.prompt / completion / total |
 | metadata | metadata |
-| error | error |
-| \[workflow] | tags |
-| conversation\_id/none for workflow | conversation\_id in metadata |
+| error | status.code / status.message |
+| 会话 ID | session.id |
 
 **工作流追踪信息**
 
@@ -132,25 +147,24 @@
 
 **用于追踪 LLM 相关对话**
 
-| 聊天 | Phoenix LLM |
+| 聊天 | Phoenix Trace |
 | - | - |
-| message\_id | id |
-| user\_session\_id | - 放置在元数据中 |
-| "llm" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
-| Model token consumption | usage\_metadata |
+| message\_id（提供 X-Trace-Id 时除外） | trace\_id |
+| end\_user\_session\_id | user.id；metadata.end\_user\_session\_id |
+| message | name |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| outputs | output.value |
+| 模型 token 消耗（LLM 调用） | llm.token\_count.prompt / completion / total |
 | metadata | metadata |
-| \["message", conversation\_mode] | tags |
-| conversation\_id | conversation\_id in metadata |
+| 会话 ID | session.id |
 
 **消息追踪信息**
 
 * message\_id - 消息 ID
 * message\_data - 消息数据
-* user\_session\_id - 用户会话 ID
+* end\_user\_session\_id - 用户会话 ID
 * conversation\_model - 对话模式
 * message\_tokens - 消息中的令牌数
 * answer\_tokens - 答案中的令牌数
@@ -161,7 +175,6 @@
 * file\_list - 处理的文件列表
 * start\_time - 开始时间
 * end\_time - 结束时间
-* message\_file\_data - 与消息关联的文件数据
 * conversation\_mode - 对话模式
 * 元数据
   * conversation\_id - 对话 ID
@@ -180,14 +193,13 @@
 
 | 审核 | Phoenix Tool |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | "moderation" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| action, flagged | output.value |
 | metadata | metadata |
-| \["moderation"] | tags |
 
 **审核追踪信息**
 
@@ -210,16 +222,17 @@
 
 **用于追踪建议问题**
 
-| 建议问题 | Phoenix LLM |
+以工具 span 的形式发送到消息的追踪中。
+
+| 建议问题 | Phoenix 工具 span |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | "suggested\_question" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| suggested\_question | output.value |
 | metadata | metadata |
-| \["suggested\_question"] | tags |
 
 **消息追踪信息**
 
@@ -256,15 +269,14 @@
 
 | 数据集检索 | Phoenix Retriever |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | "dataset\_retrieval" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| documents | output.value |
 | metadata | metadata |
-| \["dataset\_retrieval"] | tags |
-| message\_id | parent\_run\_id |
+| 由 message\_id 派生的 ID | parent\_span\_id |
 
 **数据集检索追踪信息**
 
@@ -291,14 +303,13 @@
 
 | 工具 | Phoenix Tool |
 | - | - |
-| user\_id | - 放置在元数据中 |
+| user\_id | user.id（回退值）；metadata.user\_id |
 | tool\_name | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| tool\_inputs | input.value |
+| tool\_outputs | output.value |
 | metadata | metadata |
-| \["tool", tool\_name] | tags |
 
 #### **工具追踪信息**
 
@@ -335,14 +346,13 @@
 
 | 生成名称 | Phoenix Tool |
 | - | - |
-| user\_id | - 放置在元数据中 |
-| "generate\_conversation\_name" | name |
-| start\_time | start\_time |
-| end\_time | end\_time |
-| inputs | inputs |
-| outputs | outputs |
+| user\_id | user.id（回退值）；metadata.user\_id |
+| generate\_name | name |
+| start\_time | start\_time\_unix\_nano |
+| end\_time | end\_time\_unix\_nano |
+| inputs | input.value |
+| outputs | output.value |
 | metadata | metadata |
-| \["generate\_name"] | tags |
 
 **生成名称追踪信息**
 

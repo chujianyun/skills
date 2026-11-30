@@ -15,7 +15,7 @@ info:
   description: 本文介绍万相-涂鸦作画模型的API输入输出参数。万相-涂鸦作画通过手绘图案和文字描述，生成精美的涂鸦绘画作品。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
 security:
   - ApiKeyAuth: []
 paths:
@@ -53,10 +53,10 @@ paths:
                     message: No API-key provided.
                     request_id: 7438d53d-6eb8-4596-8835-xxxxxx
       x-codeSamples:
-        - lang: cURL
-          label: curl
+        - lang: curl
+          label: cURL
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/image2image/image-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/image2image/image-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -73,94 +73,104 @@ paths:
                     "style": "<watercolor>"
                 }
             }'
-        - lang: Python
+        - lang: python
           label: Python SDK 同步调用
           source: |-
-            from http import HTTPStatus
             from urllib.parse import urlparse, unquote
             from pathlib import PurePosixPath
             import requests
-            from dashscope import ImageSynthesis
+            from dashscope import DashScopeError
             import os
+            import dashscope
+
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             prompt = "一棵参天大树"
             sketch_image_url = "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/6609471071/p743851.jpg"
             model = "wanx-sketch-to-image-lite"
-            task = "image2image"
 
             print('----sync call, please wait a moment----')
-            rsp = ImageSynthesis.call(api_key=os.getenv("DASHSCOPE_API_KEY"),
-                                      model=model,
-                                      prompt=prompt,
-                                      n=1,
-                                      style='<watercolor>',
-                                      size='768*768',
-                                      sketch_image_url=sketch_image_url,
-                                      task=task)
-            print('response: %s' % rsp)
-            if rsp.status_code == HTTPStatus.OK:
-                print(rsp.output)
-                for result in rsp.output.results:
-                    file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
-                    with open('./%s' % file_name, 'wb+') as f:
-                        f.write(requests.get(result.url).content)
-            else:
-                print('sync_call Failed, status_code: %s, code: %s, message: %s' %
-                      (rsp.status_code, rsp.code, rsp.message))
-        - lang: Python
+            try:
+              job = client.images.generate(
+                model=model,
+                prompt=prompt,
+                n=1,
+                style='<watercolor>',
+                size='768*768',
+                # 模型专属输入字段（sketch_image_url）经 extra_input 并入请求 input 段
+                extra_input={'sketch_image_url': sketch_image_url})
+              print('response: %s' % job)
+              print(job.image_urls)
+              for url in job.image_urls:
+                file_name = PurePosixPath(unquote(urlparse(url).path)).parts[-1]
+                with open('./%s' % file_name, 'wb+') as f:
+                  f.write(requests.get(url).content)
+            except DashScopeError as e:
+              print(f"HTTP返回码：{e.status_code}")
+              print(f"错误码：{e.code}")
+              print(f"错误信息：{e.message}")
+              print("请参考文档：/api-reference/preparation/error-messages")
+        - lang: python
           label: Python SDK 异步调用
           source: |-
-            from http import HTTPStatus
             from urllib.parse import urlparse, unquote
             from pathlib import PurePosixPath
             import requests
-            from dashscope import ImageSynthesis
+            from dashscope import DashScopeError
             import os
+            import dashscope
+
+            # 若没有配置环境变量，请用千问AI平台API Key将下行替换为：api_key="sk-xxx"
+            client = dashscope.Client(
+              api_key=os.getenv("DASHSCOPE_API_KEY"),
+              base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
 
             prompt = "一棵参天大树"
             sketch_image_url = "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/6609471071/p743851.jpg"
             model = "wanx-sketch-to-image-lite"
-            task = "image2image"
 
             def async_call():
-                print('----create task----')
-                task_info = create_async_task()
-                print('----wait task done then save image----')
-                wait_async_task(task_info)
+              print('----create task----')
+              task_info = create_async_task()
+              print('----wait task done then save image----')
+              wait_async_task(task_info)
 
             def create_async_task():
-                rsp = ImageSynthesis.async_call(api_key=os.getenv("DASHSCOPE_API_KEY"),
-                                                model=model,
-                                                prompt=prompt,
-                                                n=1,
-                                                style='<watercolor>',
-                                                size='768*768',
-                                                sketch_image_url=sketch_image_url,
-                                                task=task)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output)
-                else:
-                    print('create_async_task Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
-                return rsp
+              job = client.images.jobs.create(
+                model=model,
+                prompt=prompt,
+                n=1,
+                style='<watercolor>',
+                size='768*768',
+                # 模型专属输入字段（sketch_image_url）经 extra_input 并入请求 input 段
+                extra_input={'sketch_image_url': sketch_image_url})
+              print(job)
+              print(job.task_id, job.status)
+              return job
 
-            def wait_async_task(task):
-                rsp = ImageSynthesis.wait(task)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.task_status)
-                    for result in rsp.output.results:
-                        file_name = PurePosixPath(unquote(urlparse(result.url).path)).parts[-1]
-                        with open('./%s' % file_name, 'wb+') as f:
-                            f.write(requests.get(result.url).content)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+            def wait_async_task(job):
+              done = client.images.jobs.wait(job)
+              print(done)
+              print(done.status)
+              for url in done.image_urls:
+                file_name = PurePosixPath(unquote(urlparse(url).path)).parts[-1]
+                with open('./%s' % file_name, 'wb+') as f:
+                  f.write(requests.get(url).content)
 
             if __name__ == '__main__':
+              try:
                 async_call()
-        - lang: Java
+              except DashScopeError as e:
+                print(f"HTTP返回码：{e.status_code}")
+                print(f"错误码：{e.code}")
+                print(f"错误信息：{e.message}")
+                print("请参考文档：/api-reference/preparation/error-messages")
+        - lang: java
           label: Java SDK 同步调用
           source: |-
             import com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesis;
@@ -201,7 +211,7 @@ paths:
                     text2Image.syncCall();
                 }
             }
-        - lang: Java
+        - lang: java
           label: Java SDK 异步调用
           source: |-
             import com.alibaba.dashscope.aigc.imagesynthesis.ImageSynthesis;

@@ -8,115 +8,124 @@
 
 Thinking（推理）模型在回答前先进行推理，输出 `reasoning_content`（Chat Completions / DashScope）或 `reasoning_text` 事件（Responses API）。模型支持两种推理模式：
 
-- **混合模式**：通过 `enable_thinking` 逐请求开关推理。
+- **混合模式**：可按请求开启或关闭推理，控制参数因模型而异。以下示例使用 `enable_thinking`。
 - **纯推理模式**：始终进行推理，无法关闭。
 
 ## 支持的模型
 
-<Accordion title="展开查看完整模型列表">
-  ### Qwen3.8
+<Tabs>
+  <Tab title="Qwen4.0">
+    `qwen4-max`：混合思考模式，默认开启思考。
+  </Tab>
 
-  - **Max 系列**（混合模式，默认开启）：`qwen3.8-max`
-  - **开源系列**（混合思考模式，**默认开启思考模式**）：`qwen3.8-2.4t-a95b`
+  <Tab title="Qwen3.8">
+    - **Max 系列**（混合模式，默认开启）：`qwen3.8-max`、`qwen3.8-max-0902`
+    - **Flash 系列**（混合模式，默认开启，`thinking_budget` 上限 256K）：`qwen3.8-flash`
+    - **开源系列**（混合思考模式，**默认开启思考模式**）：`qwen3.8-27b`
+    - **开源系列**（**仅支持思考模式**）：`qwen3.8-2.4t-a95b`
+    - **Omni 系列**（混合模式，默认开启）：`qwen3.8-omni-flash`。通过 `reasoning_effort` 调节推理力度，详见[推理深度控制](#reasoning-effort)。
+  </Tab>
 
-  ### Qwen3.7
+  <Tab title="Qwen3.7">
+    - **Max 系列**（混合模式，默认开启）：`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`
+    - **Max 系列**（仅支持思考模式）：`qwen3.7-max-preview`、`qwen3.7-max-2026-05-17`
+    - **Plus 系列**（混合模式，默认开启）：`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`
+    - **Flash 系列**（混合模式，默认开启，`thinking_budget` 上限 256K）：`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`
+  </Tab>
 
-  - **Max 系列**（混合模式，默认开启）：`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`
-  - **Max 系列**（仅支持思考模式）：`qwen3.7-max-preview`、`qwen3.7-max-2026-05-17`
-  - **Plus 系列**（混合模式，默认开启）：`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`
-  - **Flash 系列**（混合模式，默认开启，`thinking_budget` 上限 256K）：`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`
+  <Tab title="Qwen3.6">
+    - **Plus 系列**（混合模式，默认开启）：`qwen3.6-plus`、`qwen3.6-plus-2026-04-02`
+    - **Flash 系列**（混合模式，默认开启，`thinking_budget` 上限 128K）：`qwen3.6-flash`、`qwen3.6-flash-2026-04-16`
+    - **开源版**：`qwen3.6-35b-a3b`
+  </Tab>
 
-  ### Qwen3.6
+  <Tab title="Qwen3.5">
+    **商业版**
 
-  - **Max 系列**（混合模式，默认开启）：`qwen3.6-max-preview`
-  - **Plus 系列**（混合模式，默认开启）：`qwen3.6-plus`、`qwen3.6-plus-2026-04-02`
-  - **Flash 系列**（混合模式，默认开启，`thinking_budget` 上限 128K）：`qwen3.6-flash`、`qwen3.6-flash-2026-04-16`
-  - **开源版**：`qwen3.6-35b-a3b`
+    - **Plus 系列**（混合模式，默认开启）：`qwen3.5-plus`、`qwen3.5-plus-2026-02-15`
+    - **Flash 系列**（混合模式，默认开启）：`qwen3.5-flash`、`qwen3.5-flash-2026-02-23`
 
-  ### Qwen3.5
+    **开源版**
 
-  **商业版**
+    - 混合模式，默认开启：`qwen3.5-397b-a17b`、`qwen3.5-122b-a10b`、`qwen3.5-27b`、`qwen3.5-35b-a3b`
+  </Tab>
 
-  - **Plus 系列**（混合模式，默认开启）：`qwen3.5-plus`、`qwen3.5-plus-2026-02-15`
-  - **Flash 系列**（混合模式，默认开启）：`qwen3.5-flash`、`qwen3.5-flash-2026-02-23`
+  <Tab title="Qwen3">
+    **商业版**
 
-  **开源版**
+    - **Plus 系列**（混合模式，默认关闭）：`qwen-plus`、`qwen-plus-latest`、`qwen-plus-2025-04-28` 及之后的快照版模型
+    - **Flash 系列**（混合模式，默认关闭）：`qwen-flash`、`qwen-flash-2025-07-28` 及之后的快照版模型
+  </Tab>
 
-  - 混合模式，默认开启：`qwen3.5-397b-a17b`、`qwen3.5-122b-a10b`、`qwen3.5-27b`、`qwen3.5-35b-a3b`
+  <Tab title="DeepSeek">
+    **千问AI平台部署**
 
-  ### Qwen3
+    - `deepseek-v4.1-flash-1017` 支持深度思考。
+    - 混合模式，默认开启：`deepseek-v4.1-flash`、`deepseek-v4-pro-0813`、`deepseek-v4-pro`、`deepseek-v4-flash-0731`
 
-  **商业版**
+    **硅基流动部署**
 
-  - **Max 系列**（混合模式，默认关闭）：`qwen3-max`、`qwen3-max-2026-01-23`、`qwen3-max-preview`
-  - **Plus 系列**（混合模式，默认关闭）：`qwen-plus`、`qwen-plus-latest`、`qwen-plus-2025-04-28` 及之后的快照版模型
-  - **Flash 系列**（混合模式，默认关闭）：`qwen-flash`、`qwen-flash-2025-07-28` 及之后的快照版模型
-  - **Turbo 系列**（混合模式，默认关闭）：`qwen-turbo` 及之后的快照版模型
+    - 混合模式，默认关闭：`siliconflow/deepseek-v3.2`、`siliconflow/deepseek-v3.1-terminus`
+    - 纯推理模式：`siliconflow/deepseek-r1-0528`
 
-  **开源版**
+    **快手万擎部署**
 
-  - 混合模式，默认开启：`qwen3-235b-a22b`、`qwen3-32b`、`qwen3-30b-a3b`、`qwen3-14b`、`qwen3-8b`
-  - 纯推理模式：`qwen3-next-80b-a3b-thinking`、`qwen3-235b-a22b-thinking-2507`、`qwen3-30b-a3b-thinking-2507`
+    - 混合模式，默认关闭：`vanchin/deepseek-v3.2-think`、`vanchin/deepseek-v3.1-terminus`
+    - 纯推理模式：`vanchin/deepseek-r1`
+  </Tab>
 
-  ### QwQ（基于 Qwen2.5）
+  <Tab title="GLM">
+    - 仅思考模式：`glm-5.3`
+    - 混合模式，默认开启：`glm-5.2`、`glm-5.2-fast-preview`、`glm-5.1`、`glm-5`
+  </Tab>
 
-  - 纯推理模式：`qwq-plus`
+  <Tab title="Kimi">
+    **千问AI平台部署**
 
-  ### DeepSeek
+    - 混合模式，默认开启：`kimi-k3.1-pro`、`kimi-k3`
+    - 仅思考模式：`kimi-k2.7-code`
+    - 混合模式，默认关闭：`kimi-k2.6`、`kimi-k2.5`
 
-  **千问AI平台部署**
+    **月之暗面部署**
 
-  - 混合模式，默认开启：`deepseek-v4-pro-0813`、`deepseek-v4-pro`、`deepseek-v4-flash`、`deepseek-v4-flash-0731`
-  - 混合模式，默认关闭：`deepseek-v3.2`、`deepseek-v3.2-exp`、`deepseek-v3.1`
-  - 纯推理模式：`deepseek-r1`、`deepseek-r1-0528`、DeepSeek-R1 蒸馏模型
+    - 仅思考模式：`kimi/kimi-k3.1-pro`、`kimi/kimi-k3.1-pro-highspeed`、`kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`
+    - 混合模式，默认开启：`kimi/kimi-k2.6`、`kimi/kimi-k2.5`
+  </Tab>
 
-  **硅基流动部署**
+  <Tab title="MiniMax">
+    **千问AI平台部署**
 
-  - 混合模式，默认关闭：`siliconflow/deepseek-v3.2`、`siliconflow/deepseek-v3.1-terminus`
-  - 纯推理模式：`siliconflow/deepseek-r1-0528`
+    - 纯推理模式：`MiniMax-M2.5`
 
-  **快手万擎部署**
+    **MiniMax 部署**
 
-  - 混合模式，默认关闭：`vanchin/deepseek-v3.2-think`、`vanchin/deepseek-v3.1-terminus`
-  - 纯推理模式：`vanchin/deepseek-r1`
+    - 仅思考模式：`MiniMax/MiniMax-M3.1-Flash`
 
-  ### GLM
+    <Note>
+      MiniMax/MiniMax-M3.1-Flash 始终开启思考，不支持关闭。可通过 `reasoning_effort` 参数设置 `low`、`medium`、`high`、`xhigh` 或 `max`，默认值为 `max`。
+    </Note>
 
-  - 混合模式，默认开启：`glm-5.2`、`glm-5.2-fast-preview`、`glm-5.1`、`glm-5`、`glm-4.7`、`glm-4.6`、`glm-4.5`、`glm-4.5-air`
+    - 混合思考模式：`MiniMax/MiniMax-M3`
 
-  ### Kimi
+    <Note>
+      MiniMax/MiniMax-M3 通过 `thinking` 参数控制思考模式，取值为 `adaptive`（自适应，默认）或 `disabled`（关闭）。详细用法请参见 [MiniMax-稀宇科技](/developer-guides/third-party-models/minimax-minimaxi)。
+    </Note>
 
-  **千问AI平台部署**
+    - 纯推理模式：`MiniMax/MiniMax-M2.7`、`MiniMax/MiniMax-M2.5`、`MiniMax/MiniMax-M2.1`
+  </Tab>
 
-  - 仅思考模式：`kimi-k2.7-code`
-  - 混合模式，默认关闭：`kimi-k2.6`、`kimi-k2.5`
-  - 纯推理模式：`kimi-k2-thinking`
+  <Tab title="Stepfun">
+    - 仅思考模式：`stepfun/step-3.7-flash`、`stepfun/step-5-preview`
+  </Tab>
 
-  **月之暗面部署**
+  <Tab title="Ling">
+    - 混合模式，默认开启：`antdigital/Ling-3.1-flash`
+  </Tab>
 
-  - 仅思考模式：`kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`
-  - 混合模式，默认开启：`kimi/kimi-k2.6`、`kimi/kimi-k2.5`
-
-  ### MiniMax
-
-  **千问AI平台部署**
-
-  - 纯推理模式：`MiniMax-M2.5`、`MiniMax-M2.1`
-
-  **MiniMax 部署**
-
-  - 混合思考模式：`MiniMax/MiniMax-M3`
-
-  <Note>
-    MiniMax/MiniMax-M3 通过 `thinking` 参数控制思考模式，取值为 `adaptive`（自适应，默认）或 `disabled`（关闭）。详细用法请参见 [MiniMax-稀宇科技](/developer-guides/third-party-models/minimax-minimaxi)。
-  </Note>
-
-  - 纯推理模式：`MiniMax/MiniMax-M2.7`、`MiniMax/MiniMax-M2.5`、`MiniMax/MiniMax-M2.1`
-
-  ### Stepfun
-
-  - 混合思考模式：`stepfun/step-3.7-flash`
-</Accordion>
+  <Tab title="Xing">
+    - 混合模式，默认开启：`Xing/Xing4.1-Preview`
+  </Tab>
+</Tabs>
 
 ## 开启推理
 
@@ -126,10 +135,10 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
       ```python Python {8}
       import os
       from openai import OpenAI
-      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://maas.qianwenaiapi.com/compatible-mode/v1")
 
       completion = client.chat.completions.create(
-        model="qwen3.7-plus",
+        model="qwen3.8-max",
         messages=[{"role": "user", "content": "If 3x + 7 = 22, what is x?"}],
         extra_body={"enable_thinking": True},              # ← 开启推理
         stream=True,
@@ -146,10 +155,10 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 
       ```javascript Node.js {7}
       import OpenAI from "openai";
-      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1" });
+      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1" });
 
       const stream = await client.chat.completions.create({
-        model: "qwen3.7-plus",
+        model: "qwen3.8-max",
         messages: [{ role: "user", content: "If 3x + 7 = 22, what is x?" }],
         enable_thinking: true,                             // ← 开启推理
         stream: true,
@@ -165,10 +174,10 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" --no-buffer \
-        -d '{"model":"qwen3.7-plus","messages":[{"role":"user","content":"If 3x + 7 = 22, what is x?"}],"stream":true,"enable_thinking":true}'
+        -d '{"model":"qwen3.8-max","messages":[{"role":"user","content":"If 3x + 7 = 22, what is x?"}],"stream":true,"enable_thinking":true}'
       ```
     </CodeGroup>
   </Tab>
@@ -180,10 +189,10 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
       ```python Python {8}
       import os
       from openai import OpenAI
-      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://dashscope.aliyuncs.com/compatible-mode/v1")
+      client = OpenAI(api_key=os.getenv("DASHSCOPE_API_KEY"), base_url="https://maas.qianwenaiapi.com/compatible-mode/v1")
 
       stream = client.responses.create(
-        model="qwen3.7-plus",
+        model="qwen3.8-max",
         input="If 3x + 7 = 22, what is x?",
         extra_body={"enable_thinking": True},              # ← 开启推理
         stream=True,
@@ -197,10 +206,10 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 
       ```javascript Node.js {7}
       import OpenAI from "openai";
-      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://dashscope.aliyuncs.com/compatible-mode/v1" });
+      const client = new OpenAI({ apiKey: process.env.DASHSCOPE_API_KEY, baseURL: "https://maas.qianwenaiapi.com/compatible-mode/v1" });
 
       const stream = await client.responses.create({
-        model: "qwen3.7-plus",
+        model: "qwen3.8-max",
         input: "If 3x + 7 = 22, what is x?",
         enable_thinking: true,                             // ← 开启推理
         stream: true,
@@ -214,34 +223,38 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
       ```
 
       ```bash curl
-      curl -X POST https://dashscope.aliyuncs.com/compatible-mode/v1/responses \
+      curl -X POST https://maas.qianwenaiapi.com/compatible-mode/v1/responses \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" --no-buffer \
-        -d '{"model":"qwen3.7-plus","input":"If 3x + 7 = 22, what is x?","stream":true,"enable_thinking":true}'
+        -d '{"model":"qwen3.8-max","input":"If 3x + 7 = 22, what is x?","stream":true,"enable_thinking":true}'
       ```
     </CodeGroup>
   </Tab>
 
   <Tab title="DashScope">
     <CodeGroup>
-      ```python Python {8,10}
+      ```python Python {12}
+      import os
       import dashscope
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-      from dashscope import MultiModalConversation
 
-      responses = MultiModalConversation.call(
-        model="qwen3.7-plus",
+      client = dashscope.Client(
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+
+      responses = client.multimodal.chat.create(
+        model="qwen3.8-max",
         messages=[{"role": "user", "content": [{"text": "If 3x + 7 = 22, what is x?"}]}],
         enable_thinking=True,                              # ← 开启推理
         stream=True,
-        incremental_output=True,                           # ← 推荐：仅返回新增 token
+        # 流式输出默认为增量模式：每个数据块仅包含新生成的内容
       )
       for chunk in responses:
-        msg = chunk.output.choices[0].message
-        if msg.reasoning_content:
-          print(msg.reasoning_content, end="", flush=True)   # ← 阶段 1：推理过程
-        if msg.content and msg.content[0].get("text"):
-          print(msg.content[0]["text"], end="", flush=True)   # ← 阶段 2：最终回答
+        delta = chunk.choices[0].delta
+        if delta.reasoning_content:
+          print(delta.reasoning_content, end="", flush=True)   # ← 阶段 1：推理过程
+        if delta.content:
+          print(delta.content, end="", flush=True)             # ← 阶段 2：最终回答
       ```
 
       ```java Java {5,15,16}
@@ -249,7 +262,7 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
       import com.alibaba.dashscope.aigc.multimodalconversation.*;
       import com.alibaba.dashscope.common.Role;
       import com.alibaba.dashscope.utils.Constants;
-      Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+      Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
 
       // 需要 DashScope Java SDK 2.19.4+
       MultiModalMessage userMsg = MultiModalMessage.builder()
@@ -257,7 +270,7 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
         .content(List.of(Map.of("text", "If 3x + 7 = 22, what is x?")))
         .build();
       MultiModalConversationParam param = MultiModalConversationParam.builder()
-        .apiKey(apiKey).model("qwen3.7-plus")
+        .apiKey(apiKey).model("qwen3.8-max")
         .enableThinking(true)                              // ← 开启推理
         .incrementalOutput(true)                           // ← 推荐：仅返回新增 token
         .messages(Arrays.asList(userMsg))
@@ -272,11 +285,11 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
       ```
 
       ```bash curl
-      curl -X POST "https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
+      curl -X POST "https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation" \
         -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
         -H "Content-Type: application/json" \
         -H "X-DashScope-SSE: enable" \
-        -d '{"model":"qwen3.7-plus","input":{"messages":[{"role":"user","content":[{"text":"If 3x + 7 = 22, what is x?"}]}]},"parameters":{"enable_thinking":true,"incremental_output":true}}'
+        -d '{"model":"qwen3.8-max","input":{"messages":[{"role":"user","content":[{"text":"If 3x + 7 = 22, what is x?"}]}]},"parameters":{"enable_thinking":true,"incremental_output":true}}'
       ```
     </CodeGroup>
   </Tab>
@@ -286,7 +299,7 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 
 ### Token 预算
 
-使用 `thinking_budget` 限制推理 token 的最大数量。达到上限后，模型会停止推理并立即生成回答。适用于 Qwen3.8、Qwen3.7、Qwen3.6、Qwen3.5、Qwen3-VL、Qwen3、GLM（千问AI平台直供）、Kimi（千问AI平台直供）系列模型。仅适用于 Chat Completions 和 DashScope，Responses API 暂不支持。
+使用 `thinking_budget` 限制推理 token 的最大数量。达到上限后，模型会停止推理并立即生成回答。适用于 Qwen4.0、Qwen3.8、Qwen3.7、Qwen3.6、Qwen3.5、Qwen3-VL、Qwen3、GLM（千问AI平台直供）、Kimi（千问AI平台直供）系列模型，其中 kimi-k3 和 kimi-k3.1-pro 不支持该参数。仅适用于 Chat Completions 和 DashScope，Responses API 暂不支持。
 
 <Tabs>
   <Tab title="OpenAI Chat Completions">
@@ -330,9 +343,9 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
   该参数非 OpenAI 标准参数，通过 Python SDK 调用时请放入 `extra_body`。各模型支持的档位、默认值及与 `thinking_budget` 的映射关系详见 [API 参考文档](/api-reference/chat/openai-chat)。
 </Note>
 
-### 控制台体验深度思考
+### 工作台体验深度思考
 
-1. 登录千问AI平台控制台。
+1. 登录工作台。
 2. 在左侧导航栏选择**体验** > **文本模型**，进入模型体验中心。
 3. 页面默认展示 Qwen3.7-Max 模型，也可单击模型名称，在下拉列表中选择其他 Qwen3 系列模型。
 4. 在输入框底部单击**深度思考**，开启推理模式，查看模型的思考过程。
@@ -344,10 +357,14 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 
 ## 多轮对话中传递思考过程
 
-多轮对话中，模型默认不会读取历史消息中 `messages` 数组里的 `reasoning_content`。将 `preserve_thinking` 设为 `true` 后，assistant 消息中的 `reasoning_content` 将被拼接到下一轮输入，让模型参考之前的推理过程。
+`qwen4-max` 的 `preserve_thinking` 默认开启。多轮对话必须在历史 assistant 消息的 `reasoning_content` 字段中完整回传思考内容，不支持拼接到 `content` 字段。
+
+多轮对话中，`preserve_thinking` 控制模型是否读取历史 assistant 消息中的 `reasoning_content`。设为 `true` 后，这些思考内容会拼接到下一轮输入。客户端需在请求的 `messages` 中提供历史 assistant 消息及其 `reasoning_content`。各型号的默认值以 [Chat Completions 参数说明](/api-reference/chat/openai-chat) 为准。
+
+`kimi-k3.1-pro` 和 `kimi-k3`（千问AI平台部署）默认保留客户端传入的历史 `reasoning_content`。建议在多轮请求中完整回传历史 assistant 消息及其 `reasoning_content`。
 
 <Warning>
-  `preserve_thinking` 参数仅支持 `qwen3.8-max`（默认开启）、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`、`qwen3.7-max-preview`、`qwen3.7-max-2026-05-17`、`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.6-max-preview`、`qwen3.6-plus`、`qwen3.6-plus-2026-04-02`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`kimi-k2.7-code`、`kimi-k2.6`（千问AI平台部署）、`kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`、`kimi/kimi-k2.6`（月之暗面部署）。
+  `preserve_thinking` 参数仅支持 `qwen4-max`、`qwen3.8-max`（默认开启）、`qwen3.8-max-0902`（默认开启）、`qwen3.8-omni-flash`（默认开启）、`qwen3.7-max`、`qwen3.7-max-2026-06-08`、`qwen3.7-max-2026-05-20`、`qwen3.7-max-preview`、`qwen3.7-max-2026-05-17`、`qwen3.7-plus`、`qwen3.7-plus-2026-05-26`、`qwen3.6-plus`、`qwen3.6-plus-2026-04-02`、`qwen3.7-flash`、`qwen3.7-flash-2026-07-15`、`kimi-k2.7-code`、`kimi-k2.6`（千问AI平台部署）、`kimi/kimi-k3.1-pro`、`kimi/kimi-k3.1-pro-highspeed`、`kimi/kimi-k3`、`kimi/kimi-k2.7-code-highspeed`、`kimi/kimi-k2.7-code`、`kimi/kimi-k2.6`（月之暗面部署）。
 </Warning>
 
 <Tabs>
@@ -359,7 +376,8 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 
   <Tab title="DashScope">
     ```python
-    preserve_thinking=True,
+    # preserve_thinking 非 SDK 签名参数，统一通过 parameters 传入
+    parameters={"preserve_thinking": True},
     ```
   </Tab>
 </Tabs>
@@ -367,6 +385,7 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 <Note>
   - `preserve_thinking` 非 OpenAI 标准参数，使用 Python SDK 需通过 `extra_body` 传入。
   - Java SDK 暂不支持 `preserve_thinking` 参数。通过 HTTP 调用时，请将 `preserve_thinking` 放入 `parameters` 对象中。
+  - 对于上述支持此参数的 Qwen3.8 Max、Qwen3.7、Qwen3.6 和 Kimi 型号，若历史消息中不包含 `reasoning_content`，开启此参数不会报错。
   - 启用后，历史对话中的 `reasoning_content` 会计入输入 Token 数量并计费。
 </Note>
 
@@ -387,27 +406,27 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
 
 ## 计费说明
 
-思考内容按输出 token 计费。部分混合思考模型在思考与非思考模式下价格不同。模型在思考模式下若未输出思考过程，按非思考模式价格计费。
+思考内容按输出 token 计费。部分混合思考模型在思考与非思考模式下价格不同。模型输出了思考过程时，所有输出 Token（包括思考 Token 和回复 Token）均按思考模式的输出价格计费。若模型在思考模式下未输出思考过程，则按非思考模式价格计费。
 
 具体模型的思考模式定价请参见[模型市场](https://www.qianwenai.com/models)。
 
 ## 常见问题
 
 <Accordion title="如何以非流式（同步）方式调用深度思考模型？">
-  本文示例默认采用流式输出（推荐，可实时查看思考过程、避免长时间等待）。商业版深度思考模型（如 qwen-plus、qwen3-max、qwen-flash 等）也支持非流式（同步）输出，一次性返回完整的思考过程与回复。
+  本文示例默认采用流式输出（推荐，可实时查看思考过程、避免长时间等待）。商业版深度思考模型（如 qwen-plus、qwen-flash 等）也支持非流式（同步）输出，一次性返回完整的思考过程与回复。
 
   <Warning>
     将流式示例改为非流式时，请同步修改**结果解析代码**：非流式调用返回的是完整的响应对象（`completion`），**不能**再像流式示例那样通过 `for chunk in completion` 迭代（否则会报错 `'tuple' object has no attribute 'choices'`），而应直接读取 `completion.choices[0].message.reasoning_content`（思考过程）与 `completion.choices[0].message.content`（回复内容）。此外，`stream=False` 时不能设置 `stream_options` 参数。
   </Warning>
 
-  以下以 OpenAI 兼容接口、非流式调用 qwen3.8-max 开启思考模式为例：
+  以下以 OpenAI 兼容接口、非流式调用 qwen4-max 开启思考模式为例：
 
   ```python
   from openai import OpenAI
   import os
   client = OpenAI(
     api_key=os.getenv("DASHSCOPE_API_KEY"),
-    base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+    base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
   )
   completion = client.chat.completions.create(
     model="qwen3.8-max",
@@ -423,8 +442,16 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
   ```
 
   <Note>
-    部分模型（如 qwen3-235b-a22b、qwen3-32b 等开源版）仅支持流式输出，非流式调用会报错 `parameter.enable_thinking only support stream call`，此类模型请使用流式调用。
+    部分开源模型仅支持流式输出，非流式调用会报错 `parameter.enable_thinking only support stream call`，此类模型请使用流式调用。
   </Note>
+</Accordion>
+
+<Accordion title="如何确认思考模式是否已开启？">
+  若思考模式与非思考模式下的调用耗时差异极小，说明思考模式可能未实际开启。按以下步骤排查：
+
+  1. 检查 API 请求中是否正确传入 `enable_thinking=true` 参数。使用 OpenAI Java SDK 时，该参数需通过 `extraBody` 传入（参见上一问示例）。
+  2. 查看响应中是否包含 `reasoning_content` 字段，并确认用量中 `reasoning_tokens` 大于 0。不包含该字段或 `reasoning_tokens=0` 表示思考模式未启用。
+  3. 对比思考与非思考模式下的响应时间与 `completion_tokens`。启用思考模式后，响应中会出现 `reasoning_content` 字段，且总耗时显著增加（实测约为非思考模式的 3 倍）；若两者耗时差异极小，说明思考模式未实际生效，请检查参数是否正确传入并重试。
 </Accordion>
 
 <Accordion title="qwen3.7-plus 调用响应慢如何排查？">
@@ -462,7 +489,21 @@ Thinking（推理）模型在回答前先进行推理，输出 `reasoning_conten
   - **调大超时时间**：如需保留思考模式，请将客户端超时时间设为 180 秒以上。
 </Accordion>
 
+<Accordion title="使用视觉模型（如 qwen3-vl-plus）进行图片安全判断时，模型结论与内容描述矛盾怎么办？">
+  视觉模型输出的安全判断是模型生成文本的一部分，并非独立的内容审核裁决。该结论可能随模型版本和所在区域不同而变化，也可能与同一次响应中的内容描述不一致，因此不建议将其作为内容合规的唯一依据。
+
+  如果您需要稳定、统一的安全判断标准，请接入 AI 安全护栏，对模型的输入与输出进行独立的内容审核。
+</Accordion>
+
 ## 注意事项
 
-- **部分模型必须使用流式输出**：Qwen3.6 Plus、Qwen3.5 Plus/Flash、Qwen3 Max、Qwen Plus/Flash/Turbo（商业版）以及 Qwen3.5 开源模型支持非流式输出。Qwen3 开源模型必须使用流式输出。始终建议使用流式输出以避免超时风险。
+- **部分模型必须使用流式输出**：Qwen3.6 Plus、Qwen3.5 Plus/Flash、Qwen Plus/Flash（商业版）以及 Qwen3.5 开源模型支持非流式输出。始终建议使用流式输出以避免超时风险。
 - **推理模式下不支持语音输出**（Qwen3-Omni）：文本和图片输入正常，但开启推理后无法输出语音。
+
+## Qwen4-Max 思考配置
+
+默认 `enable_thinking=true`、`preserve_thinking=true`、`reasoning_effort=high`、`thinking_budget=131072`。`minimal`/`low` 映射为 `low`，`medium`/`high` 映射为 `high`，`xhigh`/`max` 映射为 `xhigh`，`none` 关闭思考。仅设置档位时预算仍为 131072；仅设置预算时，1–4096 对应 `low`，4097–131072 对应 `high`，131073–262144 对应 `xhigh`，保留传入预算。思考与最终回复共同使用输出预算，最大 262144 Token。
+
+Responses 使用 `reasoning.effort`；Anthropic 使用 `output_config.effort`，支持 `low`、`high`（默认）、`xhigh`，`medium` 映射为 `high`、`max` 映射为 `xhigh`。
+
+需要展示摘要并恢复历史思考时，使用[思维链摘要与加密](/developer-guides/text-generation/cot-summary)。

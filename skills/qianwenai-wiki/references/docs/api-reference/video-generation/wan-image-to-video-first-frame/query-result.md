@@ -28,7 +28,7 @@ info:
   description: 使用 Wan 图像转视频模型，根据首帧图像和文字描述生成视频。支持音频同步、多镜头叙事以及多种分辨率规格。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -103,7 +103,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交响应中返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   securitySchemes:
@@ -127,8 +127,8 @@ components:
             - wan2.5-i2v-preview
             - wan2.2-i2v-flash
             - wan2.2-i2v-plus
-            - wan2.1-i2v-turbo
-            - wan2.1-i2v-plus
+            - wanx2.1-i2v-turbo
+            - wanx2.1-i2v-plus
           example: wan2.6-i2v-flash
         input:
           type: object
@@ -157,8 +157,8 @@ components:
 
                 **图像约束：**
                 - 格式：JPEG、JPG、PNG（不支持透明通道）、BMP、WEBP。
-                - 分辨率：宽高均需在 360 至 2,000 像素之间。
-                - 文件大小：不超过 10 MB。
+                - 分辨率：宽高均需在 240 至 8,000 像素之间。
+                - 文件大小：wan2.6 和 wan2.5 系列模型不超过 20 MB；wan2.2 和 wan2.1 系列模型不超过 10 MB。
 
                 **支持的输入格式：**
                 1. 公开 URL（支持 HTTP/HTTPS）。
@@ -192,8 +192,8 @@ components:
             - wan2.5-i2v-preview：480P、720P、1080P（默认：1080P）
             - wan2.2-i2v-flash：480P、720P、1080P（默认：720P）
             - wan2.2-i2v-plus：480P、1080P（默认：1080P）
-            - wan2.1-i2v-turbo：480P、720P（默认：720P）
-            - wan2.1-i2v-plus：720P（固定）
+            - wanx2.1-i2v-turbo：480P、720P（默认：720P）
+            - wanx2.1-i2v-plus：720P（固定）
           enum:
             - 480P
             - 720P
@@ -210,8 +210,8 @@ components:
             - wan2.5-i2v-preview：5、10（默认：5）
             - wan2.2-i2v-flash：固定为 5（不可配置）
             - wan2.2-i2v-plus：固定为 5（不可配置）
-            - wan2.1-i2v-turbo：3、4、5（默认：5）
-            - wan2.1-i2v-plus：固定为 5（不可配置）
+            - wanx2.1-i2v-turbo：3、4、5（默认：5）
+            - wanx2.1-i2v-plus：固定为 5（不可配置）
           example: 5
         prompt_extend:
           type: boolean
@@ -231,6 +231,10 @@ components:
           description: 是否生成有声视频。仅 wan2.6-i2v-flash 支持。优先级：`audio` > `audio_url`。若 `audio=false`，即使提供了 `audio_url`，输出视频也为无声。音频设置会影响定价。
           default: true
           example: true
+        template:
+          type: string
+          description: 视频特效模板的名称。若未填写，表示不使用任何视频特效。不同模型支持不同的特效模板，调用前请查阅万相-图生视频-视频特效列表，以免调用失败。当使用视频特效参数（即 template 不为空）时，prompt 参数无效，无需填写。
+          example: flying
         watermark:
           type: boolean
           description: 是否在视频右下角添加 "AI 生成" 水印。

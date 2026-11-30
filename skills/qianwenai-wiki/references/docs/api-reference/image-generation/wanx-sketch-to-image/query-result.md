@@ -31,7 +31,7 @@ info:
   description: 本文介绍万相-涂鸦作画模型的API输入输出参数。万相-涂鸦作画通过手绘图案和文字描述，生成精美的涂鸦绘画作品。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
 security:
   - ApiKeyAuth: []
 paths:
@@ -113,10 +113,10 @@ paths:
                         SUCCEEDED: 0
                         FAILED: 0
       x-codeSamples:
-        - lang: cURL
-          label: curl
+        - lang: curl
+          label: cURL
           source: |-
-            curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
+            curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/86ecf553-d340-4e21-xxxxxxxxx \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY"
 components:
   schemas:

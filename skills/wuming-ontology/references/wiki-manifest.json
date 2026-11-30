@@ -4548,24 +4548,6 @@
       "source_url": "https://www.palantir.com/docs/resources/foundry/object-views/widgets_timeline.png",
       "updated_at": "2026-10-30T16:02:36Z"
     },
-    "foundry/ontologies/ontology-migration-switcher.png": {
-      "content_hash": "sha256:3ff21951052b77ddace38660304920b4cd31b0fdbd54a62e1bf914ce43099c76",
-      "local_path": "foundry/ontologies/ontology-migration-switcher.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontologies/ontology-migration-switcher.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
-    "foundry/ontologies/ontology-migration.png": {
-      "content_hash": "sha256:d38c6080312780f9b29bc88faa74efda394e27007dab6cc96e4b81adfc6a3fec",
-      "local_path": "foundry/ontologies/ontology-migration.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontologies/ontology-migration.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
-    "foundry/ontologies/ontology-switcher.png": {
-      "content_hash": "sha256:44a970a5daef0d556cef6397c3184a7e87d05809211c9539a72d443c845e198c",
-      "local_path": "foundry/ontologies/ontology-switcher.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontologies/ontology-switcher.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
     "foundry/ontologies/proposal-overview.png": {
       "content_hash": "sha256:9672ce1522441bdbd10425f1a569d59f1264d9ef3fdf9ec4e807f861fc56ed5b",
       "local_path": "foundry/ontologies/proposal-overview.png",
@@ -4644,12 +4626,6 @@
       "source_url": "https://www.palantir.com/docs/resources/foundry/ontology-manager/down-arrow.png",
       "updated_at": "2026-10-30T16:02:36Z"
     },
-    "foundry/ontology-manager/functions-provenance-error.png": {
-      "content_hash": "sha256:4841fb65b136f095cb4e29a8512346e10533e3ee9163e71cfdfaab00f4fcccbf",
-      "local_path": "foundry/ontology-manager/functions-provenance-error.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontology-manager/functions-provenance-error.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
     "foundry/ontology-manager/import-export-edit-ontology-json.png": {
       "content_hash": "sha256:b9783e26034d15b0502bde835155c35798d860a0ea4a219cd6fc5cf9fdc830b7",
       "local_path": "foundry/ontology-manager/import-export-edit-ontology-json.png",
@@ -4672,24 +4648,6 @@
       "content_hash": "sha256:e55bdb0e06e3a322a7b293b8e58c7ae3d978302ce056b9e1010e38f617da36b5",
       "local_path": "foundry/ontology-manager/oma-fallback-sections.png",
       "source_url": "https://www.palantir.com/docs/resources/foundry/ontology-manager/oma-fallback-sections.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
-    "foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png": {
-      "content_hash": "sha256:6c01285f1260c788ff575567da795f70d504b97d1f758772f3afaba09883a0ce",
-      "local_path": "foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
-    "foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png": {
-      "content_hash": "sha256:f1b46928cb96e8943c5cb9b947700e2aca78537640eb7f2c83a3c59b1628aa1d",
-      "local_path": "foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
-    "foundry/ontology-manager/oma-migration-wizard-choose-resources.png": {
-      "content_hash": "sha256:28eebea58ca8d98f5763d2146afa80c3f38acff151c407cf75050be41cb8ed67",
-      "local_path": "foundry/ontology-manager/oma-migration-wizard-choose-resources.png",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/ontology-manager/oma-migration-wizard-choose-resources.png",
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "foundry/ontology-manager/oma-navigation-annotated.png": {
@@ -5098,12 +5056,6 @@
       "content_hash": "sha256:1c74937dde9af467120c3cc367f9da46b21fba58e327fc7d6677b7592cc6500f",
       "local_path": "foundry/vertex/explore_objects_3.jpg",
       "source_url": "https://www.palantir.com/docs/resources/foundry/vertex/explore_objects_3.jpg",
-      "updated_at": "2026-10-30T16:02:36Z"
-    },
-    "foundry/vertex/explore_objects_4.jpg": {
-      "content_hash": "sha256:f2675d1db440da385ad1670e37aeb56ca5034003d54efa87d2d2d788b75f3acb",
-      "local_path": "foundry/vertex/explore_objects_4.jpg",
-      "source_url": "https://www.palantir.com/docs/resources/foundry/vertex/explore_objects_4.jpg",
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "foundry/vertex/explore_objects_5.png": {
@@ -5598,6 +5550,18 @@
       "source_url": "https://www.palantir.com/docs/resources/foundry/vertex/workshop-adding-widget.png",
       "updated_at": "2026-10-30T16:02:36Z"
     },
+    "zh/foundry/action-types/action-metrics.png": {
+      "content_hash": "sha256:0197cedf7822a3b98431c484e972496c041aa56ea32226a40bca9c91a1c68ac9",
+      "local_path": "zh/foundry/action-types/action-metrics.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/action-types/action-metrics.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/action-types/recommended_writeback_setting.png": {
+      "content_hash": "sha256:3e19e0e2dbbddb1fab93bf3cb4ec2b38e68b5ced2a8efcf2186b6e6ff5e4213a",
+      "local_path": "zh/foundry/action-types/recommended_writeback_setting.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/action-types/recommended_writeback_setting.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
     "zh/foundry/dynamic-scheduling/setup-puck-conditioned-format.png": {
       "content_hash": "sha256:0110bdbe429ac64cad6cbe2f9fbf0de5c2afa7e0c5e12e31a89294293258bfed",
       "local_path": "zh/foundry/dynamic-scheduling/setup-puck-conditioned-format.png",
@@ -5616,6 +5580,72 @@
       "source_url": "https://www.palantir.com/docs/resources/zh/foundry/dynamic-scheduling/user-preference-default.png",
       "updated_at": "2026-10-30T16:04:34Z"
     },
+    "zh/foundry/functions/aip-embeddings-visualization.png": {
+      "content_hash": "sha256:3abb9f03ccb8c4cc399ec9ca20135d7272930e165be924782e4c55cc9b7c9f23",
+      "local_path": "zh/foundry/functions/aip-embeddings-visualization.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/aip-embeddings-visualization.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/chunk-string-board.png": {
+      "content_hash": "sha256:963773be9ab512f88c9d025a5157a24c4ae78852649043d6894d24c2ae0a5ce3",
+      "local_path": "zh/foundry/functions/chunk-string-board.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/chunk-string-board.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/completed-knn-workshop.png": {
+      "content_hash": "sha256:e31fef8d595d84f6597e17c1a137a369b23b62997bc2503913b2a0bc566435f0",
+      "local_path": "zh/foundry/functions/completed-knn-workshop.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/completed-knn-workshop.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/dataset-to-generate-embeddings.png": {
+      "content_hash": "sha256:52ae419d1df39090bc58ba0d109bca7b19fbccb9bbb8ecf5febc62da9be0d319",
+      "local_path": "zh/foundry/functions/dataset-to-generate-embeddings.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/dataset-to-generate-embeddings.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/drop-unnecessary-columns.png": {
+      "content_hash": "sha256:c771bee48891af5dde619fdfcf5f566040d9482e9bea6847b7d1762afec18278",
+      "local_path": "zh/foundry/functions/drop-unnecessary-columns.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/drop-unnecessary-columns.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/explode-chunks.png": {
+      "content_hash": "sha256:36b301ba1bec37218497d49824784f9f6b687a589dde5829e5ea8fb0af424a9d",
+      "local_path": "zh/foundry/functions/explode-chunks.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/explode-chunks.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/get-chunk-position.png": {
+      "content_hash": "sha256:1c7f443e10826aaf85353b2a58cb64543ebde2338a4759da917ef8fcf07e0b8b",
+      "local_path": "zh/foundry/functions/get-chunk-position.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/get-chunk-position.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/get-chunk.png": {
+      "content_hash": "sha256:ef052b2b21cf1298879ab1a830d82fbd08f09704148b641dd806937d65479f0b",
+      "local_path": "zh/foundry/functions/get-chunk.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/get-chunk.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/marketplace-add-function-dialog.png": {
+      "content_hash": "sha256:9a299ed3be67d29e6e9d45c90f13b3f450bbed111f806bf89a6e0b827e27a3a7",
+      "local_path": "zh/foundry/functions/marketplace-add-function-dialog.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/marketplace-add-function-dialog.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/marketplace-add-function-panel.png": {
+      "content_hash": "sha256:70b039786d730f49b8808f7e968d83690771798325c5ff7006f9c693b0dd6615",
+      "local_path": "zh/foundry/functions/marketplace-add-function-panel.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/marketplace-add-function-panel.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/marketplace-add-function.png": {
+      "content_hash": "sha256:4ceddcdf6deee2ab90bf105fabd9e1db5765845ee3f5098c85c2e0aa07a18fa3",
+      "local_path": "zh/foundry/functions/marketplace-add-function.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/marketplace-add-function.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
     "zh/foundry/functions/python-functions-create-and-start.png": {
       "content_hash": "sha256:048be31339135cb085db3bd226087f8923ec0fa2748a7b9ac110b97130746ec6",
       "local_path": "zh/foundry/functions/python-functions-create-and-start.png",
@@ -5627,6 +5657,120 @@
       "local_path": "zh/foundry/functions/python-functions-open-ontology-manager.png",
       "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/python-functions-open-ontology-manager.png",
       "updated_at": "2026-10-30T16:04:34Z"
+    },
+    "zh/foundry/functions/python-functions-tag.png": {
+      "content_hash": "sha256:15d6543c1880ff487f44620a9d4a3fde6963eecea485960ff81e33c5afdc44db",
+      "local_path": "zh/foundry/functions/python-functions-tag.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/python-functions-tag.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/referenced-object-types-edited.png": {
+      "content_hash": "sha256:11ce8fc2404530a7f82ef58c1d200debb2e7c841b9a9e1ecd1b514514935b9f1",
+      "local_path": "zh/foundry/functions/referenced-object-types-edited.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/referenced-object-types-edited.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/text-extraction.png": {
+      "content_hash": "sha256:9acd15b6f6f356d6c295da755844a9dce5a7d3933f80ddacacf3555bf8e4a4ca",
+      "local_path": "zh/foundry/functions/text-extraction.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/text-extraction.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/tsv1-functions-helper-open.png": {
+      "content_hash": "sha256:6cd92cf8b46241683614588775068d96f91292c7734a16183a2b2c9f364ad2f3",
+      "local_path": "zh/foundry/functions/tsv1-functions-helper-open.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/tsv1-functions-helper-open.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/tsv1-functions-publish.png": {
+      "content_hash": "sha256:e976c773522ff59698c126b90b5f652adc38c4676892ccf092b68fdccb78f5e7",
+      "local_path": "zh/foundry/functions/tsv1-functions-publish.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/tsv1-functions-publish.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/functions/vector-property-in-oma.jpg": {
+      "content_hash": "sha256:52f91f2235678f492d2a7e701a313155bc5365968c3d47a52116e24908a1ffcb",
+      "local_path": "zh/foundry/functions/vector-property-in-oma.jpg",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/functions/vector-property-in-oma.jpg",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-add-parameters.png": {
+      "content_hash": "sha256:a20ee3fdef41c83901858731e970474029f6adfe2410d40dffae61d7f2bf6fb2",
+      "local_path": "zh/foundry/logic/evals-add-parameters.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-add-parameters.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-add-test-case.png": {
+      "content_hash": "sha256:058b3ee035c4e87bd5fc51289bc58da4e74505c1e50b314bdf23990648726e79",
+      "local_path": "zh/foundry/logic/evals-add-test-case.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-add-test-case.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-add-test-cases.png": {
+      "content_hash": "sha256:d0cd62ef923dbf50c3dd3fb380b38c31b5e107b08563238e854d4e5db132e970",
+      "local_path": "zh/foundry/logic/evals-add-test-cases.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-add-test-cases.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-logic-metric-dashboard.png": {
+      "content_hash": "sha256:26b679a7062c41140445395eaff5e4d0850aba1589958c64f531eda7728090d8",
+      "local_path": "zh/foundry/logic/evals-logic-metric-dashboard.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-logic-metric-dashboard.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-logic-panel.png": {
+      "content_hash": "sha256:2821239b0e30d95c624999110a96c8dc38cb7f5569c2ffb2ffad321ce7574c1b",
+      "local_path": "zh/foundry/logic/evals-logic-panel.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-logic-panel.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-logic-side-panel.png": {
+      "content_hash": "sha256:a8c398cdc311061912cab49fdc8c9deee2fe64cf9b9549e9aad04cb303e69bdf",
+      "local_path": "zh/foundry/logic/evals-logic-side-panel.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-logic-side-panel.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-preview-results.png": {
+      "content_hash": "sha256:ab902a625ac4cb0f68ae7f263d46a2e347f6884e45939bcf93a2a9becffe46d0",
+      "local_path": "zh/foundry/logic/evals-preview-results.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-preview-results.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-select-function.png": {
+      "content_hash": "sha256:0e91f10998ffceed2c0538c736e0054e958e18a772e6eb8273323c08a703ec6e",
+      "local_path": "zh/foundry/logic/evals-select-function.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-select-function.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/logic/evals-suite-new.png": {
+      "content_hash": "sha256:0076c49f289a335fab6989aa4246ffc7a004a38db492c41eb8ebb86d67971aeb",
+      "local_path": "zh/foundry/logic/evals-suite-new.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/logic/evals-suite-new.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/map/marketplace-add-map-template.png": {
+      "content_hash": "sha256:d72a88509a79f71f7c12125180665a1a6fe4f03d45340fde713e1aaa1625782c",
+      "local_path": "zh/foundry/map/marketplace-add-map-template.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/map/marketplace-add-map-template.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/map/objects-high-scale.png": {
+      "content_hash": "sha256:ce448c390e436093e10027dfa14d8e0a9c1a7fbc8fd692cf0c6df6218c00c22f",
+      "local_path": "zh/foundry/map/objects-high-scale.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/map/objects-high-scale.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/map/shape-measurements.png": {
+      "content_hash": "sha256:5990f5d50c2a78d829f2d37022de8b66d1edcd61e2c0f23fd74389f341019918",
+      "local_path": "zh/foundry/map/shape-measurements.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/map/shape-measurements.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-link-types/create-new-link-type-card.png": {
+      "content_hash": "sha256:05c55fb6bed61a045b7bca94e781db9f6372fe0c3fd68a5c8de1514edccb08c9",
+      "local_path": "zh/foundry/object-link-types/create-new-link-type-card.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-link-types/create-new-link-type-card.png",
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "zh/foundry/object-link-types/create-new-link-type-configure-a-new-link-type-annotated.png": {
       "content_hash": "sha256:280923ed09514ea2413b6243c54cd2c794fa07e9ea320e9ef806ba79264c8578",
@@ -5640,11 +5784,233 @@
       "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-link-types/edit-link-type-metadata-annotated.png",
       "updated_at": "2026-10-30T16:04:34Z"
     },
+    "zh/foundry/object-link-types/marketplace-add-shared-property.png": {
+      "content_hash": "sha256:f8cd0a01d6ee8899b3380fb64c93911633f0c87c08f7c513da08b396ce03585a",
+      "local_path": "zh/foundry/object-link-types/marketplace-add-shared-property.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-link-types/marketplace-add-shared-property.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
     "zh/foundry/object-views/configuring-workshop-tabs_wsbt-parameters.png": {
       "content_hash": "sha256:f1c049977dc981d767a3bcabc5e4e0534d917425587aa2dfe0f6efa0c10c12e1",
       "local_path": "zh/foundry/object-views/configuring-workshop-tabs_wsbt-parameters.png",
       "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/configuring-workshop-tabs_wsbt-parameters.png",
       "updated_at": "2026-10-30T16:04:34Z"
+    },
+    "zh/foundry/object-views/edit-object-view-header.png": {
+      "content_hash": "sha256:eb434e684f58c2b7a8307490c11c372a4bee00005685d4877c217706fe51e8b9",
+      "local_path": "zh/foundry/object-views/edit-object-view-header.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/edit-object-view-header.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/edit-object-view-preview.png": {
+      "content_hash": "sha256:bca0b0eceb97663b9a5bcf785550d6b240e1d1e09d8e6c72c9b13229af799aba",
+      "local_path": "zh/foundry/object-views/edit-object-view-preview.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/edit-object-view-preview.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/edit-object-view.png": {
+      "content_hash": "sha256:c4d08bdc8326bb9f16a8bf37970b4e15b4bac18cb125ab42d3ebddde572fefb0",
+      "local_path": "zh/foundry/object-views/edit-object-view.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/edit-object-view.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/edit-workshop-module.png": {
+      "content_hash": "sha256:dc1f914b51f00c61e168569f99b00de085f7ac796dfa53dd9c6c915bf58990d6",
+      "local_path": "zh/foundry/object-views/edit-workshop-module.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/edit-workshop-module.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_add-a-description.png": {
+      "content_hash": "sha256:1dd87d0a5affd8161ecb362fe4b5fcf2e84ed5b65948b0e54fc693e9eae904f2",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_add-a-description.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_add-a-description.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_change-automatic-publishing.png": {
+      "content_hash": "sha256:1ed616ad8e27c41c5a1f24fedc52cbf74a6801653466576f9c4736f497434772",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_change-automatic-publishing.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_change-automatic-publishing.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_navigating-to-history.png": {
+      "content_hash": "sha256:2984f55ae6ecd9cabd55766244acc10df96a831279858b8af2295c92f9fa25ff",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_navigating-to-history.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_navigating-to-history.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_publish-version.png": {
+      "content_hash": "sha256:fc9216846d3ad223b8f70f51402db3acdbe48e7c8bbad14e9fc299fd2d00fd9f",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_publish-version.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_publish-version.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_republish-version.png": {
+      "content_hash": "sha256:cd4a72ef172e4f5fbc939c1faa8ee834f70067186e65a3d67823dc087ad84e44",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_republish-version.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_republish-version.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_save-and-publish.png": {
+      "content_hash": "sha256:52ba7bdb9644e5e732ba69d06207681e220bd3b242e1603c75bf445e8ad63fa5",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_save-and-publish.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_save-and-publish.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/manage-object-view-versions_see-full-details.png": {
+      "content_hash": "sha256:b5d75afe75dff013c78f56e544b7da64ef12f6abd354e42111bbc0938d881ed1",
+      "local_path": "zh/foundry/object-views/manage-object-view-versions_see-full-details.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/manage-object-view-versions_see-full-details.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/marketplace-add-object-view.png": {
+      "content_hash": "sha256:6f88b1b8b2ebce091e479c667873f5442a57d2d6d303aa6dc28d1d751f4fd107",
+      "local_path": "zh/foundry/object-views/marketplace-add-object-view.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/marketplace-add-object-view.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-explorer-object.png": {
+      "content_hash": "sha256:3a523df2d8c73ee6b29437c442177d2062c59f1f66e773bf08032b20fd24315b",
+      "local_path": "zh/foundry/object-views/object-explorer-object.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-explorer-object.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-view-editor-settings.png": {
+      "content_hash": "sha256:126fea9d07b60227217f965836c65edc5eae79a109031c5d98563e53fea85e0b",
+      "local_path": "zh/foundry/object-views/object-view-editor-settings.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-view-editor-settings.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-view-editor-sidebar.png": {
+      "content_hash": "sha256:0014f414e88dce02ee1a784c5e25508b5a3a1c0e200e0bb8eb05504478dc8da7",
+      "local_path": "zh/foundry/object-views/object-view-editor-sidebar.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-view-editor-sidebar.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-view-editor-tabs.png": {
+      "content_hash": "sha256:68142c5e90c236ef863ad250073a446f89de8a751a5ec50d1a67f8cb98085eb2",
+      "local_path": "zh/foundry/object-views/object-view-editor-tabs.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-view-editor-tabs.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-view-from-object-explorer.png": {
+      "content_hash": "sha256:43f39ce7bd17e0a9536cb7ed3f8c76ff4360d6000e9abff548e42f790b489907",
+      "local_path": "zh/foundry/object-views/object-view-from-object-explorer.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-view-from-object-explorer.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-view-overview-example.png": {
+      "content_hash": "sha256:f8496f916beaf3b6ffd4e710be9ac17c0e893fa287d69270b29e56aa27c7d957",
+      "local_path": "zh/foundry/object-views/object-view-overview-example.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-view-overview-example.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/object-view-widget-workshop.png": {
+      "content_hash": "sha256:18f85d1a452efa3061d6efdf2e85c4e48ec351497bbe15ad50b08f7f4f286b14",
+      "local_path": "zh/foundry/object-views/object-view-widget-workshop.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/object-view-widget-workshop.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/open-in-object-explores.png": {
+      "content_hash": "sha256:7dcc69f67ad05c16616b1d0c10c8a5eee23e31a50c8e785c66a3814f407dbb38",
+      "local_path": "zh/foundry/object-views/open-in-object-explores.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/open-in-object-explores.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/private-module.png": {
+      "content_hash": "sha256:df60ec975927917ead3aa52dbddd4bc42c5e22912084c41a3987bc890541991b",
+      "local_path": "zh/foundry/object-views/private-module.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/private-module.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/object-views/publish-ov-from-workshop.png": {
+      "content_hash": "sha256:42acd70f83a19986ced29ef99f66b797004e65b031da2b7e6581483315e9e58b",
+      "local_path": "zh/foundry/object-views/publish-ov-from-workshop.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/object-views/publish-ov-from-workshop.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/annotated-topbar.png": {
+      "content_hash": "sha256:88da161b2113ee3e1209ac2b2ee3cb8e7a3415b6d2a09d357a8d11fddac35ba3",
+      "local_path": "zh/foundry/ontologies/annotated-topbar.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/annotated-topbar.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/branch-select-closed.png": {
+      "content_hash": "sha256:26f30f5226521b67fa719bbb083ba9b633d8eed7823f9b708a8485f40013de41",
+      "local_path": "zh/foundry/ontologies/branch-select-closed.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/branch-select-closed.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/branch-select-open.png": {
+      "content_hash": "sha256:55460c5a2d6c9ba33d889a2f46a955ee095dd1c50765d69c5f115a043040881e",
+      "local_path": "zh/foundry/ontologies/branch-select-open.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/branch-select-open.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/changelog.png": {
+      "content_hash": "sha256:8bc0177640d7355cbadb2d93a9e9d043ef5a7a94e320a66d3836ab7da70fce01",
+      "local_path": "zh/foundry/ontologies/changelog.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/changelog.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/close-proposal.png": {
+      "content_hash": "sha256:5ce72487391740a3d1f3750aa116e40d3e583b58fd8062d023abaae8222efbc7",
+      "local_path": "zh/foundry/ontologies/close-proposal.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/close-proposal.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/oma-user-interface-discover-permission.png": {
+      "content_hash": "sha256:eedca7874018b1f8fd3c8ddbe872bc0139740f42f890eab17b1036cd2170d9c4",
+      "local_path": "zh/foundry/ontologies/oma-user-interface-discover-permission.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/oma-user-interface-discover-permission.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/oma-user-interface-view-permission.png": {
+      "content_hash": "sha256:158ccc58c196a931faa9cad7cf3f2c383784be7e7952bd53090ce97eb27f128a",
+      "local_path": "zh/foundry/ontologies/oma-user-interface-view-permission.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/oma-user-interface-view-permission.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/ontology-migration-switcher.png": {
+      "content_hash": "sha256:3ff21951052b77ddace38660304920b4cd31b0fdbd54a62e1bf914ce43099c76",
+      "local_path": "zh/foundry/ontologies/ontology-migration-switcher.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/ontology-migration-switcher.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/ontology-migration.png": {
+      "content_hash": "sha256:d38c6080312780f9b29bc88faa74efda394e27007dab6cc96e4b81adfc6a3fec",
+      "local_path": "zh/foundry/ontologies/ontology-migration.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/ontology-migration.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontologies/ontology-switcher.png": {
+      "content_hash": "sha256:44a970a5daef0d556cef6397c3184a7e87d05809211c9539a72d443c845e198c",
+      "local_path": "zh/foundry/ontologies/ontology-switcher.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontologies/ontology-switcher.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontology-manager/functions-provenance-error.png": {
+      "content_hash": "sha256:4841fb65b136f095cb4e29a8512346e10533e3ee9163e71cfdfaab00f4fcccbf",
+      "local_path": "zh/foundry/ontology-manager/functions-provenance-error.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontology-manager/functions-provenance-error.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png": {
+      "content_hash": "sha256:6c01285f1260c788ff575567da795f70d504b97d1f758772f3afaba09883a0ce",
+      "local_path": "zh/foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontology-manager/oma-migrating-one-resource-assign-roles.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png": {
+      "content_hash": "sha256:f1b46928cb96e8943c5cb9b947700e2aca78537640eb7f2c83a3c59b1628aa1d",
+      "local_path": "zh/foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontology-manager/oma-migrating-one-resource-roles-suggestions.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/ontology-manager/oma-migration-wizard-choose-resources.png": {
+      "content_hash": "sha256:28eebea58ca8d98f5763d2146afa80c3f38acff151c407cf75050be41cb8ed67",
+      "local_path": "zh/foundry/ontology-manager/oma-migration-wizard-choose-resources.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/ontology-manager/oma-migration-wizard-choose-resources.png",
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "zh/foundry/process-mining/action-centric-view.png": {
       "content_hash": "sha256:0a45caa0dc56ed8751a6d37fe8e8f36cba3378abb28d9bedabe98d62dce5f9a9",
@@ -5658,11 +6024,35 @@
       "source_url": "https://www.palantir.com/docs/resources/zh/foundry/process-mining/creation-dialog.png",
       "updated_at": "2026-10-30T16:04:34Z"
     },
+    "zh/foundry/process-mining/drawing-ux.gif": {
+      "content_hash": "sha256:de8bbe5fb25ba66313992e25792736e4641794b12cbed7756f0441be0ad5a63f",
+      "local_path": "zh/foundry/process-mining/drawing-ux.gif",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/process-mining/drawing-ux.gif",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/process-mining/process-graph-example.png": {
+      "content_hash": "sha256:c24867b6a642a991e5aff1cf52b3313b28c4570e25d903bd305c569b9093168f",
+      "local_path": "zh/foundry/process-mining/process-graph-example.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/process-mining/process-graph-example.png",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
     "zh/foundry/process-mining/state-centric-view.png": {
       "content_hash": "sha256:8c606a6731084730f8f1d248ef196ea5adcfc93c21994d36996f82faf99effdc",
       "local_path": "zh/foundry/process-mining/state-centric-view.png",
       "source_url": "https://www.palantir.com/docs/resources/zh/foundry/process-mining/state-centric-view.png",
       "updated_at": "2026-10-30T16:04:34Z"
+    },
+    "zh/foundry/vertex/explore_objects_4.jpg": {
+      "content_hash": "sha256:f2675d1db440da385ad1670e37aeb56ca5034003d54efa87d2d2d788b75f3acb",
+      "local_path": "zh/foundry/vertex/explore_objects_4.jpg",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/vertex/explore_objects_4.jpg",
+      "updated_at": "2026-11-30T16:08:39Z"
+    },
+    "zh/foundry/vertex/marketplace-add-graph-template.png": {
+      "content_hash": "sha256:3613f80cd556093128fd0ab02ba4a021278dbfdd3baf477136ad2cc3378b33c9",
+      "local_path": "zh/foundry/vertex/marketplace-add-graph-template.png",
+      "source_url": "https://www.palantir.com/docs/resources/zh/foundry/vertex/marketplace-add-graph-template.png",
+      "updated_at": "2026-11-30T16:08:39Z"
     }
   },
   "coverage": {
@@ -5684,7 +6074,7 @@
   "created_at": "2026-10-30T16:02:35Z",
   "documents": {
     "Ontology中的模型.md": {
-      "content_hash": "sha256:270373a489026f8ee1b57f18be5adc6e7b1dc17bdd0ebba8ed17702b641ec3dc",
+      "content_hash": "sha256:2b1f071ff80846407bdf619c45389e04efe9f6cfb818c97a201ac4f36b636ab8",
       "keywords": [
         "models",
         "ontology"
@@ -5694,7 +6084,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontology/models/",
       "summary": "端到端工作流程；优势",
       "title": "Ontology中的模型",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "Ontology搭建.md": {
       "content_hash": "sha256:293e426388f1d3c17322b85d3d6e1dae8bbb1a3c339f6a7d31d124efef38a3ae",
@@ -5723,7 +6113,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "基于Ontology的应用程序.md": {
-      "content_hash": "sha256:f04c702df0b5a7ddbad362f99be56f1d4a329488a03a29782dc40547dc9e238c",
+      "content_hash": "sha256:dea63ffd71f38fdb1f6716bc302ef7bd8f1288f78724b79073fcfa837952f18c",
       "keywords": [
         "applications",
         "ontology"
@@ -5733,7 +6123,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontology/applications/",
       "summary": "应用程序参考；Object Views；Object Explorer；Quiver",
       "title": "基于Ontology的应用程序",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Functions called through the API gateway/查询.md": {
       "content_hash": "sha256:56e5941a20fb1cf2b87cd34ba74e058fa1392373f11fcc3c01ccf0f9b43c6fc3",
@@ -5896,7 +6286,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/Models and graphs/创建模型函数.md": {
-      "content_hash": "sha256:5c909d80d67629d1fd2535d571424042df2b8fc447128406a2b6533b31d7f366",
+      "content_hash": "sha256:213805a1963b5f011bfb6ad384312337da6227531609a78eca279ee69ea763bb",
       "keywords": [
         "Models and graphs",
         "functions",
@@ -5909,7 +6299,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/model-functions/",
       "summary": "术语；模型函数的使用；如何编写模型函数；模型函数支持的输入",
       "title": "创建模型函数",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Ontology edits/API- Ontology编辑.md": {
       "content_hash": "sha256:2673327871cf49314c2f740378550eb92ee6ab9e90ce6ec1b7dca280cc564ba2",
@@ -5944,7 +6334,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/Ontology edits/抛出用户界面错误.md": {
-      "content_hash": "sha256:6f77c766b8ea58a1730423e3ebda2ec0ac6c5521b2db028c1a20f314b46d39fe",
+      "content_hash": "sha256:6a773b12d66342661350cb3c8ef2af53d04ffedf0892f118dfbcfe487f2625c2",
       "keywords": [
         "Ontology edits",
         "functions",
@@ -5957,10 +6347,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/user-facing-error/",
       "summary": "",
       "title": "抛出用户界面错误",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Ontology edits/概述.md": {
-      "content_hash": "sha256:75d164236690c00f466b36f2d0f67c43675a49d046cbf25a2f9ef3b6af0de82a",
+      "content_hash": "sha256:7b6f8791895de1e8f5f16f4cb04b2ce3d8fb1a32b609d35f2ec7dc5c028789a7",
       "keywords": [
         "Ontology edits",
         "edits-overview",
@@ -5973,10 +6363,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/edits-overview/",
       "summary": "编辑何时应用；编辑如何被捕获；检索编辑后的值；注意事项：编辑和Object搜索",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Performance and limits/优化性能.md": {
-      "content_hash": "sha256:a1256cfbca5341d8102149d694e8507ce75b64ffb5445cdb392b418a0b69206c",
+      "content_hash": "sha256:e196c5d7a2def4971cec5ca727bfaeb63f681c4ca9ad89080daa119c0886e659",
       "keywords": [
         "Performance and limits",
         "functions",
@@ -5989,7 +6379,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/optimize-performance/",
       "summary": "使用性能选项卡提升函数性能；尽量使用Objects API；优化链接遍历；优化派生列生成",
       "title": "优化性能",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Performance and limits/强制限制.md": {
       "content_hash": "sha256:3ebdae1f34a8f474c75aae809ebe7ff2662c682b62daf1c0376d1e4a26c00c5e",
@@ -6024,7 +6414,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/Python functions/从Python函数进行API调用.md": {
-      "content_hash": "sha256:88e38cbfefaf8e50de1ff1bc65ed572115913344b3a94a70f6df0e75fb4ccdcf",
+      "content_hash": "sha256:6c681e7105321bf7256949410e59cbe2e36a7c6fba75f58fec25df7d5e60034f",
       "keywords": [
         "Python functions",
         "functions",
@@ -6037,10 +6427,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/python-functions-api-calls/",
       "summary": "配置对外部API的访问；在函数中使用外部来源",
       "title": "从Python函数进行API调用",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Python functions/在Pipeline Builder中使用Python函数.md": {
-      "content_hash": "sha256:ca69b08e10948e65eab501068b252bd1ece2ce961430e3f07c450a23f20a66a9",
+      "content_hash": "sha256:807dac41a543e86ec13ab866ce6e2248f26d7fe903b75f8a6d078192055ddcce",
       "keywords": [
         "Python functions",
         "functions",
@@ -6053,10 +6443,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/python-functions-builder/",
       "summary": "前提条件；架构；在Pipeline Builder管道中使用您的函数；在Pipeline Builder中进行外部API调用",
       "title": "在Pipeline Builder中使用Python函数",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Python functions/在Workshop中使用Python函数.md": {
-      "content_hash": "sha256:f244f1fd8969c50eae705a0bcf9c8e26ffd184d88b94d8dc4970053b27637cec",
+      "content_hash": "sha256:37c102c8d77486b6d4f63c6605741a83c7156c0d645747468bdfffa8388fa492",
       "keywords": [
         "Python functions",
         "functions",
@@ -6069,10 +6459,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/python-functions-workshop/",
       "summary": "先决条件；架构；部署Python函数；在Workshop中使用Python函数",
       "title": "在Workshop中使用Python函数",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Python functions/对象上的函数.md": {
-      "content_hash": "sha256:ed4f76e3ddc48c8023a2894e063febd7766fd96f308bde069d37cd06e83bbe9b",
+      "content_hash": "sha256:3fbcc04d6b33f893037bafedfb3d0f0539ba82c595c04f80afd1354ef6696ac6",
       "keywords": [
         "Python functions",
         "functions",
@@ -6085,7 +6475,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/python-functions-on-objects/",
       "summary": "生成Python Ontology SDK；示例",
       "title": "对象上的函数",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Python functions/类型参考.md": {
       "content_hash": "sha256:4cedc5f0b8e45f92a4528af9fb5e85075d2b50146dd4ec2d133dec6265b2e1be",
@@ -6104,7 +6494,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/Python functions/起始步骤.md": {
-      "content_hash": "sha256:6ad679216179d1ba5221a6414508a4aa12768502d0d3c8ba6e56f4a022a5b96c",
+      "content_hash": "sha256:34e2014e9c003980a6f662234db86c200ffaa22115aadb69e71754f774f084b9",
       "keywords": [
         "Python functions",
         "functions",
@@ -6117,7 +6507,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/python-getting-started/",
       "summary": "创建 Python 函数库；探索库；在实时预览中测试；提交并发布您的函数",
       "title": "起始步骤",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Python functions/高级用法.md": {
       "content_hash": "sha256:29ac7893cd49d4a3b6525c2b5a036d1a5549559cc4256e4bdcefd2a64cdf06d8",
@@ -6136,7 +6526,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/Semantic search/PDF处理.md": {
-      "content_hash": "sha256:464a9c57481c883c570c89ee2f2643587bff22f6eb23440a514592ea65ebfab1",
+      "content_hash": "sha256:6e16d85ba0b966cc288ffe0f4ecec62ece6c25a9b3c5d870148896202f287d55",
       "keywords": [
         "Semantic search",
         "functions",
@@ -6149,10 +6539,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/pdf-handling/",
       "summary": "设置语义搜索以在PDF中进行搜索",
       "title": "PDF处理",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Semantic search/使用Palantir提供的模型创建语义搜索工作流.md": {
-      "content_hash": "sha256:460cf36bd3de9c1a1698e7ec4a32b0376048eef082d06e6082192fae3fa32254",
+      "content_hash": "sha256:73204cfe3aefcb98f5d1b4a7640828a975fa1f4b5dbe6a66a19e2baae32d4164",
       "keywords": [
         "Semantic search",
         "functions",
@@ -6165,10 +6555,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/using-palantir-provided-models-to-create-a-semantic-search-workflow/",
       "summary": "说明；生成嵌入并创建对象类型；在Workshop中使用KNN对象集（无代码）创建简单的语义搜索工作流；使用AIP Agent（无代码）",
       "title": "使用Palantir提供的模型创建语义搜索工作流",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Semantic search/使用自定义模型创建语义搜索工作流.md": {
-      "content_hash": "sha256:6f12232ee873e2c35f952883cf09c79d3780e313dcab536d2a459f30e2851964",
+      "content_hash": "sha256:cc22290b0280cbbb857ca4f74e7d98cbc01d3b023bc8955c0d33f72a1ce97e74",
       "keywords": [
         "Semantic search",
         "functions",
@@ -6181,10 +6571,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/using-custom-models-to-create-a-semantic-search-workflow/",
       "summary": "1. 使用Foundry中的模型创建嵌入；2. 创建对象类型；3. 创建实时建模部署；4. 在模型上使用函数创建嵌入",
       "title": "使用自定义模型创建语义搜索工作流",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Semantic search/分块.md": {
-      "content_hash": "sha256:9ec066f28bc06b3ed66f2ab15d06cef7a9f02210a9f7b0e74a102ae6fd772ca2",
+      "content_hash": "sha256:74959a23806c76873498c2c7c5df0e1cc9a345426e1649d5085a0c0e143a3afc",
       "keywords": [
         "Semantic search",
         "chunking",
@@ -6197,10 +6587,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/chunking/",
       "summary": "分块示例",
       "title": "分块",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Semantic search/概述.md": {
-      "content_hash": "sha256:c6ccdd72b712ae9eac84b951a37f9d19993f4b3b4e43fd2ed3dfd762622299d2",
+      "content_hash": "sha256:d7af33699df19fd46b0c1fc58eb23c96632c4e2764dcf2fa981e953fb7e70b79",
       "keywords": [
         "Semantic search",
         "functions",
@@ -6213,7 +6603,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/overview-semantic-search/",
       "summary": "",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/TypeScript basics/处理未定义值.md": {
       "content_hash": "sha256:f46a7a1a09193a4e0a6cae7a090425a14f1cdb4ffb270bda1394f2b49436c05f",
@@ -6280,7 +6670,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/TypeScript basics/输入和输出类型.md": {
-      "content_hash": "sha256:6d6340839a79aea2c59baad01af3d726d1079a0c7ddfa7bc69c2f64308f91a51",
+      "content_hash": "sha256:a2668a0564a0ce5905adc9baa63ac7b87454af938bb08924b4451d26527dbb79",
       "keywords": [
         "TypeScript basics",
         "functions",
@@ -6293,7 +6683,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/input-output-types/",
       "summary": "标量类型；非必填类型；集合；聚合",
       "title": "输入和输出类型",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/Unit testing/入门指南.md": {
       "content_hash": "sha256:8fafb3eb4de427b148da8ea4596df880fab90b83e7d798dd975adebfd9fdb67e",
@@ -6408,7 +6798,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/入门.md": {
-      "content_hash": "sha256:7901bfa78d410fbcce7a5482c7887ab02f2276128a929c026a7c783a435b4d8d",
+      "content_hash": "sha256:26d25e83f93d8cbcb0d9b5a5ed709f257654763268eace800b60e1198a3938ac",
       "keywords": [
         "functions",
         "getting-started",
@@ -6420,10 +6810,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/getting-started/",
       "summary": "创建 TypeScript 函数代码库；浏览代码库；添加另一个函数；在实时预览中测试",
       "title": "入门",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/函数中的外部来源.md": {
-      "content_hash": "sha256:0ec78e22ff6a147dbc9c19a39583b37bc325a18a270b98ebbbc9854d3d935d63",
+      "content_hash": "sha256:2dedb94f9dbe7b5a5f394afcab3aecd7ce63839dc58ab4a76ad8dbf30d25c8b2",
       "keywords": [
         "external-sources",
         "functions",
@@ -6435,10 +6825,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/external-sources/",
       "summary": "将来源导入到函数库中；在函数中使用 webhooks；示例：从一个函数进行多次调用；错误处理",
       "title": "函数中的外部来源",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/函数中的语言模型.md": {
-      "content_hash": "sha256:5dca2c16006a04d1a16a28f18876a7a0837c68fd8601314c2f62ac7ea8108b01",
+      "content_hash": "sha256:a4a10fdb472d9956d12dfbfd771c72a9bdc29cdf225b1e310b0719e376f16677",
       "keywords": [
         "functions",
         "language-models",
@@ -6450,10 +6840,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/language-models/",
       "summary": "导入语言模型；编写使用语言模型的函数；嵌入；性能注意事项",
       "title": "函数中的语言模型",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/在平台中使用函数.md": {
-      "content_hash": "sha256:b5e2484cc2423f0d97614234d2df18fdf9126c12f7d7b52c75323d6337c98eff",
+      "content_hash": "sha256:8a212176e5b1aecc825df1b930eb9ad600d074b79453e917c355ac9784b0bc3f",
       "keywords": [
         "functions",
         "use-functions",
@@ -6465,10 +6855,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/use-functions/",
       "summary": "Workshop；变量；对象表：派生属性；图表：派生聚合",
       "title": "在平台中使用函数",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/将函数添加到 Marketplace 产品.md": {
-      "content_hash": "sha256:6b168f80341de09f733bbae4e15008a6477752a64b58f5243ae7ac36f2ebed6e",
+      "content_hash": "sha256:ca70120617ee184129690a6e6eca13d5430f6d77db74dde6abdc2f08f7cc79c1",
       "keywords": [
         "functions",
         "marketplace-functions",
@@ -6480,7 +6870,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/marketplace-functions/",
       "summary": "支持的功能；将函数添加到产品中；安装时的函数覆盖",
       "title": "将函数添加到 Marketplace 产品",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/将资源导入代码库.md": {
       "content_hash": "sha256:ebd05eb6bb49a4df0a92ce5c26ef0090c71e894c7717443c9b72bc20d29b9b60",
@@ -6498,7 +6888,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/函数/权限.md": {
-      "content_hash": "sha256:bb5cbc1ae2e5bf9a6d8599de391479bd7a95917333f1b6afd9b4f6692dd0f02a",
+      "content_hash": "sha256:f8b15d8a11f176b7fdaed8bbb7e98d0ebacd4c45b1206d596c7844d5e3c28f66",
       "keywords": [
         "functions",
         "permissions",
@@ -6510,10 +6900,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/permissions/",
       "summary": "函数编写；Ontology实体权限；Object加载权限；已发布函数执行",
       "title": "权限",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/概述.md": {
-      "content_hash": "sha256:ee6412cd0f778213c58b093d9a55ab24c000c7fcb6b10342d6c44382ec3e42ff",
+      "content_hash": "sha256:e102272543c566cc740d061fb0fffe558074fcaaad5ad7db20897edb7fa47494",
       "keywords": [
         "functions",
         "overview",
@@ -6525,10 +6915,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/overview/",
       "summary": "函数功能支持的语言；无服务器函数超时；部署函数超时",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/模型上的函数.md": {
-      "content_hash": "sha256:9384e10cf39686b459615a56ffb5d82e87e33d1d54b4164ff6a68f9a06c10b19",
+      "content_hash": "sha256:c65317badd5e516de4d9d324f3bbff41b75b822e1b3acee1b0791792b7af113a",
       "keywords": [
         "functions",
         "functions-on-models",
@@ -6540,7 +6930,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/functions/functions-on-models/",
       "summary": "导入实时部署；编写一个模型支持的函数；由模型数据集支持的函数；性能考量",
       "title": "模型上的函数",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/函数/配置通知.md": {
       "content_hash": "sha256:dbf3c724ed17605c79d7ab5e7ccbe4093e0ec44e2856869d6073489b59135427",
@@ -6670,7 +7060,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/Side effects/Webhooks.md": {
-      "content_hash": "sha256:3eb2b86839bf5074e6955414946c02756344421217433e9da38a640cf82ab07b",
+      "content_hash": "sha256:e9fcede2cf3df9e64003d234ba13980769d96db31c77ba036a1fbc5cf9bd99c2",
       "keywords": [
         "Side effects",
         "action-types",
@@ -6683,7 +7073,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/webhooks/",
       "summary": "Webhooks: 数据输出与副作用；数据输出 Webhooks；副作用 Webhooks；输入参数",
       "title": "Webhooks",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/Side effects/概述.md": {
       "content_hash": "sha256:51b936d9c3f684618d19b818ebf9a490755ecc157f1f13b704d76a025438075d",
@@ -6702,7 +7092,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/Side effects/设置 Webhook.md": {
-      "content_hash": "sha256:c7439f936a6d37f33f4bee237a2299fe214a5c60b6747a6f4cd8e2bf5f0e9b93",
+      "content_hash": "sha256:adf1e38bfb57a3fb6953f5a7371853146634b6918727a54350c83d23ddd79894",
       "keywords": [
         "Side effects",
         "action-types",
@@ -6715,10 +7105,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/set-up-webhook/",
       "summary": "前提条件；步骤；下一步",
       "title": "设置 Webhook",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/Side effects/设置通知.md": {
-      "content_hash": "sha256:a9f21e8f545d8039e626cba9ea8efaa4ff199a55bc8992df8955315123f12ad9",
+      "content_hash": "sha256:f30ef8bad46831abc2fef397451bef45ae7166c7ba237a76a9e91e9863ad1717",
       "keywords": [
         "Side effects",
         "action-types",
@@ -6731,10 +7121,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/set-up-notification/",
       "summary": "前提条件；完成入门教程；向您的对象类型添加指派人属性；添加通知",
       "title": "设置通知",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/Side effects/通知.md": {
-      "content_hash": "sha256:32fb30cd1b4096917b44f5beae521cc65395295797f5525ed6572d48f6ea5e78",
+      "content_hash": "sha256:d846616f7e74bb06aaea3593c6f6c24490cb013bcfbdfb7dc59d886a03db1a06",
       "keywords": [
         "Side effects",
         "action-types",
@@ -6747,7 +7137,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/notifications/",
       "summary": "收件人；内容；内容组件；示例配置",
       "title": "通知",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/上传附件.md": {
       "content_hash": "sha256:b76c8b8545ee5df47484c47320abe92162d13d1d6e0470ace629444ebb396faa",
@@ -6780,7 +7170,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/在平台中使用操作.md": {
-      "content_hash": "sha256:afaba0240236b36104d2b4565e5ad46788d565468df5fe22474ce304d54dc4b2",
+      "content_hash": "sha256:618d8f77d0035102df434dc3d880f73865fe60db21b32148129ad9c711c4124e",
       "keywords": [
         "action-types",
         "use-actions",
@@ -6792,10 +7182,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/use-actions/",
       "summary": "对象视图；Object Explorer；Workshop",
       "title": "在平台中使用操作",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/将操作类型添加到Marketplace产品.md": {
-      "content_hash": "sha256:afd765f4bec5d433ffeb9df5eb16c31a00115ed23670039a7aff02788406c815",
+      "content_hash": "sha256:fedb6fec113c6e943688ff575fe406a6301c5813bdc5893049bf405a33c0db4e",
       "keywords": [
         "action-types",
         "marketplace-action-types",
@@ -6807,7 +7197,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/marketplace-action-types/",
       "summary": "支持的功能；将操作类型添加到产品",
       "title": "将操作类型添加到Marketplace产品",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/提交标准.md": {
       "content_hash": "sha256:929c8eedb16c9e7338a7c8ec30efee1b3d31db844b7dcf60e8f05996913a3d30",
@@ -6840,7 +7230,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/操作指标 [测试版].md": {
-      "content_hash": "sha256:56b0672fb5e7170aecd137aa9e78465c081768617774c70d8a1407e970d2585a",
+      "content_hash": "sha256:a3e71f8806baf1121a8e0cc982fd564e02d8670f1838616121fe324be37e04e2",
       "keywords": [
         "action-metrics",
         "action-types",
@@ -6852,7 +7242,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/action-metrics/",
       "summary": "",
       "title": "操作指标 [测试版]",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/操作日志.md": {
       "content_hash": "sha256:2104eb6da5d9850c92d7779843d216a8e1ffd5aa35e5768df06e3244a987b1be",
@@ -6870,7 +7260,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/权限.md": {
-      "content_hash": "sha256:843368493787a17a53c6bd47d2111948457f7213f1d421b391d84d44622cc580",
+      "content_hash": "sha256:4ff05c542bf18e70793927952d353d3eed4239b3531c08d0d7af7d3af90e85cc",
       "keywords": [
         "action-types",
         "permissions",
@@ -6882,7 +7272,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/permissions/",
       "summary": "应用操作；提交标准；Object编辑权限；副作用权限",
       "title": "权限",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/概述.md": {
       "content_hash": "sha256:f95a9d2dde74a903acb679dc6818152d7bd7355a58866d5560af1e16f1356892",
@@ -6900,7 +7290,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/行内编辑.md": {
-      "content_hash": "sha256:e769e3788697c8994a8bd947cf1cf3f5d8e7138701e826b37d1b9ffa5cfd164a",
+      "content_hash": "sha256:42d4655fd6a3c415d397857a778ba79d945ea13b523360efcb8c37f5d22b1b96",
       "keywords": [
         "action-types",
         "inline-edits",
@@ -6912,7 +7302,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/inline-edits/",
       "summary": "Object Explorer 行内编辑；配置；行内编辑的操作类型要求；Workshop 行内编辑",
       "title": "行内编辑",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/规则.md": {
       "content_hash": "sha256:522bd1ad6128528e19a7b4a6fa12464d274a660c4903d3ffc041f591ed073a50",
@@ -6930,7 +7320,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/动作类型/规模和属性限制.md": {
-      "content_hash": "sha256:4bf330737034c5e2dca0d4a416006c69f73422800274e45c7aa6709a6fc16252",
+      "content_hash": "sha256:38b0040b3df6523ad0eab70fb36980c7e8eabc6890467605c1e43ec63ad7216e",
       "keywords": [
         "action-types",
         "scale-property-limits",
@@ -6942,7 +7332,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/action-types/scale-property-limits/",
       "summary": "编辑限制；支持的属性类型；支持的属性；其他限制",
       "title": "规模和属性限制",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/动作类型/配置部分.md": {
       "content_hash": "sha256:597c0aecab07109b8ca5505c36b9608e3053b4f71a990263aa11399b3627183f",
@@ -6976,7 +7366,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/Link types/创建链接类型.md": {
-      "content_hash": "sha256:4e2be4e26c0af9d94af116b26599ee455fdc8f0f09569e89ffeacf539f763136",
+      "content_hash": "sha256:af9267544c1184e7fdfa76ad0cae588692499dd953daf62868bec6ef39edc247",
       "keywords": [
         "Link types",
         "create-link-type",
@@ -6989,7 +7379,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/create-link-type/",
       "summary": "配置新链接类型；故障排除；出错: `Phonograph2:DatasetAndBranchAlreadyRegistered`",
       "title": "创建链接类型",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Link types/概述.md": {
       "content_hash": "sha256:274033c6f71808ffd70c405a44d750a669d08e086a5de77da81321408f77bdbe",
@@ -7040,7 +7430,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/Metadata/状态.md": {
-      "content_hash": "sha256:c738bd950159c7e27985022122444237e518443bee68ecb9c631234608499b11",
+      "content_hash": "sha256:bdd075a54bab6c7f5dea77bdcad5515f3b3c6d9c0b19c445ad9acd309279a27e",
       "keywords": [
         "Metadata",
         "metadata-statuses",
@@ -7053,10 +7443,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/metadata-statuses/",
       "summary": "不允许的操作；编辑状态；批量编辑状态；属性",
       "title": "状态",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Metadata/类型类.md": {
-      "content_hash": "sha256:01db0f2812d87dfcb832ab2dd55aaa92ede40f94eef01e906fb7b2d016885403",
+      "content_hash": "sha256:375e9c6d843a51bcdcf57f9e45613d5d5e8364c74f5299f6f6dbf38fb639120b",
       "keywords": [
         "Metadata",
         "metadata-typeclasses",
@@ -7069,7 +7459,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/metadata-typeclasses/",
       "summary": "",
       "title": "类型类",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Object types/元数据参考.md": {
       "content_hash": "sha256:16237205798393d21e9dd5cd73416b2cbd33f16fbf512b807f63ae840f0f8c61",
@@ -7136,7 +7526,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/Object types/通过类型映射启用 Gotham 集成.md": {
-      "content_hash": "sha256:3f3a59cf6287655d86dcf83258e897a7d92c329aa6183313becf6a368720a2b1",
+      "content_hash": "sha256:7bd07347e4950268e843403387256242614cb31c18ed413e98a94c4eebedd0ad",
       "keywords": [
         "Object types",
         "enable-gotham-integration",
@@ -7149,7 +7539,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/enable-gotham-integration/",
       "summary": "在 Foundry 的 Ontology Manager 中开启类型映射；配置 Object 类型的父类别和 Gotham 属性类型",
       "title": "通过类型映射启用 Gotham 集成",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Object 类型组.md": {
       "content_hash": "sha256:6721c1e35c885b2b270ec93ceae94afb45cb56f8bc44d8403edbbb5672d753a9",
@@ -7375,7 +7765,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/Struct types/概述.md": {
-      "content_hash": "sha256:86e60dd148e557167ba78608dc4e25c33279ce3fc86109071fdf54adf0d62d9c",
+      "content_hash": "sha256:61cb0e2eac8355604490a2f71d3758acec6d77ef2a2d5b3e505eb9523920c93d",
       "keywords": [
         "Struct types",
         "object-link-types",
@@ -7388,7 +7778,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/structs-overview/",
       "summary": "Struct 配置；当前支持水平",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Struct types/结构属性和共享属性类型.md": {
       "content_hash": "sha256:697cfec5c9f693d5502cedec767b0030a8d1cd93905bfe792d5f88889e045db3",
@@ -7455,7 +7845,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/Value types/值类型权限.md": {
-      "content_hash": "sha256:bff1a75da64e6ee68a3796ccc6e2e35d0ac3839c618d18271cd010a773455dbf",
+      "content_hash": "sha256:61e6a761aeeb1e4d51ae614e2eb97cd56606977a83cf9e4dbb9c6e30dc4e545d",
       "keywords": [
         "Value types",
         "object-link-types",
@@ -7468,7 +7858,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/value-types-permissions/",
       "summary": "",
       "title": "值类型权限",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Value types/值类型版本.md": {
       "content_hash": "sha256:b3ef1d567ea1b90c92c1bb4fe21e32e4a24937572267ac912cacab08ab6bd9e0",
@@ -7503,7 +7893,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/Value types/创建值类型.md": {
-      "content_hash": "sha256:dcd605014c5cd4f8c830e815ca084add5f218c02013e41d05a01346bca79122c",
+      "content_hash": "sha256:9e25bacf0812be26f5ccf261e7fcd53d12e364d30237b3bf18ecec9917acee1c",
       "keywords": [
         "Value types",
         "create-value-type",
@@ -7516,10 +7906,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/create-value-type/",
       "summary": "",
       "title": "创建值类型",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/Value types/概述.md": {
-      "content_hash": "sha256:ff60c7b8554680b6f9d665a51ae0678efb3a55a41625a812d4127550ae2dcad3",
+      "content_hash": "sha256:c0023f466e38b2ee935e43361cd6fad7722f70a91ee26ff699b9c6f21ef34eac",
       "keywords": [
         "Value types",
         "object-link-types",
@@ -7532,7 +7922,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/value-types-overview/",
       "summary": "",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/允许用户编辑Objects和链接.md": {
       "content_hash": "sha256:2682dd503710969389acd91fe91749752c00d81adb21a956f7b7eaddc04121ab",
@@ -7550,7 +7940,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/对象链接类型/将Object和链接类型添加到Marketplace产品.md": {
-      "content_hash": "sha256:cae1e0f1bb176dac1fe3683201d85291964c31dce47b80adec29385844405bed",
+      "content_hash": "sha256:48ca88efa245a355a892c69bd96c4a4fa991afc1122143052b633aaab088d871",
       "keywords": [
         "marketplace-ontology-types",
         "object-link-types",
@@ -7562,10 +7952,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/marketplace-ontology-types/",
       "summary": "支持的功能；将Object类型添加到产品中；将链接类型添加到产品中；将共享属性添加到产品中",
       "title": "将Object和链接类型添加到Marketplace产品",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/对象链接类型/类型参考.md": {
-      "content_hash": "sha256:ea9c78e5eb674148517a0aa57e5fbc8c3a769436dc85bae51ba3e21c7e42ad22",
+      "content_hash": "sha256:58be07fb6967cea9184e13beb5d16ae5a4729445f609df567a91e07f6a6a94e2",
       "keywords": [
         "object-link-types",
         "type-reference",
@@ -7577,7 +7967,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-link-types/type-reference/",
       "summary": "Ontology类型；Object类型；属性；共享属性",
       "title": "类型参考",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/接口/元数据参考.md": {
       "content_hash": "sha256:ef24a2713cbdb9ac6efd7851eed78ffcea77771ea0893b2ae7436bd1aeb4db12",
@@ -7610,7 +8000,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/接口/实现接口.md": {
-      "content_hash": "sha256:2193f87cf699797efceed9b783744cf19f09be0a1bdcae6d837137c8ad62e21a",
+      "content_hash": "sha256:101f3b382cdaeb7de376d78fa6bb9e94d7d311c2a7e9cfe2ffa13db778635cec",
       "keywords": [
         "implement-interface",
         "interfaces",
@@ -7622,7 +8012,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/interfaces/implement-interface/",
       "summary": "如何在Ontology Manager中实现接口；1. 选择您的接口和对象类型；2. 映射本地属性；3. 映射链接类型约束",
       "title": "实现接口",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/接口/扩展接口.md": {
       "content_hash": "sha256:e7b7dae1c0b6323aeb80d4edfd5d6f8da560ac7b5369ef47e3155886d2850294",
@@ -7655,7 +8045,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/接口/概述.md": {
-      "content_hash": "sha256:21e869bcff6e84db6dea7506790f23af84c09b042a75da0198fb3d6ba9fad7bf",
+      "content_hash": "sha256:bb1a813e0c943f47a4bf89d35414a95334330c7e78c05e37881c7ced24de6304",
       "keywords": [
         "interface-overview",
         "interfaces",
@@ -7667,7 +8057,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/interfaces/interface-overview/",
       "summary": "接口和对象类型之间的区别；接口类型；功能接口；抽象对象接口",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/接口/编辑接口定义.md": {
       "content_hash": "sha256:207c79b320be89fabb1d2491d9149428c04cbd9488a437e3aead8e5306f23594",
@@ -7700,7 +8090,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/本体/Ontology 提案.md": {
-      "content_hash": "sha256:4945daf220f05b0f8617eee620e902a462c15ff1e319e7a92cdf33a7950d2711",
+      "content_hash": "sha256:5828bfed72564502332dba6e7adf3220bbbd075a86f81bf00a09e281d6be6ecb",
       "keywords": [
         "ontologies",
         "ontologies-proposals",
@@ -7712,7 +8102,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/ontologies-proposals/",
       "summary": "定义；提案工作流程；提案导航；提案视图",
       "title": "Ontology 提案",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/本体/Usage/Ontology 占用量.md": {
       "content_hash": "sha256:3e63c090fbc43a889c094746df01c286f816ec46c3ea68e0254bd88e669e3938",
@@ -7731,7 +8121,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "定义本体/本体/Usage/使用Ontology查询计算使用情况.md": {
-      "content_hash": "sha256:6b1c207be7ba506807d38346a63aab5e62f252cef84e414394647e1aef0ddf85",
+      "content_hash": "sha256:27f46e54b7089e41ecdf6043f602392de69770036a5356b112f552907f66f26d",
       "keywords": [
         "Usage",
         "ontologies",
@@ -7744,10 +8134,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/query-compute-usage/",
       "summary": "核心概念：Object类型和对象集；核心概念：查询类型；使用Ontology对象查询测量Foundry计算；使用Object Storage v1测量计算",
       "title": "使用Ontology查询计算使用情况",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/本体/Usage/计算使用：Ontology 索引.md": {
-      "content_hash": "sha256:cae936ef3d71d286de9c6aca4b1e4521b070c73280c5961800b581a4a3270714",
+      "content_hash": "sha256:18518ab24cdbb154cdf0f4390feae8f3dd7b7e1bb0cd1dbdef32abf0fd442980",
       "keywords": [
         "Usage",
         "compute-usage",
@@ -7760,10 +8150,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/compute-usage/",
       "summary": "衡量 Ontology 索引的计算使用；调查 Ontology 索引的使用情况；Ontology 索引使用的驱动因素；管理 Ontology 索引计算",
       "title": "计算使用：Ontology 索引",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/本体/共享Ontology.md": {
-      "content_hash": "sha256:4816f1a8b3162afee47e49e61ef16d8867eb1e65a753f339d26e8cfa6b27ef75",
+      "content_hash": "sha256:41fdb9e283183f14a97f67c31ad9c72bb34b143375a15ecad71f4f6d8d40cb6c",
       "keywords": [
         "ontologies",
         "shared-ontologies",
@@ -7775,10 +8165,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/shared-ontologies/",
       "summary": "",
       "title": "共享Ontology",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/本体/在Ontologies之间迁移本体资源.md": {
-      "content_hash": "sha256:fbcf5074ed6acc0b180baffbac6f12609d6c43976bc36de2dcc1cb653ec71c5c",
+      "content_hash": "sha256:2d4a5742168f01de10886c71b5649b2cd3fcf154fb3ad82805034b21997ea943",
       "keywords": [
         "ontologies",
         "ontology-migration",
@@ -7790,10 +8180,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/ontology-migration/",
       "summary": "",
       "title": "在Ontologies之间迁移本体资源",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/本体/权限.md": {
-      "content_hash": "sha256:256c0315a2b256722d7386792906e40ff0213bf3cefb610876f009d813f6af9b",
+      "content_hash": "sha256:aa35ad351a7986b2be2849a2475ce0798ed2c5d29d4aa7285615361cba79fec3",
       "keywords": [
         "ontologies",
         "ontology-permissions",
@@ -7805,10 +8195,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/ontology-permissions/",
       "summary": "Ontology角色；概述；使用Ontology角色创建新资源；使用Ontology角色的特定类型编辑权限",
       "title": "权限",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "定义本体/本体/概述.md": {
-      "content_hash": "sha256:46895764e2b58dcf91d7193ccc532390c8ffa1b6a420b423df897577f26aa583",
+      "content_hash": "sha256:c80ed81f9dfe1c9a55b9fcf3e2e1d7b7126a524641466f5fd5ed34c45925fdeb",
       "keywords": [
         "ontologies",
         "ontologies-overview",
@@ -7820,10 +8210,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontologies/ontologies-overview/",
       "summary": "与空间的关系",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Core concepts/Foundry Rules 工作流配置.md": {
-      "content_hash": "sha256:2b0e50239376af7bc039bd2aae1c13c382760532ac66c011043bf92f8d11bcf1",
+      "content_hash": "sha256:c828f82b22350aea4462d8e9be4f208b949c40cd0a6980740b7b5cef3af7c96c",
       "keywords": [
         "Core concepts",
         "Foundry规则",
@@ -7836,7 +8226,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/foundry-rules-workflow-configuration/",
       "summary": "工作流输入；工作流输出；变换配置；规则执行",
       "title": "Foundry Rules 工作流配置",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Core concepts/Object模型.md": {
       "content_hash": "sha256:18437a2eaccb640a20ff4213e8aeb09f2d9ef46d0339d30501022730cf8c1e10",
@@ -7903,7 +8293,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/Foundry规则/Deploy/编写并运行规则.md": {
-      "content_hash": "sha256:ed04a6538c9bcf59a8d8fd6361295bb211a0dd01d297d151d0d62716a4acc695",
+      "content_hash": "sha256:ab40fe523166d09213103d230e47de5cef9c260b9030212f65f955d63924dd60",
       "keywords": [
         "Deploy",
         "Foundry规则",
@@ -7916,7 +8306,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/author-and-run-a-rule/",
       "summary": "",
       "title": "编写并运行规则",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Deploy/部署 Foundry Rules.md": {
       "content_hash": "sha256:132f345ede9be78797d72b51aaad9c492f10230b66b4238f4aaf2d978601ddd3",
@@ -7935,7 +8325,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/Foundry规则/Deploy/部署工作流.md": {
-      "content_hash": "sha256:93d066867f3be237667675cda0c2aeea7b7ddd250372f9743f68ce15ec77f608",
+      "content_hash": "sha256:0a07e751b692699c207e67938487c5cb7618f0df25d52049095fb1f00f15bdc0",
       "keywords": [
         "Deploy",
         "Foundry规则",
@@ -7948,7 +8338,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/deploy-workflow/",
       "summary": "常见问题；如何更改操作类型上的提交标准？",
       "title": "部署工作流",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Deploy/配置工作流.md": {
       "content_hash": "sha256:ebfd466e40ff72b62190121a719da27f674257535f8eb9b0168ad6e42efefecf",
@@ -7998,7 +8388,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/Foundry规则/Legacy Foundry Rules Setup (Taurus)/旧版 Foundry 规则设置 (Taurus).md": {
-      "content_hash": "sha256:a62a12789878966f30b19d836ea07add9d029f102210bb2178ef90490bee6f8d",
+      "content_hash": "sha256:07168649d1e9246be9e3186d70d17f0da4b3eca9b9d78d21a4624baed22fefdf",
       "keywords": [
         "Foundry规则",
         "Legacy Foundry Rules Setup (Taurus)",
@@ -8011,7 +8401,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/legacy-foundry-rules-setup-taurus/",
       "summary": "变换管道；Workshop 应用程序；规则操作",
       "title": "旧版 Foundry 规则设置 (Taurus)",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Legacy Foundry Rules Setup (Taurus)/迁移到 Foundry Rules.md": {
       "content_hash": "sha256:75ca88ef11ae41dba7887dca475d0fd4d0ba4f55881d2c7d5a941a73cf69cb1e",
@@ -8062,7 +8452,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/Foundry规则/Legacy Foundry Rules Setup (Taurus)/配置时间序列.md": {
-      "content_hash": "sha256:d58fdd8f76eaaa9f728d180dd3023de9e8f50108cf7ce35a550a83137bfad63d",
+      "content_hash": "sha256:d4fda7cf04404bba571f4aea99276cf135eee99594eccca43344421ac4db038c",
       "keywords": [
         "Foundry规则",
         "Legacy Foundry Rules Setup (Taurus)",
@@ -8075,7 +8465,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/configure-timeseries-foundry-rules/",
       "summary": "Workshop应用程序；变换管道；额外输入；示例",
       "title": "配置时间序列",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Legacy Foundry Rules Setup (Taurus)/配置规则操作.md": {
       "content_hash": "sha256:ec0fbff602cedf63c63e293b11b30885bccd3fa610ee9d4a23f26eebbcb84668",
@@ -8110,7 +8500,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/Foundry规则/Settings & customization/启用非必填功能.md": {
-      "content_hash": "sha256:915a915b5bd8135fac0c91f04b218e1cbde7419c9ea7fdeae5a906ada759333e",
+      "content_hash": "sha256:29d6b98fdedd5b349c550406817ea327fb22df1cdd2ce0da65d36829a6f2c19b",
       "keywords": [
         "Foundry规则",
         "Settings & customization",
@@ -8123,7 +8513,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/enable-optional-features/",
       "summary": "",
       "title": "启用非必填功能",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Settings & customization/定制 Foundry Rules.md": {
       "content_hash": "sha256:34ced45a9581d5a6d9231ac4dec39c7e332f19358d096ecb73058e801a23ba7f",
@@ -8174,7 +8564,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/Foundry规则/Settings & customization/自定义您的 Foundry Rules 流水线.md": {
-      "content_hash": "sha256:a6da4b017c84638ac2092de5ffdf856728cb62ba0b8991b06b1b6a8394d80e46",
+      "content_hash": "sha256:5084813f0e314211cd81dc36f0d503a7cfffea37f38d4a4224a34e3ab16ffb70",
       "keywords": [
         "Foundry规则",
         "Settings & customization",
@@ -8187,10 +8577,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/customize-foundry-rules-pipeline/",
       "summary": "应用案例；指南",
       "title": "自定义您的 Foundry Rules 流水线",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Time series/时间序列规则.md": {
-      "content_hash": "sha256:7948c8bc48a7ee1f50087545648a79c79754891c986ca4f9901ab9b3f6e776d9",
+      "content_hash": "sha256:46968f16e76571909c6104557fb6c6b7068ecd246ec2a998ef0a2e87432cbb9b",
       "keywords": [
         "Foundry规则",
         "Time series",
@@ -8203,10 +8593,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/timeseries-concepts/",
       "summary": "概述；时间序列面板；添加时间序列面板；时间序列搜索面板",
       "title": "时间序列规则",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/Time series/部署时间序列 Foundry 规则.md": {
-      "content_hash": "sha256:e35e0182522cfb284a2ad99f623dd3b33ad404b626d31f6488370a38edd23651",
+      "content_hash": "sha256:56e1391d942246dbd2bc97cee98afae918dae7290b25e48727e7642b9682a05a",
       "keywords": [
         "Foundry规则",
         "Time series",
@@ -8219,10 +8609,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/deploy-timeseries-foundry-rules/",
       "summary": "",
       "title": "部署时间序列 Foundry 规则",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/将 Foundry Rules 添加到 Marketplace 产品.md": {
-      "content_hash": "sha256:1f31692e9771125bf459254f1520fe81a28ece913586e43627bbdcd3262e1ded",
+      "content_hash": "sha256:d25cf5f0e132510cc740bf14e89deee72672574f5faec5c5f52fb942a9e96e42",
       "keywords": [
         "Foundry规则",
         "foundry-rules",
@@ -8234,10 +8624,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/marketplace/",
       "summary": "支持的功能；将 Foundry Rules 工作流添加到产品中",
       "title": "将 Foundry Rules 添加到 Marketplace 产品",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/Foundry规则/故障排除参考.md": {
-      "content_hash": "sha256:f583a59cdb72e04df666957d468735d8874766489800c6e0c476d54cf004ee0e",
+      "content_hash": "sha256:5e8f184c9ebdf5f91d1a40b4cb2a502b802c55424811544afae6db5838780d8b",
       "keywords": [
         "Foundry规则",
         "common-issues",
@@ -8249,7 +8639,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/foundry-rules/common-issues/",
       "summary": "错误信息；ReadonlyObjectError；400: Actions:InvalidParametersForApply；自定义属性的提案差异未正确显示",
       "title": "故障排除参考",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/动态调度/Ontology 原语和数据模型配置.md": {
       "content_hash": "sha256:4da4ffd98420d19d195958c8e56760d4d9c73ea52d99aef5177005345fca38b9",
@@ -8329,7 +8719,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/动态调度/核心概念.md": {
-      "content_hash": "sha256:694aff6d465289c0721e02059a2d5192b889d3bee8f3d0b80b5abbd3b792f766",
+      "content_hash": "sha256:5101a976c4d0db216ca4147830798b36d0391c49af239cafc2fa3961394dd86e",
       "keywords": [
         "dynamic-scheduling",
         "scheduling-concepts",
@@ -8341,7 +8731,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/dynamic-scheduling/scheduling-concepts/",
       "summary": "Schedule object；Resource object；调度甘特图；Scenarios",
       "title": "核心概念",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/动态调度/概述.md": {
       "content_hash": "sha256:ce40b7da9d056965133f3565e0405f18edf21cbab4883dd2bee693fa67e628ce",
@@ -8374,7 +8764,7 @@
       "updated_at": "2026-10-30T16:04:34Z"
     },
     "应用/动态调度/起始.md": {
-      "content_hash": "sha256:6b0b0624b569cf4277089c12dac0d8241f5c96ae45c5f057f5da054c2258ec30",
+      "content_hash": "sha256:8be67ee15a2ed9ef677a320afa21425ddf8ecbdbdaa3d839ec383be1b1de7987",
       "keywords": [
         "dynamic-scheduling",
         "scheduling-getting-started",
@@ -8386,7 +8776,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/dynamic-scheduling/scheduling-getting-started/",
       "summary": "1. 创建核心Ontology对象；2. （非必填）定义验证规则；3. 在Ontology Manager中启用功能；4. 在Workshop中使用动态调度",
       "title": "起始",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/动态调度/验证规则.md": {
       "content_hash": "sha256:67358b6ead7622b74b1708629540238ff2a9e29ffdd66a33989ce9356b6b9a54",
@@ -8404,7 +8794,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Configuration/控制面板.md": {
-      "content_hash": "sha256:261b21745bce3a19a63dce56b20f6ab9d05acee05f3ac90bb6a25fb342ec974d",
+      "content_hash": "sha256:23ff78c0368bfa27c3313841940ff67f97588ed59899737de49732143c900647",
       "keywords": [
         "Configuration",
         "control-panel",
@@ -8417,7 +8807,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/control-panel/",
       "summary": "地图默认设置；配置数据加载；API 密钥；Mapbox：在地图上启用查找位置",
       "title": "控制面板",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Configuration/设置.md": {
       "content_hash": "sha256:82ac1d4c5a16476fc85e82c55ceab046f15f70019e10299d0313018567faeac3",
@@ -8436,7 +8826,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Integrate data for the map/Ontology Object.md": {
-      "content_hash": "sha256:fee9028e4525d20be5da6647f2f6192dbab2100a20dd24b89a72e8326e653bf3",
+      "content_hash": "sha256:3be450cee6dcccf5d780311cd932d9502dc0b96ecdb7df2cda536e9a90ad62c3",
       "keywords": [
         "Integrate data for the map",
         "integrate-objects",
@@ -8449,7 +8839,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/integrate-objects/",
       "summary": "配置地理空间对象；点；圆形；多边形和线条",
       "title": "Ontology Object",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Integrate data for the map/Ontology 操作.md": {
       "content_hash": "sha256:6c3641ce1efdd674b3a790225d12f3d49daa0a1635ecdaa5cf265837109a6e66",
@@ -8468,7 +8858,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Integrate data for the map/地图图层编辑器.md": {
-      "content_hash": "sha256:4dbcee27aac08041035c9c311bbd5a6cff0534145a24e70b82286ebe49834d4c",
+      "content_hash": "sha256:1c91457dea14be9d863727680baea7bfdee08d03d56d341d5a44f36f543bb231",
       "keywords": [
         "Integrate data for the map",
         "layer-editor",
@@ -8481,7 +8871,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/layer-editor/",
       "summary": "创建新地图图层；矢量图层；栅格图层；对象图层",
       "title": "地图图层编辑器",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Integrate data for the map/地图搜索周围函数.md": {
       "content_hash": "sha256:31d53316761caa0e09d552b4971a5e06e4922760b138abae872555c3aff065cb",
@@ -8564,7 +8954,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Interact with maps/将数据添加到地图.md": {
-      "content_hash": "sha256:4d573230f32dc034e319edcd22918a6f56ad157081cfbfcefce30030312b9363",
+      "content_hash": "sha256:96d20d1b4d7bd721946870b2db578ac88bd7aad0a3ea02d27179493319560062",
       "keywords": [
         "Interact with maps",
         "add-to-map",
@@ -8577,10 +8967,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/add-to-map/",
       "summary": "添加 Ontology 对象；筛选对象；选择并添加结果；地理空间搜索对象",
       "title": "将数据添加到地图",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Interact with maps/形状.md": {
-      "content_hash": "sha256:5a2bf03b4d8ae05313885a0d04073b5bbff733148f7cfb0c2e0cfe0b46fdf249",
+      "content_hash": "sha256:af036538802b024fdf649c696f885accb68e16ae75e97c8c47cb037c42fcad48",
       "keywords": [
         "Interact with maps",
         "map",
@@ -8593,7 +8983,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/shapes/",
       "summary": "创建形状；绘制形状；从选择中创建；修改形状",
       "title": "形状",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Interact with maps/操作.md": {
       "content_hash": "sha256:3fbf6d293553886b626a88cd5bd63987f058ea3434af61931979ae7d5b3eaf35",
@@ -8708,7 +9098,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Time/地图中的时间和时间数据.md": {
-      "content_hash": "sha256:6a7310e00c562ba26e8f517daf1a8fec2f9740cffa20ac505cbae9612a162150",
+      "content_hash": "sha256:f868b7b86bbe2f2f50ea1967f6416ca392d2936ee7f17d06704db87635891486",
       "keywords": [
         "Time",
         "map",
@@ -8721,10 +9111,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/time-overview/",
       "summary": "时间序列；事件；轨迹",
       "title": "地图中的时间和时间数据",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Time/时间序列.md": {
-      "content_hash": "sha256:35ff7567b98fe3437cef93054b72b1e84e7824c329c97f112190118fbf306521",
+      "content_hash": "sha256:b57798290d1e306f47ab1c1bc7957ce6c2e2e7cb9a39601243e49ba0c06df08a",
       "keywords": [
         "Time",
         "map",
@@ -8737,7 +9127,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/time-series/",
       "summary": "探索相关时间序列；使用时间序列进行样式设置",
       "title": "时间序列",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Time/时间轴.md": {
       "content_hash": "sha256:ec8bc5c5d08fe3be2381fd6e006240cf2ebc07afe29df04ad8a2640eadf361b9",
@@ -8756,7 +9146,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Time/时间选择.md": {
-      "content_hash": "sha256:382146bf45abe3a255100a0f62122e2c854b13a036c22e79714db66d91a97bc7",
+      "content_hash": "sha256:c6da5530701274618bd1ab3bb72d12f1c1b2d7fcde22501fa84c981420b33736",
       "keywords": [
         "Time",
         "map",
@@ -8769,7 +9159,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/time-selection/",
       "summary": "更改选择的时间；查看最新数据；更改时间窗口",
       "title": "时间选择",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Visualize Ontology data/多边形和线几何图形.md": {
       "content_hash": "sha256:a9dd82081cd15fb3b609ebf63a0db6a5a8debdb8f6c4c21e5a69a5e29e649eea",
@@ -8788,7 +9178,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/Visualize Ontology data/显示高规模对象数据.md": {
-      "content_hash": "sha256:2fe37ab1f72edc880d7dc7729f5a15ad955254d581d6ee1e59cca92fd9d9e3ce",
+      "content_hash": "sha256:b43e61595ff583043883f3cd526ccbb397f472c7209552648b4824d2550eb5eb",
       "keywords": [
         "Visualize Ontology data",
         "map",
@@ -8801,10 +9191,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/objects-high-scale/",
       "summary": "启用高规模渲染；添加具有高规模渲染的对象；高规模渲染功能兼容性；样式选项",
       "title": "显示高规模对象数据",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Visualize Ontology data/概述.md": {
-      "content_hash": "sha256:601e594cf8e5d85a55771f0727e3a8b7b2bcbef4201da923c44538c767f35296",
+      "content_hash": "sha256:3f3e5a4dea0dffd2e8bffc0a82acdc5f29dce8bc97e2c701fd5f690763574c49",
       "keywords": [
         "Visualize Ontology data",
         "map",
@@ -8817,7 +9207,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/visualize-objects/",
       "summary": "编辑图层样式；图层样式；标签和工具提示；对象图层的标签内容",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/Visualize Ontology data/点几何图形.md": {
       "content_hash": "sha256:f56b6db17cdf00b2da0d0fba4082035cbaf86a8c96bfd1c34fab01fe05485a7b",
@@ -8867,7 +9257,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/将地图模板添加到Marketplace产品.md": {
-      "content_hash": "sha256:ded920ce0221b343b20bb3ff83fb33e343e77ebaced88e246d449be08a93e95b",
+      "content_hash": "sha256:bdd7a71b7723adcd0308930c328d4fd22de5ed9766d0d41dd9117a4e07f2573f",
       "keywords": [
         "map",
         "marketplace-map-templates",
@@ -8879,7 +9269,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/marketplace-map-templates/",
       "summary": "支持的功能；将地图模板添加到产品中",
       "title": "将地图模板添加到Marketplace产品",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/地图/核心概念.md": {
       "content_hash": "sha256:728f6ca4c969b9ec453d101954275b6ac2a6c4bb612b22b4939c33c6553100e3",
@@ -8897,7 +9287,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/地图/概览.md": {
-      "content_hash": "sha256:5232e954a6d72627a3f468b588d359982a3b121461044acbc550889c0026c01c",
+      "content_hash": "sha256:13b5867dcff5ad00d6b366fb472005be0b3d65ff64590325b4f6b939c2bda1b3",
       "keywords": [
         "map",
         "overview",
@@ -8909,7 +9299,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/map/overview/",
       "summary": "地图上的地理空间数据",
       "title": "概览",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象浏览器/Analyze and compare/使用图表进行探索.md": {
       "content_hash": "sha256:8e0e97934ea8c9708dc0f46be238e6c806adf9d4e18b57804ffef4361ac4290c",
@@ -8976,7 +9366,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象浏览器/Analyze and compare/查看结果.md": {
-      "content_hash": "sha256:2d2d848a9a381ae080d9474d11454a3c4eaf80b054487905bcfbcfb23554535c",
+      "content_hash": "sha256:785c2c9fa53bbbf3ddc85d655b48ee576137972508bc936f0f503de7cdd1057f",
       "keywords": [
         "Analyze and compare",
         "object-explorer",
@@ -8989,7 +9379,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-explorer/view-results/",
       "summary": "按列排序表格；配置列；更改列顺序；调整列大小",
       "title": "查看结果",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象浏览器/Analyze and compare/比较对象集.md": {
       "content_hash": "sha256:ed08fc8134f8d73f4bc4da1645526c9c1768dc81833a8ee132a3195b2e462c95",
@@ -9056,7 +9446,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象浏览器/Search and explore objects/搜索语法.md": {
-      "content_hash": "sha256:faa9162fe3be7fc51eb74532e471356022e6a0ebf769ba55a0b61d1eb6451a26",
+      "content_hash": "sha256:12c102771e7af7bd5c37820b47932dfb5cad176ebc6a753fd28eaf2a8579a9c0",
       "keywords": [
         "Search and explore objects",
         "object-explorer",
@@ -9069,7 +9459,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-explorer/search-syntax/",
       "summary": "引号；逻辑运算符 (AND/OR)；通配符；模糊搜索",
       "title": "搜索语法",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象浏览器/入门.md": {
       "content_hash": "sha256:632477de8044c6b33b99851c231950fdc8860a7d9b7b32c68766acd6581824c0",
@@ -9132,7 +9522,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象监视器/Core concepts/操作.md": {
-      "content_hash": "sha256:b732e6c07f4e7f008a26b9ce9782b9a871ceef0064e274b93e578a005e53edbd",
+      "content_hash": "sha256:c8776aca719cede4a740ed3154c048fcbf85043cf53fa3ac8459de5abd73ed38",
       "keywords": [
         "Core concepts",
         "actions",
@@ -9145,10 +9535,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/actions/",
       "summary": "配置操作；受影响的对象；操作可见性设置；权限",
       "title": "操作",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/Core concepts/条件.md": {
-      "content_hash": "sha256:67e42c608d12d9302d6b5d2d93caa965eafa5fec10b839c0e21d4f3b33fb163f",
+      "content_hash": "sha256:213a5318dc852ca42c9e58fa2680012fb2f0a0326788ef5e466945c19342b63d",
       "keywords": [
         "Core concepts",
         "condition",
@@ -9161,10 +9551,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/condition/",
       "summary": "事件；阈值；函数支持",
       "title": "条件",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/Core concepts/活动.md": {
-      "content_hash": "sha256:4ace539ce3fa2cabf7c8453cc8ebc472c3561c7d98274111828b6b5dc3834696",
+      "content_hash": "sha256:033c477e24648fdfc720fcff0de4a01a91bcf7ff4244361959bea83edb2ad0ea",
       "keywords": [
         "Core concepts",
         "activity",
@@ -9177,10 +9567,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/activity/",
       "summary": "活动事件类型；`监视器触发`；`监视器恢复`；`条件编辑`",
       "title": "活动",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/Core concepts/监控.md": {
-      "content_hash": "sha256:1fc3fdd8ddefe2fde7e529c63b9347077029397de976362bd8bbe83dc8fe185d",
+      "content_hash": "sha256:cb6bef707807712d3959d8b146970246bc54e336336b7d00f4366572a7937f3f",
       "keywords": [
         "Core concepts",
         "monitor",
@@ -9193,10 +9583,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/monitor/",
       "summary": "存储；保留；过期",
       "title": "监控",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/Core concepts/评估.md": {
-      "content_hash": "sha256:e259196d6bf39db114cc80fe7847fa90f0c4c71a24bd5532632e288437f1583b",
+      "content_hash": "sha256:43373e450c3a2074e9a9f4333d47b4b37a65f375f4f1b46e18e76035c67dbb71",
       "keywords": [
         "Core concepts",
         "evaluation",
@@ -9209,10 +9599,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/evaluation/",
       "summary": "实时评估；调度监控器；非实时评估；手动评估",
       "title": "评估",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/Core concepts/输入.md": {
-      "content_hash": "sha256:607431ea7897d60410155a960fc67a5c59177eeb65337a867c032433df391605",
+      "content_hash": "sha256:af71a6088e4afa77a747eb11fbcbd8912b45fe51d6a3d61b532d4382f6fe9ac6",
       "keywords": [
         "Core concepts",
         "input",
@@ -9225,7 +9615,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/input/",
       "summary": "",
       "title": "输入",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/Core concepts/通知.md": {
       "content_hash": "sha256:8e2deb2f6e5b45f0fed700048cd1732c1ca6f0e15e901bc7067604d9ecfed45f",
@@ -9244,7 +9634,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象监视器/Object Monitors.md": {
-      "content_hash": "sha256:37151ec8f1ddc0df15ce67b41226c53818c4faba5b447636606929869dae6642",
+      "content_hash": "sha256:da3e883e12f89f8f7d0ed3b96f5f2f6c42f1d069d7242e78f5682bc494b1c612",
       "keywords": [
         "object-monitors",
         "overview",
@@ -9256,10 +9646,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/overview/",
       "summary": "访问 Object Monitors",
       "title": "Object Monitors",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/创建一个新Object监视器.md": {
-      "content_hash": "sha256:bef01dd686435e17e9e194420f38ebfa92010b416a6503553eb50e2e0fb7fa37",
+      "content_hash": "sha256:d85c90ce46798d9d6cb31255537592109195b0111209e9ec70c4fef263d53463",
       "keywords": [
         "create_new_object_monitor",
         "object-monitors",
@@ -9271,10 +9661,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/create_new_object_monitor/",
       "summary": "从Object Explorer创建；创建一个Object监视器；保存后；从Object监视器应用程序创建",
       "title": "创建一个新Object监视器",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/错误参考.md": {
-      "content_hash": "sha256:0fdc79cf692d7b31e5cab278a18fd3c4a61e67847ea8d36043684839cb036311",
+      "content_hash": "sha256:37c5f173df8a4748796af291b1e2cf383dffa0c046229347da698cf78b9399fc",
       "keywords": [
         "errors",
         "object-monitors",
@@ -9286,10 +9676,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/errors/",
       "summary": "评估错误；监控器不同步；通知效果错误；操作效果错误",
       "title": "错误参考",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象监视器/限制.md": {
-      "content_hash": "sha256:921d6de4d5385d9b2315bba7ec315e321389f009b79c26b2316cbd97c812603b",
+      "content_hash": "sha256:47fe236dae2f72e0dc7b3c2e0bda71b5a9d0dc14f0910f51b8bc07bd1e310377",
       "keywords": [
         "limits",
         "object-monitors",
@@ -9301,10 +9691,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-monitors/limits/",
       "summary": "规模限制",
       "title": "限制",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Configuration/概述.md": {
-      "content_hash": "sha256:786c28b6e10a44d14cef2f97943f7099350b453767ea87e5f6872cbffbdf429c",
+      "content_hash": "sha256:1ceca446703c39db50a976c4d8006b9dfdec4f169df83a8bf0a2f5124c793e06",
       "keywords": [
         "Configuration",
         "config-overview",
@@ -9317,10 +9707,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/config-overview/",
       "summary": "默认配置；编辑Object视图；使用Object视图编辑器",
       "title": "概述",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Configuration/管理Object视图版本.md": {
-      "content_hash": "sha256:77dcaec42b29df40f96a5608eca953f272093d911879bd68ef7a193bb65ade92",
+      "content_hash": "sha256:f7767b40622b57eb23cfbb7f156f735e89ecfa156d859fcc4a2e2d00e8dde662",
       "keywords": [
         "Configuration",
         "manage-versions",
@@ -9333,10 +9723,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/manage-versions/",
       "summary": "使用说明；保存新版本；浏览历史记录；发布新版本",
       "title": "管理Object视图版本",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Configuration/配置 Workshop 标签页.md": {
-      "content_hash": "sha256:64ef775710f49ea404afdb8adcbe7e3fd4e5607aea73d60687aa3c6cf9ae9372",
+      "content_hash": "sha256:d616cb75b0a0041c4300ec09e5209107367889ae6fa0aa7b133265abdd49101e",
       "keywords": [
         "Configuration",
         "config-workshop-tabs",
@@ -9349,10 +9739,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/config-workshop-tabs/",
       "summary": "创建新的 Workshop 标签页；编辑 Workshop 标签页；配置参数；权限",
       "title": "配置 Workshop 标签页",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Configuration/配置应用程序侧边栏.md": {
-      "content_hash": "sha256:9081a739126ad273a16a5fcc9753a6fdd3bc124484765854c37eb112f785f3c5",
+      "content_hash": "sha256:ce4b4fbfcf9d0ffd440376a7cd7ba0d9333a18f2322d93a987d1b8030572ba60",
       "keywords": [
         "Configuration",
         "config-app-sidebar",
@@ -9365,7 +9755,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/config-app-sidebar/",
       "summary": "设置应用程序侧边栏；编辑应用程序侧边栏；在侧边栏中添加/更改应用程序",
       "title": "配置应用程序侧边栏",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Configuration/配置微件（旧版）.md": {
       "content_hash": "sha256:5ea82b256daddba9dbc7d216a3147685f4e4a5750480675a4fb8ed84f301f0df",
@@ -9384,7 +9774,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象视图/Configuration/配置标签页.md": {
-      "content_hash": "sha256:6518fa9966405d939ee51569379df81bfc3d90968d7fd8a16b942747f94cc057",
+      "content_hash": "sha256:dec6eb3f94063a284f4acd96e477dc78a50859b434a4100ce80d4b6b552704a9",
       "keywords": [
         "Configuration",
         "config-tabs",
@@ -9397,10 +9787,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/config-tabs/",
       "summary": "管理标签页；添加新标签页；删除标签页；移动标签页",
       "title": "配置标签页",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Configuration/配置配置文件.md": {
-      "content_hash": "sha256:bf4909cdf9d0361ac357737dc66fc5cf991cd40c67d80f01718df8dc04fc2835",
+      "content_hash": "sha256:5279fecc93fba8031afae39ecd08d591ee7a4f57f1f37af454c02fdb2cc5681d",
       "keywords": [
         "Configuration",
         "config-profiles",
@@ -9413,7 +9803,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/config-profiles/",
       "summary": "配置配置文件；指派配置文件给对象视图；作为用户切换配置文件；作为编辑器切换配置文件",
       "title": "配置配置文件",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Widgets/可视化.md": {
       "content_hash": "sha256:b876151f6cbaa73d1db126e3359c7fa3dd314a087f5d788bf2ddea099075c659",
@@ -9448,7 +9838,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象视图/Widgets/应用程序和文件.md": {
-      "content_hash": "sha256:b4ba8e7d25a8aca6971dc4c0771f577ab6703c3e53fac4d0e8a33fcbdf5a8ea3",
+      "content_hash": "sha256:fb6936d0d0cdc2b50f45be34a39f5682376bc269c4587995ebc8a922f2ae0ef1",
       "keywords": [
         "Widgets",
         "object-views",
@@ -9461,7 +9851,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/widgets-apps-files/",
       "summary": "Quiver Object 画布；Slate 应用程序；配置；在 Slate 中使用参数",
       "title": "应用程序和文件",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/Widgets/筛选.md": {
       "content_hash": "sha256:0a1b1db3af7e523018b58b17b6f6219f2d55304b5809f5ab662f5293809b84db",
@@ -9496,7 +9886,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/对象视图/在平台中使用Object View.md": {
-      "content_hash": "sha256:8d887999383ba6b54b1cba333d422ef018fa4edd24fc30e98604afad71db9ee0",
+      "content_hash": "sha256:4752b29b06708d0b9f66ae2c24ea278fca1f6bfeac9852caaf51ca081c7f3234",
       "keywords": [
         "object-views",
         "use-object-views-in-platform",
@@ -9508,10 +9898,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/use-object-views-in-platform/",
       "summary": "配置Object View；使用Object View；Workshop；Object Explorer",
       "title": "在平台中使用Object View",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/对Object发表评论.md": {
-      "content_hash": "sha256:b75f3a2dfab5845c08c4c9d622c618703fe0bb330eb93b7a7f759bc8e6e3a3da",
+      "content_hash": "sha256:ea778393e34807520849c93737ae8167f9343aefcddac87df525d97edcebe6ef",
       "keywords": [
         "comment-on-objects",
         "object-views",
@@ -9523,10 +9913,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/comment-on-objects/",
       "summary": "",
       "title": "对Object发表评论",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/概览.md": {
-      "content_hash": "sha256:be57fdc5422df693cc59e7823d0341a6bf8f7600de99ca114f0a084df2b6da57",
+      "content_hash": "sha256:e75675de75892292322aef048cb3f83676c7b7b36fb65922c17ef6841b268e27",
       "keywords": [
         "object-views",
         "overview",
@@ -9538,10 +9928,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/overview/",
       "summary": "",
       "title": "概览",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/添加Object视图到Marketplace产品.md": {
-      "content_hash": "sha256:78a9200bf22acadbc48033b029e6c0b864232e951c0dbd6f7928d33270321d7c",
+      "content_hash": "sha256:8a672e731f4daaf2129b364bd910b56012287970e7e2bc2f1d0225d527469f17",
       "keywords": [
         "marketplace-object-views",
         "object-views",
@@ -9553,7 +9943,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-views/marketplace-object-views/",
       "summary": "支持的功能；将Object视图添加到产品中",
       "title": "添加Object视图到Marketplace产品",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/对象视图/生成Object视图URL.md": {
       "content_hash": "sha256:4f7e06f815ca5269b8f86ad3662d35777c6ff638f49ba38c9838baa48af2b378",
@@ -9618,7 +10008,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/本体管理器/Ontology 角色迁移.md": {
-      "content_hash": "sha256:d50cc9bd7b505a67ccdd7a2da63d7d6af3019c93ec0c069c6400b383d5b11c40",
+      "content_hash": "sha256:8922b9b1d227591531bea69d757cb552cc0e9a650f801914895480658ab7f481",
       "keywords": [
         "ontology-manager",
         "ontology-roles-migration",
@@ -9630,7 +10020,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/ontology-manager/ontology-roles-migration/",
       "summary": "什么是 Ontology 角色？；定义；示例；迁移到 Ontology 角色",
       "title": "Ontology 角色迁移",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/本体管理器/Ontology指标.md": {
       "content_hash": "sha256:9cede1377b1c1ceadfdf2995522b0e9ac89c674ef1267a0cece48656ec3abf27",
@@ -9693,7 +10083,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/流程挖掘/创建机械流程.md": {
-      "content_hash": "sha256:ef4ecff66581cf87713e9b6da8c4a4c775bc4593fd2325bd703c64d02708f0ab",
+      "content_hash": "sha256:95a3c862ca1f218468a6c5193279b2aa350ee75f73cf87a30d903b7b50f201ac",
       "keywords": [
         "process-mining",
         "process-mining-setup",
@@ -9705,10 +10095,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/process-mining/process-mining-setup/",
       "summary": "要求；流程对象类型；变更日志数据集；流程日志对象类型",
       "title": "创建机械流程",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/流程挖掘/将流程挖掘操作化.md": {
-      "content_hash": "sha256:521bbae00ec79971998b3ee3eb4d3fb77daf080d7514bb9b79555226c12481ec",
+      "content_hash": "sha256:4ab3b36146f18bcfa61c5fa7adad87376316cfc5272c344073e251beae66e690",
       "keywords": [
         "process-mining",
         "process-mining-operationalize",
@@ -9720,10 +10110,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/process-mining/process-mining-operationalize/",
       "summary": "机械流程概览微件；输入数据；节点指标；节点和边样式",
       "title": "将流程挖掘操作化",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/流程挖掘/核心概念.md": {
-      "content_hash": "sha256:babb217feb8a6a9cbb876550bf96d59accc9afd1e5cbe3ca835ad16b09594c3f",
+      "content_hash": "sha256:b7d8b3f9609846cd8685c6e778daa805015072886713e7965d80027a036d829d",
       "keywords": [
         "core-concepts",
         "process-mining",
@@ -9735,10 +10125,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/process-mining/core-concepts/",
       "summary": "过程；状态；转换；操作",
       "title": "核心概念",
-      "updated_at": "2026-10-30T16:04:34Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/流程挖掘/概述.md": {
-      "content_hash": "sha256:f2f53955d578688b36c9273d1a27b88e3987bf7c49e2e1f36a030adc0d412d0f",
+      "content_hash": "sha256:ccfd7ed2b66c343a06354272dbe69692a638650a4d1e84e7336d42f8d8bd21dd",
       "keywords": [
         "overview",
         "process-mining",
@@ -9750,10 +10140,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/process-mining/overview/",
       "summary": "应用案例",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/AIP Logic Evaluations/入门.md": {
-      "content_hash": "sha256:e376cde704822b750a51e0ec35f7426a932502b00ec5c4b8452e748dc7c9710e",
+      "content_hash": "sha256:653b63ab6d655bd58f560fcb56c9dcefb912dad329a45df97d84b863977c1cd9",
       "keywords": [
         "AIP Logic Evaluations",
         "evaluations-getting-started",
@@ -9766,10 +10156,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/evaluations-getting-started/",
       "summary": "",
       "title": "入门",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/AIP Logic Evaluations/创建评估套件.md": {
-      "content_hash": "sha256:b7dc4fa50b8868301fa250c7e65a5168e11f9f23b3d58833f3f28bff00c8f90f",
+      "content_hash": "sha256:fed1fc3124c1e3531e8f49d892994caeca9ef47b47cda79001c4538fc14399bf",
       "keywords": [
         "AIP Logic Evaluations",
         "evaluations-create-suite",
@@ -9782,7 +10172,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/evaluations-create-suite/",
       "summary": "添加测试用例；评估函数；内置评估函数；市场部署函数",
       "title": "创建评估套件",
-      "updated_at": "2026-10-30T16:05:59Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/AIP Logic Evaluations/评估.md": {
       "content_hash": "sha256:2eab2df27fc235c067e16f4cb65a9b8905936e56404a91fda079a147c925f65f",
@@ -9801,7 +10191,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/逻辑/AIP Logic Evaluations/评估指标仪表盘.md": {
-      "content_hash": "sha256:a6cf939ad396c854df4d83e64dd4cb9b68135809bd1d0563b5712154695f7ed3",
+      "content_hash": "sha256:4b35c089f4b42f261ab1503267aa24ea0178b71548a3f3ce52d9894b168c3551",
       "keywords": [
         "AIP Logic Evaluations",
         "evaluations-metrics-dashboard",
@@ -9814,7 +10204,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/evaluations-metrics-dashboard/",
       "summary": "",
       "title": "评估指标仪表盘",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/AIP Logic 常见问题解答.md": {
       "content_hash": "sha256:ecc44da8c657dd946af07d0a86ad7edd8e6a0dda19172bc289ca4aea3d9a4f42",
@@ -9832,7 +10222,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/逻辑/AIP Logic与自动化的集成.md": {
-      "content_hash": "sha256:0a51fa394eb3aabc8d94398724e81ca1dc595b6c3c2d3f5c925d3ef68e2942d5",
+      "content_hash": "sha256:1db73cac8adcabccc9b93cedf3086d007c195d87357457a0d423e8ca4319726d",
       "keywords": [
         "aip-logic-integration-automate",
         "logic",
@@ -9844,10 +10234,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/aip-logic-integration-automate/",
       "summary": "从AIP Logic文件创建新的自动化；常见问题；为什么我看不到任何提案？；为什么**创建自动化**按钮不可用？",
       "title": "AIP Logic与自动化的集成",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/使用 AIP Logic 计算资源消耗.md": {
-      "content_hash": "sha256:70948a03dbdeabc652a25cc2677b62a9e9a787e8fde0833fc68250d9ce109147",
+      "content_hash": "sha256:75df4fb74d53e19caf409ab20b4a7253a38456f88c3b91bfd1326938fd013a91",
       "keywords": [
         "compute-usage",
         "logic",
@@ -9859,10 +10249,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/compute-usage/",
       "summary": "核心概念：资源、块和工具；使用 AIP Logic 测量 Foundry 计算；AIP LLM 词元；LLM 块执行",
       "title": "使用 AIP Logic 计算资源消耗",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/入门指南.md": {
-      "content_hash": "sha256:de34b352da87d5c299711088f8dcc385b09697e474a5c70c58630bc6a4813ca4",
+      "content_hash": "sha256:1871484b872d61d08e11ece62574ad1db1ac13e05e939dec90dbcbb5bdfaab90",
       "keywords": [
         "getting-started",
         "logic",
@@ -9874,7 +10264,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/getting-started/",
       "summary": "访问 AIP Logic；应用界面；工作流概述；输入、块和输出配置",
       "title": "入门指南",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/逻辑/核心概念.md": {
       "content_hash": "sha256:30f8568255e673802093fd3011d724d9e55827552811b749babe62dd5c958bee",
@@ -9892,7 +10282,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/逻辑/概述.md": {
-      "content_hash": "sha256:2f64843689d2d7c23de1014224d82cd3dc1fbaa78a19913ef0e739747add271b",
+      "content_hash": "sha256:9c0fe51722e6baedc666060a97288b8dcdd538c0356b09b2114aa9f9eff33a7f",
       "keywords": [
         "logic",
         "overview",
@@ -9904,10 +10294,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/logic/overview/",
       "summary": "",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Configuration/在控制面板中配置Vertex设置.md": {
-      "content_hash": "sha256:230f7f832dc3cd6305ee1eaf989810144f044ec7556635d021cedc92d006059d",
+      "content_hash": "sha256:5eb0e1797ffcab7a545c103c38c9615a6ae89176eea15d7f6dcd646d6f8a902a",
       "keywords": [
         "Configuration",
         "vertex",
@@ -9920,7 +10310,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/vertex-settings-control-panel/",
       "summary": "图形默认设置；数据加载；模型配置",
       "title": "在控制面板中配置Vertex设置",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Configuration/配置链接合并.md": {
       "content_hash": "sha256:2c8fe5c411708f45a691abb90ebf906b8dc7df2ef941a1f9ce42a14d1585a272",
@@ -9971,7 +10361,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/Events and time series/探索相关时间序列.md": {
-      "content_hash": "sha256:2b8dea6f72716c9c5a60e807ff70f90ead99889d5ccd16c97028afd5b8fdbb35",
+      "content_hash": "sha256:a3535b6f17d8485983c9fabd7f7f38206735a16baba58fda0f697a4bd35ad0ce",
       "keywords": [
         "Events and time series",
         "explore-time-series",
@@ -9984,7 +10374,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/explore-time-series/",
       "summary": "",
       "title": "探索相关时间序列",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Events and time series/查看和筛选时间轴上的事件.md": {
       "content_hash": "sha256:662d899da9e92e4dde7872fa38927b297bda662cee1e0bccf635e816e5e19589",
@@ -10003,7 +10393,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/Events and time series/概述.md": {
-      "content_hash": "sha256:2ed5065b56bd0ea65d03a4fb29c91a8f8e777c3db28a15ff3b62102d02b68513",
+      "content_hash": "sha256:68b79796a7eb1c89a694a770cc6258d32bbadecb75b695da6712be04f75f2a5c",
       "keywords": [
         "Events and time series",
         "events-overview",
@@ -10016,7 +10406,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/events-overview/",
       "summary": "",
       "title": "概述",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Events and time series/配置事件.md": {
       "content_hash": "sha256:9c3cfbb65adad27148766b3e5d22974d13ff02a018de4e03c41b181de2bab227",
@@ -10147,7 +10537,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/Graphs/只读模式.md": {
-      "content_hash": "sha256:829838f2f7e8e00a8b1b1eedcd6b0d839a338be3e970893ea748f424d848d509",
+      "content_hash": "sha256:ad58b0a4115d2c9afde00a3a2ce243765e120f70808c45d4ca91e6fac87b1d4d",
       "keywords": [
         "Graphs",
         "read-only-mode",
@@ -10160,7 +10550,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/read-only-mode/",
       "summary": "何时以只读模式打开 Vertex 图形？",
       "title": "只读模式",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Graphs/在Workshop模块中嵌入图形.md": {
       "content_hash": "sha256:14bc9783f8f8eff7e69d483b0d5311842af45714912f2ee2af359112c1fab5c0",
@@ -10179,7 +10569,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/Graphs/探索Object关系.md": {
-      "content_hash": "sha256:1cd3915f3e013a80e3f54f08f80c00eb238c9c4b1989994f2e3d2365d51d6ce0",
+      "content_hash": "sha256:b968502d993f1b055b3573b3d680ff8b6f3ce613079312bb234edc9bf0d336c6",
       "keywords": [
         "Graphs",
         "explore-object-relationships",
@@ -10192,7 +10582,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/explore-object-relationships/",
       "summary": "开始新的探索；Object选择面板；探索相关Objects；搜索周边",
       "title": "探索Object关系",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Graphs/探索现有图表.md": {
       "content_hash": "sha256:df0907b90b9d13b3aa71cc635a8f6876fca08bb704de4a9f91ac7c0618834bc4",
@@ -10211,7 +10601,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/Scenarios/入门指南.md": {
-      "content_hash": "sha256:bf6d38379b02ec13108783e184d31da43ab4add98e245e7d3989815f716988f9",
+      "content_hash": "sha256:6d4d35dd0fb2db3550a2b19b432949e2e6b48f0cd6cdb2d934fed7666472c857",
       "keywords": [
         "Scenarios",
         "scenarios-getting-started",
@@ -10224,7 +10614,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/scenarios-getting-started/",
       "summary": "添加操作；选择操作；选择模型；新模型选择",
       "title": "入门指南",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Scenarios/场景选项.md": {
       "content_hash": "sha256:85cec2ea6a951adec9e07dbfdac2204f10c3981f13c9959a04365e4b2c423f9c",
@@ -10243,7 +10633,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/Scenarios/概览.md": {
-      "content_hash": "sha256:af0fdbb95a810e815e909bdd57e7147c5ce2aba8893ebb9add049c170d4ff27d",
+      "content_hash": "sha256:901626c12fe46b8a6ba362fab58d1656192b2718c976fa1418fc0c54909b9245",
       "keywords": [
         "Scenarios",
         "scenarios-overview",
@@ -10256,7 +10646,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/scenarios-overview/",
       "summary": "Foundry中的业务逻辑和模型；场景的时间序列",
       "title": "概览",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/Scenarios/配置链式模型.md": {
       "content_hash": "sha256:83efae45faa15ac3b820f962d7c97132f928a99cfc0e077db4ebc1019819f958",
@@ -10275,7 +10665,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "应用/顶点/将 Vertex 图模板添加到 Marketplace 产品.md": {
-      "content_hash": "sha256:37874a0f70220b39f4a11bdc67b76ddbade91a01af5281b4b9e2aaadfb2346cc",
+      "content_hash": "sha256:977505a7ebb2c9a3caf5b2d3c78df1b97091b1dbb6790f77147502651fe26ce2",
       "keywords": [
         "marketplace-vertex",
         "vertex",
@@ -10287,7 +10677,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/vertex/marketplace-vertex/",
       "summary": "支持的功能；将 Vertex 图模板添加到产品中",
       "title": "将 Vertex 图模板添加到 Marketplace 产品",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "应用/顶点/概览.md": {
       "content_hash": "sha256:a88a86141119eba46633bda6379cf2f79f7cd245f6487f5e7853c84baf131521",
@@ -10320,7 +10710,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "本体架构/对象后端/Object Storage v1与Object Storage v2之间的重大变更.md": {
-      "content_hash": "sha256:eecc971d5cccf69a80620dee52779e542a83cc024df012569daa89103eb0b1b5",
+      "content_hash": "sha256:099e3e633b51d05cc9a8eff98ce619ff73b816e14c4eca79f3c1fb73e41a47d0",
       "keywords": [
         "object-backend",
         "object-storage-v2-breaking-changes",
@@ -10332,10 +10722,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-backend/object-storage-v2-breaking-changes/",
       "summary": "永久性重大变更；临时性重大变更",
       "title": "Object Storage v1与Object Storage v2之间的重大变更",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象后端/从对象存储 v1 (Phonograph) 迁移到对象存储 v2.md": {
-      "content_hash": "sha256:a99156ca597ae72ca965f0d7146c5335107c413318a2db3df9862eacaa9ef520",
+      "content_hash": "sha256:347072008fd3c2a2d7330cee5af8923f11cae8bd6628bdfdd27296dcc3a829e9",
       "keywords": [
         "object-backend",
         "osv1-osv2-migration",
@@ -10347,7 +10737,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-backend/osv1-osv2-migration/",
       "summary": "运行迁移前的考虑事项；迁移行为；不兼容的使用；非阻塞不兼容使用",
       "title": "从对象存储 v1 (Phonograph) 迁移到对象存储 v2",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象后端/概述.md": {
       "content_hash": "sha256:22313f5735707340319383f531be23438919db996f01fa15b4057307556d49ac",
@@ -10380,7 +10770,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "本体架构/对象数据库/[遗留] Object Storage v1 (Phonograph).md": {
-      "content_hash": "sha256:43d66f52ed8e3d26ce5a90319f2db02fca973e9a534f6c4f97fe9322a1fc7568",
+      "content_hash": "sha256:82f9cdfea91896f3ef9d7dfdc75b4f3fd52da85ddbca897308c3819a259395db",
       "keywords": [
         "object-databases",
         "object-storage-v1",
@@ -10392,10 +10782,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-databases/object-storage-v1/",
       "summary": "目的；注册；索引状态；增量和批量重新索引",
       "title": "[遗留] Object Storage v1 (Phonograph)",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象权限管理/多数据源Object类型（MDOs）.md": {
-      "content_hash": "sha256:463296e8bb3fae164c0a5c4867818d0bf636d01cb4380127ca983221267e3dcf",
+      "content_hash": "sha256:ac0b2c479ea1126aa2f7c7eeea6879a64e08726403c79929d1aa86c2a3cae956",
       "keywords": [
         "multi-datasource-objects",
         "object-permissioning",
@@ -10407,7 +10797,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-permissioning/multi-datasource-objects/",
       "summary": "多数据源Object类型（MDOs）的类型；配置多数据源Object类型；常见问题解答；多数据源Object类型是否可用于索引到Object Storage v1（Phonograph）的Object类型？",
       "title": "多数据源Object类型（MDOs）",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象权限管理/概述.md": {
       "content_hash": "sha256:5dc435b7c13cc4c2ebfbe2973a846ec0df19057bbb2eb39bc0ab1fa734a2f437",
@@ -10425,7 +10815,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "本体架构/对象权限管理/管理Object类型和Object实例安全性.md": {
-      "content_hash": "sha256:05f7d016349bf2a8396fa1e276b35dc953c212c2c282c77cdc0c1a705007ff16",
+      "content_hash": "sha256:5c467ec06a16f8f2a6d5f87a1116b1fdb9e54cd3cdaeb3ff3c8ba7a8b9d8145f",
       "keywords": [
         "managing-object-security",
         "object-permissioning",
@@ -10437,10 +10827,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-permissioning/managing-object-security/",
       "summary": "Object输入数据源；Foundry Ontology中的细粒度访问控制；Foundry受限视图（RVs）；多数据源Object类型（MDOs）",
       "title": "管理Object类型和Object实例安全性",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象权限管理/配置受限视图支持的对象类型.md": {
-      "content_hash": "sha256:fe133c4e964b38d349decb672210b390157d6cf10f4f6c9ee4e700c1b4443c02",
+      "content_hash": "sha256:c0eb59fb4cdb596d8f8fd6c4d71c061dc7ba86856dd79f4dd268d421b0cef444",
       "keywords": [
         "configuring-rv-access-controls",
         "object-permissioning",
@@ -10452,10 +10842,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-permissioning/configuring-rv-access-controls/",
       "summary": "使用受限视图支持对象类型；安全配置",
       "title": "配置受限视图支持的对象类型",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象索引/Funnel批处理管道.md": {
-      "content_hash": "sha256:d48c3a2520b178b8f8753175cba43a6c7f3fca0374524672a616f68657b34e0d",
+      "content_hash": "sha256:d627855b568fef1dae1fc1556fee998044ae5bcc5d88417303a76d366e8645e7",
       "keywords": [
         "funnel-batch-pipelines",
         "object-indexing",
@@ -10467,10 +10857,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-indexing/funnel-batch-pipelines/",
       "summary": "Funnel批处理管道的组成部分；更改记录；合并更改；索引",
       "title": "Funnel批处理管道",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象索引/Funnel流式管道.md": {
-      "content_hash": "sha256:e5876a8528904807fab444f633e5d870ccc18e5438b9032be99507b352780cc4",
+      "content_hash": "sha256:ce192156a9f54fdcb50dae378983ec88f4db39d029f15b2e38b8c31fb61ac4d2",
       "keywords": [
         "funnel-streaming-pipelines",
         "object-indexing",
@@ -10482,10 +10872,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-indexing/funnel-streaming-pipelines/",
       "summary": "流式Object类型的当前产品限制；配置流式Object类型；调试流式管道",
       "title": "Funnel流式管道",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象索引/常见问题解答.md": {
-      "content_hash": "sha256:e80d5350053bac570119b7a745d6a7d2eea5c710cd5fbcc949748c68848249d0",
+      "content_hash": "sha256:b0ebebc31760a41e64e587d27f34183341ee87d7f31e31a23f097143526b7bf0",
       "keywords": [
         "faq",
         "object-indexing",
@@ -10497,7 +10887,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-indexing/faq/",
       "summary": "如何知道一个对象类型何时已被索引到 OSv2 中？；为什么即使之前成功注册到 Object Storage v1（Phonograph），索引任务仍可能失败？；其中一个任务失败了，但如果我重试可能会成功。我该如何触发重建？；索引的数据大小是否有限制？",
       "title": "常见问题解答",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象索引/概述.md": {
       "content_hash": "sha256:27ccdc9744620c5464aceb7c9ddf2b4daf8f6da21aa93ff25333c153ca60ecbe",
@@ -10515,7 +10905,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "本体架构/对象编辑/Object编辑和物化.md": {
-      "content_hash": "sha256:b32d2c44b7e0e571923e10bc8e90282bc0f5ca2d4df41ba4117723a6d9e30d30",
+      "content_hash": "sha256:07462318915616b05ffa70a8d5fa27c18b9b107415401b062404f078766e1dce",
       "keywords": [
         "object-edits",
         "overview",
@@ -10527,10 +10917,10 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-edits/overview/",
       "summary": "",
       "title": "Object编辑和物化",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象编辑/启用用户编辑历史.md": {
-      "content_hash": "sha256:2a382cd0e31425f66a302b327381e697f41cb8df0b26e84d77a78be1740bbd56",
+      "content_hash": "sha256:84bec1d3f3c9297991c46d04f98e8615a745a34f59e1715340b08876f8b51464",
       "keywords": [
         "object-edits",
         "user-edit-history",
@@ -10542,7 +10932,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-edits/user-edit-history/",
       "summary": "常见问题和注意事项；禁用编辑历史",
       "title": "启用用户编辑历史",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象编辑/应用操作时的权限检查.md": {
       "content_hash": "sha256:62db53864ae8020556a7ae30419f46cdd887228703344dc3cc113c4489f0398d",
@@ -10560,7 +10950,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     },
     "本体架构/对象编辑/物化.md": {
-      "content_hash": "sha256:431326ad433f9f2b10af9883a90140401dd4cbed49b9ebf2170a7f958c49468f",
+      "content_hash": "sha256:c2eded1334bf196ac9af739b8fd7f86f7641f7d748c3b9b5af9554c55ed45a3a",
       "keywords": [
         "materializations",
         "object-edits",
@@ -10572,7 +10962,7 @@
       "source_url": "https://www.palantir.com/docs/zh/foundry/object-edits/materializations/",
       "summary": "物化的应用案例；创建物化数据集；数据输出数据集与物化数据集的比较；数据输出和物化数据集中的搭建计划",
       "title": "物化",
-      "updated_at": "2026-10-30T16:02:36Z"
+      "updated_at": "2026-11-30T16:08:39Z"
     },
     "本体架构/对象编辑/用户编辑的应用方式.md": {
       "content_hash": "sha256:e4946d171bc97315f74019ad0fa362685c657d9fb9857aceb23a0dbd4b9901ca",
@@ -10618,7 +11008,7 @@
       "updated_at": "2026-10-30T16:02:36Z"
     }
   },
-  "last_sync_at": "2026-10-30T16:05:59Z",
+  "last_sync_at": "2026-11-30T16:08:39Z",
   "schema_version": 1,
   "wiki": {
     "language": "简体中文；官网机器翻译，准确性未经官方验证；未标注固定软件版本",

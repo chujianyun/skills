@@ -99,18 +99,18 @@
 接口返回任务ID，可根据任务ID查询图像生成的结果。
 
 ```bash
-curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \
+curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
 --data '{
   "model": "virtualmodel-v2",
   "input": {
-    "base_image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E7%9C%9F%E4%BA%BA%E6%A8%A1%E7%89%B9%E5%AE%9E%E6%8B%8D-%E5%A5%B3%20%281%29.jpeg",
-    "mask_image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/image.jpg",
+    "base_image_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f9275.jpg",
+    "mask_image_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f9274.png",
     "prompt": "A woman stands on a rural road",
     "face_prompt": "good face, beautiful face, best quality.",
-    "background_image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E8%99%9A%E6%8B%9F%E6%A8%A1%E7%89%B9%E7%94%9F%E6%88%90%E8%83%8C%E6%99%AF%E5%9B%BE.png"
+    "background_image_url": "https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/4644874271/p827239.png"
   },
   "parameters": {
     "short_side_size": "1024",
@@ -122,7 +122,7 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmode
 **2. 根据任务ID查询结果**
 
 ```bash
-curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
@@ -168,15 +168,15 @@ wanx-virtualmodel 输入真人模特实拍图和中英文任务描述，模型�
 接口返回任务ID，可根据任务ID查询图像生成的结果。
 
 ```bash
-curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmodel/generation' \
+curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/virtualmodel/generation' \
 --header 'X-DashScope-Async: enable' \
 --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
 --header 'Content-Type: application/json' \
 --data '{
   "model": "wanx-virtualmodel",
   "input": {
-    "base_image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/%E7%9C%9F%E4%BA%BA%E6%A8%A1%E7%89%B9%E5%AE%9E%E6%8B%8D-%E5%A5%B3%20%281%29.jpeg",
-    "mask_image_url": "https://huarong123.oss-cn-hangzhou.aliyuncs.com/image/image.jpg",
+    "base_image_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f9275.jpg",
+    "mask_image_url": "https://g-adoc.alcasset.com/media/maas_docs/sfm/common/images/6a4b3c2d1e0f9274.png",
     "prompt": "一名年轻女子，身穿白色短裤，极简风格调色板，长镜头，双色效果（暗银色和浅粉色）",
     "face_prompt": "年轻女子，面容姣好，最高品质"
   },
@@ -190,178 +190,252 @@ curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/virtualmode
 **2. 根据任务ID查询结果**
 
 ```bash
-curl -X GET https://dashscope.aliyuncs.com/api/v1/tasks/{task_id} \
+curl -X GET https://maas.qianwenaiapi.com/api/v1/tasks/{task_id} \
   -H "Authorization: Bearer $DASHSCOPE_API_KEY"
 ```
 
 ## 场景示例
 
+以下示例展示不同输入图和参数配置对应的输出效果。
+
 ### wanx-virtualmodel-V1
+
+**真人图示例**
 
 <table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
   <thead>
     <tr>
-      <th style={{textAlign: "center", paddingBottom: "8px"}}>**输入图**</th>
-      <th style={{textAlign: "center", paddingBottom: "8px"}}>**参数配置**</th>
-      <th style={{textAlign: "center", paddingBottom: "8px"}}>**输出图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
-      <td colSpan={3} style={{textAlign: "center", fontWeight: "bold", padding: "8px"}}>真人图示例</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输入图" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810512.jpeg" style={{display: "block", width: "100%"}} />
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输入图" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810512.jpeg" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
       </td>
 
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "一位年轻男性站着摆拍，在空荡的卧室里，窗户旁边，阳光照射进来，highly detailed，8K，极简主义风格"<br />
-        `"face_prompt"`: "英俊的男性，脸好，脸美，质量上乘，杰作，（逼真度：1.4）"<br />
-        `"predefined_face_id"`: "boy3"
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输出图" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810516.png" style={{display: "block", width: "100%"}} />
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输出图" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810516.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
       </td>
     </tr>
   </tbody>
 </table>
+
+**参数配置**
+
+- `"prompt"`: "一位年轻男性站着摆拍，在空荡的卧室里，窗户旁边，阳光照射进来，highly detailed，8K，极简主义风格"
+- `"face_prompt"`: "英俊的男性，脸好，脸美，质量上乘，杰作，（逼真度：1.4）"
+- `"predefined_face_id"`: "boy3"
 
 ### virtualmodel-V2
 
+**真人图示例**
+
+#### 案例 1
+
 <table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
   <thead>
     <tr>
-      <th style={{textAlign: "center", paddingBottom: "8px"}}>**输入图**</th>
-      <th style={{textAlign: "center", paddingBottom: "8px"}}>**参数配置**</th>
-      <th style={{textAlign: "center", paddingBottom: "8px"}}>**输出图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
     </tr>
   </thead>
 
   <tbody>
     <tr>
-      <td colSpan={3} style={{textAlign: "center", fontWeight: "bold", padding: "8px"}}>真人图示例</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输入图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810519.jpeg" style={{display: "block", width: "100%"}} />
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输入图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810519.jpeg" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
       </td>
 
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "a beautiful chinese girl, she stands in front of a pure pink background, she is smiling"<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输出图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810510.png" style={{display: "block", width: "100%"}} />
-      </td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输入图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810520.jpeg" style={{display: "block", width: "100%"}} />
-      </td>
-
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "a beautiful chinese girl, at a pastel-themed ice cream pop-up store, the sunny weather casts a warm glow, highlighting the colorful dessert displays and a clear blue sky, she is smiling"<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输出图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810518.png" style={{display: "block", width: "100%"}} />
-      </td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输入图3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810521.jpeg" style={{display: "block", width: "100%"}} />
-      </td>
-
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "A woman stands on a rural road"<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."<br />
-        `"background_image_url"`: \[背景参考图]
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输出图3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810517.png" style={{display: "block", width: "100%"}} />
-      </td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输入图4" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810511.png" style={{display: "block", width: "100%"}} />
-      </td>
-
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "A Europe handsome man, natural light, open subway platform, he is waiting, behind him is an incoming train. the train is coming from left to right"<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."<br />
-        `"aspect_ratio"`: "4:3"
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输出图4" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810505.png" style={{display: "block", width: "100%"}} />
-      </td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输入图5" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810514.png" style={{display: "block", width: "100%"}} />
-      </td>
-
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "A person's hands are holding a bottle for display. The background is saffron yellow, and sunlight is shining on it."<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="输出图5" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810508.png" style={{display: "block", width: "100%"}} />
-      </td>
-    </tr>
-
-    <tr>
-      <td colSpan={3} style={{textAlign: "center", fontWeight: "bold", padding: "8px"}}>人台图示例</td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="人台输入图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810506.png" style={{display: "block", width: "100%"}} />
-      </td>
-
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "A woman stands in front of a quaint French flower shop, the charming streetscape embodying the essence of a picturesque scene in France. Brightly colored flowers in an array of varieties spill out from buckets and vases, creating a vibrant tapestry that decorates the storefront. The cobblestone path tells tales of a city rich in history, and the shop itself, with its traditional façade and large windows, invites passersby to pause and indulge in the visual feast of petals and leaves. good hands"<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."<br />
-        `"aspect_ratio"`: "4:3"<br />
-        `"realPerson"`: false
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="人台输出图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810513.png" style={{display: "block", width: "100%"}} />
-      </td>
-    </tr>
-
-    <tr>
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="人台输入图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810507.png" style={{display: "block", width: "100%"}} />
-      </td>
-
-      <td style={{verticalAlign: "top", padding: "8px"}}>
-        `"prompt"`: "A woman stands beside a luxurious swimming pool, her attire and posture suggesting leisure and relaxation. The pool's calm, crystal-clear waters reflect the surrounding opulent setting, with elegant lounge chairs inviting moments of repose under the sun. Perhaps it's a high-end resort or an upscale private villa, where the tiled pool deck and meticulously landscaped greenery speak of exclusivity and refinement."<br />
-        `"face_prompt"`: "good face, beautiful face, best quality."<br />
-        `"aspect_ratio"`: "4:3"<br />
-        `"realPerson"`: false
-      </td>
-
-      <td style={{verticalAlign: "top", textAlign: "center"}}>
-        <img alt="人台输出图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810515.png" style={{display: "block", width: "100%"}} />
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输出图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810510.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
       </td>
     </tr>
   </tbody>
 </table>
+
+**参数配置**
+
+- `"prompt"`: "a beautiful chinese girl, she stands in front of a pure pink background, she is smiling"
+- `"face_prompt"`: "good face, beautiful face, best quality."
+
+#### 案例 2
+
+<table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输入图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810520.jpeg" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输出图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810518.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**参数配置**
+
+- `"prompt"`: "a beautiful chinese girl, at a pastel-themed ice cream pop-up store, the sunny weather casts a warm glow, highlighting the colorful dessert displays and a clear blue sky, she is smiling"
+- `"face_prompt"`: "good face, beautiful face, best quality."
+
+#### 案例 3
+
+<table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输入图3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810521.jpeg" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输出图3" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810517.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**参数配置**
+
+- `"prompt"`: "A woman stands on a rural road"
+- `"face_prompt"`: "good face, beautiful face, best quality."
+- `"background_image_url"`: \[背景参考图]
+
+#### 案例 4
+
+<table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输入图4" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810511.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输出图4" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810505.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**参数配置**
+
+- `"prompt"`: "A Europe handsome man, natural light, open subway platform, he is waiting, behind him is an incoming train. the train is coming from left to right"
+- `"face_prompt"`: "good face, beautiful face, best quality."
+- `"aspect_ratio"`: "4:3"
+
+#### 案例 5
+
+<table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输入图5" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810514.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+
+      <td style={{verticalAlign: "top"}}>
+        <img alt="输出图5" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810508.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**参数配置**
+
+- `"prompt"`: "A person's hands are holding a bottle for display. The background is saffron yellow, and sunlight is shining on it."
+- `"face_prompt"`: "good face, beautiful face, best quality."
+
+**人台图示例**
+
+#### 案例 6
+
+<table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{verticalAlign: "top"}}>
+        <img alt="人台输入图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810506.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+
+      <td style={{verticalAlign: "top"}}>
+        <img alt="人台输出图1" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/7068778171/p810513.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**参数配置**
+
+- `"prompt"`: "A woman stands in front of a quaint French flower shop, the charming streetscape embodying the essence of a picturesque scene in France. Brightly colored flowers in an array of varieties spill out from buckets and vases, creating a vibrant tapestry that decorates the storefront. The cobblestone path tells tales of a city rich in history, and the shop itself, with its traditional façade and large windows, invites passersby to pause and indulge in the visual feast of petals and leaves. good hands"
+- `"face_prompt"`: "good face, beautiful face, best quality."
+- `"aspect_ratio"`: "4:3"
+- `"realPerson"`: false
+
+#### 案例 7
+
+<table style={{width: "100%", borderCollapse: "separate", borderSpacing: "8px 0", tableLayout: "fixed"}}>
+  <thead>
+    <tr>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输入图**</th>
+      <th style={{textAlign: "center", width: "50%", paddingBottom: "8px"}}>**输出图**</th>
+    </tr>
+  </thead>
+
+  <tbody>
+    <tr>
+      <td style={{verticalAlign: "top"}}>
+        <img alt="人台输入图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810507.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+
+      <td style={{verticalAlign: "top"}}>
+        <img alt="人台输出图2" src="https://help-static-aliyun-doc.aliyuncs.com/assets/img/zh-CN/8068778171/p810515.png" style={{display: "block", width: "100%", aspectRatio: "2 / 3", objectFit: "contain"}} />
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+**参数配置**
+
+- `"prompt"`: "A woman stands beside a luxurious swimming pool, her attire and posture suggesting leisure and relaxation. The pool's calm, crystal-clear waters reflect the surrounding opulent setting, with elegant lounge chairs inviting moments of repose under the sun. Perhaps it's a high-end resort or an upscale private villa, where the tiled pool deck and meticulously landscaped greenery speak of exclusivity and refinement."
+- `"face_prompt"`: "good face, beautiful face, best quality."
+- `"aspect_ratio"`: "4:3"
+- `"realPerson"`: false
 
 ## API参考
 

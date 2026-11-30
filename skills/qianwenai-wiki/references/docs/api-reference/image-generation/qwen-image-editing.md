@@ -15,11 +15,11 @@
 ````yaml post /services/aigc/multimodal-generation/generation
 openapi: 3.1.0
 info:
-  title: Qwen-Image 图像编辑 API
-  description: Qwen-Image 图像编辑 API，支持单图编辑、多图融合、风格迁移、文字编辑、元素操控等多种图像处理功能。
+  title: qwen-image-3.0 图像编辑 API
+  description: qwen-image-3.0 图像编辑 API，支持单图编辑、多图融合、风格迁移、文字编辑、元素操控等多种图像处理功能。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: DashScope
 security:
   - BearerAuth: []
@@ -27,11 +27,11 @@ paths:
   /services/aigc/multimodal-generation/generation:
     post:
       operationId: createQwenImageEdit
-      summary: 使用 Qwen-Image 编辑图像
+      summary: 使用 qwen-image-3.0 编辑图像
       description: |-
-        使用 Qwen-Image 模型编辑图像，支持单图编辑、多图融合（最多 3 张输入图像）、风格迁移、文字编辑、元素操控、姿态迁移和细节增强。
+        使用 qwen-image-3.0 模型编辑图像，支持单图编辑、多图融合（最多 3 张输入图像）、风格迁移、文字编辑、元素操控、姿态迁移和细节增强。
 
-        纯文本生成图像（无输入图像）请参阅 [Qwen-Image 文生图](/api-reference/image-generation/qwen-text-to-image)。
+        纯文本生成图像（无输入图像）请参阅 [qwen-image-3.0 文生图](/api-reference/image-generation/qwen-text-to-image)。
 
         ## 模型概览
 
@@ -41,9 +41,6 @@ paths:
         | qwen-image-3.0（推荐） | 3.0 系列标准版。兼顾质量与速度。也支持[文生图](/api-reference/image-generation/qwen-text-to-image)。 | 宽高各 512–2048 像素，不指定时由模型自动推荐分辨率。PNG 格式，1-6 张。 |
         | qwen-image-2.0-pro | Pro 系列。增强了文字渲染、真实感和语义遵从度。也支持[文生图](/api-reference/image-generation/qwen-text-to-image)。 | 宽高各 512–2048 像素，默认与输入图像相同。PNG 格式，1-6 张。 |
         | qwen-image-2.0 | 加速版本，兼顾质量与速度。也支持[文生图](/api-reference/image-generation/qwen-text-to-image)。 | 宽高各 512–2048 像素，默认与输入图像相同。PNG 格式，1-6 张。 |
-        | qwen-image-edit-max | Max 系列。增强了工业设计、几何推理和人物一致性。 | 宽高各 512–2048 像素，默认约 1024×1024（与输入图像宽高比相近）。PNG 格式，1-6 张。 |
-        | qwen-image-edit-plus | Plus 系列。支持多图输出和自定义分辨率。 | 宽高各 512–2048 像素，默认约 1024×1024（与输入图像宽高比相近）。PNG 格式，1-6 张。 |
-        | qwen-image-edit | 支持单图编辑和多图融合。 | 仅默认分辨率。PNG 格式，1 张。 |
 
         ## 注意事项
 
@@ -74,7 +71,7 @@ paths:
         - lang: curl
           label: cURL（单图）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --data '{
@@ -105,7 +102,7 @@ paths:
         - lang: curl
           label: cURL（多图融合）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
             --header 'Content-Type: application/json' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --data '{
@@ -146,7 +143,7 @@ paths:
             import dashscope
             from dashscope import MultiModalConversation
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
             # 模型支持输入 1 到 3 张图像
             messages = [
@@ -196,7 +193,7 @@ paths:
 
             public class QwenImageEdit {
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -248,7 +245,7 @@ paths:
             import base64
             import mimetypes
 
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            dashscope.base_http_api_url = 'https://maas.qianwenaiapi.com/api/v1'
 
             # --- Base64 编码 ---
             # 格式：data:{mime_type};base64,{base64_data}
@@ -327,7 +324,7 @@ paths:
             public class QwenImageEditBase64 {
 
               static {
-                Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
               }
 
               static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -427,18 +424,14 @@ components:
           enum:
             - qwen-image-3.0-pro
             - qwen-image-3.0
+            - qwen-image-2.1-pro
+            - qwen-image-2.1-turbo
             - qwen-image-2.0-pro
             - qwen-image-2.0-pro-2026-06-22
             - qwen-image-2.0-pro-2026-04-22
             - qwen-image-2.0-pro-2026-03-03
             - qwen-image-2.0
             - qwen-image-2.0-2026-03-03
-            - qwen-image-edit-max
-            - qwen-image-edit-max-2026-01-16
-            - qwen-image-edit-plus
-            - qwen-image-edit-plus-2025-12-15
-            - qwen-image-edit-plus-2025-10-30
-            - qwen-image-edit
           example: qwen-image-3.0-pro
         input:
           type: object
@@ -468,9 +461,9 @@ components:
           description: 必须为 `user`。
         content:
           type: array
-          description: 消息内容数组，须包含 1 到 3 个图像对象和恰好 1 个文本对象。多图输入时，图像按位置引用（图像 1、图像 2、图像 3），输出图像的宽高比由最后一张图像决定。
+          description: 消息内容数组，须包含图像对象和恰好 1 个文本对象：qwen-image-2.1系列 支持 1 到 10 个图像对象，其他模型支持 1 到 3 个。多图输入时，图像按位置引用（图像 1、图像 2、图像 3……），输出图像的宽高比由最后一张图像决定。
           minItems: 2
-          maxItems: 4
+          maxItems: 11
           items:
             $ref: "#/components/schemas/QwenImageEditContentPart"
     QwenImageEditContentPart:
@@ -479,50 +472,57 @@ components:
       properties:
         image:
           type: string
-          description: 输入图像，支持公开可访问的 URL（HTTP/HTTPS）或 Base64 编码字符串（格式：`data:{mime_type};base64,{data}`）。支持的格式：JPG、JPEG、PNG、BMP、TIFF、WEBP、GIF（仅第一帧）。建议图像宽高在 384 到 3072 像素之间以获得最佳效果。最大文件大小：10 MB。
+          description: 输入图像，支持公开可访问的 URL（HTTP/HTTPS）或 Base64 编码字符串（格式：`data:{mime_type};base64,{data}`）。支持的格式：JPG、JPEG、PNG、BMP、TIFF、WEBP、GIF（仅第一帧）。图像宽高须在 1 到 8000 像素之间，超出将返回 400 错误；建议在 384 到 2048 像素之间以获得最佳效果。图像宽高比（长边与短边之比）不超过 10:1。最大文件大小：10 MB。
           example: https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250925/fpakfo/image36.webp
         text:
           type: string
-          description: 图像编辑指令，描述期望输出图像包含的元素和视觉特征。支持中英文，qwen-image-3.0 系列推荐不超过 4500 Token；qwen-image-2.0 系列上限为 1300 Token；其他模型为 800 Token。超出部分将自动截断。仅支持传入一条文本输入，不传或传入多条将报错。
+          description: 图像编辑指令，描述期望输出图像包含的元素和视觉特征。支持中英文，qwen-image-3.0 和 qwen-image-2.1 系列推荐不超过 4500 Token；qwen-image-2.0 系列上限为 1300 Token；其他模型为 800 Token。超出部分将自动截断。仅支持传入一条文本输入，不传或传入多条将报错。
           example: "Generate an image that matches the depth map, following this description: A dilapidated red bicycle is parked on a muddy path with a dense primeval forest in the background."
     QwenImageEditParameters:
       type: object
       description: 图像编辑参数。
       properties:
+        response_format:
+          type: string
+          enum:
+            - url
+            - b64_json
+          default: url
+          description: |-
+            输出图像的返回格式。默认值为 `url`，可选值：
+
+            - `url`：通过 `output.choices[].message.content[].image` 返回图像临时签名 URL。
+            - `b64_json`：通过 `output.choices[].message.content[].image` 返回图像的 Data URL，包含 MIME 类型和 Base64 编码数据，不返回图像临时签名 URL。
+
+            `b64_json` 仅支持 `qwen-image-3.0` 和 `qwen-image-3.0-pro` 的同步调用。异步调用设置 `parameters.response_format="b64_json"` 时，任务失败，错误码为 `InvalidParameter`。
         n:
           type: integer
-          description: |-
-            生成图像的数量。默认值：1。
-
-            - **qwen-image-3.0 / qwen-image-2.0 / qwen-image-edit-max / qwen-image-edit-plus 系列**：1-6 张。
-            - **qwen-image-edit**：仅支持 1 张。
+          description: 生成图像的数量。当前支持的 qwen-image-3.0、qwen-image-2.1 和 qwen-image-2.0 系列均支持生成 1-6 张，默认值为 1。
           minimum: 1
           maximum: 6
           default: 1
         negative_prompt:
           type: string
-          description: 描述不希望出现在图像中的内容。支持中英文，最多 500 个字符，超出部分自动截断。
+          description: 描述不希望出现在图像中的内容。支持中英文，最多 500 个字符，超出部分自动截断。qwen-image-2.1 系列模型不支持该参数。
           maxLength: 500
         size:
           type: string
           description: |-
             输出分辨率，格式为 `宽*高`。
 
-            - **qwen-image-3.0 系列**：总像素在 512\*512 到 2048\*2048 之间，宽高比在 1:8 到 8:1 之间，不指定时由模型根据提示词自动推荐分辨率。
-            - **qwen-image-2.0 系列**：总像素在 512\*512 到 2048\*2048 之间，默认与输入图像相同（多图请求以最后一张图像为准）。
-            - **qwen-image-edit-max/plus**：宽和高均在 [512, 2048] 范围内，默认约 1024\*1024，宽高比与输入图像相近，自动调整为最近的 16 的倍数。
-            - **qwen-image-edit**：不支持此参数。
+            - **qwen-image-3.0、qwen-image-2.1 系列**：总像素在 512\*512 到 2048\*2048 之间，宽高比在 1:8 到 8:1 之间；不指定时由模型根据提示词自动推荐分辨率。
+            - **qwen-image-2.0 系列**：总像素在 512\*512 到 2048\*2048 之间；默认与输入图像相同（多图请求以最后一张图像为准）。
 
             推荐尺寸：`1024*1024`（1:1）、`768*1152` / `1024*1536`（2:3）、`1152*768` / `1536*1024`（3:2）、`720*1280` / `1080*1920`（9:16）、`1280*720` / `1920*1080`（16:9）。
           example: 1024*1536
         prompt_extend:
           type: boolean
-          description: 启用提示词优化。开启后模型将对编辑指令进行优化，当提示词描述不够详细时效果提升显著；qwen-image-3.0 系列按 `prompt_extend_mode` 指定的方式改写。`qwen-image-edit` 不支持此参数。
+          description: 启用提示词优化。开启后模型将对编辑指令进行优化，当提示词描述不够详细时效果提升显著；qwen-image-3.0 和 qwen-image-2.1 系列按 `prompt_extend_mode` 指定的方式改写。
           default: true
         prompt_extend_mode:
           type: string
           description: |-
-            提示词改写方式。仅 qwen-image-3.0 系列支持。
+            提示词改写方式。仅 qwen-image-3.0 和 qwen-image-2.1 系列支持。
 
             - `direct`（默认）：直接提示词增强（DPE），适用于大多数场景。
             - `agent`：智能体提示词增强（APE），仅文生图支持；图像编辑场景传入将返回 400 错误。
@@ -534,6 +534,10 @@ components:
           type: boolean
           description: 在图像右下角添加 "Qwen-Image" 水印。
           default: false
+        enable_thinking:
+          type: boolean
+          description: 是否开启思考模式，默认值为 `true`。开启时，模型将增强推理能力以提升出图质量，但会增加生成耗时。仅在 `prompt_extend=true` 时生效，适用于 Direct T2I、Direct I2I 和 Agent T2I，I2I Agent 暂不支持。
+          default: true
         seed:
           type: integer
           description: 随机数种子，范围：[0, 2147483647]。相同的种子可生成较为一致（但不完全相同）的结果。不指定时使用随机种子。
@@ -541,7 +545,7 @@ components:
           maximum: 2147483647
     QwenImageEditResponse:
       type: object
-      description: Qwen-Image 图像编辑响应。
+      description: qwen-image-3.0 图像编辑响应。
       example:
         output:
           rewrite_status: not_use
@@ -632,7 +636,7 @@ components:
       properties:
         image:
           type: string
-          description: 生成图像的 URL（PNG 格式）。**有效期 24 小时**，请及时下载。
+          description: "`response_format=url` 时返回生成图像的 URL（PNG 格式），**有效期 24 小时**，请及时下载。`response_format=b64_json` 时返回图像的 Data URL，格式为 `data:{MIME_type};base64,{base64_data}`，例如 `data:image/png;base64,...`，MIME 类型取决于实际图像格式；解码时提取第一个逗号后的 Base64 编码数据。"
     DashScopeErrorResponse:
       type: object
       description: DashScope API 错误响应。

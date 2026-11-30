@@ -27,7 +27,7 @@
 
       client = OpenAI(
         api_key=os.getenv("DASHSCOPE_API_KEY"),
-        base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+        base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
       )
 
       completion = client.embeddings.create(
@@ -43,7 +43,7 @@
 
       const openai = new OpenAI({
         apiKey: process.env.DASHSCOPE_API_KEY,
-        baseURL: 'https://dashscope.aliyuncs.com/compatible-mode/v1'
+        baseURL: 'https://maas.qianwenaiapi.com/compatible-mode/v1'
       });
 
       async function getEmbedding() {
@@ -65,7 +65,7 @@
       ```
 
       ```bash curl
-      curl --location 'https://dashscope.aliyuncs.com/compatible-mode/v1/embeddings' \
+      curl --location 'https://maas.qianwenaiapi.com/compatible-mode/v1/embeddings' \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header 'Content-Type: application/json' \
       --data '{
@@ -79,19 +79,22 @@
   <Tab title="DashScope">
     <CodeGroup>
       ```python Python
+      import os
       import dashscope
-      from http import HTTPStatus
 
-      dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+      client = dashscope.Client(
+        # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
+        api_key=os.getenv("DASHSCOPE_API_KEY"),
+        base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
 
       input_text = "The quality of the clothes is excellent"
-      resp = dashscope.TextEmbedding.call(
+      resp = client.embeddings.create(
         model="qwen3.7-text-embedding",
         input=input_text,
       )
 
-      if resp.status_code == HTTPStatus.OK:
-        print(resp)
+      print(resp)
       ```
 
       ```java Java
@@ -105,7 +108,7 @@
 
       public class Main {
         static {
-          Constants.baseHttpApiUrl="https://dashscope.aliyuncs.com/api/v1";
+          Constants.baseHttpApiUrl="https://maas.qianwenaiapi.com/api/v1";
         }
         public static void main(String[] args) {
           String inputTexts = "The quality of the clothes is excellent";
@@ -131,7 +134,7 @@
       ```
 
       ```bash curl
-      curl --location 'https://dashscope.aliyuncs.com/api/v1/services/embeddings/text-embedding/text-embedding' \
+      curl --location 'https://maas.qianwenaiapi.com/api/v1/services/embeddings/text-embedding/text-embedding' \
       --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
       --header 'Content-Type: application/json' \
       --data '{
@@ -162,15 +165,20 @@
     import json
     import os
 
+    client = dashscope.Client(
+      # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
     image = "https://dashscope.oss-cn-beijing.aliyuncs.com/images/256_1.png"
 
-    resp = dashscope.MultiModalEmbedding.call(
-      api_key=os.getenv("DASHSCOPE_API_KEY"),
+    resp = client.multimodal.embeddings.create(
       model="tongyi-embedding-vision-plus",
       input=[{"image": image}],
     )
 
-    print(json.dumps(resp.output, indent=4))
+    print(json.dumps(resp.model_dump(), indent=4))
     ```
   </Tab>
 
@@ -223,11 +231,16 @@
     import json
     import os
 
+    client = dashscope.Client(
+      # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
     text = "白色运动鞋，轻量透气"
     image = "https://dashscope.oss-cn-beijing.aliyuncs.com/images/256_1.png"
 
-    resp = dashscope.MultiModalEmbedding.call(
-      api_key=os.getenv("DASHSCOPE_API_KEY"),
+    resp = client.multimodal.embeddings.create(
       model="qwen3-vl-embedding",
       input=[
         {"text": text},
@@ -236,7 +249,7 @@
       enable_fusion=True,
     )
 
-    print(json.dumps(resp.output, indent=4))
+    print(json.dumps(resp.model_dump(), indent=4))
     ```
   </Tab>
 
@@ -265,7 +278,7 @@
             + "}";
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding"))
+            .uri(URI.create("https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding"))
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(requestBody))
@@ -296,8 +309,13 @@
     import json
     import os
 
-    resp = dashscope.MultiModalEmbedding.call(
+    client = dashscope.Client(
+      # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
       api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
+
+    resp = client.multimodal.embeddings.create(
       model="tongyi-embedding-vision-plus-2026-03-06",
       input=[
         {"text": "白色运动鞋", "image": "https://dashscope.oss-cn-beijing.aliyuncs.com/images/256_1.png"}
@@ -305,7 +323,7 @@
       dimension=1152,
     )
 
-    print(json.dumps(resp.output, indent=4))
+    print(json.dumps(resp.model_dump(), indent=4))
     ```
 
     ```java Java（HTTP）
@@ -333,7 +351,7 @@
             + "}";
         HttpClient client = HttpClient.newHttpClient();
         HttpRequest request = HttpRequest.newBuilder()
-            .uri(URI.create("https://dashscope.aliyuncs.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding"))
+            .uri(URI.create("https://maas.qianwenaiapi.com/api/v1/services/embeddings/multimodal-embedding/multimodal-embedding"))
             .header("Authorization", "Bearer " + apiKey)
             .header("Content-Type", "application/json")
             .POST(HttpRequest.BodyPublishers.ofString(requestBody))
@@ -353,6 +371,7 @@
 | **模型**                                                                                     | **向量维度**                                 | **批次大小** | **每批最大 Token 数** | **支持的语言**                                        |
 | ------------------------------------------------------------------------------------------ | ---------------------------------------- | -------- | ---------------- | ------------------------------------------------ |
 | qwen3.7-text-embedding                                                                     | 2,560、2,048、1,536、1,024（默认）、768、512、256  | 20       | 128,000          | 中文、英语、西班牙语、法语、葡萄牙语、印尼语、日语、韩语、德语、俄语等201种主流语种与方言   |
+| qwen3.7-text-embedding-flash                                                               | 1,024（默认）、768、512、256                    | 20       | 128,000          | 中文、英语、西班牙语、法语、葡萄牙语、印尼语、日语、韩语、德语、俄语等201种主流语种与方言   |
 | text-embedding-v4（属于 [Qwen3-Embedding](https://qwenlm.github.io/blog/qwen3-embedding/) 系列） | 2,048、1,536、1,024（默认）、768、512、256、128、64 | 10       | 33,000           | 100+ 种主流语言，包括中文、英文、西班牙语、法语、葡萄牙语、印尼语、日语、韩语、德语、俄语等 |
 | text-embedding-v3                                                                          | 1,024（默认）、768、512、256、128、64             | 10       | 8,192            | 50+ 种主流语言，包括中文、英文、西班牙语、法语、葡萄牙语、印尼语、日语、韩语、德语、俄语等  |
 | text-embedding-v2                                                                          | 1,536                                    | 25       | 2,048            | 中文、英语、西班牙语、法语、葡萄牙语、印尼语、日语、韩语、德语、俄语               |
@@ -361,7 +380,7 @@
 | text-embedding-async-v1                                                                    | 1,536                                    | 100,000  | 2,048            | 中文、英语、西班牙语、法语、葡萄牙语、印尼语                           |
 
 <Note>
-  批次大小是指单次 API 调用中可处理的最大文本数量。例如，text-embedding-v4 的批次大小为 10，即单次请求最多可传入 10 条文本进行向量化，每条文本不超过 33,000 个 Token。此限制适用于：
+  批次大小是指单次 API 调用中可处理的最大文本数量。例如，text-embedding-v4 的批次大小为 10，即单次请求最多可传入 10 条文本进行向量化，每条文本不超过 8,192 个 Token。此限制适用于：
 
   - 字符串数组输入：数组最多包含 10 个元素。
   - 文件输入：文本文件最多包含 10 行文本。
@@ -389,8 +408,8 @@
 | qwen2.5-vl-embedding                     | 2048、1024（默认）、768、512               | 32,000 Token | 单张不超过 5 MB                      | 不超过 50 MB                   |
 | tongyi-embedding-vision-plus-2026-03-06  | 1152（默认）、1024、512、256、128、64        | 1,024 Token  | 建议单张不超过 5 MB，最大 10 MB，支持最多 64 张 | 不超过 50 MB，编码类型为 H.264/H.265 |
 | tongyi-embedding-vision-flash-2026-03-06 | 768（默认）、512、256、128、64              | 1,024 Token  | 建议单张不超过 5 MB，最大 10 MB，支持最多 64 张 | 不超过 50 MB，编码类型为 H.264/H.265 |
-| tongyi-embedding-vision-plus             | 1152                                | 1,024 Token  | 单张不超过 3 MB，支持最多 8 张             | 不超过 10 MB                   |
-| tongyi-embedding-vision-flash            | 768                                 | 1,024 Token  | 单张不超过 3 MB，支持最多 8 张             | 不超过 10 MB                   |
+| tongyi-embedding-vision-plus             | 1152（默认）、1024、512、256、128、64        | 1,024 Token  | 单张不超过 3 MB，支持最多 8 张             | 不超过 10 MB                   |
+| tongyi-embedding-vision-flash            | 768（默认）、512、256、128、64              | 1,024 Token  | 单张不超过 3 MB，支持最多 8 张             | 不超过 10 MB                   |
 | multimodal-embedding-v1                  | 1,024                               | 512 Token    | 单张不超过 3 MB                      | 不超过 10 MB                   |
 
 <Note>
@@ -401,26 +420,26 @@
 
 **融合向量模型**
 
-| **模型**               | **文本**                                                                                                                                                               | **图片**                                                | **视频**             | **单次请求条数**                |
-| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------ | ------------------------- |
-| qwen3-vl-embedding   | 中、英、日、韩、法、德等 33 种语言（中文、日语、韩语、印尼语、越南语、泰语、英语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、瑞典语、丹麦语、捷克语、挪威语、荷兰语、芬兰语、土耳其语、波兰语、斯瓦希里语、罗马尼亚语、塞尔维亚语、希腊语、哈萨克语、乌兹别克语、宿务语、阿拉伯语、乌尔都语、波斯语、印地语/天城语、希伯来语） | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、AVI、MOV（仅 URL） | 总数不超过 20，图片不超过 10，视频不超过 1 |
-| qwen2.5-vl-embedding | 中、英、日、韩、法、德等 11 种语言（中文、英语、日语、韩语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、印尼语）                                                                                                         | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、AVI、MOV（仅 URL） | 图片、文本、视频、融合对象每种类型最多 1 次   |
+| **模型**               | **文本**                                                                                                                                                                                                   | **图片**                                                | **视频**             | **单次请求条数**                |
+| -------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ------------------ | ------------------------- |
+| qwen3-vl-embedding   | 中、英、日、韩、法、德等 33 种语言<Accordion title="所有支持语言">中文、日语、韩语、印尼语、越南语、泰语、英语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、瑞典语、丹麦语、捷克语、挪威语、荷兰语、芬兰语、土耳其语、波兰语、斯瓦希里语、罗马尼亚语、塞尔维亚语、希腊语、哈萨克语、乌兹别克语、宿务语、阿拉伯语、乌尔都语、波斯语、印地语/天城语、希伯来语</Accordion> | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、AVI、MOV（仅 URL） | 总数不超过 20，图片不超过 10，视频不超过 1 |
+| qwen2.5-vl-embedding | 中、英、日、韩、法、德等 11 种语言<Accordion title="所有支持语言">中文、英语、日语、韩语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、印尼语</Accordion>                                                                                                         | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、AVI、MOV（仅 URL） | 图片、文本、视频、融合对象每种类型最多 1 次   |
 
 **独立向量模型**
 
-| **模型**                                   | **文本**                                                                                                                                                            | **图片**                                                | **视频**                                   | **单次请求条数**                      |
-| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------- | ------------------------------- |
-| tongyi-embedding-vision-plus-2026-03-06  | 中、英、日、韩等超 30 种语言（中文、日语、韩语、印尼语、越南语、泰语、英语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、瑞典语、丹麦语、捷克语、挪威语、荷兰语、芬兰语、土耳其语、波兰语、斯瓦希里语、罗马尼亚语、塞尔维亚语、希腊语、哈萨克语、乌兹别克语、宿务语、阿拉伯语、乌尔都语、波斯语、印地语/天城语、希伯来语） | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 总数不超过 20，图片不超过 64，视频不超过 8       |
-| tongyi-embedding-vision-flash-2026-03-06 | 中、英、日、韩等超 30 种语言（中文、日语、韩语、印尼语、越南语、泰语、英语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、瑞典语、丹麦语、捷克语、挪威语、荷兰语、芬兰语、土耳其语、波兰语、斯瓦希里语、罗马尼亚语、塞尔维亚语、希腊语、哈萨克语、乌兹别克语、宿务语、阿拉伯语、乌尔都语、波斯语、印地语/天城语、希伯来语） | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 总数不超过 20，图片不超过 64，视频不超过 8       |
-| tongyi-embedding-vision-plus             | 中文与英文                                                                                                                                                             | JPG、PNG、BMP（URL 或 Base64）                             | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 无数量限制，Token 数不超过单批次上限           |
-| tongyi-embedding-vision-flash            | 中文与英文                                                                                                                                                             | JPG、PNG、BMP（URL 或 Base64）                             | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 无数量限制，Token 数不超过单批次上限           |
-| multimodal-embedding-v1                  | 中文与英文                                                                                                                                                             | JPG、PNG、BMP（URL 或 Base64）                             | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 总数不超过 20；图片、视频各最多 1 条，文本最多 20 条 |
+| **模型**                                   | **文本**                                                                                                                                                                                                | **图片**                                                | **视频**                                   | **单次请求条数**                      |
+| ---------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- | ---------------------------------------- | ------------------------------- |
+| tongyi-embedding-vision-plus-2026-03-06  | 中、英、日、韩等超 30 种语言<Accordion title="所有支持语言">中文、日语、韩语、印尼语、越南语、泰语、英语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、瑞典语、丹麦语、捷克语、挪威语、荷兰语、芬兰语、土耳其语、波兰语、斯瓦希里语、罗马尼亚语、塞尔维亚语、希腊语、哈萨克语、乌兹别克语、宿务语、阿拉伯语、乌尔都语、波斯语、印地语/天城语、希伯来语</Accordion> | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 总数不超过 20，图片不超过 64，视频不超过 8       |
+| tongyi-embedding-vision-flash-2026-03-06 | 中、英、日、韩等超 30 种语言<Accordion title="所有支持语言">中文、日语、韩语、印尼语、越南语、泰语、英语、法语、德语、俄语、葡萄牙语、西班牙语、意大利语、瑞典语、丹麦语、捷克语、挪威语、荷兰语、芬兰语、土耳其语、波兰语、斯瓦希里语、罗马尼亚语、塞尔维亚语、希腊语、哈萨克语、乌兹别克语、宿务语、阿拉伯语、乌尔都语、波斯语、印地语/天城语、希伯来语</Accordion> | JPEG、PNG、WEBP、BMP、TIFF、ICO、DIB、ICNS、SGI（URL 或 Base64） | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 总数不超过 20，图片不超过 64，视频不超过 8       |
+| tongyi-embedding-vision-plus             | 中文与英文                                                                                                                                                                                                 | JPG、PNG、BMP（URL 或 Base64）                             | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 无数量限制，Token 数不超过单批次上限           |
+| tongyi-embedding-vision-flash            | 中文与英文                                                                                                                                                                                                 | JPG、PNG、BMP（URL 或 Base64）                             | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 无数量限制，Token 数不超过单批次上限           |
+| multimodal-embedding-v1                  | 中文与英文                                                                                                                                                                                                 | JPG、PNG、BMP（URL 或 Base64）                             | MP4、MPEG、MOV、MPG、WEBM、AVI、FLV、MKV（仅 URL） | 总数不超过 20；图片、视频各最多 1 条，文本最多 20 条 |
 
 ## 核心功能
 
 ### 切换向量维度
 
-`qwen3.7-text-embedding`、`text-embedding-v4`、`text-embedding-v3`、`tongyi-embedding-vision-plus-2026-03-06`、`tongyi-embedding-vision-flash-2026-03-06`、`qwen3-vl-embedding` 和 `qwen2.5-vl-embedding` 支持自定义向量维度。维度越高，保留的语义信息越丰富，但存储和计算开销也更大。
+`qwen3.7-text-embedding`、`qwen3.7-text-embedding-flash`、`text-embedding-v4`、`text-embedding-v3`、`tongyi-embedding-vision-plus`、`tongyi-embedding-vision-flash`、`tongyi-embedding-vision-plus-2026-03-06`、`tongyi-embedding-vision-flash-2026-03-06`、`qwen3-vl-embedding` 和 `qwen2.5-vl-embedding` 支持自定义向量维度。维度越高，保留的语义信息越丰富，但存储和计算开销也更大。
 
 - **通用场景（推荐）**：1024 维在性能与成本之间取得了最佳平衡，适合大多数语义检索任务。
 - **高精度场景**：对精度要求较高的领域，可选择 1536 或 2048 维。精度有一定提升，但存储和计算开销显著增加。
@@ -434,7 +453,7 @@
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     resp = client.embeddings.create(
@@ -449,18 +468,23 @@
 
   <Tab title="DashScope">
     ```python
+    import os
     import dashscope
 
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+    client = dashscope.Client(
+      # 若没有配置环境变量，请将下行替换为：api_key="sk-xxx"
+      api_key=os.getenv("DASHSCOPE_API_KEY"),
+      base_url="https://maas.qianwenaiapi.com/api/v1",
+    )
 
-    resp = dashscope.TextEmbedding.call(
+    resp = client.embeddings.create(
       model="qwen3.7-text-embedding",
       input=["I like it and will buy from here again"],
       # 设置向量维度为 256
       dimension=256
     )
 
-    print(f"Embedding dimensions: {len(resp.output['embeddings'][0]['embedding'])}")
+    print(f"Embedding dimensions: {len(resp.embeddings[0].embedding)}")
     ```
   </Tab>
 </Tabs>
@@ -484,15 +508,19 @@
   该参数目前仅支持通过 DashScope SDK 和 API 启用。
 </Note>
 
-提供清晰的英文指令，可引导 `qwen3.7-text-embedding` 和 `text-embedding-v4` 针对特定检索场景优化向量质量，有效提升精度。`qwen3.7-text-embedding` 的指令遵循能力较 text-embedding-v4 提升 **16.4%**，建议优先使用。使用此功能时，需将 `text_type` 参数设置为 `query`。
+提供清晰的英文指令，可引导 `qwen3.7-text-embedding`、`qwen3.7-text-embedding-flash` 和 `text-embedding-v4` 针对特定检索场景优化向量质量，有效提升精度。`qwen3.7-text-embedding` 的指令遵循能力较 text-embedding-v4 提升 **16.4%**，建议优先使用。使用此功能时，需将 `text_type` 参数设置为 `query`。
 
 ```python
+import os
 import dashscope
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 # 场景：为搜索引擎构建文档向量时，可添加指令来优化检索的向量质量。
-resp = dashscope.TextEmbedding.call(
+resp = client.embeddings.create(
   model="qwen3.7-text-embedding",
   input="Research papers on machine learning",
   text_type="query",
@@ -506,7 +534,7 @@ resp = dashscope.TextEmbedding.call(
   该参数目前仅支持通过 DashScope SDK 和 API 启用。
 </Note>
 
-`qwen3.7-text-embedding`、`text-embedding-v4` 和 `text-embedding-v3` 支持三种向量输出类型，满足不同检索策略的需求。其中 `qwen3.7-text-embedding` 的 Sparse Embedding 采用全新类 SPLADE 训练策略，效果提升 **8.4%**，并新增支持跨语言检索。
+`qwen3.7-text-embedding`、`qwen3.7-text-embedding-flash`、`text-embedding-v4` 和 `text-embedding-v3` 支持三种向量输出类型，满足不同检索策略的需求。其中 `qwen3.7-text-embedding` 的 Sparse Embedding 采用全新类 SPLADE 训练策略，效果提升 **8.4%**，并新增支持跨语言检索。
 
 | **向量类型（`output_type`）** | **核心优势**                                       | **主要不足**                    | **典型应用场景**             |
 | ----------------------- | ---------------------------------------------- | --------------------------- | ---------------------- |
@@ -525,11 +553,14 @@ resp = dashscope.TextEmbedding.call(
 通过计算查询与文档之间的向量相似度，实现精准的语义匹配。
 
 ```python
+import os
 import dashscope
 import numpy as np
-from dashscope import TextEmbedding
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 def cosine_similarity(a, b):
   """计算余弦相似度"""
@@ -538,24 +569,24 @@ def cosine_similarity(a, b):
 def semantic_search(query, documents, top_k=5):
   """执行语义搜索"""
   # 生成查询向量
-  query_resp = TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=query,
-  dimension=1024
+  query_resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=query,
+    dimension=1024
   )
-  query_embedding = query_resp.output['embeddings'][0]['embedding']
+  query_embedding = query_resp.embeddings[0].embedding
 
   # 生成文档向量
-  doc_resp = TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=documents,
-  dimension=1024
+  doc_resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=documents,
+    dimension=1024
   )
 
   # 计算相似度
   similarities = []
-  for i, doc_emb in enumerate(doc_resp.output['embeddings']):
-    similarity = cosine_similarity(query_embedding, doc_emb['embedding'])
+  for i, doc_emb in enumerate(doc_resp.embeddings):
+    similarity = cosine_similarity(query_embedding, doc_emb.embedding)
     similarities.append((i, similarity))
 
   # 排序并返回 top_k 结果
@@ -579,11 +610,14 @@ for doc, sim in results:
 通过分析用户历史行为的向量，发现用户兴趣偏好并推荐相似内容。
 
 ```python
+import os
 import dashscope
 import numpy as np
-from dashscope import TextEmbedding
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 def cosine_similarity(a, b):
   """计算余弦相似度"""
@@ -591,28 +625,28 @@ def cosine_similarity(a, b):
 def build_recommendation_system(user_history, all_items, top_k=10):
   """构建推荐系统"""
   # 生成用户历史向量
-  history_resp = TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=user_history,
-  dimension=1024
+  history_resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=user_history,
+    dimension=1024
   )
 
   # 计算用户偏好向量（取均值）
   user_embedding = np.mean([
-  emb['embedding'] for emb in history_resp.output['embeddings']
+    emb.embedding for emb in history_resp.embeddings
   ], axis=0)
 
   # 生成所有物品的向量
-  items_resp = TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=all_items,
-  dimension=1024
+  items_resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=all_items,
+    dimension=1024
   )
 
   # 计算推荐得分
   recommendations = []
-  for i, item_emb in enumerate(items_resp.output['embeddings']):
-    score = cosine_similarity(user_embedding, item_emb['embedding'])
+  for i, item_emb in enumerate(items_resp.embeddings):
+    score = cosine_similarity(user_embedding, item_emb.embedding)
     recommendations.append((all_items[i], score))
 
   # 排序并返回推荐结果
@@ -633,21 +667,25 @@ for movie, score in recommendations:
 
 ```python
 # 需要安装 scikit-learn：pip install scikit-learn
+import os
 import dashscope
 import numpy as np
 from sklearn.cluster import KMeans
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 def cluster_texts(texts, n_clusters=2):
   """对一组文本进行聚类"""
   # 1. 获取所有文本的向量
-  resp = dashscope.TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=texts,
-  dimension=1024
+  resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=texts,
+    dimension=1024
   )
-  embeddings = np.array([item['embedding'] for item in resp.output['embeddings']])
+  embeddings = np.array([item.embedding for item in resp.embeddings])
 
   # 2. 使用 KMeans 算法进行聚类
   kmeans = KMeans(n_clusters=n_clusters, random_state=0, n_init='auto').fit(embeddings)
@@ -679,10 +717,14 @@ for cluster_id, docs in clusters.items():
 通过计算输入文本与预定义标签之间的向量相似度，无需预先标注样本即可识别和分类新类别。
 
 ```python
+import os
 import dashscope
 import numpy as np
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 def cosine_similarity(a, b):
   """计算余弦相似度"""
@@ -691,14 +733,14 @@ def cosine_similarity(a, b):
 def classify_text_zero_shot(text, labels):
   """零样本文本分类"""
   # 1. 获取输入文本和所有标签的向量
-  resp = dashscope.TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=[text] + labels,
-  dimension=1024
+  resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=[text] + labels,
+    dimension=1024
   )
-  embeddings = resp.output['embeddings']
-  text_embedding = embeddings[0]['embedding']
-  label_embeddings = [emb['embedding'] for emb in embeddings[1:]]
+  embeddings = resp.embeddings
+  text_embedding = embeddings[0].embedding
+  label_embeddings = [emb.embedding for emb in embeddings[1:]]
 
   # 2. 计算与每个标签的相似度
   scores = [cosine_similarity(text_embedding, label_emb) for label_emb in label_embeddings]
@@ -725,10 +767,14 @@ print(f"Best matching category: '{label}' (Similarity: {score:.3f})")
 </Note>
 
 ```python
+import os
 import dashscope
 import numpy as np
 
-dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+client = dashscope.Client(
+  api_key=os.getenv("DASHSCOPE_API_KEY"),
+  base_url="https://maas.qianwenaiapi.com/api/v1",
+)
 
 def cosine_similarity(a, b):
   """计算余弦相似度"""
@@ -737,12 +783,12 @@ def cosine_similarity(a, b):
 def detect_anomaly(new_comment, normal_comments, threshold=0.6):
   # 1. 将所有正常评论和新评论向量化
   all_texts = normal_comments + [new_comment]
-  resp = dashscope.TextEmbedding.call(
-  model="qwen3.7-text-embedding",
-  input=all_texts,
-  dimension=1024
+  resp = client.embeddings.create(
+    model="qwen3.7-text-embedding",
+    input=all_texts,
+    dimension=1024
   )
-  embeddings = [item['embedding'] for item in resp.output['embeddings']]
+  embeddings = [item.embedding for item in resp.embeddings]
 
   # 2. 计算正常评论的中心向量（均值）
   normal_embeddings = np.array(embeddings[:-1])
@@ -795,6 +841,11 @@ for desc, comment in test_comments.items():
 
 | **模型**                    | **MTEB** | **MTEB（检索任务）** | **CMTEB** | **CMTEB（检索任务）** |
 | ------------------------- | -------- | -------------- | --------- | --------------- |
+| text-embedding-v1         | 58.30    | 45.47          | 59.84     | 56.59           |
+| text-embedding-v2         | 60.13    | 49.49          | 62.17     | 62.78           |
+| text-embedding-v3（64 维）   | 57.40    | 46.52          | 59.19     | 62.03           |
+| text-embedding-v3（128 维）  | 60.19    | 52.51          | 63.81     | 68.22           |
+| text-embedding-v3（256 维）  | 61.13    | 54.41          | 65.92     | 71.07           |
 | text-embedding-v3（512 维）  | 62.11    | 54.30          | 66.81     | 71.88           |
 | text-embedding-v3（768 维）  | 62.43    | 54.74          | 67.90     | 72.29           |
 | text-embedding-v3（1024 维） | 63.39    | 55.41          | 68.92     | 73.23           |

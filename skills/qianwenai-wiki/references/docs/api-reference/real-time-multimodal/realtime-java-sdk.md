@@ -2,254 +2,238 @@
 > Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
 > Use this file to discover all available pages before exploring further.
 
-# Qwen-Omni Java SDK
+# Qwen-Omni-Realtime Java SDK
 
-> Qwen-Omni-Realtime Java SDK 接口说明
+> 本文介绍 DashScope Java SDK 调用 Qwen-Omni 实时模型 时的关键接口与请求参数。
 
-[Qwen-Omni-Realtime](/developer-guides/speech/realtime-multimodal-speech) DashScope Java SDK 的核心接口与请求参数。
+## 前期准备
+
+您的 Java SDK 版本需要不低于v2.22.15。请先阅读[实时多模态交互流程](/api-reference/real-time-multimodal/interaction-process)。
 
 ## 快速开始
 
-需要 DashScope Java SDK 2.20.9 及以上版本。教程、示例代码和交互模式详解请参见[实时多模态语音](/developer-guides/speech/realtime-multimodal-speech)。
+使用 `qwen3.8-omni-flash-realtime` 时，将会话构造参数 `model` 设为该模型名，默认音色为 `Tina`。Java SDK 会话配置和视频聚合参数示例见[实时调用指南](/developer-guides/speech/realtime-multimodal-speech#2-配置会话)。
+
+请访问[github](https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/conversation/omni)下载示例代码。我们提供了三种调用方式的示例代码：
+
+1. [音频对话示例](https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/conversation/omni/java)：麦克风采集实时音频输入，开启[VAD 模式](/api-reference/realtime-api/overview)（自动检测语音起止），支持语音打断。
+
+   > enableTurnDetection 参数需设为 `true`。
+
+   > 推荐您使用耳机播放音频，避免回声触发语音打断。
+2. [音视频对话示例](https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/conversation/omni/java)：麦克风和摄像头采集实时音视频输入，开启[VAD 模式](/api-reference/realtime-api/overview)（自动检测语音起止），支持语音打断。
+
+   > enableTurnDetection 参数需设为 `true`。
+
+   > 推荐您使用耳机播放音频，避免回声触发语音打断。
+3. [本地调用](https://github.com/aliyun/alibabacloud-bailian-speech-demo/tree/master/samples/conversation/omni/java)：本地音频和图片作为输入，开启[Manual 模式](/api-reference/realtime-api/overview)（手动控制发送节奏）。
+
+   > enableTurnDetection 参数需设为 `false`。
 
 ## 请求参数
 
-通过 `OmniRealtimeParam` 对象的链式方法或 setter 配置以下请求参数，然后将该对象与回调实例一起传入 `OmniRealtimeConversation` 构造函数。
+下述请求参数可以通过`OmniRealtimeParam`对象的链式方法或setter配置、之后作为参数传入OmniRealtimeConversation的构造方法完成配置。
 
-| 参数    | 类型     | 说明                                                              |
-| ----- | ------ | --------------------------------------------------------------- |
-| model | String | Qwen-Omni 实时模型名称。参见[模型列表](/developer-guides/speech/s2s-models)。 |
-| url   | String | 端点 URL，默认值为 `wss://dashscope.aliyuncs.com/api-ws/v1/realtime`。  |
+| **参数** | **类型** | **说明**                                                                              |
+| ------ | ------ | ----------------------------------------------------------------------------------- |
+| model  | String | Qwen-Omni 实时模型的名称。参见[模型列表](/developer-guides/getting-started/model-selection)。      |
+| url    | String | 调用地址：<br /><ul> <li>wss\://maas.qianwenaiapi.com/api-ws/v1/realtime<br /></li></ul> |
 
-通过 `OmniRealtimeConfig` 对象的链式方法或 setter 配置以下请求参数，然后将该对象作为参数传入 `updateSession` 接口。
+下述请求参数可以通过`OmniRealtimeConfig`对象的链式方法或setter配置、之后作为参数传入updateSession接口完成配置。
 
-| 参数                             | 类型                          | 说明                                                                                                                                                                                                                        |
-| ------------------------------ | --------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| modalities                     | List\<OmniRealtimeModality> | 模型的输出模态。设置为 `[OmniRealtimeModality.TEXT]` 仅输出文本，或设置为 `[OmniRealtimeModality.TEXT, OmniRealtimeModality.AUDIO]` 同时输出音频和文本。                                                                                                 |
-| voice                          | String                      | 模型音频输出所使用的声音。支持的声音列表请参见[声音列表](/developer-guides/speech/realtime-multimodal-speech#音色列表)。默认声音：`Qwen3.5-Omni-Realtime`：`"Tina"`，`Qwen3-Omni-Flash-Realtime`：`"Cherry"`，`Qwen-Omni-Turbo-Realtime`：`"Chelsie"`。              |
-| inputAudioFormat               | OmniRealtimeAudioFormat     | 用户输入音频的格式，当前仅支持设为 `PCM_16000HZ_MONO_16BIT`，表示 16 kHz 采样率的 PCM 音频流。                                                                                                                                                        |
-| outputAudioFormat              | OmniRealtimeAudioFormat     | 模型输出音频的格式，当前仅支持设为 `PCM_24000HZ_MONO_16BIT`，表示 24 kHz 采样率的 PCM 音频流。当前不支持自定义输出采样率。                                                                                                                                          |
-| smooth\_output                 | Boolean                     | 仅 `Qwen3-Omni-Flash-Realtime` 系列支持。`true`：口语化回复。`false`：书面化回复（内容不易朗读时效果可能不佳）。`null`：模型自动选择口语化或书面化回复风格。                                                                                                                    |
-| instructions                   | String                      | 系统消息，用于设定模型的目标或角色。示例："你是一家五星级酒店的 AI 客服，负责解答客户关于房型、设施、价格和预订政策的问题。"                                                                                                                                                         |
-| enableInputAudioTranscription  | Boolean                     | 是否对输入音频启用语音识别。                                                                                                                                                                                                            |
-| inputAudioTranscription        | String                      | 用于转录输入音频的语音识别模型。当前仅支持 `gummy-realtime-v1`。                                                                                                                                                                                |
-| enableTurnDetection            | Boolean                     | 是否启用语音活动检测（VAD）。禁用后，需手动提交音频以触发模型响应。                                                                                                                                                                                       |
-| turnDetectionType              | String                      | 服务端 VAD 类型。固定值：`"server_vad"`。                                                                                                                                                                                            |
-| turnDetectionThreshold         | Float                       | VAD 阈值。嘈杂环境下可增大该值，安静环境下可减小。值越接近 -1，噪音被识别为语音的概率越高；值越接近 1，概率越低。默认值：0.5。取值范围：\[-1.0, 1.0]。                                                                                                                                   |
-| turnDetectionSilenceDurationMs | Integer                     | 表示语音结束的静默时长（毫秒）。静默持续超过该时长后，模型触发响应。默认值：800。取值范围：\[200, 6000]。                                                                                                                                                              |
-| turnDetectionParam             | Map                         | VAD 扩展参数，用于传入 `turn_detection` 的额外配置项。当前支持传入 `idle_timeout_ms`（Integer）：静默超时时间（毫秒）。仅在使用 `qwen3.5-omni-plus-realtime` 或 `qwen3.5-omni-flash-realtime` 模型且 VAD 类型为 `server_vad` 时生效。服务端完成音频响应后，在该时长内未收到新的用户音频输入，将自动触发一次空响应。 |
-| temperature                    | float                       | 采样温度，控制生成内容的多样性。值越高，内容越多样；值越低，内容越确定。取值范围：\[0, 2)。由于 `temperature` 和 `top_p` 都控制内容多样性，建议只设置其中一个。默认值：`qwen3.5-omni-realtime` 系列：0.7，`qwen3-omni-flash-realtime` 系列：0.9，`qwen-omni-turbo-realtime` 系列：1.0。                   |
-| top\_p                         | float                       | 核采样的概率阈值，控制生成内容的多样性。值越高，内容越多样；值越低，内容越确定。取值范围：(0, 1.0]。由于 `temperature` 和 `top_p` 都控制内容多样性，建议只设置其中一个。默认值：`qwen3.5-omni-realtime` 系列：0.8，`qwen3-omni-flash-realtime` 系列：1.0，`qwen-omni-turbo-realtime` 系列：0.01。             |
-| top\_k                         | integer                     | 生成时采样的候选 token 集合大小。值越大随机性越强，值越小确定性越强。如果值为 `null` 或大于 100，则禁用 `top_k` 采样，仅 `top_p` 采样生效。值必须大于等于 0。默认值：`qwen3.5-omni-realtime` 系列：20，`qwen3-omni-flash-realtime` 系列：50，`qwen-omni-turbo-realtime` 系列：20。                   |
-| max\_tokens                    | integer                     | 响应中可返回的最大 token 数。该参数不影响模型的生成过程。如果模型生成的 token 数超过 `max_tokens`，返回内容将被截断。默认值和最大值为模型的最大输出长度。在需要限制输出长度、控制成本或降低响应延迟的场景中使用 `max_tokens`。                                                                                       |
-| repetition\_penalty            | float                       | 控制模型生成时连续序列的重复惩罚。值越高，重复越少。值为 1.0 表示不施加惩罚。值必须大于 0。默认值：`qwen3.5-omni-realtime` 系列：1.0，`qwen3-omni-flash-realtime` 系列：1.05。                                                                                                  |
-| presence\_penalty              | float                       | 控制生成内容中重复 token 的可能性。取值范围：\[-2.0, 2.0]。正值减少重复，负值增加重复。较高的值适合创意写作或头脑风暴，较低的值适合技术文档或正式写作。默认值：`qwen3.5-omni-realtime` 系列：1.5，`qwen3-omni-flash-realtime` 系列：0.0。                                                               |
-| seed                           | integer                     | 设置 seed 参数可使模型输出更具确定性。如果每次调用使用相同的 seed 值且其他参数不变，模型将尽可能返回相同的结果。取值范围：0 至 2^31-1。默认值：-1。                                                                                                                                     |
+| **参数**                         | **类型**                      | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| ------------------------------ | --------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| modalities                     | List\<OmniRealtimeModality> | 模型输出模态设置，支持设置\[OmniRealtimeModality.TEXT]（仅输出文本）或\[OmniRealtimeModality.TEXT, OmniRealtimeModality.AUDIO]（输出音频和文本）。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| voice                          | String                      | 模型生成音频的音色，支持的音色参见[音色列表](/developer-guides/speech/omni-voice-list)。 默认音色： <ul><li>Qwen3.5-Omni: “Tina”</li><li>`qwen3-omni-flash-realtime-2025-09-15`：“Cherry”</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| inputAudioFormat               | OmniRealtimeAudioFormat     | 用户输入音频的格式，当前仅支持设为`PCM_16000HZ_MONO_16BIT`，表示16 kHz采样率的PCM音频流。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| outputAudioFormat              | OmniRealtimeAudioFormat     | 模型输出音频的格式，当前仅支持设为`PCM_24000HZ_MONO_16BIT`，表示24 kHz采样率的PCM音频流。当前不支持自定义输出采样率。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        |
+| instructions                   | String                      | 系统消息，用于设定模型的目标或角色。 例如：你是某五星级酒店的AI客服专员，请准确且友好地解答客户关于房型、设施、价格、预订政策的咨询。请始终以专业和乐于助人的态度回应，杜绝提供未经证实或超出酒店服务范围的信息。 **说明：** `instructions`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置： 示例 1 请参见表格下方                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| smooth\_output                 | Boolean                     | <ul><li>true：获得口语化的回复</li><li>false：获得更书面化、正式的回复</li></ul> > 但可能会因为存在难以朗读的内容而导致效果不好。 <ul><li>null：默认值，模型自动选择口语化或书面化的回复风格</li></ul> > `smooth_output`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| enableInputAudioTranscription  | Boolean                     | 是否开启输入音频的语音识别。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     |
+| InputAudioTranscription        | String                      | 用于输入音频转录的语音识别模型，固定为qwen3-asr-flash-realtime，不支持修改                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| enableTurnDetection            | Boolean                     | 是否开启语音活动检测（VAD），如果关闭后，由用户手动提交音频创建omni回复。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| turnDetectionType              | String                      | VAD类型，取值如下： <ul><li>`server_vad`（默认值）：基于声学特征检测用户语音结束。</li><li>`semantic_vad`：基于语义有效性检测用户语音结束，可过滤无意义语音（如回应语、背景音）。Qwen3.8-Omni-Flash-Realtime 和 Qwen3.5-Omni-Realtime 系列模型支持。</li></ul>                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| turnDetectionThreshold         | Float                       | VAD检测阈值。建议在嘈杂的环境中增加， 在安静的环境中降低。 <ul><li>取值越接近-1，噪音被判定为语音的概率越大。</li><li>取值越接近1，噪音被判定为语音的概率越小。</li></ul> 默认为 0.5, 参数范围：\[-1.0, 1.0]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| turnDetectionSilenceDurationMs | Integer                     | 检测语音停止的静音持续时间，超过此值后会触发模型响应。默认值为800，参数范围\[200, 6000]。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| turnDetectionParam             | Map                         | VAD 扩展参数，用于传入 `turn_detection` 的额外配置项。当前支持传入 `idle_timeout_ms`（Integer）：静默超时时间（毫秒）。**仅在使用**`qwen3.5-omni-plus-realtime`**或**`qwen3.5-omni-flash-realtime`**模型且 VAD 类型为**`server_vad`\*\*时生效。\*\*服务端完成音频播报且用户持续静默超过该时间（未触发 `speech.started`）后，模型将主动触发一轮响应，基于当前上下文引导用户继续对话。取值范围：\[5000, 30000]。 示例：`turnDetectionParam(Map.of("idle_timeout_ms", 5000))`                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| enable\_search                 | Boolean                     | 适用于 Qwen3.8-Omni-Flash-Realtime 和 Qwen3.5-Omni-Realtime 系列模型。 是否启用联网搜索功能。设置为 `true` 启用，默认为 `false`。启用后，模型可自主判断是否需要搜索来回应用户的即时问题。 > `enable_search`和`search_options`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。 > 工具调用（tools）和联网搜索（enable\_search）不兼容，不可同时开启。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
+| search\_options                | Object                      | 联网搜索选项配置。需启用 `enable_search` 后才生效。目前支持设置 `enable_source`（Boolean），表示是否返回搜索结果来源列表，设置为 `true` 启用。 > `search_options`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| tools                          | List\<Map\<String, Object>> | 适用于 Qwen3.8-Omni-Flash-Realtime 和 Qwen3.5-Omni-Realtime 系列模型。 工具定义列表。启用后，模型可自主判断是否需要调用外部工具来回应用户的问题。命中 Function Calling 时，模型不生成音频，仅返回工具调用参数。 Qwen3.8-Omni-Flash-Realtime 可在同一会话中配置 Function Calling 和 MCP 工具。MCP 配置字段见[客户端事件](/api-reference/real-time-multimodal/client-events#session-tools-mcp)，调用限制见[MCP 调用限制](/api-reference/real-time-multimodal/interaction-process#使用限制)。`tools` 与 `enable_search` 不可同时开启，该限制也适用于 MCP。 以下字段描述 Function Calling 工具。每个工具为一个 Map，包含以下字段： <ul><li>`type`（String，必选）：固定为 "function"。</li><li>`function`（Map，必选）：工具函数的定义，包含以下字段：</li></ul> <ul><li>`name`（String，必选）：自定义的工具函数名称，建议使用与函数相同的名称，如 get\_current\_weather 或 get\_current\_time。</li><li>`description`（String，可选）：对工具函数功能的描述，大模型会参考该字段来选择是否使用该工具函数。</li><li>`parameters`（Map，可选）：对工具函数入参的描述，大模型会参考该字段来进行入参的提取。如果工具函数不需要输入参数，则无需指定。包含以下字段：</li></ul> <ul><li>`type`（String，必选）：固定为 "object"。</li><li>`properties`（Map，可选）：描述各入参的名称、数据类型与描述。Key 值为入参的名称，Value 值为包含数据类型（type）与描述（description）的 Map。</li><li>`required`（List，可选）：指定哪些入参为必填项。</li></ul> > `search_options`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。 |
+| temperature                    | Float                       | 采样温度，控制模型生成内容的多样性。 temperature越高，生成的内容更多样，反之，生成的内容更确定。 取值范围： \[0, 2) 由于temperature与top\_p均可以控制生成内容的多样性，因此建议您只设置其中一个值。 temperature默认值： <ul><li>`qwen3.8-omni-flash-realtime`：0.6</li><li>`qwen3.5-omni-realtime`系列：0.7</li><li>`qwen3-omni-flash-realtime-2025-09-15`：0.9</li></ul> > `temperature`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| top\_p                         | Float                       | 核采样的概率阈值，控制模型生成内容的多样性。 top\_p越高，生成的内容更多样。反之，生成的内容更确定。 取值范围：（0,1.0] 由于temperature与top\_p均可以控制生成内容的多样性，因此建议您只设置其中一个值。 top\_p默认值： <ul><li>`qwen3.8-omni-flash-realtime`：0.95</li><li>`qwen3.5-omni-realtime`系列：0.8</li><li>`qwen3-omni-flash-realtime-2025-09-15`：1.0</li></ul> > `top_p`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           |
+| top\_k                         | Integer                     | 生成过程中采样候选集的大小。例如，取值为50时，仅将单次生成中得分最高的50个Token组成随机采样的候选集。取值越大，生成的随机性越高；取值越小，生成的确定性越高。取值为None或当top\_k大于100时，表示不启用top\_k策略，此时仅有top\_p策略生效。 取值需要大于或等于0。 top\_k默认值： <ul><li>`qwen3.8-omni-flash-realtime`：20</li><li>`qwen3.5-omni-realtime`系列：20</li><li>`qwen3-omni-flash-realtime-2025-09-15`：50</li></ul> > `top_k`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                |
+| max\_tokens                    | Integer                     | 本次请求返回的最大 Token 数。 > `max_tokens` 的设置不会影响大模型的生成过程，如果模型生成的 Token 数超过`max_tokens`，本次请求会返回截断后的内容。 `qwen3.8-omni-flash-realtime` 的取值范围为 \[1, 65536]。其他模型的默认值和最大值都是模型的最大输出长度。关于各模型的最大输出长度，请参见[模型列表](/developer-guides/getting-started/model-selection)。 max\_tokens参数适用于需要限制字数（如生成摘要、关键词）、控制成本或减少响应时间的场景。 > `max_tokens`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| repetition\_penalty            | Float                       | 模型生成时连续序列中的重复度。提高repetition\_penalty时可以降低模型生成的重复度，1.0表示不做惩罚。`qwen3.8-omni-flash-realtime` 支持取值 0；其他模型没有严格的取值范围，只要大于0即可。 repetition\_penalty默认值： <ul><li>`qwen3.8-omni-flash-realtime`：0</li><li>`qwen3.5-omni-realtime`系列：1.0</li></ul> > `repetition_penalty`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| presence\_penalty              | Float                       | 控制模型生成内容时的重复度。 取值范围：\[-2.0, 2.0]。正数会减少重复度，负数会增加重复度。 presence\_penalty默认值： <ul><li>`qwen3.8-omni-flash-realtime`：1</li><li>`qwen3.5-omni-realtime`系列：1.5</li></ul> 适用场景： 较高的presence\_penalty适用于要求多样性、趣味性或创造性的场景，如创意写作或头脑风暴。 较低的presence\_penalty适用于要求一致性或专业术语的场景，如技术文档或其他正式文档。 > `presence_penalty`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| seed                           | Integer                     | 设置seed参数会使模型生成过程更具有确定性，通常用于使模型每次运行的结果一致。 在每次模型调用时传入相同的seed值（由您指定），并保持其他参数不变，模型将尽可能返回相同的结果。 取值范围：0到231−1，默认值-1。 > `seed`需要通过`OmniRealtimeConfig`实例的`parameters`方法进行设置，用法与`instructions`一致。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 
-<Note>
-  `qwen-omni-turbo-realtime` 模型不支持修改 `temperature`、`top_p`、`top_k`、`max_tokens`、`repetition_penalty`、`presence_penalty` 和 `seed`。对于其他模型，通过 `OmniRealtimeConfig` 实例的 `parameters` 方法设置这些参数（以及 `smooth_output` 和 `instructions`）：
-
-  ```java
-  conversation.updateSession(OmniRealtimeConfig.builder()
-    .modalities(Arrays.asList(OmniRealtimeModality.AUDIO, OmniRealtimeModality.TEXT))
-    .voice("Cherry")
-    .enableTurnDetection(true)
-    .enableInputAudioTranscription(true)
-    .parameters(Map.of(
-      "smooth_output", true))
-    .build()
-  );
-  ```
-</Note>
-
-## 核心接口
-
-### OmniRealtimeConversation 类
-
-通过 `import com.alibaba.dashscope.audio.omni.OmniRealtimeConversation;` 导入 `OmniRealtimeConversation` 类。
-
-#### 构造函数
+**示例 1（说明）**：
 
 ```java
-public OmniRealtimeConversation(OmniRealtimeParam param, OmniRealtimeCallback callback)
+conversation.updateSession(OmniRealtimeConfig.builder()
+        .modalities(Arrays.asList(OmniRealtimeModality.AUDIO, OmniRealtimeModality.TEXT))
+        .voice("Tina")
+        .enableTurnDetection(true)
+        .enableInputAudioTranscription(true)
+        .parameters(Map.of(
+                "instructions", "你是个人助理小云"
+        ))
+        .build()
+);
 ```
 
-创建 `OmniRealtimeConversation` 实例。
+## 关键接口
 
-**参数**：
+### OmniRealtimeConversation类
 
-| 参数       | 类型                   | 说明                                                 |
-| -------- | -------------------- | -------------------------------------------------- |
-| param    | OmniRealtimeParam    | 会话的配置参数，包括模型、URL 和 API Key。                        |
-| callback | OmniRealtimeCallback | 处理服务端事件的回调实例。参见[回调接口](#回调接口-omnirealtimecallback)。 |
+OmniRealtimeConversation通过`import com.alibaba.dashscope.audio.omni.OmniRealtimeConversation;`方法引入。
 
-#### connect
+| 方法签名          | 服务端响应事件（通过回调下发）                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    | 说明                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| ------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 示例 1 请参见表格下方  | [服务端事件](/api-reference/real-time-multimodal/server-events) > 会话已创建 [session.updated](/api-reference/real-time-multimodal/server-events#session-updated) > 会话配置已更新                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 和服务端创建连接。                                                                                                                                                                                                                                                                                                                                                                                                             |
+| 示例 2 请参见表格下方  | [session.updated](/api-reference/real-time-multimodal/server-events#session-updated) > 会话配置已更新                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                     | 更新本次会话交互的默认配置。参数配置请参考《请求参数》章节。 在您建立链接，服务端会及时返回用于此会话的默认输出输入配置。如果您需要更新默认会话配置，我们也推荐您总是在建立链接后即刻调用此接口。 服务端在收到session.update事件后，会进行参数校验，如果参数不合法则返回错误，否则更新服务端侧的会话配置。                                                                                                                                                                                                                                                         |
+| 示例 3 请参见表格下方  | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 将base64编码后的音频数据片段追加到云端输入音频缓冲区。 音频缓冲区是你可以写入并稍后提交的临时存储。 <ul><li>打开"turn\_detection"，音频缓冲区用于检测语音，服务器决定何时提交。</li><li>关闭"turn\_detection"，客户端可以选择每个事件中放置多少音频量，最多放置 15 MiB。 例如，从客户端流式处理较小的数据块可以让 VAD 响应更迅速。</li></ul>                                                                                                                                                                                                       |
+| 示例 4 请参见表格下方  | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 将base64编码后的图片数据添加到云端视频缓冲区。图片数据可以是本地的图片，或从视频流实时采集的图片数据。 目前对图片输入有以下限制： <ul><li>图片格式需要为JPG或JPEG，建议传入的图片分辨率为480P或720P， 最大1080P；</li><li>单张图片经Base64编码后不得超过256KB，建议编码前原始图片大小不超过190KB；</li><li>图片数据需要经过Base64编码；</li><li>建议您以 1张/秒 的频率向服务端发送图片；</li></ul>                                                                                                                                                                   |
+| 示例 5 请参见表格下方  | [input\_audio\_buffer.cleared](/api-reference/real-time-multimodal/server-events#input-audio-buffer-cleared) > 清空服务端收到的音频                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          | 删除当前云端缓冲区的音频。                                                                                                                                                                                                                                                                                                                                                                                                         |
+| 示例 6 请参见表格下方  | [input\_audio\_buffer.committed](/api-reference/real-time-multimodal/server-events#input-audio-buffer-committed) > 服务器收到提交的音频                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                      | 提交之前通过append添加到云端缓冲区的音视频，如果输入的音频缓冲区为空将产生错误。 <ul><li>打开"turn\_detection"，客户端不需要发送此事件，服务器会自动提交音频缓冲区。</li><li>关闭"turn\_detection"，客户端必须提交音频缓冲区才能创建用户消息项。</li></ul> **注意**： 1. 如果 input\_audio\_transcription为会话配置了音频转录，系统会转录音频。 2. 提交输入音频缓冲区不会从模型创建响应。                                                                                                                                                                   |
+| 示例 7 请参见表格下方  | [服务端事件](/api-reference/real-time-multimodal/server-events) > 服务端开始生成响应 [response.output\_item.added](/api-reference/real-time-multimodal/server-events#response-output-item-added) > 响应时有新的输出内容 [服务端事件](/api-reference/real-time-multimodal/server-events) > 对话项被创建 [response.content\_part.added](/api-reference/real-time-multimodal/server-events#response-content-part-added) > 新的输出内容添加到assistant message 项 [response.audio\_transcript.delta](/api-reference/real-time-multimodal/server-events#response-audio-transcript-delta) > 增量生成的转录文字 [response.audio.delta](/api-reference/real-time-multimodal/server-events#response-audio-delta) > 模型增量生成的音频 [response.audio\_transcript.done](/api-reference/real-time-multimodal/server-events#response-audio-transcript-done) > 完成文本转录 [response.audio.done](/api-reference/real-time-multimodal/server-events#response-audio-done) > 完成音频生成 [response.content\_part.done](/api-reference/real-time-multimodal/server-events#response-content-part-done) > Assistant mesasge 的文本或音频内容流式输出完成 [response.output\_item.done](/api-reference/real-time-multimodal/server-events#response-output-item-done) > Assistant mesasge 的整个输出项流式传输完成 [response.done](/api-reference/real-time-multimodal/server-events#response-done) > 响应完成 | 指示服务器创建模型响应。 打开"turn\_detection"模式下配置会话时，服务器会自动创建模型响应。                                                                                                                                                                                                                                                                                                                                                                |
+| 示例 8 请参见表格下方  | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 取消正在进行的响应。如果没有任何响应可供取消，服务器将以一个错误进行响应。                                                                                                                                                                                                                                                                                                                                                                                 |
+| 示例 9 请参见表格下方  | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 向服务端发送 `conversation.item.create` 事件。 回传 Function Calling 工具结果时，`item` 为 JsonObject，包含以下字段： <ul><li>`type`：固定为 `function_call_output`。</li><li>`call_id`：对应 `response.function_call_arguments.done` 事件中的 call\_id。</li><li>`output`：工具执行结果的字符串。</li></ul> MCP 审批也使用此事件，但 `item.type` 为 `mcp_approval_response`；字段见[客户端事件中的 MCP 审批回复](/api-reference/real-time-multimodal/client-events#qwen38-mcp-approval-response)。 |
+| 示例 10 请参见表格下方 | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 终止任务，并关闭连接。                                                                                                                                                                                                                                                                                                                                                                                                           |
+| 示例 11 请参见表格下方 | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 获取当前任务的session\_id。                                                                                                                                                                                                                                                                                                                                                                                                   |
+| 示例 12 请参见表格下方 | 无                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  | 获取最近一次response的response\_id。                                                                                                                                                                                                                                                                                                                                                                                          |
+
+**示例 1（方法签名）**：
 
 ```java
 public void connect() throws NoApiKeyException, InterruptedException
 ```
 
-创建与服务端的连接。
-
-**服务端响应事件**：[session.created](/api-reference/real-time-multimodal/server-events#session-created)（会话已创建）、[session.updated](/api-reference/real-time-multimodal/server-events#session-updated)（会话配置已更新）。
-
-#### updateSession
+**示例 2（方法签名）**：
 
 ```java
 public void updateSession(OmniRealtimeConfig config)
 ```
 
-更新当前会话的默认配置。参数设置请参见[请求参数](#请求参数)部分。
-
-建立连接后，服务端会返回会话的默认输入和输出配置。如需更新默认会话配置，建议在连接建立后立即调用此方法。
-
-服务端收到 `session.update` 事件后会验证参数。如果参数无效，返回错误；否则更新服务端的会话配置。
-
-**服务端响应事件**：[session.updated](/api-reference/real-time-multimodal/server-events#session-updated)（会话配置已更新）。
-
-#### appendAudio
+**示例 3（方法签名）**：
 
 ```java
 public void appendAudio(String audioBase64)
 ```
 
-将 Base64 编码的音频数据追加到云端输入音频缓冲区（提交前的临时数据存储区）。
-
-- 如果启用了 `turn_detection`，服务端使用缓冲区检测语音并决定何时提交。
-- 如果禁用了 `turn_detection`，由客户端控制每个事件的音频量（最大 15 MiB）。较小的数据块可提高 VAD 的响应速度。
-
-**服务端响应事件**：无。
-
-#### appendVideo
+**示例 4（方法签名）**：
 
 ```java
 public void appendVideo(String videoBase64)
 ```
 
-将 Base64 编码的图像数据添加到云端视频缓冲区（本地图像或实时视频流截图）。
-
-图像输入限制：
-
-- 格式：JPG 或 JPEG。推荐分辨率：480p 或 720p（最大 1080p）。
-- 大小：单张图片经 Base64 编码后不得超过 256 KB，建议编码前原始图片不超过 190 KB。
-- 编码：必须经过 Base64 编码。
-- 频率：每秒 1 张图像。
-
-**服务端响应事件**：无。
-
-#### clearAppendedAudio
+**示例 5（方法签名）**：
 
 ```java
 public void clearAppendedAudio()
 ```
 
-清除当前云端缓冲区中的音频。
-
-**服务端响应事件**：[input\_audio\_buffer.cleared](/api-reference/real-time-multimodal/server-events#input-audio-buffer-cleared)（服务端接收的音频已清除）。
-
-#### commit
+**示例 6（方法签名）**：
 
 ```java
 public void commit()
 ```
 
-提交之前通过 append 添加到云端缓冲区的音频和视频。如果输入音频缓冲区为空，返回错误。
-
-- 如果启用了 `turn_detection`，服务端会自动提交音频缓冲区（客户端无需发送此事件）。
-- 如果禁用了 `turn_detection`，客户端必须提交音频缓冲区以创建用户消息项。
-
-<Warning>
-  1. 如果配置了 `input_audio_transcription`，系统会对音频进行转录。
-  2. 提交缓冲区不会触发模型响应。
-</Warning>
-
-**服务端响应事件**：[input\_audio\_buffer.committed](/api-reference/real-time-multimodal/server-events#input-audio-buffer-committed)（服务端已接收提交的音频）。
-
-#### createResponse
+**示例 7（方法签名）**：
 
 ```java
 public void createResponse(String instructions, List<OmniRealtimeModality> modalities)
 ```
 
-指示服务端创建模型响应。当会话配置为启用 `turn_detection` 模式时，服务端会自动创建模型响应。
-
-**服务端响应事件**：[response.created](/api-reference/real-time-multimodal/server-events#response-created)、[response.output\_item.added](/api-reference/real-time-multimodal/server-events#response-output-item-added)、[conversation.item.created](/api-reference/real-time-multimodal/server-events#conversation-item-created)、[response.content\_part.added](/api-reference/real-time-multimodal/server-events#response-content-part-added)、[response.audio\_transcript.delta](/api-reference/real-time-multimodal/server-events#response-audio-transcript-delta)、[response.audio.delta](/api-reference/real-time-multimodal/server-events#response-audio-delta)、[response.audio\_transcript.done](/api-reference/real-time-multimodal/server-events#response-audio-transcript-done)、[response.audio.done](/api-reference/real-time-multimodal/server-events#response-audio-done)、[response.content\_part.done](/api-reference/real-time-multimodal/server-events#response-content-part-done)、[response.output\_item.done](/api-reference/real-time-multimodal/server-events#response-output-item-done)、[response.done](/api-reference/real-time-multimodal/server-events#response-done)。
-
-#### cancelResponse
+**示例 8（方法签名）**：
 
 ```java
 public void cancelResponse()
 ```
 
-取消正在进行的响应。如果没有可取消的响应，返回错误。
-
-**服务端响应事件**：无。
-
-#### close
+**示例 9（方法签名）**：
 
 ```java
-public void close(int code, String reason)
+public void createItem(JsonObject item)
 ```
 
-停止任务并关闭 WebSocket 连接。
+**示例 10（方法签名）**：
 
-**参数**：
+```java
+public void close()
+```
 
-| 参数     | 类型     | 说明               |
-| ------ | ------ | ---------------- |
-| code   | int    | WebSocket 关闭状态码。 |
-| reason | String | WebSocket 关闭原因。  |
-
-**服务端响应事件**：无。
-
-#### getSessionId
+**示例 11（方法签名）**：
 
 ```java
 public String getSessionId()
 ```
 
-获取当前任务的会话 ID。
-
-**服务端响应事件**：无。
-
-#### getResponseId
+**示例 12（方法签名）**：
 
 ```java
 public String getResponseId()
 ```
 
-获取最近一次响应的响应 ID。
+### 回调接口（OmniRealtimeCallback）
 
-**服务端响应事件**：无。
+服务端会通过回调的方式，将服务端响应事件和数据返回给客户端。您需要实现回调方法，处理服务端返回的信息或者数据。
 
-#### getFirstTextDelay
+通过`import com.alibaba.dashscope.audio.omni.OmniRealtimeCallback;`引入。
 
-```java
-public long getFirstTextDelay()
-```
+| 方法           | 参数                                             | 返回值 | 描述                                                                                        |
+| ------------ | ---------------------------------------------- | --- | ----------------------------------------------------------------------------------------- |
+| 示例 1 请参见表格下方 | 无                                              | 无   | 当和服务端建立连接完成后，该方法立刻被回调。                                                                    |
+| 示例 2 请参见表格下方 | message：服务端响应事件。                               | 无   | 包括对接口调用的回复响应和模型生成的文本和音频。具体可以参考：[服务端事件](/api-reference/real-time-multimodal/server-events) |
+| 示例 3 请参见表格下方 | code：关闭websokcet的状态码。 reason：关闭websocket的关闭信息。 | 无   | 当服务已经关闭连接后进行回调。                                                                           |
 
-获取最近一次响应的首包文本延迟。
-
-**服务端响应事件**：无。
-
-#### getFirstAudioDelay
+**示例 1（方法）**：
 
 ```java
-public long getFirstAudioDelay()
+public void onOpen()
 ```
 
-获取最近一次响应的首包音频延迟。
+**示例 2（方法）**：
 
-**服务端响应事件**：无。
+```java
+public abstract void onEvent(JsonObject message)
+```
 
-### 回调接口 (OmniRealtimeCallback)
+**示例 3（方法）**：
 
-服务端通过回调向客户端返回事件和数据。实现以下回调方法以处理服务端事件和数据。
+```java
+public abstract void onClose(int code, String reason)
+```
 
-通过 `import com.alibaba.dashscope.audio.omni.OmniRealtimeCallback;` 导入该接口。
+## 常见问题
 
-| 方法                                 | 参数                                              | 返回值 | 说明                                                                                  |
-| ---------------------------------- | ----------------------------------------------- | --- | ----------------------------------------------------------------------------------- |
-| `onOpen()`                         | 无                                               | 无   | 与服务端建立连接后立即调用。                                                                      |
-| `onEvent(JsonObject message)`      | `message`：服务端响应事件。                              | 无   | 包含方法调用的响应以及模型生成的文本和音频。参见[服务端事件](/api-reference/real-time-multimodal/server-events)。 |
-| `onClose(int code, String reason)` | `code`：WebSocket 关闭状态码。`reason`：WebSocket 关闭原因。 | 无   | 与服务端的连接关闭后调用。                                                                       |
+### Q：输入的音频和图片要如何对齐？
+
+omni-realtime模型的输入将音频作为时间轴，图片会按照发送的时间，插入到音频中。您可以在音频时间轴的任意时刻添加图片。
+
+在实时交互场景下，您可以在任意时刻打开或关闭视频输入。
+
+### Q：输入图片和音频的推荐频率？
+
+在实时交互场景，推荐按照1 fps或2 fps的帧率发送图片，按照100ms一包的音频发送音频。
+
+### Q：turn\_detection开关两种模式的区别？
+
+turn\_detection打开后支持server\_vad和semantic\_vad两种模式：
+
+- 打开"turn\_detection"：
+
+  - 输入状态：云端的VAD（语音事件监测）会根据输入音频判断输入的一句话结束，并且立刻自动调用omni的推理下发回复文本和语音。
+  - 回复状态：在此状态下，音视频可以继续输入，不需要在模型回复阶段中断。回复结束后会回到输入状态等待语音。
+  - 打断：如果在模型回复期间，如果检测到用户开始说话则会触发打断，服务会立刻停止这一次的回复并且转换到输入状态。
+- 关闭"turn\_detection"：
+
+  - 用户需要自己判断一轮音视频输入的结束，并且手动通过commit和create\_response触发omni的推理，获得回复。
+  - 在模型回复状态，需要停止音视频的输入。在模型回复结束后才可以继续输入下一轮音视频。
+  - 需要通过response\_cancel接口打断模型回复。
+
+注意，在打开"turn\_detection"时，依旧可以通过commit和create\_response主动触发回复，通过response\_cancel主动打断。
+
+### Q：input\_audio\_transcription为何要选择其他模型？
+
+omni是端到端的多模态大模型，文本输出是对输入的回答，因此不会直接产生输入音频的转录。需要接入其他ASR模型转录。目前由内置模型决定，不支持修改。

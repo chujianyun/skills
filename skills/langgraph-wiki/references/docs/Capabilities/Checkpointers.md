@@ -57,7 +57,7 @@ With a checkpointer and an existing thread, choose the invocation for your goal:
 
 New input does not clear the thread. LangGraph applies it using the state's [reducers](../Build%20with%20the%20Graph%20API/Graph%20API%20overview.md#reducers). Use a new `thread_id` to start with empty state.
 
-Resume returns the saved result without running nodes when the latest checkpoint has no unfinished work. For runnable examples, see [Functional API error recovery](../Advanced/Build%20with%20the%20Functional%20API/Configure%20Functional%20API%20tasks.md#resume-after-an-error), [resuming interrupts](Interrupts.md#resuming-interrupts), and [replaying history](Use%20time-travel.md#replay).
+Resume returns the saved result without running nodes when the latest checkpoint has no unfinished work. For runnable examples, see [resuming interrupts](Interrupts.md#resuming-interrupts) and [replaying history](Use%20time-travel.md#replay). For entrypoint resume rules when wrapping another framework, see the [Functional API overview](../Advanced/Functional%20API%20overview.md#run-and-resume).
 
 ### Checkpoints
 

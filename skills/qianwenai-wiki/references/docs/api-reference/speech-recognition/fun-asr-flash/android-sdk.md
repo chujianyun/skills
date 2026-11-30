@@ -1,0 +1,320 @@
+> ## Documentation Index
+> Fetch the complete documentation index at: https://platform.qianwenai.com/docs/llms.txt
+> Use this file to discover all available pages before exploring further.
+
+# 非实时语音识别（Fun-ASR-Flash）Android SDK
+
+> Fun-ASR-Flash非实时语音识别Android SDK可将语音转换为文本。
+
+关于支持的音频格式、文件大小限制、时长限制等输入要求，请参见[音频规格](/developer-guides/speech/speech-to-text-models#音频规格)。
+
+## 快速开始
+
+1. **获取API Key：**[获取API Key](/api-reference/preparation/api-key)，为安全起见，推荐将API Key配置到环境变量。
+2. **下载SDK并运行示例代码：**
+   - [下载最新SDK整合包](/api-reference/realtime-api/sdk-download)。
+   - 解压 ZIP 包。在 `app/libs` 目录中获取 AAR 格式 SDK，并添加到项目依赖。
+     需要 Android CPP 接入时，使用 ZIP 包内的 `android_libs` 与 `android_include` 获取动态库和头文件。
+   - 用 Android Studio 打开工程。示例代码位于`DashFunAsrFlashFileTranscriberActivity.java`，替换 API Key 后体验功能。
+
+### 调用步骤
+
+#### 同步模式
+
+1. 初始化 SDK
+
+2. 按业务需求配置相关参数
+
+3. 调用 `startFileTranscriber` 发送非实时语音识别请求，并等待结果返回。
+
+4. 在`onFileTransEventCallback`接口中监听`EVENT_FILE_TRANS_RESULT` 事件，获取最终识别结果。
+
+5. 调用 `release` 释放 SDK 资源
+
+## 请求参数
+
+### 连接与控制参数
+
+通过在[initialize](#initialize)接口的`parameters`参数中传入一个JSON字符串来配置。
+
+\*\*参数示例：\*\*以下为 JSON 字符串示例，参数未完整列出。请按实际需求在编码时补充：
+
+```
+{
+    "url": "wss://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation",
+    "apikey": "st-****",
+    "device_id": "my_device_id",
+    "service_mode": "1"
+}
+```
+
+**参数说明**
+
+| **参数**              | **类型**   | **是否必须** | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                              |
+| ------------------- | -------- | -------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `url`               | `String` | 是        | 服务地址，固定为 `wss://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation`。<br />                                                                                                                                                                                                                                                                                                                                 |
+| `apikey`            | `String` | 是        | API Key。                                                                                                                                                                                                                                                                                                                                                                                                                            |
+| `service_mode`      | `String` | 是        | 运行模式。非实时语音识别固定为 `"1"`。                                                                                                                                                                                                                                                                                                                                                                                                              |
+| `device_id`         | `String` | 是        | 用于标识终端用户的唯一字符串，可设为应用内用户ID或客户端生成的设备唯一标识符。此ID主要用于日志追踪和问题排查。                                                                                                                                                                                                                                                                                                                                                                           |
+| `debug_path`        | `String` | 否        | 日志文件的存储路径。 此参数仅在调用[initialize](#initialize)接口时将`save_log`设为true时生效。此时必须设置日志文件路径，否则将报错。 本地最多保留两个日志文件。                                                                                                                                                                                                                                                                                                                                |
+| `max_log_file_size` | `int`    | 否        | 设定日志文件的最大字节数。 此参数仅在调用[initialize](#initialize)接口时将`save_log`设为true时生效。 默认值：104857600（100 \* 1024 \* 1024 字节, 即 100MiB）。                                                                                                                                                                                                                                                                                                             |
+| `log_track_level`   | `int`    | 否        | 控制通过日志回调（`onFileTransLogTrackCallback`）对外发送的日志内容的过滤级别。 默认值：2。 取值范围： - 0：LOG\_LEVEL\_VERBOSE - 1：LOG\_LEVEL\_DEBUG - 2：LOG\_LEVEL\_INFO - 3：LOG\_LEVEL\_WARNING - 4：LOG\_LEVEL\_ERROR - 5：LOG\_LEVEL\_NONE（表示关闭此功能） 注意：`log_track_level`与`level`（通过[initialize](#initialize)接口设置）共同决定最终回调的日志。一条日志的级别数值必须同时大于或等于`log_track_level`和`level`的值，才会被回调。例如，`log_track_level`设为2 (INFO)，`level`设为3 (WARNING)，则只有WARNING及以上级别（数值>=3）的日志才会被回调。 |
+
+### 语音识别效果参数
+
+通过[startFileTranscriber](#startfiletranscriber)接口配置所有语音识别效果参数。
+
+\*\*参数示例：\*\*以下为 JSON 字符串示例，参数未完整列出。请按实际需求在编码时补充：
+
+```
+{
+  "apikey": "st-****",
+  "messages": [
+    {
+      "content": [
+        {
+          "input_audio": {
+            "data": "{YOUR_AUDIO_URL}"
+          },
+          "type": "input_audio"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "nls_config": {
+    "format": "mp3",
+    "model": "fun-asr-flash-2026-06-15"
+  }
+}
+```
+
+**参数说明**
+
+| **参数**                      | **类型**          | **是否必须** | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+| --------------------------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| `apikey`                    | `string`        | 否        | 如果[连接与控制参数](#连接与控制参数)的`apikey`使用的是[临时API Key](/api-reference/more/generate-a-temporary-api-key)，可在此处进行更新，以免超时失效。                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `nls_config`                | `object`        | 是        | 语音识别核心配置对象，包含模型选择、识别效果控制等关键参数。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| `nls_config.model`          | `string`        | 是        | 指定示例调用的模型。模型信息请参见[支持的模型](/developer-guides/speech/speech-to-text-models)。                                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| `nls_config.format`         | `string`        | 是        | 音频格式。根据实际音频格式填写，支持`wav`、`mp3`、`opus`等。详情请参见[音频规格](/developer-guides/speech/speech-to-text-models#音频规格)。                                                                                                                                                                                                                                                                                                                                                                                                                                                      |
+| `nls_config.sample_rate`    | `string`        | 否        | 音频采样率，单位Hz。例如`16000`表示16kHz采样率。详情请参见[音频规格](/developer-guides/speech/speech-to-text-models#音频规格)。                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| `nls_config.vocabulary_id`  | `string`        | 否        | 预编译热词列表 ID。 需预先调用创建热词列表接口生成，识别时传入该 ID 即可使用列表中的热词。 适用于词汇已知且相对稳定、需要跨请求复用同一词表的场景。 使用方法请参见[预编译热词](/developer-guides/speech/improve-recognition-accuracy#预编译热词)。                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `nls_config.language_hints` | `array[string]` | 否        | 设置待识别语言代码。如果无法提前确定语种，可不设置，模型会自动识别语种。<br />最多支持设置 1 个值，超出时仅前 1 个生效。<br /><ul><li>zh: 中文</li><li>en: 英文</li><li>ja: 日语</li><li>ko：韩语</li><li>vi：越南语</li><li>th：泰语</li><li>id：印尼语</li><li>ms：马来语</li><li>tl：菲律宾语</li><li>hi：印地语</li><li>ar：阿拉伯语</li><li>fr：法语</li><li>de：德语</li><li>es：西班牙语</li><li>pt：葡萄牙语</li><li>ru：俄语</li><li>it：意大利语</li><li>nl：荷兰语</li><li>sv：瑞典语</li><li>da：丹麦语</li><li>fi：芬兰语</li><li>no：挪威语</li><li>el：希腊语</li><li>pl：波兰语</li><li>cs：捷克语</li><li>hu：匈牙利语</li><li>ro：罗马尼亚语</li><li>bg：保加利亚语</li><li>hr：克罗地亚语</li><li>sk：斯洛伐克语</li></ul> |
+| messages                    | `array[object]` | 是        | 消息列表。包含当前待识别的音频，以及可选的对话上下文（用于提升识别效果）。<br />**详见如下说明。**                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       |
+
+**messages参数说明：**
+
+<Tip>
+  上下文功能用于提升专有词汇的识别准确率，使用方法详见[上下文增强](/developer-guides/speech/improve-recognition-accuracy#ctx_enhance_h2)。
+
+  **约束**：上下文消息（`input_text`  和  `text`  类型）各最多 5 条，超出时保留最近的 5 条。每轮上下文文本总长度（`user`  和  `assistant`  的  `text`  字段长度之和）不超过 400 个字符（按字符数计算，每个字符计为 1），超出部分从末尾截断。
+</Tip>
+
+<Tip>
+  携带上下文时，`messages`  中的消息顺序有要求：上下文消息必须按对话轮次排列，每轮中  `user`（`input_text`  类型）必须在对应的  `assistant`（`text`  类型）之前；包含  `input_audio`  的  `user`  消息必须放在  `messages`  数组的最后。
+</Tip>
+
+| **参数**  | **类型**          | **是否必须** | **说明**                                                                                                                                                                   |
+| ------- | --------------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| role    | `string`        | 是        | 消息角色。取值范围：<br /><ul><li>`user`（必选）：用户消息。type为`input_audio`时表示当前待识别的音频；type为`input_text`时表示前几轮的识别结果或领域相关的词表（可选，上下文）。</li><li>`assistant`（可选，上下文）：前几轮大语言模型的回复内容。</li></ul> |
+| content | `array[object]` | 是        | 消息内容列表。详细如下说明。                                                                                                                                                           |
+
+**content参数说明：**
+
+| **参数**            | **类型**   | **是否必须** | **说明**                                                                                                                                                                                                                                                                                                                                                                                                                               |
+| ----------------- | -------- | -------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
+| type              | `string` | 是        | 内容类型。每个请求至少需要一条`input_audio`类型的消息。取值范围：<br /><ul><li>`input_audio`（必选）：当前待识别的音频输入（role为user），需同时传入`input_audio`对象。</li><li>`input_text`（可选，上下文）：前几轮用户语音的识别结果或领域相关的词表（role为user），需同时传入`text`字段。</li><li>`text`（可选，上下文）：前几轮大语言模型的回复内容（role为assistant），需同时传入`text`字段。</li></ul>                                                                                                                                                         |
+| input\_audio      | `object` | 否        | 当`type`为`input_audio`时必填。                                                                                                                                                                                                                                                                                                                                                                                                            |
+| input\_audio.data | string   | 是        | 待识别音频数据。关于支持的音频格式、文件大小限制、时长限制等输入要求，请参见[音频规格](/developer-guides/speech/speech-to-text-models#音频规格)。支持以下两种方式：<br /><ul><li>**音频文件URL**：直接传入可公开访问的音频文件地址。</li><li>**Base64 Data URI**：采用Data URI格式传入Base64编码的音频数据，值由`data:{MIME_TYPE};base64,`前缀与Base64编码的音频数据拼接而成。支持的MIME类型包括`audio/wav`、`audio/mp3`等。</li></ul><br />示例（URL方式）：`https://example.com/audio/sample.wav`<br />示例（Base64方式）：`data:audio/wav;base64,{BASE64_ENCODED_DATA}` |
+| text              | `string` | 否        | 当`type`为`input_text`时，填入前几轮用户语音的识别结果或领域相关的词表；当`type`为`text`时，填入前几轮大语言模型的回复内容。文本按字符数计算，每个字符计为 1。每轮上下文中所有消息的 `text` 字段长度之和不超过 400 个字符，超出部分从末尾截断。                                                                                                                                                                                                                                                                                       |
+
+## 关键接口
+
+### NativeNui
+
+#### initialize
+
+初始化语音识别SDK实例。SDK为单例模式，在调用[release](#release)前禁止重复初始化。
+
+此接口会引起阻塞，应在非UI线程调用。
+
+**方法签名**
+
+```
+public synchronized int initialize(final INativeFileTransCallback callback,
+                                   String parameters,
+                                   final Constants.LogLevel level,
+                                   final boolean save_log)
+```
+
+**参数说明**
+
+| **参数**       | **类型**                     | **说明**                                                                                    |
+| ------------ | -------------------------- | ----------------------------------------------------------------------------------------- |
+| `callback`   | `INativeFileTransCallback` | 事件和数据回调接口的实现。                                                                             |
+| `parameters` | `String`                   | JSON字符串，包含鉴权、连接和调试参数。参见[连接与控制参数](#连接与控制参数)。                                               |
+| `level`      | `Constants.LogLevel`       | 控制SDK自身日志的打印级别。                                                                           |
+| `save_log`   | `boolean`                  | 是否保存本地日志。若为`true`，须在[连接与控制参数](#连接与控制参数)中通过`debug_path`指定路径，并可通过`max_log_file_size`设置文件大小。 |
+
+#### setParams
+
+此接口用于独立设置或更新 `nls_config`  参数。如果所有参数都在[startFileTranscriber](#startfiletranscriber)中一次性提供，则无需调用此方法。
+
+**方法签名**
+
+```
+public synchronized int setParams(String params);
+```
+
+**参数说明**
+
+| **参数**   | **类型**   | **说明**                                                                        |
+| -------- | -------- | ----------------------------------------------------------------------------- |
+| `params` | `String` | [语音识别效果参数](#语音识别效果参数)中的`nls_config`和messages参数。<br /> 示例： <br /> 示例 1 请参见表格下方 |
+
+**示例 1（说明）**：
+
+```json
+{
+  "messages": [
+    {
+      "content": [
+        {
+          "input_audio": {
+            "data": "{YOUR_AUDIO_URL}"
+          },
+          "type": "input_audio"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "nls_config": {
+    "format": "mp3",
+    "model": "fun-asr-flash-2026-06-15"
+  }
+}
+```
+
+#### startFileTranscriber
+
+开始识别。
+
+**方法签名**
+
+```
+public synchronized int startFileTranscriber(String params, byte[ ] task_id)
+```
+
+**参数说明**
+
+| **参数**    | **类型**    | **说明**                                         |
+| --------- | --------- | ---------------------------------------------- |
+| `params`  | `String`  | [语音识别效果参数](#语音识别效果参数)。 示例： <br /> 示例 1 请参见表格下方 |
+| `task_id` | `byte[ ]` | 可不关注，可填null                                    |
+
+**示例 1（说明）**：
+
+```json
+{
+  "apikey": "st-****",
+  "messages": [
+    {
+      "content": [
+        {
+          "input_audio": {
+            "data": "{YOUR_AUDIO_URL}"
+          },
+          "type": "input_audio"
+        }
+      ],
+      "role": "user"
+    }
+  ],
+  "nls_config": {
+    "format": "mp3",
+    "model": "fun-asr-flash-2026-06-15"
+  }
+}
+```
+
+#### queryFileTranscriber
+
+此非实时语音识别功能仅支持同步请求，无需关注此接口。
+
+#### cancelFileTranscriber
+
+立即取消当前任务。
+
+**方法签名**
+
+```
+public synchronized int cancelFileTranscriber(String task_id)
+```
+
+**参数说明**
+
+| **参数**    | **类型**   | **说明**                                     |
+| --------- | -------- | ------------------------------------------ |
+| `task_id` | `String` | 待取消的任务ID。通过EVENT\_FILE\_TRANS\_UPLOADED获取。 |
+
+#### release
+
+释放SDK所有内部资源。此方法调用后，SDK实例将变为不可用状态，如需再次使用，必须重新调用[initialize](#initialize)进行初始化。
+
+**方法签名**
+
+```
+public synchronized int release();
+```
+
+#### GetVersion
+
+获得当前SDK版本信息。
+
+**方法签名**
+
+```
+public synchronized String GetVersion();
+```
+
+**返回值说明**
+
+当前SDK版本信息。
+
+### INativeFileTransCallback：监听回调
+
+#### onFileTransEventCallback：监听事件和语音识别结果
+
+**方法签名**
+
+```
+void onFileTransEventCallback(NuiEvent event, final int resultCode, final int arg2, AsrResult asrResult, String taskId);
+```
+
+**参数说明**
+
+| **参数**       | **类型**      | **说明**                        |
+| ------------ | ----------- | ----------------------------- |
+| `event`      | `NuiEvent`  | 回调事件。                         |
+| `resultCode` | `int`       | 仅在出现 `EVENT_ASR_ERROR` 事件时有效。 |
+| `asrResult`  | `AsrResult` | 语音识别结果。                       |
+| `taskId`     | `String`    | 任务ID。                         |
+| `arg2`       | `int`       | 保留参数。                         |
+
+#### onFileTransLogTrackCallback：监听追踪日志
+
+此回调用于接收 SDK 内部的详细日志，方便进行问题定位和调试。
+
+```
+default void onFileTransLogTrackCallback(Constants.LogLevel level, String log)
+```
+
+### 事件类型
+
+| **事件**                        | **说明**                          |
+| ----------------------------- | ------------------------------- |
+| EVENT\_FILE\_TRANS\_CONNECTED | 连接服务成功。                         |
+| EVENT\_FILE\_TRANS\_UPLOADED  | 上传待识别音频文件成功，此时可获得当前任务的task\_id。 |
+| EVENT\_FILE\_TRANS\_RESULT    | 识别最终结果。                         |
+| EVENT\_ASR\_ERROR             | 语音识别过程中出现错误。                    |

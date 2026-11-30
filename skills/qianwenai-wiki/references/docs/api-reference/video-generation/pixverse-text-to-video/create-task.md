@@ -12,13 +12,16 @@
 
 ## 模型概览
 
-| 模型名                        | 说明                                              |
-| -------------------------- | ----------------------------------------------- |
-| pixverse/pixverse-c1-t2v   | 旗舰动作与特效模型，适合动态镜头、打光等复杂运动场景；通过提示词格式指定镜头类型实现多镜头模式 |
-| pixverse/pixverse-v6-t2v   | 通用高质量模型，适合人像、风景等多种主题；通过 `shot_type` 参数开启多镜头模式   |
-| pixverse/pixverse-v5.6-t2v | 旧版模型，最大分辨率 720P，支持时长 5、8、10 秒                   |
+| 模型名                          | 说明                                              |
+| ---------------------------- | ----------------------------------------------- |
+| pixverse/pixverse-v6-max-t2v | 新一代旗舰模型（推荐），支持最长 15 秒、有声视频与 360P～1080P 多种分辨率    |
+| pixverse/pixverse-c1-t2v     | 旗舰动作与特效模型，适合动态镜头、打光等复杂运动场景；通过提示词格式指定镜头类型实现多镜头模式 |
+| pixverse/pixverse-v6-t2v     | 通用高质量模型，适合人像、风景等多种主题；通过 `shot_type` 参数开启多镜头模式   |
+| pixverse/pixverse-v5.6-t2v   | 旧版模型，最大分辨率 1080P，支持时长 5、8、10 秒（1080P 仅支持 5、8 秒） |
 
 ## 分辨率与时长
+
+**v6-max 模型**：通过 `parameters.resolution`（`360P`、`540P`、`720P`、`1080P`）与 `parameters.aspect_ratio`（默认 `16:9`）确定视频分辨率，无需设置 `size`。resolution 直接影响费用。
 
 **c1 / v6 模型**
 
@@ -36,7 +39,7 @@
 | 360P  | 640\*360、640\*480、640\*640、480\*640、360\*640           | 5、8、10 秒 |
 | 540P  | 1024\*576、1024\*768、1024\*1024、768\*1024、576\*1024     | 5、8、10 秒 |
 | 720P  | 1280\*720、1280\*960、1280\*1280、960\*1280、720\*1280     | 5、8、10 秒 |
-| 1080P | 1808\*1018、1808\*1356、1808\*1808、1356\*1808、1018\*1808 | 5、8 秒    |
+| 1080P | 1920\*1080、1920\*1440、1808\*1808、1440\*1920、1080\*1920 | 5、8 秒    |
 
 ## 多镜头模式
 
@@ -62,7 +65,7 @@ info:
   description: 爱诗 PixVerse 文生视频模型基于文本提示词，生成一段流畅的视频。API 采用异步调用方式：先 POST 创建任务获取 task_id，再 GET 轮询查询任务状态与结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -102,9 +105,29 @@ paths:
                 $ref: "#/components/schemas/DashScopeErrorResponse"
       x-codeSamples:
         - lang: curl
+          label: cURL - 文生视频（v6-max）
+          source: |-
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
+              -H 'X-DashScope-Async: enable' \
+              -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
+              -H 'Content-Type: application/json' \
+              -d '{
+              "model": "pixverse/pixverse-v6-max-t2v",
+              "input": {
+                "prompt": "下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。"
+              },
+              "parameters": {
+                "resolution": "720P",
+                "aspect_ratio": "16:9",
+                "duration": 5,
+                "audio": true,
+                "watermark": true
+              }
+            }'
+        - lang: curl
           label: cURL - 文生视频（c1）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -122,7 +145,7 @@ paths:
         - lang: curl
           label: cURL - 文生视频多镜头（c1，prompt 方式）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -141,7 +164,7 @@ paths:
         - lang: curl
           label: cURL - 文生视频多镜头（v6，shot_type 参数）
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -176,10 +199,12 @@ components:
           type: string
           description: |-
             模型名称。可选值：
+            - `pixverse/pixverse-v6-max-t2v`：新一代旗舰模型，推荐使用
             - `pixverse/pixverse-c1-t2v`：针对打斗、法术特效及高速运动等动态场景
             - `pixverse/pixverse-v6-t2v`：通用场景
             - `pixverse/pixverse-v5.6-t2v`：建议升级至 v6
           enum:
+            - pixverse/pixverse-v6-max-t2v
             - pixverse/pixverse-c1-t2v
             - pixverse/pixverse-v6-t2v
             - pixverse/pixverse-v5.6-t2v
@@ -192,21 +217,41 @@ components:
           properties:
             prompt:
               type: string
-              description: 文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-c1-t2v 和 pixverse-v6-t2v 不超过 5000 个字符，pixverse-v5.6-t2v 不超过 2048 个字符，超过部分会自动截断。
+              description: 文本提示词，用来描述生成视频中期望包含的元素和视觉特点。支持中英文，每个汉字/字母占一个字符。pixverse-v6-max-t2v、pixverse-c1-t2v 和 pixverse-v6-t2v 不超过 5000 个字符，pixverse-v5.6-t2v 不超过 2048 个字符，超过部分会自动截断。
               example: 下着雨，赛博城市里，一只浣熊在栏杆上行走。突然他眼睛发出蓝光，变身成一架高科技无人机，快速飞离画面。
         parameters:
           $ref: "#/components/schemas/PixVerseTextToVideoParameters"
     PixVerseTextToVideoParameters:
       type: object
       required:
-        - size
         - duration
       description: 视频生成参数。如设置视频分辨率、时长、是否生成音频等。
       properties:
+        resolution:
+          type: string
+          description: 生成视频的分辨率档位。使用 `pixverse/pixverse-v6-max-t2v` 时必选；该模型通过 resolution 与 aspect_ratio 确定视频分辨率，无需设置 size。resolution 直接影响费用，请在调用前确认模型价格。
+          enum:
+            - 360P
+            - 540P
+            - 720P
+            - 1080P
+        aspect_ratio:
+          type: string
+          description: 生成视频的宽高比，仅在设置 `resolution` 时生效。
+          enum:
+            - 16:9
+            - 4:3
+            - 1:1
+            - 3:4
+            - 9:16
+            - 3:2
+            - 2:3
+            - 21:9
+          default: 16:9
         size:
           type: string
           description: |-
-            生成视频的分辨率，格式为 `宽*高` 的像素值。size 直接影响费用，请在调用前确认模型价格。
+            生成视频的分辨率，格式为 `宽*高` 的像素值。使用 `pixverse/pixverse-c1-t2v`、`pixverse/pixverse-v6-t2v`、`pixverse/pixverse-v5.6-t2v` 时必选。size 直接影响费用，请在调用前确认模型价格。
 
             **c1 / v6 模型支持的分辨率**（按档位）：
             - 360P：640*360、640*480、640*640、480*640、360*640、640*432、432*640、640*288
@@ -218,13 +263,13 @@ components:
             - 360P：640*360、640*480、640*640、480*640、360*640
             - 540P：1024*576、1024*768、1024*1024、768*1024、576*1024
             - 720P：1280*720、1280*960、1280*1280、960*1280、720*1280
-            - 1080P：1808*1018、1808*1356、1808*1808、1356*1808、1018*1808
+            - 1080P：1920*1080、1920*1440、1808*1808、1440*1920、1080*1920
           example: 1280*720
         duration:
           type: integer
           description: |-
             生成视频的时长，单位为秒。duration 直接影响费用，按秒计费。
-            - pixverse-c1-t2v 和 pixverse-v6-t2v：取值范围 [1, 15] 之间的整数
+            - pixverse-v6-max-t2v、pixverse-c1-t2v 和 pixverse-v6-t2v：取值范围 [1, 15] 之间的整数
             - pixverse-v5.6-t2v：360P/540P/720P 时取值为 5、8、10；1080P 时取值为 5、8
           minimum: 1
           maximum: 15

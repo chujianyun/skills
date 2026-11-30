@@ -70,22 +70,21 @@
 
 ### 支持限流提额的模型
 
-以下模型支持通过控制台申请临时提升频率限制：
+以下模型支持通过工作台申请临时提升频率限制：
 
 - qwen3.6-plus
 - qwen3.6-flash
 - qwen3.5-flash
 - qwen3.5-plus
-- qwen3-vl-flash
 - qwen-plus
 - qwen-plus-latest
-- qwen3-max
+- qwen3.7-max
 - text-embedding-v4
 - qwen3-vl-plus
 - qwen-flash
 
 <Tip>
-  支持限流提额的模型可能会更新，具体以[控制台](https://platform.qianwenai.com/home/settings/rate-limit)展示为准。
+  支持限流提额的模型可能会更新，具体以[工作台](https://platform.qianwenai.com/home/settings/rate-limit)展示为准。
 </Tip>
 
 **限流提额**页面的**申请记录**还展示所有临时提升申请的历史记录，包括每次申请的**提交时间**、**模型代码**和**账号 TPM 上限**。
@@ -118,14 +117,14 @@ import asyncio
 from openai import AsyncOpenAI, APIStatusError
 
 API_KEY = os.getenv("DASHSCOPE_API_KEY")
-MODEL = "qwen-plus-2025-07-28"
+MODEL = "qwen-plus"
 BACKUP_MODEL = "qwen-plus-2025-07-14"
 QUESTION = "Who are you?"
 NUM_REQUESTS = 10
 
 client = AsyncOpenAI(
   api_key=API_KEY,
-  base_url="https://dashscope.aliyuncs.com/compatible-mode/v1"
+  base_url="https://maas.qianwenaiapi.com/compatible-mode/v1"
 )
 
 async def send_request(model):

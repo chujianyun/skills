@@ -7,7 +7,7 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/compatible-mode/v1",
+      "url": "https://maas.qianwenaiapi.com/compatible-mode/v1",
       "description": "DashScope API"
     }
   ],
@@ -58,17 +58,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "from openai import OpenAI\nfrom pathlib import Path\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n)\n\nfile_object = client.files.create(\n  file=Path(\"input.jsonl\"),\n  purpose=\"batch\"\n)\n\nprint(f\"File ID: {file_object.id}\")"
+            "source": "from openai import OpenAI\nfrom pathlib import Path\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nfile_object = client.files.create(\n  file=Path(\"input.jsonl\"),\n  purpose=\"batch\"\n)\n\nprint(f\"File ID: {file_object.id}\")"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\nimport fs from \"fs\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n});\n\nconst fileObject = await client.files.create({\n  file: fs.createReadStream(\"input.jsonl\"),\n  purpose: \"batch\",\n});\n\nconsole.log(`File ID: ${fileObject.id}`);"
+            "source": "import OpenAI from \"openai\";\nimport fs from \"fs\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst fileObject = await client.files.create({\n  file: fs.createReadStream(\"input.jsonl\"),\n  purpose: \"batch\",\n});\n\nconsole.log(`File ID: ${fileObject.id}`);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/compatible-mode/v1/files\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -F 'file=@input.jsonl' \\\n  -F 'purpose=batch'"
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/compatible-mode/v1/files\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -F 'file=@input.jsonl' \\\n  -F 'purpose=batch'"
           }
         ]
       }
@@ -114,17 +114,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n)\n\nbatch = client.batches.create(\n  input_file_id=\"file-abc123\",\n  endpoint=\"/v1/chat/completions\",\n  completion_window=\"24h\"\n)\n\nprint(f\"Batch ID: {batch.id}\")\nprint(f\"Status: {batch.status}\")"
+            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nbatch = client.batches.create(\n  input_file_id=\"file-abc123\",\n  endpoint=\"/v1/chat/completions\",\n  completion_window=\"24h\"\n)\n\nprint(f\"Batch ID: {batch.id}\")\nprint(f\"Status: {batch.status}\")"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n});\n\nconst batch = await client.batches.create({\n  input_file_id: \"file-abc123\",\n  endpoint: \"/v1/chat/completions\",\n  completion_window: \"24h\",\n});\n\nconsole.log(`Batch ID: ${batch.id}`);\nconsole.log(`Status: ${batch.status}`);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst batch = await client.batches.create({\n  input_file_id: \"file-abc123\",\n  endpoint: \"/v1/chat/completions\",\n  completion_window: \"24h\",\n});\n\nconsole.log(`Batch ID: ${batch.id}`);\nconsole.log(`Status: ${batch.status}`);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/compatible-mode/v1/batches\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"input_file_id\": \"file-abc123\",\n    \"endpoint\": \"/v1/chat/completions\",\n    \"completion_window\": \"24h\"\n  }'"
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/compatible-mode/v1/batches\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H \"Content-Type: application/json\" \\\n  -d '{\n    \"input_file_id\": \"file-abc123\",\n    \"endpoint\": \"/v1/chat/completions\",\n    \"completion_window\": \"24h\"\n  }'"
           }
         ]
       },
@@ -222,17 +222,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n)\n\nbatches = client.batches.list(limit=2)\n\nfor batch in batches.data:\n  print(batch.id, batch.status)"
+            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nbatches = client.batches.list(limit=2)\n\nfor batch in batches.data:\n  print(batch.id, batch.status)"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n});\n\nconst batches = await client.batches.list({ limit: 2 });\n\nfor (const batch of batches.data) {\n  console.log(batch.id, batch.status);\n}"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst batches = await client.batches.list({ limit: 2 });\n\nfor (const batch of batches.data) {\n  console.log(batch.id, batch.status);\n}"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl \"https://dashscope.aliyuncs.com/compatible-mode/v1/batches?limit=2\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl \"https://maas.qianwenaiapi.com/compatible-mode/v1/batches?limit=2\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -280,17 +280,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n)\n\nbatch = client.batches.retrieve(batch_id=\"batch_abc123\")\n\nprint(f\"Status: {batch.status}\")\nprint(f\"Output file: {batch.output_file_id}\")\nprint(f\"Error file: {batch.error_file_id}\")"
+            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nbatch = client.batches.retrieve(batch_id=\"batch_abc123\")\n\nprint(f\"Status: {batch.status}\")\nprint(f\"Output file: {batch.output_file_id}\")\nprint(f\"Error file: {batch.error_file_id}\")"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n});\n\nconst batch = await client.batches.retrieve(\"batch_abc123\");\n\nconsole.log(`Status: ${batch.status}`);\nconsole.log(`Output file: ${batch.output_file_id}`);\nconsole.log(`Error file: ${batch.error_file_id}`);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst batch = await client.batches.retrieve(\"batch_abc123\");\n\nconsole.log(`Status: ${batch.status}`);\nconsole.log(`Output file: ${batch.output_file_id}`);\nconsole.log(`Error file: ${batch.error_file_id}`);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET \"https://dashscope.aliyuncs.com/compatible-mode/v1/batches/batch_abc123\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X GET \"https://maas.qianwenaiapi.com/compatible-mode/v1/batches/batch_abc123\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -338,17 +338,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n)\n\nbatch = client.batches.cancel(\"batch_abc123\")\n\nprint(f\"Status: {batch.status}\")"
+            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\nbatch = client.batches.cancel(\"batch_abc123\")\n\nprint(f\"Status: {batch.status}\")"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n});\n\nconst batch = await client.batches.cancel(\"batch_abc123\");\n\nconsole.log(`Status: ${batch.status}`);"
+            "source": "import OpenAI from \"openai\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst batch = await client.batches.cancel(\"batch_abc123\");\n\nconsole.log(`Status: ${batch.status}`);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X POST \"https://dashscope.aliyuncs.com/compatible-mode/v1/batches/batch_abc123/cancel\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
+            "source": "curl -X POST \"https://maas.qianwenaiapi.com/compatible-mode/v1/batches/batch_abc123/cancel\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\""
           }
         ]
       }
@@ -398,17 +398,17 @@
           {
             "lang": "python",
             "label": "Python",
-            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n)\n\n# 下载成功结果\ncontent = client.files.content(\"file-xyz789\")\nprint(content.text[:1000])\ncontent.write_to_file(\"result.jsonl\")\n\n# 下载错误详情（如有）\nerror_content = client.files.content(\"file-err456\")\nerror_content.write_to_file(\"error.jsonl\")"
+            "source": "from openai import OpenAI\nimport os\n\nclient = OpenAI(\n  api_key=os.getenv(\"DASHSCOPE_API_KEY\"),\n  base_url=\"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n)\n\n# 下载成功结果\ncontent = client.files.content(\"file-xyz789\")\nprint(content.text[:1000])\ncontent.write_to_file(\"result.jsonl\")\n\n# 下载错误详情（如有）\nerror_content = client.files.content(\"file-err456\")\nerror_content.write_to_file(\"error.jsonl\")"
           },
           {
             "lang": "javascript",
             "label": "Node.js",
-            "source": "import OpenAI from \"openai\";\nimport fs from \"fs\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://dashscope.aliyuncs.com/compatible-mode/v1\",\n});\n\nconst content = await client.files.content(\"file-xyz789\");\nconst text = await content.text();\nfs.writeFileSync(\"result.jsonl\", text);"
+            "source": "import OpenAI from \"openai\";\nimport fs from \"fs\";\n\nconst client = new OpenAI({\n  apiKey: process.env.DASHSCOPE_API_KEY,\n  baseURL: \"https://maas.qianwenaiapi.com/compatible-mode/v1\",\n});\n\nconst content = await client.files.content(\"file-xyz789\");\nconst text = await content.text();\nfs.writeFileSync(\"result.jsonl\", text);"
           },
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl -X GET \"https://dashscope.aliyuncs.com/compatible-mode/v1/files/file-xyz789/content\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -o result.jsonl"
+            "source": "curl -X GET \"https://maas.qianwenaiapi.com/compatible-mode/v1/files/file-xyz789/content\" \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -o result.jsonl"
           }
         ]
       }

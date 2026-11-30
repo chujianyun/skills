@@ -25,7 +25,7 @@ info:
   description: 使用 Wan 2.7 模型从文本生成视频。提交异步任务后，通过轮询 `GET /tasks/{task_id}` 获取生成结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -67,7 +67,7 @@ paths:
         - lang: curl
           label: cURL - 多镜头叙事
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -87,7 +87,7 @@ paths:
         - lang: curl
           label: cURL - 提供音频文件
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -107,7 +107,7 @@ paths:
         - lang: curl
           label: cURL - 自动配音
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -126,7 +126,7 @@ paths:
         - lang: curl
           label: cURL - 使用负向提示词
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
               -H 'X-DashScope-Async: enable' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
               -H 'Content-Type: application/json' \
@@ -144,80 +144,94 @@ paths:
         - lang: python
           label: Python - 同步调用
           source: |
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
             import os
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
             # 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             def sample_sync_call_t2v():
                 # call sync api, will return the result
                 print('please wait...')
-                rsp = VideoSynthesis.call(api_key=api_key,
-                                          model='wan2.7-t2v-2026-06-12',
-                                          prompt='一幅史诗级可爱的场景。一只小巧可爱的卡通小猫将军，身穿细节精致的金色盔甲，头戴一个稍大的头盔，勇敢地站在悬崖上。他骑着一匹虽小但英勇的战马，说："青海长云暗雪山，孤城遥望玉门关。黄沙百战穿金甲，不破楼兰终不还。"。悬崖下方，一支由老鼠组成的、数量庞大、无穷无尽的军队正带着临时制作的武器向前冲锋。这是一个戏剧性的、大规模的战斗场景，灵感来自中国古代的战争史诗。远处的雪山上空，天空乌云密布。整体氛围是"可爱"与"霸气"的搞笑和史诗般的融合。',
-                                          audio_url='https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250923/hbiayh/%E4%BB%8E%E5%86%9B%E8%A1%8C.mp3',
-                                          resolution='720P',
-                                          ratio='16:9',
-                                          duration=10,
-                                          negative_prompt="",
-                                          prompt_extend=True,
-                                          watermark=False,
-                                          seed=12345)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.video_url)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    # generate 为一步式调用（提交任务并等待完成），返回已完成的 Job
+                    # audio_url / negative_prompt 为 input 段字段，不在具名签名内，经 extra_input 透传
+                    job = client.videos.generate(
+                        model='wan2.7-t2v-2026-06-12',
+                        prompt='一幅史诗级可爱的场景。一只小巧可爱的卡通小猫将军，身穿细节精致的金色盔甲，头戴一个稍大的头盔，勇敢地站在悬崖上。他骑着一匹虽小但英勇的战马，说："青海长云暗雪山，孤城遥望玉门关。黄沙百战穿金甲，不破楼兰终不还。"。悬崖下方，一支由老鼠组成的、数量庞大、无穷无尽的军队正带着临时制作的武器向前冲锋。这是一个戏剧性的、大规模的战斗场景，灵感来自中国古代的战争史诗。远处的雪山上空，天空乌云密布。整体氛围是"可爱"与"霸气"的搞笑和史诗般的融合。',
+                        extra_input={'audio_url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250923/hbiayh/%E4%BB%8E%E5%86%9B%E8%A1%8C.mp3',
+                                     'negative_prompt': ""},
+                        resolution='720P',
+                        ratio='16:9',
+                        duration=10,
+                        prompt_extend=True,
+                        watermark=False,
+                        seed=12345)
+                    print(job)
+                    print(job.video_url)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
             if __name__ == '__main__':
                 sample_sync_call_t2v()
         - lang: python
           label: Python - 异步调用
           source: |-
-            from http import HTTPStatus
-            from dashscope import VideoSynthesis
             import dashscope
             import os
-            dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
+            from dashscope import DashScopeError
             # 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
-            api_key = os.getenv("DASHSCOPE_API_KEY")
+            client = dashscope.Client(
+                api_key=os.getenv("DASHSCOPE_API_KEY"),
+                base_url="https://maas.qianwenaiapi.com/api/v1",
+            )
             def sample_async_call_t2v():
                 # call async api, will return the task information
                 # you can get task status with the returned task id.
-                rsp = VideoSynthesis.async_call(api_key=api_key,
-                                                model='wan2.7-t2v-2026-06-12',
-                                                prompt='一幅史诗级可爱的场景。一只小巧可爱的卡通小猫将军，身穿细节精致的金色盔甲，头戴一个稍大的头盔，勇敢地站在悬崖上。他骑着一匹虽小但英勇的战马，说："青海长云暗雪山，孤城遥望玉门关。黄沙百战穿金甲，不破楼兰终不还。"。悬崖下方，一支由老鼠组成的、数量庞大、无穷无尽的军队正带着临时制作的武器向前冲锋。这是一个戏剧性的、大规模的战斗场景，灵感来自中国古代的战争史诗。远处的雪山上空，天空乌云密布。整体氛围是"可爱"与"霸气"的搞笑和史诗般的融合。',
-                                                audio_url='https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250923/hbiayh/%E4%BB%8E%E5%86%9B%E8%A1%8C.mp3',
-                                                resolution='720P',
-                                                ratio='16:9',
-                                                duration=10,
-                                                negative_prompt="",
-                                                prompt_extend=True,
-                                                watermark=False,
-                                                seed=12345)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print("task_id: %s" % rsp.output.task_id)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    # audio_url / negative_prompt 为 input 段字段，不在具名签名内，经 extra_input 透传
+                    job = client.videos.jobs.create(
+                        model='wan2.7-t2v-2026-06-12',
+                        prompt='一幅史诗级可爱的场景。一只小巧可爱的卡通小猫将军，身穿细节精致的金色盔甲，头戴一个稍大的头盔，勇敢地站在悬崖上。他骑着一匹虽小但英勇的战马，说："青海长云暗雪山，孤城遥望玉门关。黄沙百战穿金甲，不破楼兰终不还。"。悬崖下方，一支由老鼠组成的、数量庞大、无穷无尽的军队正带着临时制作的武器向前冲锋。这是一个戏剧性的、大规模的战斗场景，灵感来自中国古代的战争史诗。远处的雪山上空，天空乌云密布。整体氛围是"可爱"与"霸气"的搞笑和史诗般的融合。',
+                        extra_input={'audio_url': 'https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250923/hbiayh/%E4%BB%8E%E5%86%9B%E8%A1%8C.mp3',
+                                     'negative_prompt': ""},
+                        resolution='720P',
+                        ratio='16:9',
+                        duration=10,
+                        prompt_extend=True,
+                        watermark=False,
+                        seed=12345)
+                    print(job)
+                    print("task_id: %s" % job.task_id)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
+                    return
                 # get the task information include the task status.
-                status = VideoSynthesis.fetch(task=rsp, api_key=api_key)
-                if status.status_code == HTTPStatus.OK:
-                    print(status.output.task_status)  # check the task status
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (status.status_code, status.code, status.message))
+                try:
+                    snapshot = client.videos.jobs.fetch(job.task_id)
+                    print(snapshot.status)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
                 # wait the task complete, will call fetch interval, and check it's in finished status.
-                rsp = VideoSynthesis.wait(task=rsp, api_key=api_key)
-                print(rsp)
-                if rsp.status_code == HTTPStatus.OK:
-                    print(rsp.output.video_url)
-                else:
-                    print('Failed, status_code: %s, code: %s, message: %s' %
-                          (rsp.status_code, rsp.code, rsp.message))
+                try:
+                    done = client.videos.jobs.wait(job)
+                    print(done)
+                    print(done.video_url)
+                except DashScopeError as e:
+                    print(f"HTTP返回码：{e.status_code}")
+                    print(f"错误码：{e.code}")
+                    print(f"错误信息：{e.message}")
+                    print("请参考文档：/api-reference/preparation/error-messages")
             if __name__ == '__main__':
                 sample_async_call_t2v()
         - lang: java
@@ -236,7 +250,7 @@ paths:
             import java.util.Map;
             public class Text2Video {
                 static {
-                            Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                            Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
                 // 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
                     public static String apiKey = System.getenv("DASHSCOPE_API_KEY");
@@ -289,7 +303,7 @@ paths:
             import java.util.Map;
             public class Text2Video {
                 static {
-                            Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
+                            Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
                 }
                 // 若没有配置环境变量，请用API Key将下行替换为：api_key="sk-xxx"
                     public static String apiKey = System.getenv("DASHSCOPE_API_KEY");

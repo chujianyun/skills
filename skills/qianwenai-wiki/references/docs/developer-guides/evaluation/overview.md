@@ -6,7 +6,7 @@
 
 > 通过千问AI平台的模型评测功能，从多维度量化模型表现，支持 LLM 自动打分与人工标注两种方式。
 
-模型评测用于从多维度量化模型的输出质量。您可以在[模型评测](https://platform.qianwenai.com/home/model-production/evaluations/tasks)控制台页面创建评测维度和评测任务。
+模型评测用于从多维度量化模型的输出质量。您可以在[模型评测](https://platform.qianwenai.com/home/model-production/evaluations/tasks)工作台页面创建评测维度和评测任务。
 
 ## 核心概念
 

@@ -8,442 +8,502 @@
 
 OpenCode 是一款终端 AI 编程工具，可以通过按量计费、Token Plan 个人版或 Token Plan 团队版接入千问AI平台。
 
-## 安装 OpenCode
-
-1. 安装 [Node.js](https://nodejs.org/en/download/)（v18.0 或更高版本）。
-
-2. 在终端中执行以下命令安装 OpenCode：
-
-```bash
-npm install -g opencode-ai
-```
-
-运行以下命令验证安装。若有版本号输出，则表示安装成功。
-
-```bash
-opencode -v
-```
-
-## 配置接入凭证
-
-使用文本编辑器打开：
-
-- macOS / Linux：`~/.config/opencode/opencode.json`
-- Windows：`C:\Users\<用户名>\.config\opencode\opencode.json`
-
-根据所选方案写入对应配置：
-
-- **Token Plan 个人版**：个人订阅，按 token 消耗抵扣 Credits。
-- **Token Plan 团队版**：按坐席订阅，按 token 消耗抵扣 Credits。
-- **按量计费**：按实际调用量后付费。
-
-### Token Plan 个人版
-
-需先购买 Token Plan 个人版套餐且套餐处于有效期内。可在 [Token Plan 个人版页面](https://platform.qianwenai.com/pricing/token-plan) 购买套餐。
-
-将 `YOUR_API_KEY` 替换为 Token Plan 个人版专属 [API Key](https://platform.qianwenai.com/pricing/token-plan)。可用模型请参考 Token Plan 个人版[支持的模型](/token-plan/overview)。
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "bailian-token-plan-personal": {
-      "npm": "@ai-sdk/anthropic",
-      "name": "Alibaba Cloud Model Studio",
-      "options": {
-        "baseURL": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic/v1",
-        "apiKey": "YOUR_API_KEY"
-      },
-      "models": {
-        "qwen3.8-max": {
-          "name": "Qwen3.8 Max",
-          "reasoning": true,
-          "limit": {
-            "context": 983616,
-            "output": 131072
-          },
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "effort": "xhigh"
-          }
-        },
-        "qwen3.7-max": {
-          "name": "Qwen3.7 Max",
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.7-plus": {
-          "name": "Qwen3.7 Plus",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.6-plus": {
-          "name": "Qwen3.6 Plus",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.6-flash": {
-          "name": "Qwen3.6 Flash",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        }
-      }
-    }
-  }
-}
-```
-
-<Warning>
-  **qwen3.8-max 思考模式说明**：
-
-  - thinking：支持开启和关闭（混合思考模式）。
-  - temperature：思考模式下默认值为 0.6；传入值小于 0.6 时自动调整为 0.6。
-  - reasoning\_effort：控制推理深度，可选 xhigh、medium、low，默认 xhigh。
-</Warning>
-
-### Token Plan 团队版
-
-需先购买 Token Plan 团队版套餐且套餐处于有效期内。可在 [Token Plan 团队版页面](https://platform.qianwenai.com/pricing/token-plan) 购买套餐。
-
-将 `YOUR_API_KEY` 替换为 Token Plan 团队版专属 [API Key](/token-plan/overview)。可用模型请参考 Token Plan 团队版[支持的模型](/token-plan/overview)。
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "bailian-token-plan": {
-      "npm": "@ai-sdk/anthropic",
-      "name": "Alibaba Cloud Model Studio",
-      "options": {
-        "baseURL": "https://token-plan.cn-beijing.maas.aliyuncs.com/apps/anthropic/v1",
-        "apiKey": "YOUR_API_KEY"
-      },
-      "models": {
-        "qwen3.8-max": {
-          "name": "Qwen3.8 Max",
-          "reasoning": true,
-          "limit": {
-            "context": 983616,
-            "output": 131072
-          },
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "effort": "xhigh"
-          }
-        },
-        "qwen3.7-max": {
-          "name": "Qwen3.7 Max",
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.7-plus": {
-          "name": "Qwen3.7 Plus",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.6-plus": {
-          "name": "Qwen3.6 Plus",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.6-flash": {
-          "name": "Qwen3.6 Flash",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "deepseek-v4-pro": {
-          "name": "DeepSeek V4 Pro"
-        },
-        "deepseek-v4-pro-0813": {
-          "name": "DeepSeek V4 Pro 0813"
-        },
-        "deepseek-v4-flash": {
-          "name": "DeepSeek V4 Flash"
-        },
-        "deepseek-v4-flash-0731": {
-          "name": "DeepSeek V4 Flash 0731"
-        },
-        "deepseek-v3.2": {
-          "name": "DeepSeek V3.2"
-        },
-        "kimi-k2.7-code": {
-          "name": "Kimi K2.7 Code",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "kimi-k2.6": {
-          "name": "Kimi K2.6",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "kimi-k2.5": {
-          "name": "Kimi K2.5",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "glm-5.2": {
-          "name": "GLM-5.2",
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "glm-5.1": {
-          "name": "GLM-5.1",
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "glm-5": {
-          "name": "GLM-5",
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "MiniMax-M2.5": {
-          "name": "MiniMax M2.5"
-        }
-      }
-    }
-  }
-}
-```
-
-<Warning>
-  **qwen3.8-max 思考模式说明**：
-
-  - thinking：支持开启和关闭（混合思考模式）。
-  - temperature：思考模式下默认值为 0.6；传入值小于 0.6 时自动调整为 0.6。
-  - reasoning\_effort：控制推理深度，可选 xhigh、medium、low，默认 xhigh。
-</Warning>
-
-### 按量计费
-
-将 `YOUR_API_KEY` 替换为千问AI平台 [API Key](/developer-guides/administration/api-keys)。可用模型请参考 [Anthropic 兼容 API](/api-reference/chat/anthropic)。
-
-```json
-{
-  "$schema": "https://opencode.ai/config.json",
-  "provider": {
-    "bailian-payg": {
-      "npm": "@ai-sdk/anthropic",
-      "name": "Alibaba Cloud Model Studio",
-      "options": {
-        "baseURL": "https://dashscope.aliyuncs.com/apps/anthropic/v1",
-        "apiKey": "YOUR_API_KEY"
-      },
-      "models": {
-        "qwen3.7-max": {
-          "name": "Qwen3.7 Max",
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.7-plus": {
-          "name": "Qwen3.7 Plus",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "qwen3.6-plus": {
-          "name": "Qwen3.6 Plus",
-          "modalities": {
-            "input": ["text", "image"],
-            "output": ["text"]
-          },
-          "options": {
-            "thinking": {
-              "type": "enabled",
-              "budgetTokens": 8192
-            }
-          }
-        },
-        "deepseek-v3.2": {
-          "name": "DeepSeek V3.2"
-        }
-      }
-    }
-  }
-}
-```
-
-## 验证配置
-
-保存配置后，重启 OpenCode，输入 `/models`，搜索 `Alibaba Cloud Model Studio`，选择需要使用的模型即可开始对话。
-
 <Note>
-  图像生成模型需通过 Agent 接入，参见[接入图像生成模型](#接入图像生成模型)。
+  使用 qwen4-max 时，单次输出上限默认 32000，需要更长输出可设置 `OPENCODE_EXPERIMENTAL_OUTPUT_TOKEN_MAX`。qwen4-max 的上下文长度为 1M Token；非思考模式最大输出 131,072 Token，思考与最终回答合计最大 262,144 Token；默认 reasoning\_effort=high，thinking\_budget=131072。
 </Note>
 
-## 接入图像生成模型
+## 快速开始 <span id="oc-config-h" />
 
-通过 OpenCode 的 Agent 机制，可以调用 Token Plan 团队版的图像生成模型（qwen-image-2.0、wan2.7-image 等）。
+<Steps>
+  <Step title="安装 OpenCode">
+    安装 [Node.js](https://nodejs.org/en/download/)（v18.0 或更高版本）。在终端中执行以下命令安装 OpenCode：
 
-### 步骤一：创建 Agent
+    ```bash
+    npm install -g opencode-ai
+    ```
 
-在项目根目录创建 `.opencode/agents/text-to-image.md`，写入以下内容：
+    运行以下命令验证安装。若有版本号输出，则表示安装成功。
 
-````
----
-description: "调用 Token Plan 文生图模型，根据文字描述生成图像。当要求画图、生成图片时使用。"
-mode: subagent
-tools:
-  bash: true
-  write: false
-  edit: false
----
-根据文字描述调用 Token Plan 文生图 API 生成图像。
+    ```bash
+    opencode -v
+    ```
+  </Step>
 
-## 执行步骤
+  <Step title="打开或新建配置文件">
+    - macOS / Linux：`~/.config/opencode/opencode.json`
+    - Windows：`C:\Users\<用户名>\.config\opencode\opencode.json`
+  </Step>
 
-1. 从用户输入中提取 prompt（图像描述）、model（默认 qwen-image-2.0）、size（默认 1024*1024）。
+  <Step title="写入配置">
+    根据所选方案写入对应配置：
 
-2. 使用 bash 执行 curl 命令生成图像：
+    <Tabs>
+      <Tab title="Token Plan 个人版">
+        需先购买 Token Plan 个人版套餐且套餐处于有效期内。可在 [Token Plan 个人版页面](https://platform.qianwenai.com/pricing/token-plan) 购买套餐。
 
-```bash
-RESPONSE=$(curl -s -X POST "https://token-plan.cn-beijing.maas.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation" \
-  -H "Authorization: Bearer $TOKEN_PLAN_API_KEY" \
-  -H "Content-Type: application/json" \
-  -d '{"model":"<模型>","input":{"messages":[{"role":"user","content":[{"text":"<prompt>"}]}]},"parameters":{"size":"<尺寸>"}}')
-echo "$RESPONSE"
-```
+        将 `YOUR_API_KEY` 替换为 Token Plan 个人版专属 [API Key](https://platform.qianwenai.com/home/api-keys)。可用模型请参考 Token Plan 个人版[支持的模型](/token-plan/personal/token-plan-personal-overview#tppo-h-models)。
 
-3. 从返回 JSON 中提取 output.choices[*].message.content[*].image 的 URL，下载到当前目录。
+        ```json
+        {
+          "$schema": "https://opencode.ai/config.json",
+          "provider": {
+            "qianwen-token-plan-personal": {
+              "npm": "@ai-sdk/anthropic",
+              "name": "Qianwen AI Platform",
+              "options": {
+                "baseURL": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1",
+                "apiKey": "YOUR_API_KEY"
+              },
+              "models": {
+                "auto": {
+                  "name": "Auto",
+                  "modalities": {
+                    "input": ["text"],
+                    "output": ["text"]
+                  }
+                },
+                "qwen4-max": {
+                  "name": "Qwen4 Max",
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "limit": {
+                    "context": 1000000,
+                    "output": 262144
+                  }
+                },
+                "qwen3.8-max": {
+                  "name": "Qwen3.8 Max",
+                  "reasoning": true,
+                  "limit": {
+                    "context": 983616,
+                    "output": 131072
+                  },
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "effort": "xhigh"
+                  }
+                },
+                "qwen3.8-flash": {
+                  "name": "Qwen3.8 Flash",
+                  "reasoning": true,
+                  "limit": {
+                    "context": 983616,
+                    "output": 131072
+                  },
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "effort": "xhigh"
+                  }
+                },
+                "qwen3.7-max": {
+                  "name": "Qwen3.7 Max",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "qwen3.7-plus": {
+                  "name": "Qwen3.7 Plus",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "qwen3.6-flash": {
+                  "name": "Qwen3.6 Flash",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "glm-5.3": {
+                  "name": "GLM-5.3",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "glm-5.2": {
+                  "name": "GLM-5.2",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "deepseek-v4-pro": {
+                  "name": "DeepSeek V4 Pro"
+                },
+                "deepseek-v4-pro-0813": {
+                  "name": "DeepSeek V4 Pro 0813"
+                },
+                "deepseek-v4-flash-0731": {
+                  "name": "DeepSeek V4 Flash 0731"
+                },
+                "deepseek-v4.1-flash": {
+                  "name": "DeepSeek V4.1 Flash"
+                },
+                "deepseek-v4.1-flash-1017": {
+                  "name": "DeepSeek V4.1 Flash 1017"
+                }
+              }
+            }
+          }
+        }
+        ```
+      </Tab>
 
-4. 返回图片文件路径。
+      <Tab title="Token Plan 团队版">
+        需先购买 Token Plan 团队版套餐且套餐处于有效期内。可在 [Token Plan 团队版页面](https://platform.qianwenai.com/pricing/token-plan) 购买套餐。
 
-## 可用模型
-- qwen-image-2.0（默认）— 通用，擅长中文文本渲染
-- qwen-image-2.0-pro — 质量更高
-- wan2.7-image — 多风格，默认出 4 张
-- wan2.7-image-pro — 支持 4K
+        将 `YOUR_API_KEY` 替换为 Token Plan 团队版专属 [API Key](https://platform.qianwenai.com/home/api-keys)。可用模型请参考 Token Plan 团队版[支持的模型](/token-plan/team/token-plan-team-overview#tpto-h-models)。
 
-## 可用尺寸
-1024*1024、720*1280、1280*720
-````
+        ```json
+        {
+          "$schema": "https://opencode.ai/config.json",
+          "provider": {
+            "qianwen-token-plan": {
+              "npm": "@ai-sdk/anthropic",
+              "name": "Qianwen AI Platform",
+              "options": {
+                "baseURL": "https://token-plan.maas.qianwenaiapi.com/apps/anthropic/v1",
+                "apiKey": "YOUR_API_KEY"
+              },
+              "models": {
+                "auto": {
+                  "name": "Auto",
+                  "modalities": {
+                    "input": ["text"],
+                    "output": ["text"]
+                  }
+                },
+                "qwen4-max": {
+                  "name": "Qwen4 Max",
+                  "modalities": {
+                    "input": [
+                      "text",
+                      "image"
+                    ],
+                    "output": [
+                      "text"
+                    ]
+                  },
+                  "limit": {
+                    "context": 1000000,
+                    "output": 262144
+                  }
+                },
+                "qwen3.8-max": {
+                  "name": "Qwen3.8 Max",
+                  "reasoning": true,
+                  "limit": {
+                    "context": 983616,
+                    "output": 131072
+                  },
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "effort": "xhigh"
+                  }
+                },
+                "qwen3.8-flash": {
+                  "name": "Qwen3.8 Flash",
+                  "reasoning": true,
+                  "limit": {
+                    "context": 983616,
+                    "output": 131072
+                  },
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "effort": "xhigh"
+                  }
+                },
+                "qwen3.7-max": {
+                  "name": "Qwen3.7 Max",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "qwen3.7-plus": {
+                  "name": "Qwen3.7 Plus",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "qwen3.6-plus": {
+                  "name": "Qwen3.6 Plus",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "qwen3.6-flash": {
+                  "name": "Qwen3.6 Flash",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "deepseek-v4-pro": {
+                  "name": "DeepSeek V4 Pro"
+                },
+                "deepseek-v4-pro-0813": {
+                  "name": "DeepSeek V4 Pro 0813"
+                },
+                "deepseek-v4-flash-0731": {
+                  "name": "DeepSeek V4 Flash 0731"
+                },
+                "deepseek-v4.1-flash": {
+                  "name": "DeepSeek V4.1 Flash"
+                },
+                "deepseek-v4.1-flash-1017": {
+                  "name": "DeepSeek V4.1 Flash 1017"
+                },
+                "kimi-k2.7-code": {
+                  "name": "Kimi K2.7 Code",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "kimi-k2.6": {
+                  "name": "Kimi K2.6",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "kimi-k2.5": {
+                  "name": "Kimi K2.5",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "glm-5.3": {
+                  "name": "GLM-5.3",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "glm-5.2": {
+                  "name": "GLM-5.2",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "glm-5.1": {
+                  "name": "GLM-5.1",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "glm-5": {
+                  "name": "GLM-5",
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "MiniMax-M2.5": {
+                  "name": "MiniMax M2.5"
+                }
+              }
+            }
+          }
+        }
+        ```
+      </Tab>
 
-### 步骤二：配置环境变量
+      <Tab title="按量计费">
+        将 `YOUR_API_KEY` 替换为千问AI平台 [API Key](/developer-guides/administration/api-keys)。可用模型请参考 [Anthropic 兼容 API](/api-reference/chat/anthropic)。
 
-确保环境变量 `TOKEN_PLAN_API_KEY` 已设置为 Token Plan 团队版专属 API Key。可在 shell 配置文件（如 `~/.bashrc` 或 `~/.zshrc`）中添加：
+        ```json
+        {
+          "$schema": "https://opencode.ai/config.json",
+          "provider": {
+            "qianwen": {
+              "npm": "@ai-sdk/anthropic",
+              "name": "Qianwen AI Platform",
+              "options": {
+                "baseURL": "https://maas.qianwenaiapi.com/apps/anthropic/v1",
+                "apiKey": "YOUR_API_KEY"
+              },
+              "models": {
+                "qwen3.8-max": {
+                  "name": "Qwen3.8 Max",
+                  "reasoning": true,
+                  "limit": {
+                    "context": 983616,
+                    "output": 131072
+                  },
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "effort": "xhigh"
+                  }
+                },
+                "qwen3.7-plus": {
+                  "name": "Qwen3.7 Plus",
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "thinking": {
+                      "type": "enabled",
+                      "budgetTokens": 8192
+                    }
+                  }
+                },
+                "qwen3.8-flash": {
+                  "name": "Qwen3.8 Flash",
+                  "reasoning": true,
+                  "limit": {
+                    "context": 983616,
+                    "output": 131072
+                  },
+                  "modalities": {
+                    "input": ["text", "image"],
+                    "output": ["text"]
+                  },
+                  "options": {
+                    "effort": "xhigh"
+                  }
+                },
+                "deepseek-v4-pro-0813": {
+                  "name": "DeepSeek V4 Pro 0813"
+                },
+                "deepseek-v4.1-flash": {
+                  "name": "DeepSeek V4.1 Flash"
+                }
+              }
+            }
+          }
+        }
+        ```
 
-```bash
-export TOKEN_PLAN_API_KEY="REDACTED"
-```
+        如需添加[其他模型](/api-reference/chat/anthropic)，在 `models` 中以相同格式追加即可。
+      </Tab>
+    </Tabs>
+  </Step>
 
-### 步骤三：使用
+  <Step title="验证">
+    <span id="oc-verify-h" />
 
-在 OpenCode 中直接描述需要生成的图像（如"画一只猫"），OpenCode 会自动调用该 Agent。
+    保存配置后，重启 OpenCode，输入 `/models`，搜索 `Qianwen AI Platform`，选择需要使用的模型即可开始对话。
 
-## 常见问题
+    也可以运行以下命令验证配置是否生效：
 
-### 错误码
+    ```bash
+    opencode run "你好"
+    ```
+  </Step>
+</Steps>
+
+## 错误码 <span id="oc-faq-error-h3" />
 
 配置过程中遇到报错，请参考对应计费方案的常见问题文档：
 
+- Token Plan：[Token Plan 常见问题](/token-plan/token-plan-faq)
 - 按量计费：[错误码排查](/api-reference/preparation/error-messages)
-- Token Plan 个人版：[Token Plan 个人版常见问题](/token-plan/faq)
-- Token Plan 团队版：[Token Plan 团队版常见问题](/token-plan/faq)
+
+## 常见问题 <span id="oc-faq-h" />
+
+<AccordionGroup>
+  <Accordion title="模型列表中没有需要的模型">
+    先升级 OpenCode 到最新版本，再运行 `/models` 查看。仍没有时，可在 `opencode.json` 中自定义 provider 并添加模型。
+  </Accordion>
+
+  <Accordion title="调用时返回 401 Unauthorized">
+    API Key 与所选方案不匹配，或使用了其他计费方案的 Key。确认配置中的 `apiKey` 与所选计费方案对应，并重新保存配置。
+  </Accordion>
+</AccordionGroup>

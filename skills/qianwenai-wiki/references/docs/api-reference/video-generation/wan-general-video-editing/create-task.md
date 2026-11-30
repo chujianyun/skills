@@ -17,7 +17,7 @@ info:
   description: Wan 统一视频编辑 API，支持多模态输入（文本、图像、视频），提供五大核心能力：多图参考、视频重绘、局部编辑、视频续写和画面扩展。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -59,7 +59,7 @@ paths:
         - lang: curl
           label: cURL - 多图参考
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -86,7 +86,7 @@ paths:
             import requests
             import time
 
-            BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+            BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
             API_KEY = os.getenv("DASHSCOPE_API_KEY", "YOUR_API_KEY")
             headers = {"X-DashScope-Async": "enable", "Authorization": f"Bearer {API_KEY}", "Content-Type": "application/json"}
 
@@ -156,7 +156,7 @@ paths:
             import java.util.Map;
 
             public class VideoSynthesis {
-              static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+              static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
               static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
               private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -307,7 +307,7 @@ paths:
         - lang: curl
           label: cURL - 视频重绘
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -330,7 +330,7 @@ paths:
             import requests
             import time
 
-            BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+            BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
             API_KEY = os.getenv("DASHSCOPE_API_KEY", "YOUR_API_KEY")
 
             def create_task():
@@ -399,7 +399,7 @@ paths:
             import java.util.Map;
 
             public class VideoRepainting {
-              static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+              static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
               static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
               private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -513,7 +513,7 @@ paths:
         - lang: curl
           label: cURL - 局部编辑
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -539,7 +539,7 @@ paths:
             import requests
             import time
 
-            BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+            BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
             API_KEY = os.getenv("DASHSCOPE_API_KEY", "YOUR_API_KEY")
 
             def create_task():
@@ -611,7 +611,7 @@ paths:
             import java.util.Map;
 
             public class VideoRegionalEdit {
-              static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+              static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
               static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
               private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -716,7 +716,7 @@ paths:
         - lang: curl
           label: cURL - 视频续写
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -738,7 +738,7 @@ paths:
             import requests
             import time
 
-            BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+            BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
             API_KEY = os.getenv("DASHSCOPE_API_KEY", "YOUR_API_KEY")
 
             def create_task():
@@ -806,7 +806,7 @@ paths:
             import java.util.Map;
 
             public class VideoExtension {
-              static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+              static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
               static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
               private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 
@@ -907,7 +907,7 @@ paths:
         - lang: curl
           label: cURL - 画面扩展
           source: |-
-            curl --location 'https://dashscope.aliyuncs.com/api/v1/services/aigc/video-generation/video-synthesis' \
+            curl --location 'https://maas.qianwenaiapi.com/api/v1/services/aigc/video-generation/video-synthesis' \
             --header 'X-DashScope-Async: enable' \
             --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
             --header 'Content-Type: application/json' \
@@ -933,7 +933,7 @@ paths:
             import requests
             import time
 
-            BASE_URL = "https://dashscope.aliyuncs.com/api/v1"
+            BASE_URL = "https://maas.qianwenaiapi.com/api/v1"
             API_KEY = os.getenv("DASHSCOPE_API_KEY", "YOUR_API_KEY")
 
             def create_task():
@@ -1005,7 +1005,7 @@ paths:
             import java.util.Map;
 
             public class VideoOutpainting {
-              static final String BASE_URL = "https://dashscope.aliyuncs.com/api/v1";
+              static final String BASE_URL = "https://maas.qianwenaiapi.com/api/v1";
               static final String API_KEY = System.getenv("DASHSCOPE_API_KEY");
               private static final Map<String, String> COMMON_HEADERS = new HashMap<>();
 

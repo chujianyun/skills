@@ -4,439 +4,793 @@
 
 # 提升识别准确率
 
-> 通过预编译热词、即时热词和上下文增强提升语音识别准确率。
+> 通过热词（即时热词、预编译热词）和上下文增强，改善人名、产品名、行业术语等词汇的语音识别效果。
 
-部分业务词汇（如产品名、专有名词、行业术语）不在模型通用词表中，识别准确率较低。千问AI平台语音识别提供预编译热词、即时热词和上下文增强三种方式，提升这类词汇的识别效果。
+## 选择优化方式 <span id="hw01_intro_h2" /> <span id="hw01_compare_h3" />
 
-### 预编译热词、即时热词与上下文增强的区别
+人名、产品名和行业术语可能与常用词发音相近，识别时容易出现同音字或词语错误。热词和上下文增强可为模型补充这些词汇的准确写法或相关背景，帮助改善识别效果。
 
-自定义热词分为预编译热词和即时热词两种。下表对比三种方式的差异，适用模型和接口不同：
+选择优化方式时，先看业务已有的信息：有明确的术语清单，可使用热词；已有对话历史或业务说明，可使用上下文增强。热词再按词表是否需要跨请求复用，分为即时热词和预编译热词。使用前确认[支持的模型](/developer-guides/speech/improve-recognition-accuracy#支持的模型)。
 
-| 维度   | 预编译热词                            | 即时热词                                | 上下文增强                                                        |
-| ---- | -------------------------------- | ----------------------------------- | ------------------------------------------------------------ |
-| 原理   | 预先创建带权重的词汇表，模型在解码时提升匹配概率         | 请求中直接携带带权重的热词，模型在解码时提升匹配概率          | 传入对话历史或领域语料，模型利用上下文修正识别结果                                    |
-| 适用模型 | 参见[预编译热词](#预编译热词)                | 参见[即时热词](#即时热词)                     | 参见[上下文增强](#上下文增强)                                            |
-| 适用场景 | 词汇已知且相对稳定，需要跨请求复用同一词表（如产品名、医学术语） | 临时性、会话级别的热词，无需跨请求复用（如单次会话中的人名、临时术语） | 词汇随对话动态变化，或需要通过上下文帮助模型理解专有名词（如会议纪要中的参会人、客服对话中的业务术语）          |
-| 配置方式 | 预先创建热词列表，调用时传入列表 ID              | 请求中直接传入 `vocabulary` 键值对，无需创建列表     | 每次请求时传入对话历史或领域文本。非实时通过 `input.messages`，实时通过 `input.context` |
+| **方式**                                                                 | **适用情况**                               | **使用方法**                                                                    |
+| ---------------------------------------------------------------------- | -------------------------------------- | --------------------------------------------------------------------------- |
+| [即时热词](/developer-guides/speech/improve-recognition-accuracy#即时热词)     | 待识别的人名、产品名等随请求变化，或只有少量临时术语，不需要保存和管理词表。 | 在每次识别请求中直接传入“词语：权重”对象。应用需准备待识别词语的准确写法，可通过权重调整模型对这些词语的偏好。                    |
+| [预编译热词](/developer-guides/speech/improve-recognition-accuracy#预编译热词)   | 已有业务词库，或一组术语会在多次识别中反复使用，希望统一维护词表。      | 先创建包含词语、权重和可选语种的热词列表，识别时引用列表 ID。词库有变化时更新列表，无需在每个识别请求中重复提交词条。                |
+| [上下文增强](/developer-guides/speech/improve-recognition-accuracy#使用上下文增强) | 应用已保存前几轮对话、业务说明或领域文本，希望直接利用这些内容辅助识别。   | 将相关文本作为上下文消息随音频传入，无需先提取词条或逐词设置权重。上下文应包含待识别术语的准确写法；只有明确的术语清单时，也可以使用热词解决同类问题。 |
 
-## 前提条件
+## 使用热词 <span id="use-hotwords" /> <span id="hw07_prereq_h2" />
 
-1. 已[获取 API Key](/api-reference/preparation/api-key) 并将其配置到环境变量。
-2. 如果通过 SDK 调用，需[安装 DashScope SDK](/api-reference/preparation/install-sdk)。
+运行示例前，请先下载[示例音频](https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9093.wav)并准备 API Key（可在[千问AI平台控制台](https://platform.qianwenai.com/home/api-keys)获取）。音频内容：“请把祺元项目的报告发给洛柯，下周我们要上线璇枢系统。”
 
-## 预编译热词
+### 即时热词 <span id="hw_instant_h3" />
 
-预先创建热词列表并获得列表 ID，识别时传入该 ID。适用于词汇已知且相对稳定、需要跨请求复用同一词表的场景（如产品名、医学术语）。
+即时热词适合随请求变化的词语。在识别请求的 `parameters.vocabulary` 中传入 JSON 对象：键为热词文本（`string`），值为权重（`integer`），无需预先创建词表。
 
-<Warning>
-  即时热词仅支持 Qwen-Audio-3.0-ASR-Flash-Streaming、Qwen-Audio-3.0-ASR-Flash-Filetrans 和 Qwen-Audio-3.0-ASR-Flash 系列模型。对于这些模型，同时配置预编译热词和即时热词时，系统会合并两类热词；合并后超过 2,000 个时，随机选择 2,000 个使用。
-</Warning>
+1. **不配置热词，识别原始音频**
 
-### 支持的模型与地域
+   未配置热词时，本例中的三个名称识别不准确。原始识别结果可通过以下请求获取。
 
-- **实时语音识别**：
-  - **Qwen-Audio-3.0-ASR-Flash-Streaming**：`qwen-audio-3.0-asr-flash-streaming`
-  - **Fun-ASR-Realtime**：`fun-asr-realtime`、`fun-asr-realtime-2026-02-28`、`fun-asr-realtime-2025-11-07`、`fun-asr-realtime-2025-09-15`、`fun-asr-flash-8k-realtime`、`fun-asr-flash-8k-realtime-2026-01-28`
-  - **Paraformer**：`paraformer-realtime-v2`、`paraformer-realtime-8k-v2`
-- **非实时语音识别**：
-  - **Qwen-Audio-3.0-ASR-Flash-Filetrans**：`qwen-audio-3.0-asr-flash-filetrans`
-  - **Qwen-Audio-3.0-ASR-Flash**：`qwen-audio-3.0-asr-flash`
-  - **Fun-ASR-Flash**：`fun-asr-flash-2026-06-15`
-  - **Fun-ASR**：`fun-asr`、`fun-asr-2025-11-07`、`fun-asr-2025-08-25`、`fun-asr-mtl`、`fun-asr-mtl-2025-08-25`
-  - **Paraformer**：`paraformer-v2`、`paraformer-8k-v2`
-
-完整模型列表请参见[语音识别模型](/developer-guides/speech/speech-to-text-models)。
-
-### 快速开始
-
-**工作流程：**
-
-1. **创建热词列表**：调用[创建 API](/api-reference/speech-recognition/custom-hotwords/http-api) 定义热词列表，并将 `target_model` 设置为您计划使用的语音识别模型。
-2. **使用热词列表**：在语音识别请求参数中传入热词列表 ID（`vocabulary_id`）。确保 `target_model` 与调用的模型一致。
-
-完整流程示例：创建热词列表 → 调用语音识别 → 删除列表。示例音频：[asr\_example.wav](https://help-static-aliyun-doc.aliyuncs.com/file-manage-files/zh-CN/20250210/elouas/asr_example.wav)。
-
-<Note>
-  热词管理 API 与语音识别 API 必须使用同一账号，否则识别接口无法访问对应的热词列表。
-</Note>
-
-<Tabs>
-  <Tab title="Python">
-    ```python
-    import dashscope
-    from dashscope.audio.asr import *
-    import os
-
-    # 如果未配置环境变量，请将下一行替换为：dashscope.api_key = "sk-xxx"
-    dashscope.api_key = os.environ.get('DASHSCOPE_API_KEY')
-
-    dashscope.base_http_api_url = 'https://dashscope.aliyuncs.com/api/v1'
-    dashscope.base_websocket_api_url = 'wss://dashscope.aliyuncs.com/api-ws/v1/inference'
-    prefix = 'testpfx'
-    target_model = "qwen-audio-3.0-asr-flash-streaming"
-
-    my_vocabulary = [
-      {"text": "语音实验室", "weight": 4}
-    ]
-
-    service = VocabularyService()
-    vocabulary_id = service.create_vocabulary(
-      prefix=prefix,
-      target_model=target_model,
-      vocabulary=my_vocabulary)
-
-    try:
-      if service.query_vocabulary(vocabulary_id)['status'] == 'OK':
-        recognition = Recognition(model=target_model,
-                                format='wav',
-                                sample_rate=16000,
-                                callback=None,
-                                vocabulary_id=vocabulary_id)
-        result = recognition.call('asr_example.wav')
-        print(result.output)
-    finally:
-      # 无论识别成功与否都删除热词列表，避免占用配额
-      service.delete_vocabulary(vocabulary_id)
-    ```
-  </Tab>
-
-  <Tab title="Java">
-    ```java
-    import com.alibaba.dashscope.audio.asr.recognition.Recognition;
-    import com.alibaba.dashscope.audio.asr.recognition.RecognitionParam;
-    import com.alibaba.dashscope.audio.asr.vocabulary.Vocabulary;
-    import com.alibaba.dashscope.audio.asr.vocabulary.VocabularyService;
-    import com.alibaba.dashscope.exception.InputRequiredException;
-    import com.alibaba.dashscope.exception.NoApiKeyException;
-    import com.alibaba.dashscope.utils.Constants;
-    import com.google.gson.JsonArray;
-    import com.google.gson.JsonObject;
-
-    import java.io.File;
-    import java.util.ArrayList;
-    import java.util.List;
-
-    public class Main {
-      // 如果未配置环境变量，请将下一行替换为：public static String apiKey = "sk-xxx"
-      public static String apiKey = System.getenv("DASHSCOPE_API_KEY");
-
-      public static void main(String[] args) throws NoApiKeyException, InputRequiredException {
-        Constants.baseHttpApiUrl = "https://dashscope.aliyuncs.com/api/v1";
-        Constants.baseWebsocketApiUrl = "wss://dashscope.aliyuncs.com/api-ws/v1/inference";
-
-        String targetModel = "qwen-audio-3.0-asr-flash-streaming";
-
-        JsonArray vocabularyJson = new JsonArray();
-        List<Hotword> wordList = new ArrayList<>();
-        wordList.add(new Hotword("语音实验室", 4));
-
-        for (Hotword word : wordList) {
-          JsonObject jsonObject = new JsonObject();
-          jsonObject.addProperty("text", word.text);
-          jsonObject.addProperty("weight", word.weight);
-          vocabularyJson.add(jsonObject);
-        }
-
-        VocabularyService service = new VocabularyService(apiKey);
-        Vocabulary vocabulary = service.createVocabulary(targetModel, "testpfx", vocabularyJson);
-
-        try {
-          if ("OK".equals(service.queryVocabulary(vocabulary.getVocabularyId()).getStatus())) {
-            Recognition recognizer = new Recognition();
-            RecognitionParam param =
-                RecognitionParam.builder()
-                    .model(targetModel)
-                    .apiKey(apiKey)
-                    .format("wav")
-                    .sampleRate(16000)
-                    .vocabularyId(vocabulary.getVocabularyId())
-                    .build();
-
-            try {
-              System.out.println("识别结果：" + recognizer.call(param, new File("asr_example.wav")));
-            } catch (Exception e) {
-              e.printStackTrace();
-            } finally {
-              // 关闭 WebSocket 连接
-              recognizer.getDuplexApi().close(1000, "bye");
-            }
-          }
-        } finally {
-          // 无论识别成功与否都删除热词列表，避免占用配额
-          service.deleteVocabulary(vocabulary.getVocabularyId());
-        }
-        System.exit(0);
-      }
-    }
-
-    class Hotword {
-      String text;
-      int weight;
-
-      public Hotword(String text, int weight) {
-        this.text = text;
-        this.weight = weight;
-      }
-    }
-    ```
-  </Tab>
-</Tabs>
-
-### 热词格式
-
-热词以 JSON 数组提交，数组元素定义单个热词及其属性。
-
-**示例**：提升电影名称的识别率（Fun-ASR 及 Paraformer 系列模型）
-
-```json
-[
-  {"text": "赛德克巴莱", "weight": 4, "lang": "zh"},
-  {"text": "Seediq Bale", "weight": 4, "lang": "en"},
-  {"text": "夏洛特烦恼", "weight": 4, "lang": "zh"},
-  {"text": "Goodbye Mr. Loser", "weight": 4, "lang": "en"},
-  {"text": "阙里人家", "weight": 4, "lang": "zh"},
-  {"text": "Confucius' Family", "weight": 4, "lang": "en"}
-]
-```
-
-**字段说明**：
-
-| 字段     | 类型     | 是否必填 | 说明                                                                                                                                                                                                              |
-| ------ | ------ | ---- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| text   | string | 是    | 热词文本，需为实际词语而非任意字符组合，且语言必须在所选模型的支持范围内。长度限制参见下文。                                                                                                                                                                  |
-| weight | int    | 是    | 热词权重，取值范围 \[1, 5]，推荐 4。权重越高，模型越倾向于输出该词。使用 Qwen-Audio-3.0-ASR-Flash-Streaming、Qwen-Audio-3.0-ASR-Flash-Filetrans、Qwen-Audio-3.0-ASR-Flash 系列模型时，还支持 `weight=50`（超级热词），召回率大幅提升，但超级热词数量最多不超过 50 个。过高的权重可能影响其他词的识别。 |
-| lang   | string | 否    | 语言代码，限定该热词作用的语种。语种未知时可省略。注意：`language_hints` 是语音识别接口的参数（非热词接口），用于声明音频语种。一旦设置，仅匹配 `language_hints` 所指定语种的热词生效，其他语种的热词将被忽略。                                                                                       |
-
-## 即时热词
-
-即时热词在识别请求中直接传入 `vocabulary` 键值对，本质上也是一组带权重的热词（与预编译热词的词表内容对应），区别仅在于随请求内联传入、无需预先创建热词列表。适用于临时性、会话级别的热词优化。
-
-<Warning>
-  即时热词仅支持 Qwen-Audio-3.0-ASR-Flash-Streaming、Qwen-Audio-3.0-ASR-Flash-Filetrans 和 Qwen-Audio-3.0-ASR-Flash 系列模型。对于这些模型，同时配置预编译热词和即时热词时，系统会合并两类热词；合并后超过 2,000 个时，随机选择 2,000 个使用。
-</Warning>
-
-### 支持的模型与地域
-
-- **实时语音识别**：
-  - **Qwen-Audio-3.0-ASR-Flash-Streaming**：`qwen-audio-3.0-asr-flash-streaming`
-- **非实时语音识别**：
-  - **Qwen-Audio-3.0-ASR-Flash-Filetrans**：`qwen-audio-3.0-asr-flash-filetrans`
-  - **Qwen-Audio-3.0-ASR-Flash**：`qwen-audio-3.0-asr-flash`
-
-### 快速开始
-
-在语音识别请求的 `parameters` 中传入 `vocabulary`，无需创建热词列表。各接口的详细用法参见[语音识别](/developer-guides/speech/speech-to-text-models)下的 API 参考。
-
-**示例**（非实时语音识别）：
-
-```bash
-curl --location --request POST 'https://dashscope.aliyuncs.com/api/v1/services/aigc/multimodal-generation/generation' \
-     --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
-     --header "Content-Type: application/json" \
-     --header "X-DashScope-SSE: disable" \
-     --data '{
-    "model": "qwen-audio-3.0-asr-flash",
-    "input": {
-        "messages": [
-            {
-                "role": "user",
-                "content": [
-                    {
-                        "type": "input_audio",
-                        "input_audio": {
-                            "data": "https://dashscope.oss-cn-beijing.aliyuncs.com/samples/audio/paraformer/hello_world_female2.wav"
-                        }
-                    }
-                ]
-            }
-        ]
-    },
-    "parameters": {
-        "format": "wav",
-        "sample_rate": "16000",
-        "vocabulary": {"张三": 5, "李四": 5}
-    }
-}'
-```
-
-### 热词格式
-
-即时热词以 JSON 对象（键值对）传入：键为热词文本（`string`），值为热词权重（`integer`）。热词文本规范参见[热词文本规范](#热词文本规范)。
-
-**示例**：
-
-```json
-{"张三": 5, "李四": 5, "语音实验室": 50}
-```
-
-权重取值范围为 **\[1, 5] 或 50**：取 \[1, 5] 为普通热词，值越大偏好越强；取 50 为超级热词，召回率大幅提升，但超级热词数量最多不超过 50 个。权重调优参见[调整热词权重](#调整热词权重)。
-
-## 热词调优与规范
-
-以下热词文本规范与调优建议对预编译热词和即时热词均适用。
-
-### 热词文本规范
-
-热词文本必须为实际词语，长度限制如下：
-
-- **含非 ASCII 字符时**：总字符数（汉字、日文假名、韩文谚文、西里尔字母等非 ASCII 字符与 ASCII 字符合计）不超过 15 个。
-
-  示例：
-
-  - `"厄洛替尼盐酸盐"`（7 个字符）
-  - `"EGFR抑制剂"`（7 个字符，其中 EGFR 占 4 个 ASCII 字符）
-  - `"こんにちは"`（5 个字符）
-  - `"Фенибут Белфарм"`（15 个字符，含空格）
-  - `"Клофелин Белмедпрепараты"`（24 个字符）—— 超出限制
-
-- **纯 ASCII 字符时**：按空格切分后的片段数不超过 7 个。
-
-  示例：
-
-  - `"Exothermic reaction"` —— 2 个片段
-  - `"Human immunodeficiency virus type 1"` —— 5 个片段
-  - `"The effect of temperature variations on enzyme activity in biochemical reactions"` —— 11 个片段，超出限制
-
-### 调整热词权重
-
-权重控制模型对热词的偏好程度，合理设置可在提升目标词识别率的同时避免误识别。
-
-| 权重  | 效果       | 适用场景                                           |
-| --- | -------- | ---------------------------------------------- |
-| 1-2 | 轻微偏好     | 热词与常用词发音相似，需避免过度纠偏                             |
-| 3-4 | 明显偏好（推荐） | 大多数场景的最佳起始值                                    |
-| 5   | 强制偏好     | 该词在音频中频繁出现且几乎不会与其他词混淆。权重过高可能导致发音相近的其他词被误识别为热词。 |
-
-建议从 `weight=4` 起测，根据识别效果逐步调整。
-
-**超级热词（`weight=50`）**：预编译热词和即时热词均支持超级热词，但仅 Qwen-Audio-3.0-ASR-Flash-Streaming、Qwen-Audio-3.0-ASR-Flash-Filetrans、Qwen-Audio-3.0-ASR-Flash 系列模型支持。设为 50 时召回率大幅提升，但超级热词数量最多不超过 50 个。
-
-### 设计建议
-
-- **按场景分组**：为不同业务场景分别组织热词（如医疗术语、产品名称各成一组），便于维护与复用。预编译热词可为每个场景建立独立的热词列表。
-- **多语种混合（预编译热词）**：同一热词列表可混入不同语种的热词，通过 `lang` 字段区分。语音识别时指定 `language_hints` 后，仅匹配该语种的热词生效。
-- **定期清理（预编译热词）**：删除不再使用的热词列表以释放额度（每账号上限 10 个）。
-
-## 热词限制与计费
-
-| 限制项                  | 说明                                                                                                                                                                                                                                                                                                                              |
-| -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| 热词列表数量（预编译热词）        | 热词列表是预编译热词预先创建的持久化词表（对应一个 `vocabulary_id`）。每账号最多 10 个，所有模型共享。                                                                                                                                                                                                                                                                   |
-| 热词数量上限（预编译热词 / 即时热词） | 热词数量上限取决于语音识别所用的模型：<br />- Qwen-Audio-3.0-ASR-Flash-Streaming、Qwen-Audio-3.0-ASR-Flash-Filetrans、Qwen-Audio-3.0-ASR-Flash 系列：最多 2000 个。<br />- Fun-ASR-Realtime、Fun-ASR-Flash、Fun-ASR 系列主版本模型：最多 2000 个。<br />- Fun-ASR-Realtime、Fun-ASR-Flash、Fun-ASR 系列其他模型、Paraformer 系列：最多 500 个。<br />其中，预编译热词按单个热词列表计数；即时热词按单次请求传入的热词数计数。 |
-| 超级热词数量（预编译热词 / 即时热词） | 权重为 50 的超级热词最多 50 个。                                                                                                                                                                                                                                                                                                            |
-| 计费                   | 预编译热词与即时热词均免费。                                                                                                                                                                                                                                                                                                                  |
-
-**API 参考：**[预编译热词 API 参考](/api-reference/speech-recognition/custom-hotwords/http-api)
-
-## 上下文增强
-
-### 支持的模型与地域
-
-- **实时语音识别**：
-  - **Qwen-Audio-3.0-ASR-Flash-Streaming**：`qwen-audio-3.0-asr-flash-streaming`
-  - **Fun-ASR-Realtime**：`fun-asr-realtime`、`fun-asr-realtime-2025-11-07`
-- **非实时语音识别**：
-  - **Qwen-Audio-3.0-ASR-Flash-Filetrans**：`qwen-audio-3.0-asr-flash-filetrans`
-  - **Qwen-Audio-3.0-ASR-Flash**：`qwen-audio-3.0-asr-flash`
-  - **Fun-ASR-Flash**：`fun-asr-flash-2026-06-15`
-
-### 快速开始
-
-\*\*使用场景：\*\*通过传入对话历史或领域术语作为上下文，可显著提升专有词汇（人名、地名、产品术语等）的转写准确率。上下文既可以是多轮对话历史（前几轮的识别结果与大模型回复），也可以只是一组领域术语或词表。
-
-**用法：**
-
-- **非实时语音识别**：在 HTTP 请求的 `input.messages` 中传入上下文消息，置于音频消息之前。
-- **实时语音识别**：在 WebSocket `run-task` 事件的 `input.context` 中传入上下文消息；任务执行中如需更新，发送 `continue-task` 事件。DashScope SDK 已封装该协议，通过参数直接传入即可。
-
-传入前几轮的识别结果（`user`/`input_text`）和大模型回复（`assistant`/`text`）。若只需传入领域术语或词表，省略其中的对话历史（`assistant` 消息）即可。
-
-<Note>
-  使用上下文增强时需注意以下限制：
-
-  - \*\*消息条数限制：\*\*引擎最多保留最近 5 轮的上下文内容。仅传入领域术语或词表时通常只需 1 条消息，不受此限制影响。超出时，早期消息会被自动忽略，不会报错。
-  - \*\*文本长度限制：\*\*每轮上下文的文本总长度（同一轮中所有 `user` 和 `assistant` 消息的 `text` 字段长度之和）不超过 400 个字符（按字符数计算，每个字符计为 1，包括字母、汉字、数字、空格和标点等）。超出部分会从末尾截断，不会返回错误。多轮上下文中，每轮独立计算，互不影响。
-  - \*\*上下文机制：\*\*上下文主要通过词表匹配方式生效，`text` 字段中需包含音频里待识别的原词（如"Kubernetes"、"Bulge Bracket"）。仅传入语义相关但不包含原词的描述，纠正效果有限。
-</Note>
-
-**请求体结构示例：**
-
-```json
+```bash cURL expandable
+curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
+  --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+  --header "Content-Type: application/json" \
+  --header "X-DashScope-SSE: disable" \
+  --data '
 {
-  "model": "qwen-audio-3.0-asr-flash",
+  "model": "qwen-audio-3.1-asr-flash",
   "input": {
     "messages": [
-      {
-        "role": "assistant",
-        "content": [
-          {
-            "type": "text",
-            "text": "前轮大模型的回复内容"
-          }
-        ]
-      },
-      {
-        "role": "user",
-        "content": [
-          {
-            "type": "input_text",
-            "text": "前轮用户语音的识别结果"
-          }
-        ]
-      },
       {
         "role": "user",
         "content": [
           {
             "type": "input_audio",
             "input_audio": {
-              "data": "当前待识别的音频URL或Base64"
+              "data": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9093.wav"
             }
           }
         ]
       }
     ]
   },
-  "parameters": {}
+  "parameters": {
+    "format": "wav",
+    "sample_rate": 16000
+  }
 }
+'
 ```
 
-### 效果示例
+2. **随请求加入即时热词**
 
-上下文的 `text` 字段内容格式灵活，可以是词表、自然语言段落或两者的混合，对无关文本的容错性极高。
+   在相同请求中加入“祺元”“洛柯”“璇枢”，权重均设为 4，其余输入保持一致。权重范围和调整方法参见[调整热词权重](/developer-guides/speech/improve-recognition-accuracy#调整热词权重)。
 
-某段音频正确识别结果应该为："投行圈内部的那些黑话，你了解哪些？首先，外资九大投行，Bulge Bracket，BB ..."
+```bash cURL expandable
+curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
+  --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+  --header "Content-Type: application/json" \
+  --header "X-DashScope-SSE: disable" \
+  --data '
+{
+  "model": "qwen-audio-3.1-asr-flash",
+  "input": {
+    "messages": [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_audio",
+            "input_audio": {
+              "data": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9093.wav"
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "parameters": {
+    "format": "wav",
+    "sample_rate": 16000,
+    "vocabulary": {
+      "祺元": 4,
+      "洛柯": 4,
+      "璇枢": 4
+    }
+  }
+}
+'
+```
 
-| 不使用上下文增强                                                                                  | 使用上下文增强                                                  |
-| ----------------------------------------------------------------------------------------- | -------------------------------------------------------- |
-| 未使用上下文增强时，部分投行公司名称识别有误。例如"Bird Rock"正确应为"Bulge Bracket"。识别结果："...外资九大投行，Bird Rock，BB ..." | 使用上下文增强，投行公司名称识别正确。识别结果："...外资九大投行，Bulge Bracket，BB ..." |
+配置前后的识别文本示例如下：
 
-上述示例中，在上下文的 `text` 字段中加入包含"Bulge Bracket"等专业术语的词表或自然语言段落即可实现增强效果。
+| **配置** | **识别文本示例**                 |
+| ------ | -------------------------- |
+| 未配置    | 请把漆园项目的报告发给罗科，下周我们要上线玄枢系统。 |
+| 配置后    | 请把祺元项目的报告发给洛柯，下周我们要上线璇枢系统。 |
 
-## 常见问题
+### 预编译热词 <span id="hw_precompiled_h3" />
 
-### 设置热词后识别效果没有改善？
+预编译热词适合需要跨请求复用的业务词表。预先创建热词列表后，在识别请求中传入 `vocabulary_id`，无需每次重复提交词条。
 
-依次排查：
+创建时以 JSON 数组提交词条，每个元素的字段如下：
 
-1. **模型是否匹配（预编译热词）**：创建热词列表时指定的 `target_model` 必须与语音识别接口使用的模型一致。两者不一致时接口不会报错，识别仍能返回结果，但热词不生效。识别结果未命中预期热词时应优先排查此项。
-2. **模型是否支持**：确认所用模型在上方支持列表中。
-3. **权重是否合适**：将权重从 4 提到 5 观察效果。如果出现发音相近的其他词被误识别为热词，回调到 4。
-4. **热词列表状态（预编译热词）**：通过查询接口确认 `status` 为 `OK`。
+| **字段**   | **类型**  | **必填** | **说明**                                                                                                                        |
+| -------- | ------- | ------ | ----------------------------------------------------------------------------------------------------------------------------- |
+| `text`   | string  | 是      | 实际词语，语种须在所选模型的支持范围内。长度要求参见[热词文本规范](/developer-guides/speech/improve-recognition-accuracy#使用限制)。                               |
+| `weight` | integer | 是      | 普通热词取值为 1～5，推荐从 4 起调。部分模型支持超级热词权重 50，详见[调整热词权重](/developer-guides/speech/improve-recognition-accuracy#调整热词权重)。                |
+| `lang`   | string  | 否      | 语种代码，限定词条作用的语种；语种未知时可省略。与识别接口 `language_hints` 的关系参见[组织与维护词表](/developer-guides/speech/improve-recognition-accuracy#组织与维护词表)。 |
 
-### 预编译热词在实时和非实时语音识别中的使用方式是否相同？
+创建热词列表时指定的目标模型须与实际识别模型一致。
 
-创建方式相同，调用时存在差异：
+<Note>
+  热词管理与语音识别必须使用同一账号，否则识别接口无法访问对应的热词列表。
+</Note>
 
-- **实时语音识别**：在 Recognition 或 WebSocket 连接参数中传入 `vocabulary_id`。
-- **录音文件识别**：在 Transcription 请求参数中传入 `vocabulary_id`。
+<Tabs>
+  <Tab title="HTTP / cURL">
+    1. **创建热词列表**
 
-两种场景的 `target_model` 都必须与实际调用的语音识别模型一致。即时热词无需创建列表和指定 `target_model`，直接在请求参数中传入 `vocabulary` 键值对即可。对于支持即时热词的 Qwen-Audio-3.0-ASR-Flash-Streaming、Qwen-Audio-3.0-ASR-Flash-Filetrans 和 Qwen-Audio-3.0-ASR-Flash 系列模型，同时配置预编译热词和即时热词时，系统会合并两类热词；合并后超过 2,000 个时，随机选择 2,000 个使用。
+       以下示例使用 `qwen-audio-3.1-asr-flash`，通过 `target_model` 指定目标模型。保存响应中 `output.vocabulary_id` 的值。
 
-### 除了热词和上下文增强，还有哪些方式可以提升识别准确率？
+    ```bash cURL expandable
+    curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/asr/customization' \
+      --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data @- <<EOF
+    {
+      "model": "speech-biasing",
+      "input": {
+        "action": "create_vocabulary",
+        "target_model": "qwen-audio-3.1-asr-flash",
+        "prefix": "testpfx",
+        "vocabulary": [
+          {
+            "text": "祺元",
+            "weight": 4,
+            "lang": "zh"
+          },
+          {
+            "text": "洛柯",
+            "weight": 4,
+            "lang": "zh"
+          },
+          {
+            "text": "璇枢",
+            "weight": 4,
+            "lang": "zh"
+          }
+        ]
+      }
+    }
+    EOF
+    ```
 
-还可从以下方向优化：
+    2. **确认列表可用**
 
-- **音频质量**：采样率匹配模型要求（16 kHz 或 8 kHz），降低背景噪声。
-- **选择合适的模型**：不同场景适用模型不同，详见[语音识别模型](/developer-guides/speech/speech-to-text-models)选型指南。
-- **指定语种**：通过 `language_hints` 声明音频语种，可提升单语种场景的准确率。
+       将 `<vocabulary_id>` 替换为创建接口返回的列表 ID，再查询状态。确认响应中的 `output.status` 为 `OK` 后进行识别。
+
+    ```bash cURL expandable
+    export VOCABULARY_ID="<vocabulary_id>"
+
+    curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/asr/customization' \
+      --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data @- <<EOF
+    {
+      "model": "speech-biasing",
+      "input": {
+        "action": "query_vocabulary",
+        "vocabulary_id": "$VOCABULARY_ID"
+      }
+    }
+    EOF
+    ```
+
+    3. **在识别请求中引用列表**
+
+       在识别请求中通过 `parameters.vocabulary_id` 引用该列表，无需重复传入词条。
+
+    ```bash cURL expandable
+    curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
+      --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "X-DashScope-SSE: disable" \
+      --data @- <<EOF
+    {
+      "model": "qwen-audio-3.1-asr-flash",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9093.wav"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "parameters": {
+        "format": "wav",
+        "sample_rate": 16000,
+        "vocabulary_id": "$VOCABULARY_ID"
+      }
+    }
+    EOF
+    ```
+
+    4. **复用或删除列表**
+
+       后续请求可继续引用同一 ID。仅在不再需要此列表时调用以下删除接口，释放列表配额。
+
+    ```bash cURL expandable
+    curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/audio/asr/customization' \
+      --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      --header "Content-Type: application/json" \
+      --data @- <<EOF
+    {
+      "model": "speech-biasing",
+      "input": {
+        "action": "delete_vocabulary",
+        "vocabulary_id": "$VOCABULARY_ID"
+      }
+    }
+    EOF
+    ```
+  </Tab>
+
+  <Tab title="SDK">
+    <Note>
+      SDK 示例使用 DashScope Python SDK 2.0.1 及以上版本或 Java SDK 2.22.23 及以上版本，安装方法参见[安装 SDK](/api-reference/preparation/install-sdk)。
+    </Note>
+
+    以下 Java、Python 示例使用 `qwen-audio-3.1-asr-flash-streaming`，完成创建、状态查询、识别和删除。`finally` 中的删除用于清理演示资源；生产环境需要复用时，保留列表及其 ID。
+
+    <CodeGroup dropdown>
+      ```java Java expandable
+      import com.alibaba.dashscope.audio.asr.recognition.Recognition;
+      import com.alibaba.dashscope.audio.asr.recognition.RecognitionParam;
+      import com.alibaba.dashscope.utils.Constants;
+      import java.io.File;
+      import java.util.Arrays;
+      import com.alibaba.dashscope.audio.asr.vocabulary.Vocabulary;
+      import com.alibaba.dashscope.audio.asr.vocabulary.VocabularyService;
+      import com.google.gson.JsonArray;
+      import com.google.gson.JsonObject;
+
+      public class Main {
+          public static void main(String[] args) throws Exception {
+              String apiKey = System.getenv("DASHSCOPE_API_KEY");
+              Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
+              Constants.baseWebsocketApiUrl = "wss://maas.qianwenaiapi.com/api-ws/v1/inference";
+              String model = "qwen-audio-3.1-asr-flash-streaming";
+              JsonArray words = new JsonArray();
+              for (String text : Arrays.asList("祺元", "洛柯", "璇枢")) {
+                  JsonObject word = new JsonObject();
+                  word.addProperty("text", text);
+                  word.addProperty("weight", 4);
+                  words.add(word);
+              }
+              VocabularyService service = new VocabularyService(apiKey);
+              // targetModel must match the model used for recognition.
+              Vocabulary vocabulary = service.createVocabulary(model, "testpfx", words);
+              try {
+                  if (!"OK".equals(service.queryVocabulary(vocabulary.getVocabularyId()).getStatus())) {
+                      throw new IllegalStateException("Vocabulary is not ready");
+                  }
+                  Recognition recognizer = new Recognition();
+                  try {
+                      RecognitionParam param = RecognitionParam.builder()
+                              .model(model).apiKey(apiKey).format("wav").sampleRate(16000)
+                              .vocabularyId(vocabulary.getVocabularyId()).build();
+                      System.out.println(recognizer.call(param, new File("asr-accuracy-example.wav")));
+                  } finally {
+                      recognizer.getDuplexApi().close(1000, "bye");
+                  }
+              } finally {
+                  service.deleteVocabulary(vocabulary.getVocabularyId());
+              }
+              System.exit(0);
+          }
+      }
+      ```
+
+      ```python Python expandable
+      import os
+      import dashscope
+
+      client = dashscope.Client(
+          api_key=os.environ["DASHSCOPE_API_KEY"],
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+      model = "qwen-audio-3.1-asr-flash-streaming"
+      vocabulary = client.audio.vocabularies.create(
+          prefix="testpfx",
+          target_model=model,
+          vocabulary=[{"text": word, "weight": 4} for word in ["祺元", "洛柯", "璇枢"]],
+      )
+      try:
+          if client.audio.vocabularies.get(vocabulary.vocabulary_id).status != "OK":
+              raise RuntimeError("Vocabulary is not ready")
+          for event in client.audio.asr.recognize_file(
+              "asr-accuracy-example.wav", model=model, format="wav", sample_rate=16000,
+              vocabulary_id=vocabulary.vocabulary_id,
+          ):
+              sentence = ((event.get("payload") or {}).get("output") or {}).get("sentence") or {}
+              if sentence.get("text") and not sentence.get("heartbeat"):
+                  print(sentence["text"])
+      finally:
+          client.audio.vocabularies.delete(vocabulary.vocabulary_id)
+      ```
+    </CodeGroup>
+  </Tab>
+</Tabs>
+
+## 使用上下文增强 <span id="ctx_enhance_h2" />
+
+上下文增强可以直接利用已有对话历史或领域文本。与热词要求应用提供词语和权重不同，上下文以文本消息传入，不需要先把业务资料拆成词条。两种方式都可能改善专有名词的识别，应根据应用已有的信息选择。
+
+### 准备上下文 <span id="prepare-context" />
+
+沿用上述音频：如果应用已有“祺元项目、璇枢系统、同事洛柯”的业务信息，可直接传入包含这些准确名称的文本。常见的上下文来源有以下两种。
+
+<Tabs>
+  <Tab title="业务背景或领域文本">
+    例如已有的项目说明或行业资料。将相关文本放入 `role=user`、`type=input_text` 的消息中，无需为此构造对话或添加回复。以下数组可作为上下文传入：
+
+    ```json expandable
+    [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "我在祺元项目工作，负责璇枢系统。我的同事叫洛柯。"
+          }
+        ]
+      }
+    ]
+    ```
+  </Tab>
+
+  <Tab title="历史对话">
+    使用已有的用户识别文本和大模型回复：用户文本使用 `role=user`、`type=input_text`，回复使用 `role=assistant`、`type=text`。以下对话中已出现待识别名称，可直接作为后续识别的背景：
+
+    ```json expandable
+    [
+      {
+        "role": "user",
+        "content": [
+          {
+            "type": "input_text",
+            "text": "我在祺元项目工作，负责璇枢系统。我的同事叫洛柯。"
+          }
+        ]
+      },
+      {
+        "role": "assistant",
+        "content": [
+          {
+            "type": "text",
+            "text": "好的，我们继续讨论祺元项目、璇枢系统和洛柯的工作。"
+          }
+        ]
+      }
+    ]
+    ```
+  </Tab>
+</Tabs>
+
+<Note>
+  `assistant` 消息可省略。使用历史对话时，按轮次排列，每轮 `user` 在对应 `assistant` 之前。文本长度和保留轮数参见[使用限制](/developer-guides/speech/improve-recognition-accuracy#使用限制)。
+</Note>
+
+### 配置与调用 <span id="ctx_quickstart_h3" />
+
+使用准备好的上下文识别同一段音频，按模型系列选择调用示例。
+
+<Tabs>
+  <Tab title="Qwen-Audio-ASR">
+    以下示例使用 `qwen-audio-3.1-asr-flash`，在 `input.messages` 中按顺序放入上下文消息，并将包含 `input_audio` 的当前音频消息放在最后。
+
+    ```bash cURL expandable
+    curl --request POST 'https://maas.qianwenaiapi.com/api/v1/services/aigc/multimodal-generation/generation' \
+      --header "Authorization: Bearer $DASHSCOPE_API_KEY" \
+      --header "Content-Type: application/json" \
+      --header "X-DashScope-SSE: disable" \
+      --data '
+    {
+      "model": "qwen-audio-3.1-asr-flash",
+      "input": {
+        "messages": [
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_text",
+                "text": "我在祺元项目工作，负责璇枢系统。我的同事叫洛柯。"
+              }
+            ]
+          },
+          {
+            "role": "assistant",
+            "content": [
+              {
+                "type": "text",
+                "text": "好的，我们继续讨论祺元项目、璇枢系统和洛柯的工作。"
+              }
+            ]
+          },
+          {
+            "role": "user",
+            "content": [
+              {
+                "type": "input_audio",
+                "input_audio": {
+                  "data": "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9093.wav"
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "parameters": {
+        "format": "wav",
+        "sample_rate": 16000
+      }
+    }
+    '
+    ```
+  </Tab>
+
+  <Tab title="Qwen-Audio-ASR-Message / Qwen-Audio-ASR-Streaming">
+    以下示例使用 `qwen-audio-3.1-asr-flash-streaming`（也可替换为 `qwen-audio-3.1-asr-flash-message`），在启动任务时通过 `input.context` 传入上下文。
+
+    <Note>
+      SDK 示例使用 DashScope Python SDK 2.0.1 及以上版本或 Java SDK 2.22.23 及以上版本，安装方法参见[安装 SDK](/api-reference/preparation/install-sdk)。
+    </Note>
+
+    <CodeGroup dropdown>
+      ```java Java expandable
+      import com.alibaba.dashscope.audio.asr.recognition.Recognition;
+      import com.alibaba.dashscope.audio.asr.recognition.RecognitionParam;
+      import com.alibaba.dashscope.utils.Constants;
+      import java.io.File;
+      import java.util.Arrays;
+      import java.util.HashMap;
+      import java.util.Map;
+
+      public class Main {
+          public static void main(String[] args) throws Exception {
+              Constants.baseHttpApiUrl = "https://maas.qianwenaiapi.com/api/v1";
+              Constants.baseWebsocketApiUrl = "wss://maas.qianwenaiapi.com/api-ws/v1/inference";
+              Map<String, Object> userContent = new HashMap<>();
+              userContent.put("type", "input_text");
+              userContent.put("text", "我在祺元项目工作，负责璇枢系统。我的同事叫洛柯。");
+              Map<String, Object> user = new HashMap<>();
+              user.put("role", "user");
+              user.put("content", Arrays.asList(userContent));
+              Map<String, Object> assistantContent = new HashMap<>();
+              assistantContent.put("type", "text");
+              assistantContent.put("text", "好的，我们继续讨论祺元项目、璇枢系统和洛柯的工作。");
+              Map<String, Object> assistant = new HashMap<>();
+              assistant.put("role", "assistant");
+              assistant.put("content", Arrays.asList(assistantContent));
+              Map<String, Object> input = new HashMap<>();
+              input.put("context", Arrays.asList(user, assistant));
+              RecognitionParam param = RecognitionParam.builder()
+                      .model("qwen-audio-3.1-asr-flash-streaming")
+                      .apiKey(System.getenv("DASHSCOPE_API_KEY"))
+                      .format("wav").sampleRate(16000).input(input).build();
+              Recognition recognizer = new Recognition();
+              try {
+                  System.out.println(recognizer.call(param, new File("asr-accuracy-example.wav")));
+              } finally {
+                  recognizer.getDuplexApi().close(1000, "bye");
+              }
+              System.exit(0);
+          }
+      }
+      ```
+
+      ```python Python expandable
+      import os
+      import time
+      import dashscope
+      from concurrent.futures import ThreadPoolExecutor
+
+      client = dashscope.Client(
+          api_key=os.environ["DASHSCOPE_API_KEY"],
+          base_url="https://maas.qianwenaiapi.com/api/v1",
+      )
+      context = [
+          {
+              "role": "user",
+              "content": [
+                  {
+                      "type": "input_text",
+                      "text": "我在祺元项目工作，负责璇枢系统。我的同事叫洛柯。"
+                  }
+              ]
+          },
+          {
+              "role": "assistant",
+              "content": [
+                  {
+                      "type": "text",
+                      "text": "好的，我们继续讨论祺元项目、璇枢系统和洛柯的工作。"
+                  }
+              ]
+          }
+      ]
+
+      def receive_events(recognition):
+          for event in recognition.events():
+              sentence = ((event.get("payload") or {}).get("output") or {}).get("sentence") or {}
+              if sentence.get("text") and not sentence.get("heartbeat"):
+                  print(sentence["text"])
+
+      with client.audio.asr.recognize(
+          model="qwen-audio-3.1-asr-flash-streaming",
+          format="wav", sample_rate=16000,
+          input={"context": context},
+      ) as recognition:
+          with ThreadPoolExecutor(max_workers=1) as pool:
+              receiver = pool.submit(receive_events, recognition)
+              try:
+                  with open("asr-accuracy-example.wav", "rb") as audio:
+                      while True:
+                          chunk = audio.read(3200)
+                          if not chunk:
+                              break
+                          recognition.send_audio_frame(chunk)
+                          time.sleep(0.1)
+                  recognition.stop()
+                  receiver.result()
+              finally:
+                  recognition.close()
+      ```
+    </CodeGroup>
+  </Tab>
+
+  <Tab title="Qwen-Audio-ASR-Filetrans">
+    以下示例使用 `qwen-audio-3.1-asr-flash-filetrans`，在 `input.file_urls` 中提供音频 URL，在 `input.context` 中提供上下文，然后异步提交任务、查询状态并下载结果。
+
+    ```python Python expandable
+    import json
+    import os
+    import time
+    import urllib.request
+
+    base_url = "https://maas.qianwenaiapi.com/api/v1"
+    headers = {"Authorization": "Bearer " + os.environ["DASHSCOPE_API_KEY"]}
+
+    def request_json(url, body=None, extra_headers=None):
+        request_headers = {**headers, **(extra_headers or {})}
+        data = None
+        if body is not None:
+            data = json.dumps(body, ensure_ascii=False).encode("utf-8")
+            request_headers["Content-Type"] = "application/json"
+        req = urllib.request.Request(url, data=data, headers=request_headers)
+        with urllib.request.urlopen(req) as response:
+            return json.load(response)
+
+    body = {
+        "model": "qwen-audio-3.1-asr-flash-filetrans",
+        "input": {
+            "file_urls": [
+                "https://g-adoc.alcasset.com/media/maas_docs/sfm-cn/zh/audios/6a4b3c2d1e0f9093.wav"
+            ],
+            "context": [
+                {
+                    "role": "user",
+                    "content": [
+                        {
+                            "type": "input_text",
+                            "text": "我在祺元项目工作，负责璇枢系统。我的同事叫洛柯。"
+                        }
+                    ]
+                },
+                {
+                    "role": "assistant",
+                    "content": [
+                        {
+                            "type": "text",
+                            "text": "好的，我们继续讨论祺元项目、璇枢系统和洛柯的工作。"
+                        }
+                    ]
+                }
+            ]
+        },
+        "parameters": {}
+    }
+    task = request_json(
+        base_url + "/services/audio/asr/transcription", body,
+        {"X-DashScope-Async": "enable"},
+    )
+    task_id = task["output"]["task_id"]
+    while True:
+        result = request_json(base_url + "/tasks/" + task_id)
+        status = result["output"]["task_status"]
+        if status == "SUCCEEDED":
+            break
+        if status in ("FAILED", "CANCELED"):
+            raise RuntimeError(result)
+        time.sleep(1)
+
+    for item in result["output"]["results"]:
+        if item["subtask_status"] != "SUCCEEDED":
+            raise RuntimeError(item)
+        with urllib.request.urlopen(item["transcription_url"]) as response:
+            transcription = json.load(response)
+        for transcript in transcription["transcripts"]:
+            print(transcript["text"])
+    ```
+  </Tab>
+</Tabs>
+
+移除示例中的上下文配置，再识别同一段音频，即可对比配置前后的结果。以下为识别文本示例：
+
+| **配置** | **识别文本示例**                 |
+| ------ | -------------------------- |
+| 未配置    | 请把漆园项目的报告发给罗科，下周我们要上线玄枢系统。 |
+| 配置后    | 请把祺元项目的报告发给洛柯，下周我们要上线璇枢系统。 |
+
+## 效果调优与排查 <span id="hw_common_h2" /> <span id="hw09_faq_h2" />
+
+使用同一音频对比配置前后的结果，再调整词条、权重或上下文内容。热词调优同时适用于即时热词和预编译热词。
+
+### 调整热词权重 <span id="hw08_weight_h3" />
+
+普通热词的权重范围为 1～5，建议从 `weight=4` 起调。权重越高，模型越倾向于输出该词；权重过高可能把其他发音相近的词错误替换为热词。
+
+| **权重** | **偏好程度** | **适用情况**            |
+| ------ | -------- | ------------------- |
+| 1～2    | 较弱       | 与常用词发音相近，需要避免过度纠偏   |
+| 3～4    | 较明显      | 推荐作为大多数场景的起始配置      |
+| 5      | 较强       | 音频中频繁出现、较少与其他词混淆的术语 |
+
+**超级热词**：Qwen-Audio-ASR-Message、Qwen-Audio-ASR-Streaming、Qwen-Audio-ASR-Filetrans 和 Qwen-Audio-ASR 系列的即时热词、预编译热词还支持 `weight=50`，可提高目标词召回率，每个词表或请求最多 50 个。
+
+### 组织与维护词表 <span id="hw08_design_h3" />
+
+- **按场景分组**：预编译热词可为不同业务场景创建独立列表，例如分别维护医疗术语和产品名称，减少无关词条。
+
+- **区分词条语种与音频语种**：预编译词表可混入不同语种的词条，通过 `lang` 区分。`language_hints` 属于识别接口，用于声明音频语种；设置后，仅语种匹配的热词生效，其他语种的热词被忽略。
+
+- **定期维护**：按业务需要更新词条，删除不再使用的列表以释放配额。
+
+<Note>
+  建议两次热词列表更新至少间隔 5 分钟，否则更新后的热词可能不生效。
+</Note>
+
+### 排查识别效果 <span id="hw09_faq1_h3" /> <span id="hw09_faq3_h3" />
+
+先区分是配置未生效、词语纠偏过强，还是音频本身难以识别，再检查相应项目。
+
+| **现象**     | **检查与处理**                                                                                                                                                                                                                   |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 热词未按预期识别   | 先确认[支持的模型](/developer-guides/speech/improve-recognition-accuracy#支持的模型)。即时热词应位于 `parameters.vocabulary`；预编译热词需核对账号、`vocabulary_id`、`status=OK`，以及创建列表时的 `target_model` 是否与当前模型一致。<br />在支持范围内调大热词权重，并对比同一音频的结果，判断是否为权重偏低导致。 |
+| 其他词被误识别为热词 | 在支持范围内调小热词权重，并按业务场景减少无关词条。检查 `lang` 与识别接口 `language_hints` 是否匹配，避免使用不属于当前语种的词条。                                                                                                                                             |
+| 上下文没有改善目标词 | 检查文本是否包含术语的准确写法，并核对消息角色、类型、顺序和所用接口的传入位置。超过长度或轮数限制的文本可能被截断或丢弃，规则参见[使用限制](/developer-guides/speech/improve-recognition-accuracy#使用限制)。                                                                                        |
+| 普通词也大量识别错误 | 检查音频格式、采样率是否符合模型要求，并降低背景噪声。单语种音频可通过识别接口的 `language_hints` 声明语种。模型选型与音频要求参见[语音识别概述](/developer-guides/speech/speech-to-text-models)。                                                                                         |
+
+## 支持的模型 <span id="supported-models" />
+
+<Tabs>
+  <Tab title="预编译热词">
+    - **Qwen-Audio-ASR**：qwen-audio-3.1-asr-flash、qwen-audio-3.0-asr-flash
+
+    - **Qwen-Audio-ASR-Streaming**：qwen-audio-3.1-asr-flash-streaming、qwen-audio-3.0-asr-flash-streaming
+
+    - **Qwen-Audio-ASR-Filetrans**：qwen-audio-3.1-asr-flash-filetrans、qwen-audio-3.0-asr-flash-filetrans
+
+    - **Qwen-Audio-ASR-Message**：qwen-audio-3.1-asr-flash-message
+
+    - **Fun-ASR-Realtime**：fun-asr-realtime、fun-asr-realtime-2026-02-28、fun-asr-flash-8k-realtime、fun-asr-flash-8k-realtime-2026-01-28
+
+    - **Fun-ASR-Flash**：fun-asr-flash-2026-06-15
+
+    - **Fun-ASR**：fun-asr
+
+    - **Paraformer-Realtime**：paraformer-realtime-v2、paraformer-realtime-8k-v2
+
+    - **Paraformer**：paraformer-v2、paraformer-8k-v2
+  </Tab>
+
+  <Tab title="即时热词">
+    - **Qwen-Audio-ASR**：qwen-audio-3.1-asr-flash、qwen-audio-3.0-asr-flash
+
+    - **Qwen-Audio-ASR-Streaming**：qwen-audio-3.1-asr-flash-streaming、qwen-audio-3.0-asr-flash-streaming
+
+    - **Qwen-Audio-ASR-Filetrans**：qwen-audio-3.1-asr-flash-filetrans、qwen-audio-3.0-asr-flash-filetrans
+
+    - **Qwen-Audio-ASR-Message**：qwen-audio-3.1-asr-flash-message
+
+    - **Fun-ASR**：fun-asr
+  </Tab>
+
+  <Tab title="上下文增强">
+    - **Qwen-Audio-ASR**：qwen-audio-3.1-asr-flash、qwen-audio-3.0-asr-flash
+
+    - **Qwen-Audio-ASR-Streaming**：qwen-audio-3.1-asr-flash-streaming、qwen-audio-3.0-asr-flash-streaming
+
+    - **Qwen-Audio-ASR-Filetrans**：qwen-audio-3.1-asr-flash-filetrans、qwen-audio-3.0-asr-flash-filetrans
+
+    - **Qwen-Audio-ASR-Message**：qwen-audio-3.1-asr-flash-message
+
+    - **Fun-ASR-Realtime**：fun-asr-realtime
+
+    - **Fun-ASR-Flash**：fun-asr-flash-2026-06-15
+  </Tab>
+</Tabs>
+
+## 使用限制 <span id="hw10_limit_h2" />
+
+<Tabs>
+  <Tab title="热词限制">
+| **限制项** | **说明**                                                                                                                                                                                                                                 |
+| ------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| 热词列表数量  | 每账号最多 50 个预编译热词列表，所有模型共享。每个列表对应一个 `vocabulary_id`。                                                                                                                                                                                     |
+| 热词数量    | Qwen-Audio-ASR-Message、Qwen-Audio-ASR-Streaming、Qwen-Audio-ASR-Filetrans、Qwen-Audio-ASR 系列：最多 2000 个。<br />Fun-ASR-Realtime、Fun-ASR-Flash、Fun-ASR 系列主版本模型：最多 2000 个；上述系列的其他模型以及 Paraformer 系列：最多 500 个。<br />预编译热词按单个列表计数，即时热词按单次请求计数。 |
+| 超级热词数量  | 权重为 50 的词条最多 50 个。                                                                                                                                                                                                                     |
+
+    <Note>
+      对于 Qwen-Audio-ASR-Message、Qwen-Audio-ASR-Streaming、Qwen-Audio-ASR-Filetrans 和 Qwen-Audio-ASR 系列模型，同时配置预编译热词和即时热词时，系统会合并两类热词；合并后超过 2000 个时，随机选择 2000 个使用。
+    </Note>
+  </Tab>
+
+  <Tab title="热词文本规范">
+    热词须为实际词语，且语种在模型支持范围内；即时热词和预编译热词均遵循以下规范。
+
+    <Tabs>
+      <Tab title="包含非 ASCII 字符">
+        包含汉字、日文假名、韩文谚文、西里尔字母等非 ASCII 字符时，与 ASCII 字符合计不超过 15 个字符，空格计入字符数。
+
+| **文本**                       | **计数** | **是否符合长度要求** |
+| ---------------------------- | ------ | ------------ |
+| `"厄洛替尼盐酸盐"`                  | 7 字符   | 是            |
+| `"EGFR抑制剂"`                  | 7 字符   | 是            |
+| `"こんにちは"`                    | 5 字符   | 是            |
+| `"Фенибут Белфарм"`          | 15 字符  | 是            |
+| `"Клофелин Белмедпрепараты"` | 24 字符  | 否            |
+      </Tab>
+
+      <Tab title="仅包含 ASCII 字符">
+        仅包含 ASCII 字符时，按空格切分后不超过 7 个片段。
+
+| **文本**                                                                               | **计数** | **是否符合长度要求** |
+| ------------------------------------------------------------------------------------ | ------ | ------------ |
+| `"Exothermic reaction"`                                                              | 2 片段   | 是            |
+| `"Human immunodeficiency virus type 1"`                                              | 5 片段   | 是            |
+| `"The effect of temperature variations on enzyme activity in biochemical reactions"` | 11 片段  | 否            |
+      </Tab>
+    </Tabs>
+  </Tab>
+
+  <Tab title="上下文限制">
+| **限制项** | **说明**                                                                                                |
+| ------- | ----------------------------------------------------------------------------------------------------- |
+| 上下文轮数   | 最多保留最近 5 轮；`input_text` 和 `text` 类型的上下文消息各最多 5 条，超出时忽略早期消息，不报错。仅传领域文本时也需遵循文本长度限制。                     |
+| 每轮文本长度  | 同一轮所有 `user` 和 `assistant` 消息的 `text` 字段长度之和不超过 400 个字符。字母、汉字、数字、空格和标点均各计 1 个字符。超出部分从末尾截断，不报错；各轮独立计算。 |
+
+    <Note>
+      Qwen-Audio-ASR-Message 还支持在任务运行中通过 `continue-task` 更新上下文，格式参见[Message 客户端事件](/api-reference/speech-recognition/qwen-asr-message/client-events)。
+    </Note>
+  </Tab>
+</Tabs>
+
+## 功能计费 <span id="feature-billing" />
+
+即时热词和预编译热词功能本身免费。使用热词或上下文增强的模型调用费用，请参见[计费规则](/developer-guides/getting-started/model-prices)。
+
+## 相关 API <span id="hw10_apiref_h2" />
+
+- 热词列表的创建、查询、更新和删除等操作，参见[热词管理 API](/api-reference/speech-recognition/custom-hotwords/http-api)。
+
+- 热词管理 SDK：[Java SDK](/api-reference/speech-recognition/custom-hotwords/java-sdk)、[Python SDK](/api-reference/speech-recognition/custom-hotwords/python-sdk)。
+
+- 模型调用 API：[Qwen-Audio-ASR-Message 客户端事件](/api-reference/speech-recognition/qwen-asr-message/client-events)、[Qwen-Audio-ASR-Streaming 客户端事件](/api-reference/speech-recognition/qwen-audio-asr-streaming/client-events)、[Qwen-Audio-ASR-Filetrans HTTP API](/api-reference/speech-recognition/qwen-audio-asr-filetrans/http-api)、[Qwen-Audio-ASR HTTP API](/api-reference/speech-recognition/qwen-audio-asr/http-api)。

@@ -10,7 +10,7 @@
 
 ## 前提条件
 
-- 一个千问AI平台账号。请登录[控制台](https://platform.qianwenai.com)。
+- 一个千问AI平台账号。请登录[工作台](https://platform.qianwenai.com)。
 - 可部署的模型：官方模型（如 Qwen 系列、DeepSeek、GLM 等）或通过微调任务发布的[自定义模型](/developer-guides/custom-models/overview)。
 
 ## 创建部署
@@ -65,7 +65,7 @@
 
 ## 创建后
 
-提交后，部署进入**部署中**状态。配置通常需要几分钟。当状态变为**运行中**时，部署即可接收推理请求。您可以在部署列表点击**试用**，直接在控制台发送测试请求验证效果，无需编写代码。
+提交后，部署进入**部署中**状态。配置通常需要几分钟。当状态变为**运行中**时，部署即可接收推理请求。您可以在部署列表点击**试用**，直接在工作台发送测试请求验证效果，无需编写代码。
 
 ## 调用已部署的模型
 
@@ -79,7 +79,7 @@
 
     client = OpenAI(
       api_key=os.getenv("DASHSCOPE_API_KEY"),
-      base_url="https://dashscope.aliyuncs.com/compatible-mode/v1",
+      base_url="https://maas.qianwenaiapi.com/compatible-mode/v1",
     )
 
     completion = client.chat.completions.create(
@@ -95,7 +95,7 @@
 
   <Tab title="curl">
     ```bash
-    curl "https://dashscope.aliyuncs.com/compatible-mode/v1/chat/completions" \
+    curl "https://maas.qianwenaiapi.com/compatible-mode/v1/chat/completions" \
       -H "Authorization: Bearer $DASHSCOPE_API_KEY" \
       -H "Content-Type: application/json" \
       -d '{

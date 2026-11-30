@@ -7,8 +7,8 @@
   },
   "servers": [
     {
-      "url": "https://dashscope.aliyuncs.com/api/v1",
-      "description": "北京"
+      "url": "https://maas.qianwenaiapi.com/api/v1",
+      "description": "千问AI平台 API 端点"
     }
   ],
   "security": [
@@ -196,7 +196,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "curl --location 'https://dashscope.aliyuncs.com/api/v1/fine-tunes' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"facechain-finetune\",\n  \"training_file_ids\": [\n    \"https://dashscope.oss-cn-beijing.aliyuncs.com/samples/fine-tune/facechain/sample1.jpg\"\n  ]\n}'"
+            "source": "curl --location 'https://maas.qianwenaiapi.com/api/v1/fine-tunes' \\\n--header \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n--header 'Content-Type: application/json' \\\n--data '{\n  \"model\": \"facechain-finetune\",\n  \"training_file_ids\": [\n    \"https://dashscope.oss-cn-beijing.aliyuncs.com/samples/fine-tune/facechain/sample1.jpg\"\n  ]\n}'"
           }
         ]
       }
@@ -344,7 +344,7 @@
           {
             "lang": "curl",
             "label": "cURL",
-            "source": "# 将 {job_id} 替换为提交任务时返回的实际 job_id\ncurl -X GET 'https://dashscope.aliyuncs.com/api/v1/fine-tunes/{job_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json'"
+            "source": "# 将 {job_id} 替换为提交任务时返回的实际 job_id\ncurl -X GET 'https://maas.qianwenaiapi.com/api/v1/fine-tunes/{job_id}' \\\n  -H \"Authorization: Bearer $DASHSCOPE_API_KEY\" \\\n  -H 'Content-Type: application/json'"
           }
         ]
       }

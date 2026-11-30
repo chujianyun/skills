@@ -4,7 +4,7 @@
 
 The Graph API defines agent workflows as a graph of [state](#state), [nodes](#nodes), and [edges](#edges). [`Send`](#send) and [`Command`](#command) control how the graph runs work: `Send` dynamically invokes nodes for fan-out, and `Command` updates state while routing to the next node (including resume after an interrupt). Use the Graph API when you want explicit shared state and a visual control flow.
 
-For step-by-step decisions while building, see the [Build checklist for the Graph API](Build%20checklist%20for%20the%20Graph%20API.md). For a guided walkthrough, see [Thinking in the Graph API](Thinking%20in%20the%20Graph%20API.md). To choose between this and the Functional API, see [Choosing between Graph and Functional APIs](../Get%20started/Choosing%20between%20Graph%20and%20Functional%20APIs.md).
+For step-by-step decisions while building, see the [Build checklist for the Graph API](Build%20checklist%20for%20the%20Graph%20API.md). For a guided walkthrough, see [Thinking in the Graph API](Thinking%20in%20the%20Graph%20API.md).
 
 ## Graphs
 
@@ -278,7 +278,7 @@ Design node logic so re-execution is safe. Prefer idempotency keys, upserts, or 
 
 You can add or remove nodes and edges without breaking resume for existing threads. Resumed runs use saved state and the graph you compile now.
 
-If a node calls [tasks](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#task) or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt), stricter [determinism](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#determinism) rules apply on resume. Completed task results are restored from the checkpointer. Changing task or interrupt order before the resume point can mismatch cached values. See [Idempotency](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#idempotency).
+If a node calls [tasks](../Advanced/Functional%20API%20overview.md#task) or [`interrupt`](https://reference.langchain.com/python/langgraph/types/interrupt), stricter [determinism](../Advanced/Functional%20API%20overview.md#determinism) rules apply on resume. Completed task results are restored from the checkpointer. Changing task or interrupt order before the resume point can mismatch cached values. See [Idempotency](../Advanced/Functional%20API%20overview.md#idempotency).
 
 ### Choose the unit of work
 
@@ -289,15 +289,15 @@ Ask whether the step decides what happens next, or executes something already de
 | Primitive | Own checkpoint | On resume or retry | Choose when |
 | - | - | - | - |
 | Plain function inside a node | No. It runs inside the node's [super-step](#super-steps). | Re-runs whenever the node re-runs. | No routing fork after the step, and repeating it with the rest of the node is acceptable. |
-| [Task](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#task) | No new graph checkpoint. The result is stored with the running entrypoint or parent checkpoint. | The enclosing entrypoint or node replays from the start. Completed tasks return stored results. | The step has a side effect or is expensive, and must not repeat on resume. |
+| [Task](../Advanced/Functional%20API%20overview.md#task) | No new graph checkpoint. The result is stored with the running entrypoint or parent checkpoint. | The enclosing entrypoint or node replays from the start. Completed tasks return stored results. | The step has a side effect or is expensive, and must not repeat on resume. |
 | [Subgraph](../Capabilities/Subgraphs.md) | Yes for stateful modes: nodes checkpoint under a namespace of the parent thread. Compile with `checkpointer=False` for no subgraph checkpoints. | Stateful modes resume inside the subgraph at the interrupted or failed node. | The unit has its own routing or state schema, or more than one parent graph reuses it. |
 | Graph node | Yes. A checkpoint follows the [super-step](#super-steps) it runs in. | Resume starts at that node. Earlier nodes do not re-run. | A routing fork is possible after the step, or you need an interrupt, resume, or [time travel](../Capabilities/Use%20time-travel.md) boundary. |
 
-For side effects under retries, see [Retry boundaries and idempotency](../Capabilities/Fault%20tolerance.md#retry-boundaries-and-idempotency). For task retries and timeouts, see [Tasks](../Advanced/Build%20with%20the%20Functional%20API/Configure%20Functional%20API%20tasks.md).
+For side effects under retries, see [Retry boundaries and idempotency](../Capabilities/Fault%20tolerance.md#retry-boundaries-and-idempotency). For task retries and timeouts, see [Fault tolerance](../Capabilities/Fault%20tolerance.md).
 
 ### Using tasks in nodes
 
-When one node runs several operations that should checkpoint independently, wrap each operation in a [task](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#task) instead of splitting the work across nodes. With a checkpointer, completed task results are saved, so a resumed thread can skip finished work inside the node. For patterns and examples, see [Tasks](../Advanced/Build%20with%20the%20Functional%20API/Configure%20Functional%20API%20tasks.md) and [Common pitfalls](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md#common-pitfalls).
+When one node runs several operations that should checkpoint independently, wrap each operation in a [task](../Advanced/Functional%20API%20overview.md#task) instead of splitting the work across nodes. With a checkpointer, completed task results are saved, so a resumed thread can skip finished work inside the node. For patterns and examples, see [Tasks](../Advanced/Functional%20API%20overview.md#task) and [Common pitfalls](../Advanced/Functional%20API%20overview.md#common-pitfalls).
 
 ### `START` node
 
@@ -583,4 +583,3 @@ For recipes (catching the error, reading `langgraph_step`, and Python `Remaining
 * [Use Send and Command](Use%20Send%20and%20Command.md)
 * [Configure nodes](Configure%20nodes.md)
 * [Visualize your graph](Visualize%20your%20graph.md)
-* [Functional API overview](../Advanced/Build%20with%20the%20Functional%20API/Functional%20API%20overview.md)

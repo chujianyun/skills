@@ -28,7 +28,7 @@ info:
   description: 视频风格重绘 API。将真实视频转换为多种艺术风格（日式漫画、美式漫画、3D卡通等8种风格）。使用异步任务模式——提交任务后轮询获取结果。
   version: 1.0.0
 servers:
-  - url: https://dashscope.aliyuncs.com/api/v1
+  - url: https://maas.qianwenaiapi.com/api/v1
     description: 千问AI平台
 security:
   - BearerAuth: []
@@ -106,7 +106,7 @@ paths:
           label: cURL - 查询任务结果
           source: |-
             # 将 {task_id} 替换为提交任务时返回的实际任务 ID
-            curl -X GET 'https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}' \
+            curl -X GET 'https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}' \
               -H "Authorization: Bearer $DASHSCOPE_API_KEY"
         - lang: python
           label: Python - 查询任务结果
@@ -118,7 +118,7 @@ paths:
             task_id = "0c9c33e6-b2e7-41e5-8d3f-xxxxxxxxxxxx"
 
             task_response = requests.get(
-              f"https://dashscope.aliyuncs.com/api/v1/tasks/{task_id}",
+              f"https://maas.qianwenaiapi.com/api/v1/tasks/{task_id}",
               headers={
                 "Authorization": f"Bearer {DASHSCOPE_API_KEY}"
               })
