@@ -116,9 +116,9 @@
     }
   },
   "coverage": {
-    "captured": 77,
+    "captured": 79,
     "complete": true,
-    "discovered": 77,
+    "discovered": 79,
     "excluded": [
       {
         "reason": "Different language / SDK",
@@ -182,7 +182,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Advanced usage/Human-in-the-loop.md": {
-      "content_hash": "sha256:3c0eff5a5de9476c8e16fb6bc46460ba0d67a4fb4fce41fd12a6d32ceb4db9bd",
+      "content_hash": "sha256:a82a308b9237fbc5a0b39a8e3a27ab8a7dd55de32ddf92e6fb5a5a538d347e64",
       "keywords": [
         "Advanced usage",
         "Human-in-the-loop",
@@ -191,9 +191,9 @@
       "local_path": "Advanced usage/Human-in-the-loop.md",
       "source_path": "/oss/python/langchain/human-in-the-loop",
       "source_url": "https://docs.langchain.com/oss/python/langchain/human-in-the-loop",
-      "summary": "[!TIP]",
+      "summary": "[!NOTE]",
       "title": "Human-in-the-loop",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Advanced usage/Long-term memory.md": {
       "content_hash": "sha256:c5c0be25485dc2da1eb5de02fd634aef68406edfeef5f70563575ef3bd8ab794",
@@ -225,7 +225,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Advanced usage/MCP/Connections.md": {
-      "content_hash": "sha256:04773c52e0e4a58460a508b50ff6856e1c560e9c5c13fe683af7770545e8dfcf",
+      "content_hash": "sha256:9a0e34f02383748425d754c59b6556f6bffdb7a20c480d0e8e0a1060e06a7529",
       "keywords": [
         "Advanced usage",
         "Connections",
@@ -237,7 +237,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/mcp/connections",
       "summary": "Connection lifecycle, multiple servers, deployment scaling, protocol eras, and caching for MCP in LangChain.",
       "title": "Connections",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Advanced usage/MCP/Model Context Protocol (MCP).md": {
       "content_hash": "sha256:f08fe3e9a58761e34bc0bbc9bd8d5b58ff46caa52e79014e3cda16c901f4c46a",
@@ -300,7 +300,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Advanced usage/Multi-agent/Multi-agent.md": {
-      "content_hash": "sha256:38c142823ec8800cb6082d43207f6e3ca20051414b6b272ec5db583b274c43ea",
+      "content_hash": "sha256:2fb14468d8d1ba1de851d08aa67387303fbde2c261e3d610b6ba46b9cad77906",
       "keywords": [
         "Advanced usage",
         "Multi-agent",
@@ -311,7 +311,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/multi-agent",
       "summary": "[!TIP]",
       "title": "Multi-agent",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Advanced usage/Multi-agent/Router.md": {
       "content_hash": "sha256:1d7a1d5f26ccf9135a5a630dd7d5cd2299dbe19daeae1308204704357d135474",
@@ -344,7 +344,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Advanced usage/Multi-agent/Subagents.md": {
-      "content_hash": "sha256:5739007e923322654488b298efd9d23df6e7c0c685d799cff732826d00018663",
+      "content_hash": "sha256:4c9c17b64d7742685922cc9595bd5c54cdda3d276b257571b15e407109c82b32",
       "keywords": [
         "Advanced usage",
         "Multi-agent",
@@ -356,10 +356,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/multi-agent/subagents",
       "summary": "[!NOTE]",
       "title": "Subagents",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Advanced usage/Retrieval.md": {
-      "content_hash": "sha256:c74097eae70116385e912fa0dc76de0754375c929f6306ec9e6ff1b734e32183",
+      "content_hash": "sha256:5b47e0bdf7cb887c177f5c39e74425e8cb2e4046aad006e236a72e15695de7f7",
       "keywords": [
         "Advanced usage",
         "Retrieval",
@@ -370,7 +370,7 @@
       "source_url": "https://docs.langchain.com/oss/python/deepagents/retrieval",
       "summary": "[!NOTE]",
       "title": "Retrieval",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Advanced usage/Runtime.md": {
       "content_hash": "sha256:948e2addcec72942f9d4910555516e73344d8c587b4255f9f503739aadc88576",
@@ -401,7 +401,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Agent development/LangSmith Studio.md": {
-      "content_hash": "sha256:173683ca146809db55ee2379c90649f8763b117d1c4f6f9d1eaddb9d82bc6a58",
+      "content_hash": "sha256:ce3a5f9c9f6da14ea7c17663794596a2cb8dbbf32b5e9403a123c0aee10720f0",
       "keywords": [
         "Agent development",
         "LangSmith Studio",
@@ -412,7 +412,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/studio",
       "summary": "[!NOTE]",
       "title": "LangSmith Studio",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Agent development/Test/Agent Evals.md": {
       "content_hash": "sha256:e4f763ac770cadb5a5d0895445608a80618a8240081dc5b6eca7fe3b32994d2f",
@@ -474,7 +474,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Core components/Agents.md": {
-      "content_hash": "sha256:95d66b7b34ad63759ad6b2cce002c541ffc2bd476cf18287392efbd09a2dc657",
+      "content_hash": "sha256:69f898eee87e895b3841fd28763f707dfb6ef8be879b40da03e32b75387e137e",
       "keywords": [
         "Agents",
         "Core components",
@@ -485,7 +485,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/agents",
       "summary": "Build a LangChain agent: a model calling tools in a loop until a task is complete, shaped by a harness of prompt, tools, and middleware.",
       "title": "Agents",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Core components/Event streaming.md": {
       "content_hash": "sha256:75030dc4a25a1c411afdf4e2880d2e7eb1f7513911f4b9799c407aa93be84a5d",
@@ -502,7 +502,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Core components/Messages.md": {
-      "content_hash": "sha256:1f80b46a6041fb2a5cc9bbf7ae6c59dd14c328a76782e6e8ab63999323e3ddb4",
+      "content_hash": "sha256:ad3d64fec4d4553f2a87c23c00259951d09d8f5abbe7862fc3b1ddffbcacab3b",
       "keywords": [
         "Core components",
         "Messages",
@@ -513,10 +513,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/messages",
       "summary": "[!TIP]",
       "title": "Messages",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Core components/Models.md": {
-      "content_hash": "sha256:f051cdca68a7fa6b265c8cf0fd0dfff0dba73a04d4ae464ad702cbb88fac8dd2",
+      "content_hash": "sha256:53ae6928b7167f68e5dc792487bff7371522d721e4cbc884c9df89f83695d43a",
       "keywords": [
         "Core components",
         "Models",
@@ -527,7 +527,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/models",
       "summary": "Initialize and configure chat models, the reasoning engine of LangChain agents, with support for tool calling, structured output, and multimodal inputs.",
       "title": "Models",
-      "updated_at": "2026-11-14T06:35:43Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Core components/Short-term memory.md": {
       "content_hash": "sha256:597cd7d198e8fa98ce1b1c5fcb5fd7665d8cb8ba33e9e6cdd8c3f7fb81572c5f",
@@ -544,7 +544,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Core components/Streaming.md": {
-      "content_hash": "sha256:4831dd91eeaa28e677378d8a12795148771680ccc5c95fc5120295b80917d4da",
+      "content_hash": "sha256:d906631e6de9bde095277fdc40179cdfc577ef007005b222a5e2aae3eb693a92",
       "keywords": [
         "Core components",
         "Streaming",
@@ -555,10 +555,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/streaming",
       "summary": "Stream real-time updates from agent runs",
       "title": "Streaming",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Core components/Structured output.md": {
-      "content_hash": "sha256:d6047c18d1e12b8beff84947a2afccceefff69a236eec871d5983acce7c46b0a",
+      "content_hash": "sha256:6d6cf3e1c328248c0a7aafa2aecfc1d9e92cbe11a4a9478007ab14b35b637fac",
       "keywords": [
         "Core components",
         "Structured output",
@@ -569,7 +569,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/structured-output",
       "summary": "[!TIP]",
       "title": "Structured output",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Core components/Tools.md": {
       "content_hash": "sha256:8b23d269d384e7cd877c1ba54fc5e0fa302c1893564771aa1e4717027074ee58",
@@ -692,7 +692,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Frontend/Integrations/CopilotKit.md": {
-      "content_hash": "sha256:a3eb8258c4125e53493661c88b22e49dcfb3acf6998959843959846f54cbc30f",
+      "content_hash": "sha256:74f38b604004f310a0b540e680d10bc6dd6fb5056bc8e2a90a50d8941293e545",
       "keywords": [
         "CopilotKit",
         "Frontend",
@@ -702,9 +702,9 @@
       "local_path": "Frontend/Integrations/CopilotKit.md",
       "source_path": "/oss/python/langchain/frontend/integrations/copilotkit",
       "source_url": "https://docs.langchain.com/oss/python/langchain/frontend/integrations/copilotkit",
-      "summary": "Use CopilotKit with LangGraph, Deep Agents, and React with custom endpoints, the Python AG-UI bridge, structured generative UI, and messaging-platform channels",
+      "summary": "Use CopilotKit with LangGraph, Deep Agents, and React with custom endpoints, the Python AG-UI bridge, structured generative UI, messaging-platform channels, and OpenBot",
       "title": "CopilotKit",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Frontend/Integrations/OpenUI.md": {
       "content_hash": "sha256:fad4ce0126c5701d51a6a8524bd562ec53cdc2a9c172eac74e3ea4bc929efe1c",
@@ -765,7 +765,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Frontend/Patterns/Branching chat.md": {
-      "content_hash": "sha256:0ff860efc52e32983512faa01e3ceaa4584b5026cbc34026dcd94ad73b6335a1",
+      "content_hash": "sha256:8b53f45879d1dfc87d372c0fa5a42d35df88148bfd9a4c5eafa0d047900aafe6",
       "keywords": [
         "Branching chat",
         "Frontend",
@@ -777,7 +777,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/frontend/branching-chat",
       "summary": "Edit messages and regenerate responses by forking from checkpoints",
       "title": "Branching chat",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Frontend/Patterns/Generative UI/Controlled generative UI.md": {
       "content_hash": "sha256:1f5581685004c56aff8a24858ff9348122498b8c8559cdd27634285cc5170b12",
@@ -874,7 +874,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Frontend/Patterns/Join & rejoin streams.md": {
-      "content_hash": "sha256:624bc20e29c177820b8e61dc078655730461635ed64c20cabfbffc46cd3fee21",
+      "content_hash": "sha256:c79f3e416496919124279ddc2003e323cda2f940f936e94433636831a5db337e",
       "keywords": [
         "Frontend",
         "Join & rejoin streams",
@@ -886,7 +886,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/frontend/join-rejoin",
       "summary": "Disconnect from and reconnect to running agent streams",
       "title": "Join & rejoin streams",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Frontend/Patterns/Markdown messages.md": {
       "content_hash": "sha256:ea91998e0aeff613159a7458415b2201e02cb32344750cf61f9fbba874f94917",
@@ -904,7 +904,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Frontend/Patterns/Message queues.md": {
-      "content_hash": "sha256:9b00d50c3079bd8f4d222c402943899a9131af9e51d72afe406ff1d12a468cce",
+      "content_hash": "sha256:3f64c802819f1dd29dbeea134cb287c6c4769b3c51f80ed00f53e5f455d94350",
       "keywords": [
         "Frontend",
         "Message queues",
@@ -916,7 +916,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/frontend/message-queues",
       "summary": "Queue multiple messages and manage them while the agent processes sequentially",
       "title": "Message queues",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Frontend/Patterns/Reasoning tokens.md": {
       "content_hash": "sha256:48fd33572538cd55afcc1aac07d768d3a1b3b7065b66552c343bf941d36647f4",
@@ -949,7 +949,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Frontend/Patterns/Time travel.md": {
-      "content_hash": "sha256:90e9c67f08d57f35362e1857cf5e53d463243c949ab5553a31ee07dafd27fe6f",
+      "content_hash": "sha256:fd23b93ff4b6379fccf0363a1dca9c2b2c764e6d6fb8828a81a645f1bbcc0c0d",
       "keywords": [
         "Frontend",
         "Patterns",
@@ -961,7 +961,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/frontend/time-travel",
       "summary": "Inspect, navigate, and resume from any checkpoint in the conversation history",
       "title": "Time travel",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Frontend/Patterns/Tool calling.md": {
       "content_hash": "sha256:33a3ca3bd6cad6aea7c11f02867d9bcd5fa218f9e4f47beb397031f35ecd773f",
@@ -979,7 +979,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Get started/Changelog.md": {
-      "content_hash": "sha256:6ece4660a366c2736b3aeb43b024ab69088c9f37f3f41d6b53a25032d32c0cb4",
+      "content_hash": "sha256:89e632ff49b6a60ca97e8d97f06b010fa39e7a0668a35ac97f914949c7d271ae",
       "keywords": [
         "Changelog",
         "Get started",
@@ -990,7 +990,7 @@
       "source_url": "https://docs.langchain.com/oss/python/releases/changelog",
       "summary": "Log of updates and improvements to our Python packages",
       "title": "Changelog",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Get started/Install LangChain.md": {
       "content_hash": "sha256:035eb017a91fa90f15ff1649c9beaf7fb7b14b2fdfbc72004164ce6781960183",
@@ -1021,7 +1021,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Get started/Quickstart.md": {
-      "content_hash": "sha256:10a8d56ef329a3abab8cfbda4614157796924e7abdc029038a701207ebcafad4",
+      "content_hash": "sha256:30a0762748194161809c36c3ce0e3de79c4ff1f44797ade0e4ce3fde8c812b74",
       "keywords": [
         "Get started",
         "Quickstart",
@@ -1032,7 +1032,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/quickstart",
       "summary": "Build your first agent in minutes",
       "title": "Quickstart",
-      "updated_at": "2026-11-14T06:35:43Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Learn/Additional resources/Get help.md": {
       "content_hash": "sha256:db215fddd2211fa3f07e2f7b7f8dbe332acb760af57b770c9dc24c05414ec3b3",
@@ -1097,7 +1097,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Learn/Tutorials/LangChain/Build a semantic search engine with LangChain.md": {
-      "content_hash": "sha256:42dcecb205bdc59509f4f8590931d9cefcb98d2a5dffd95b698eef4e5e5b138d",
+      "content_hash": "sha256:1b8de09ca49c22634d9e9624dd7ba5139c278666cf91d16c20d8b9681af88e28",
       "keywords": [
         "Build a semantic search engine with LangChain",
         "LangChain",
@@ -1110,7 +1110,7 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/knowledge-base",
       "summary": "[tab] OpenAI",
       "title": "Build a semantic search engine with LangChain",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Learn/Tutorials/LangChain/Build a voice agent with LangChain.md": {
       "content_hash": "sha256:dbd12156c2cc24a2fd065061e82e7537b0753992fb238069eb64ea934828db9b",
@@ -1127,6 +1127,38 @@
       "summary": "[accordion] AssemblyAI Client",
       "title": "Build a voice agent with LangChain",
       "updated_at": "2026-11-14T06:34:48Z"
+    },
+    "Learn/Tutorials/LangChain/Chunk documents for retrieval.md": {
+      "content_hash": "sha256:7fc5e2974202fdbef55bcc0e87dd351bd241957558273ec6cc3a7bf3450adede",
+      "keywords": [
+        "Chunk documents for retrieval",
+        "LangChain",
+        "Learn",
+        "Tutorials",
+        "chunking"
+      ],
+      "local_path": "Learn/Tutorials/LangChain/Chunk documents for retrieval.md",
+      "source_path": "/oss/python/langchain/chunking",
+      "source_url": "https://docs.langchain.com/oss/python/langchain/chunking",
+      "summary": "Choose a chunking strategy for RAG in LangChain, including recursive and token-based splitting, structure-aware and semantic chunking, small-to-big retrieval, and chunk metadata.",
+      "title": "Chunk documents for retrieval",
+      "updated_at": "2026-11-30T15:51:56Z"
+    },
+    "Learn/Tutorials/LangChain/Improve retrieval quality.md": {
+      "content_hash": "sha256:b1ae64d2b5ae98a85adb940895d9cc46eb073c53f58d6fdd22313063d714fc86",
+      "keywords": [
+        "Improve retrieval quality",
+        "LangChain",
+        "Learn",
+        "Tutorials",
+        "retrieval-optimization"
+      ],
+      "local_path": "Learn/Tutorials/LangChain/Improve retrieval quality.md",
+      "source_path": "/oss/python/langchain/retrieval-optimization",
+      "source_url": "https://docs.langchain.com/oss/python/langchain/retrieval-optimization",
+      "summary": "Improve RAG retrieval quality in LangChain with metadata filtering, query transformation, hybrid search, maximal marginal relevance, and reranking.",
+      "title": "Improve retrieval quality",
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Learn/Tutorials/Multi-agent/Build a SQL assistant with on-demand skills.md": {
       "content_hash": "sha256:73ffddde4da2cade59af7258f57a749118f648939b9734c6c19d4cb693f9f423",
@@ -1221,7 +1253,7 @@
       "updated_at": "2026-11-14T06:34:48Z"
     },
     "Middleware/Prebuilt middleware.md": {
-      "content_hash": "sha256:9e93baaa7e24dd672ab1fd3aa4ba8bb54d22dc249c4a89b35d18f6620e658a25",
+      "content_hash": "sha256:fa9374604a24a1b2d4b2ab51c03ee1d11fc6375d3207e74843953e6328e5cdbe",
       "keywords": [
         "Middleware",
         "Prebuilt middleware",
@@ -1232,10 +1264,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
       "summary": "Prebuilt middleware for common agent use cases",
       "title": "Prebuilt middleware",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Overview/LangChain overview.md": {
-      "content_hash": "sha256:d7f12be5e4cc2592f4cd730c9364ba8e5b0a2f799bd4fbdeccecbcafaf13ea09",
+      "content_hash": "sha256:b5948e771169883f4fbe18eec49bdee20c1c036ebf05f191a921f3591928f37a",
       "keywords": [
         "LangChain overview",
         "Overview",
@@ -1246,10 +1278,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/overview",
       "summary": "LangChain provides create_agent: a minimal, highly configurable agent harness. Compose exactly the agent your use case needs from model, tools, prompt, and middleware.",
       "title": "LangChain overview",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Production/Deployment.md": {
-      "content_hash": "sha256:7715d4bced71ad28a8f95d56ab2ce8da40f72035dd7a69dbcb0f4f9f707de9d8",
+      "content_hash": "sha256:19da7f96f6fefe3e86d3882b5366bcb727fe6c9ed66959f46eed0699b74bb8a9",
       "keywords": [
         "Deployment",
         "Production",
@@ -1260,10 +1292,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/deploy",
       "summary": "Deploy LangChain agents to production with LangSmith Cloud or JavaScript frameworks and hosting platforms.",
       "title": "Deployment",
-      "updated_at": "2026-11-14T06:35:43Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     },
     "Production/LangSmith Observability.md": {
-      "content_hash": "sha256:9e0d4d80e56e96d64fdf7bd6f1f6eeb7575673252522fcad808c2a84d867a45e",
+      "content_hash": "sha256:3b94b62c653cbfac0326dc0fc4fc55a6f2226d8b49697100baeebc8eedc14db3",
       "keywords": [
         "LangSmith Observability",
         "Production",
@@ -1274,10 +1306,10 @@
       "source_url": "https://docs.langchain.com/oss/python/langchain/observability",
       "summary": "[!NOTE]",
       "title": "LangSmith Observability",
-      "updated_at": "2026-11-14T06:34:48Z"
+      "updated_at": "2026-11-30T15:51:56Z"
     }
   },
-  "last_sync_at": "2026-11-14T06:35:43Z",
+  "last_sync_at": "2026-11-30T15:51:56Z",
   "schema_version": 1,
   "wiki": {
     "language": "英文原文；Python SDK 当前官方文档，快照 2026-11-14",

@@ -4,7 +4,7 @@ Multi-agent systems coordinate specialized components to tackle complex workflow
 
 > [!TIP]
 >
-> For built-in multi-agent support, use [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md): a managed higher-level harness built on LangChain that ships with [subagents](https://docs.langchain.com/oss/python/deepagents/subagents.md), [skills](https://docs.langchain.com/oss/python/deepagents/skills.md), planning, a virtual filesystem, and context management. Alternatively, for maximum flexibility while using the same Deep Agents harness, use [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview.md) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/deployment.md).
+> For built-in multi-agent support, use [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md): a managed higher-level harness built on LangChain that ships with [subagents](https://docs.langchain.com/oss/python/deepagents/subagents.md), [skills](https://docs.langchain.com/oss/python/deepagents/skills.md), planning, a virtual filesystem, and context management. Alternatively, for maximum flexibility while using the same Deep Agents harness, use [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview.md) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md).
 
 ## Why multi-agent?
 

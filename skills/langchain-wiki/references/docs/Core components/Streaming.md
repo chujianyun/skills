@@ -2,10 +2,6 @@
 
 > Stream real-time updates from agent runs
 
-> [!TIP]
->
-> For new applications, we recommend [event streaming](Event%20streaming.md)—the typed-projection API introduced in LangChain v1.3. Event streaming gives you separate iterators per projection (messages, values, tool calls, subgraphs) so you can consume them independently instead of branching on `stream_mode` chunks.
-
 LangChain implements a streaming system to surface real-time updates.
 
 Streaming is crucial for enhancing the responsiveness of applications built on LLMs. By displaying output progressively, even before a complete response is ready, streaming significantly improves user experience (UX), particularly when dealing with the latency of LLMs.
@@ -292,7 +288,7 @@ content: [{'type': 'text', 'text': "San Francisco weather: It's always sunny in 
 
 > [!NOTE]
 >
-> Persisting conversation history with `thread_id` requires the agent to be configured with a [checkpointer](../Advanced%20usage/Long-term%20memory.md). On [LangSmith Agent Server](https://docs.langchain.com/langsmith/deployment.md), a checkpointer is provisioned automatically. Locally, pass one explicitly, for example `create_agent(..., checkpointer=InMemorySaver())`. The remaining snippets on this page omit `thread_id` for brevity, but you should pass it in production.
+> Persisting conversation history with `thread_id` requires the agent to be configured with a [checkpointer](../Advanced%20usage/Long-term%20memory.md). On [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md#persistence), a checkpointer is provisioned automatically. Locally, pass one explicitly, for example `create_agent(..., checkpointer=InMemorySaver())`. The remaining snippets on this page omit `thread_id` for brevity, but you should pass it in production.
 
 ## LLM tokens
 

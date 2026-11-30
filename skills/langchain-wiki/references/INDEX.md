@@ -3,7 +3,7 @@
 本文件由 `scripts/sync_wiki_docs.py` 生成。日常问答优先运行 `scripts/search_docs.py`，需要浏览主题结构时再读取本索引。
 
 - 来源：<https://docs.langchain.com/oss/python/langchain/overview>
-- 文档数：77
+- 文档数：79
 
 ## 顶层目录
 
@@ -13,7 +13,7 @@
 - `Error reference`：7 篇
 - `Frontend`：20 篇
 - `Get started`：4 篇
-- `Learn`：10 篇
+- `Learn`：12 篇
 - `Middleware`：3 篇
 - `Overview`：1 篇
 - `Production`：2 篇
@@ -105,7 +105,9 @@ docs/
 │       │   ├── Build a data analysis agent from scratch.md
 │       │   ├── Build a semantic search engine with LangChain.md
 │       │   ├── Build a SQL agent.md
-│       │   └── Build a voice agent with LangChain.md
+│       │   ├── Build a voice agent with LangChain.md
+│       │   ├── Chunk documents for retrieval.md
+│       │   └── Improve retrieval quality.md
 │       └── Multi-agent
 │           ├── Build a multi-source knowledge base with routing.md
 │           ├── Build a personal assistant with subagents.md
@@ -128,7 +130,7 @@ docs/
 |---|---|---|---|
 | `Advanced usage/Context engineering in agents.md` | Context engineering in agents | [!TIP]；Advanced usage, Context engineering in agents, context-engineering | [原文](<https://docs.langchain.com/oss/python/langchain/context-engineering>) |
 | `Advanced usage/Guardrails.md` | Guardrails | Implement safety checks and content filtering for your agents；Advanced usage, Guardrails, guardrails | [原文](<https://docs.langchain.com/oss/python/langchain/guardrails>) |
-| `Advanced usage/Human-in-the-loop.md` | Human-in-the-loop | [!TIP]；Advanced usage, Human-in-the-loop, human-in-the-loop | [原文](<https://docs.langchain.com/oss/python/langchain/human-in-the-loop>) |
+| `Advanced usage/Human-in-the-loop.md` | Human-in-the-loop | [!NOTE]；Advanced usage, Human-in-the-loop, human-in-the-loop | [原文](<https://docs.langchain.com/oss/python/langchain/human-in-the-loop>) |
 | `Advanced usage/Long-term memory.md` | Long-term memory | Add long-term memory to LangChain agents to store and recall data across conversations and sessions；Advanced usage, Long-term memory, long-term-memory | [原文](<https://docs.langchain.com/oss/python/langchain/long-term-memory>) |
 | `Advanced usage/MCP/Authentication.md` | Authentication | Authenticate MCP connections with bearer tokens, OAuth 2.1, or per-user credentials in LangChain.；Advanced usage, Authentication, MCP, auth | [原文](<https://docs.langchain.com/oss/python/langchain/mcp/auth>) |
 | `Advanced usage/MCP/Connections.md` | Connections | Connection lifecycle, multiple servers, deployment scaling, protocol eras, and caching for MCP in LangChain.；Advanced usage, Connections, MCP, connections | [原文](<https://docs.langchain.com/oss/python/langchain/mcp/connections>) |
@@ -164,7 +166,7 @@ docs/
 | `Error reference/MODEL_RATE_LIMIT.md` | MODEL_RATE_LIMIT | [!NOTE]；Error reference, MODEL_RATE_LIMIT | [原文](<https://docs.langchain.com/oss/python/langchain/errors/MODEL_RATE_LIMIT>) |
 | `Error reference/OUTPUT_PARSING_FAILURE.md` | OUTPUT_PARSING_FAILURE | [!NOTE]；Error reference, OUTPUT_PARSING_FAILURE | [原文](<https://docs.langchain.com/oss/python/langchain/errors/OUTPUT_PARSING_FAILURE>) |
 | `Frontend/Integrations/AI Elements.md` | AI Elements | Composable shadcn/ui-based components for AI chat interfaces with useStream；AI Elements, Frontend, Integrations, ai-elements | [原文](<https://docs.langchain.com/oss/python/langchain/frontend/integrations/ai-elements>) |
-| `Frontend/Integrations/CopilotKit.md` | CopilotKit | Use CopilotKit with LangGraph, Deep Agents, and React with custom endpoints, the Python AG-UI bridge, structured generative UI, and messaging-platform channels；CopilotKit, Frontend, Integrations, copilotkit | [原文](<https://docs.langchain.com/oss/python/langchain/frontend/integrations/copilotkit>) |
+| `Frontend/Integrations/CopilotKit.md` | CopilotKit | Use CopilotKit with LangGraph, Deep Agents, and React with custom endpoints, the Python AG-UI bridge, structured generative UI, messaging-platform channels, and OpenBot；CopilotKit, Frontend, Integrations, copilotkit | [原文](<https://docs.langchain.com/oss/python/langchain/frontend/integrations/copilotkit>) |
 | `Frontend/Integrations/OpenUI.md` | OpenUI | Generate complete, interactive dashboards and reports using the OpenUI component library and openui-lang；Frontend, Integrations, OpenUI, openui | [原文](<https://docs.langchain.com/oss/python/langchain/frontend/integrations/openui>) |
 | `Frontend/Integrations/Overview.md` | Overview | Connect useStream to any React UI component library or generative UI framework；Frontend, Integrations, Overview, overview | [原文](<https://docs.langchain.com/oss/python/langchain/frontend/integrations/overview>) |
 | `Frontend/Integrations/assistant-ui.md` | assistant-ui | Headless React AI chat framework with a full runtime layer, bridged to useStream；Frontend, Integrations, assistant-ui | [原文](<https://docs.langchain.com/oss/python/langchain/frontend/integrations/assistant-ui>) |
@@ -193,6 +195,8 @@ docs/
 | `Learn/Tutorials/LangChain/Build a data analysis agent from scratch.md` | Build a data analysis agent from scratch | Build a data analysis agent step by step using create_agent and Deep Agents middleware.；Build a data analysis agent from scratch, LangChain, Learn, Tutorials, deep-agent-from-scratch | [原文](<https://docs.langchain.com/oss/python/langchain/deep-agent-from-scratch>) |
 | `Learn/Tutorials/LangChain/Build a semantic search engine with LangChain.md` | Build a semantic search engine with LangChain | [tab] OpenAI；Build a semantic search engine with LangChain, LangChain, Learn, Tutorials, knowledge-base | [原文](<https://docs.langchain.com/oss/python/langchain/knowledge-base>) |
 | `Learn/Tutorials/LangChain/Build a voice agent with LangChain.md` | Build a voice agent with LangChain | [accordion] AssemblyAI Client；Build a voice agent with LangChain, LangChain, Learn, Tutorials, voice-agent | [原文](<https://docs.langchain.com/oss/python/langchain/voice-agent>) |
+| `Learn/Tutorials/LangChain/Chunk documents for retrieval.md` | Chunk documents for retrieval | Choose a chunking strategy for RAG in LangChain, including recursive and token-based splitting, structure-aware and semantic chunking, small-to-big retrieval, and chunk metadata.；Chunk documents for retrieval, LangChain, Learn, Tutorials, chunking | [原文](<https://docs.langchain.com/oss/python/langchain/chunking>) |
+| `Learn/Tutorials/LangChain/Improve retrieval quality.md` | Improve retrieval quality | Improve RAG retrieval quality in LangChain with metadata filtering, query transformation, hybrid search, maximal marginal relevance, and reranking.；Improve retrieval quality, LangChain, Learn, Tutorials, retrieval-optimization | [原文](<https://docs.langchain.com/oss/python/langchain/retrieval-optimization>) |
 | `Learn/Tutorials/Multi-agent/Build a SQL assistant with on-demand skills.md` | Build a SQL assistant with on-demand skills | [!NOTE]；Build a SQL assistant with on-demand skills, Learn, Multi-agent, Tutorials, skills-sql-assistant | [原文](<https://docs.langchain.com/oss/python/langchain/multi-agent/skills-sql-assistant>) |
 | `Learn/Tutorials/Multi-agent/Build a multi-source knowledge base with routing.md` | Build a multi-source knowledge base with routing | [!TIP]；Build a multi-source knowledge base with routing, Learn, Multi-agent, Tutorials, router-knowledge-base | [原文](<https://docs.langchain.com/oss/python/langchain/multi-agent/router-knowledge-base>) |
 | `Learn/Tutorials/Multi-agent/Build a personal assistant with subagents.md` | Build a personal assistant with subagents | [!NOTE]；Build a personal assistant with subagents, Learn, Multi-agent, Tutorials, subagents-personal-assistant | [原文](<https://docs.langchain.com/oss/python/langchain/multi-agent/subagents-personal-assistant>) |

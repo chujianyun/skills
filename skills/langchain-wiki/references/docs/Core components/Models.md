@@ -344,7 +344,9 @@ model = init_chat_model(
 
 ### Connection resilience
 
-LangChain chat models automatically retry failed API requests with exponential backoff. By default, models retry up to **6 times** for network errors, rate limits (429), and server errors (5xx). Client errors like 401 (unauthorized) or 404 are not retried.
+Most LangChain chat model integrations automatically retry failed API requests with exponential backoff. They retry network errors, rate limits (429), and server errors (5xx). Client errors like 401 (unauthorized) or 404 are not retried.
+
+How many times a model retries by default depends on its integration. For example, `ChatOpenAI` and `ChatAnthropic` retry up to **2 times**, `ChatGoogleGenerativeAI` up to **6 times**, and `ChatOllama` does not retry.
 
 You can adjust `max_retries` and `timeout` when creating a model, then pass that instance to `create_agent`, `create_deep_agent`, or call it standalone:
 
@@ -683,6 +685,10 @@ Below, we show some common ways you can use tool calling.
 > ```python Force use of specific tools
 > model_with_tools = model.bind_tools([tool_1], tool_choice="tool_1")
 > ```
+>
+> > [!WARNING]
+> >
+> > A forced call makes the model call a bound tool even when none of them fits the request. If the tool a request needs is not bound, for example because a tool filter or router left it out, the model may call a tool that changes state instead, such as one that closes a ticket when the user only asked for its status. Force a call only when the bound tools include the one the request needs. Otherwise, let the model choose.
 
 > [accordion] Parallel tool calls
 >
@@ -718,7 +724,8 @@ Below, we show some common ways you can use tool calling.
 >
 > > [!TIP]
 > >
-> > Most models supporting tool calling enable parallel tool calls by default. Some (including [OpenAI](https://docs.langchain.com/oss/python/integrations/chat/openai) and [Anthropic](https://docs.langchain.com/oss/python/integrations/chat/anthropic)) allow you to disable this feature. To do this, set `parallel_tool_calls=False`:
+> > Most models supporting tool calling enable parallel tool calls by default.
+> > Some (including [OpenAI](https://docs.langchain.com/oss/python/integrations/chat/openai) and [Anthropic](https://docs.langchain.com/oss/python/integrations/chat/anthropic)) allow you to disable this feature. To do this, set `parallel_tool_calls=False`:
 > >
 > > ```python
 > > model.bind_tools([get_weather], parallel_tool_calls=False)
@@ -933,7 +940,7 @@ Models can be requested to provide their response in a format matching a given s
 
 ### Handle a model refusal
 
-Providers report a refusal, such as a safety-policy refusal, as a successful response rather than an error. A plain model call returns the message with a [`refusal` content block](Messages.md#content-block-reference). `with_structured_output` raises [`ModelRefusalError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError) from `langchain_core.exceptions` instead of a parsing error. The error's `raw_message` holds the refused response.
+Providers report a refusal, such as a safety-policy refusal, as a successful response rather than an error. A plain model call returns the message with a [`refusal` content block](Messages.md#content-block-reference). `with_structured_output` raises [`ModelRefusalError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError) from `langchain_core.exceptions` instead of a parsing error. The error's `raw_message` holds the refused response. The message's `response_metadata["normalized_finish_reason"]` is `"refusal"`; see [Finish reason](Messages.md#finish-reason).
 
 ```python
 from langchain_core.exceptions import ModelRefusalError
@@ -994,7 +1001,7 @@ Model profile data allow applications to work around model capabilities dynamica
 1. [Summarization middleware](../Middleware/Prebuilt%20middleware.md#summarization) can trigger summarization based on a model's context window size.
 2. [Structured output](Structured%20output.md) strategies in `create_agent` can be inferred automatically (e.g., by checking support for native structured output features).
 3. Model inputs can be gated based on supported [modalities](#multimodal) and maximum input tokens.
-4. [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code) filters the [interactive model switcher](https://docs.langchain.com/oss/deepagents/code/providers.md#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
+4. [Deep Agents Code](https://docs.langchain.com/oss/deepagents/code) filters the [interactive model switcher](https://docs.langchain.com/oss/deepagents/code/providers#which-models-appear-in-the-switcher) to models whose profiles report `tool_calling` support and text I/O, and displays context window sizes and capability flags in the selector detail view.
 
 > [accordion] Updating or overwriting profile data
 >
@@ -1525,13 +1532,13 @@ configurable_model.invoke(
 > class GetWeather(BaseModel):
 >     """Get the current weather in a given location"""
 >
->         location: str = Field(description="The city and state, e.g. San Francisco, CA")
+>     location: str = Field(description="The city and state, e.g. San Francisco, CA")
 >
 >
 > class GetPopulation(BaseModel):
 >     """Get the current population in a given location"""
 >
->         location: str = Field(description="The city and state, e.g. San Francisco, CA")
+>     location: str = Field(description="The city and state, e.g. San Francisco, CA")
 >
 >
 > model = init_chat_model(temperature=0)

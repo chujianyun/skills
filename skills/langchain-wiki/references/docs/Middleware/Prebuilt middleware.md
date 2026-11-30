@@ -621,10 +621,6 @@ agent = create_agent(
 >
 > Maximum number of tokens to include when generating the summary. Messages will be trimmed to fit this limit before summarization.
 >
-> **summary\_prefix** `string` *deprecated*
->
-> **Deprecated:** Use `summary_prompt` to provide the full prompt instead.
->
 > **max\_tokens\_before\_summary** `number` *deprecated*
 >
 > **Deprecated:** Use `trigger: ("tokens", value)` instead. Token threshold for triggering summarization.
@@ -1163,6 +1159,22 @@ agent = create_agent(
 > **always\_include** `list[string]`
 >
 > Tool names to always include regardless of selection. These do not count against the max\_tools limit.
+>
+> **max\_retries** `number` (default: 1)
+>
+> Maximum number of retry attempts after the initial call if the selection model returns a malformed response (not a dict with a `tools` list). Must be `>= 0`.
+>
+> **on\_parsing\_failure** `'error' | 'none' | 'all' | list[string] | callable` (default: error)
+>
+> Behavior once `max_retries` is exhausted and the response is still malformed:
+>
+> * `'error'`: Raise a `ValueError`.
+> * `'none'`: Select no tools.
+> * `'all'`: Select every available tool.
+> * A list of tool names to fall back to.
+> * A callable that takes the last (malformed) response and returns the tool names to use.
+>
+> Fallback tools are not capped by `max_tools`.
 
 ### Model router
 
@@ -1194,6 +1206,27 @@ router = ModelRouterMiddleware(
 
 agent = create_agent("openai:gpt-6-luna", middleware=[router])
 ```
+
+> [accordion] Configuration options
+>
+> **choices** `Mapping[str, ModelChoice]` *required*
+>
+> Named model choices. Each key is the route label the decision model selects, and each value is a `ModelChoice` with two fields:
+>
+> * `model` (`str | BaseChatModel`): A model identifier string accepted by [`init_chat_model`](https://reference.langchain.com/python/langchain/chat_models/base/init_chat_model) or a `BaseChatModel` instance. An instance is used as is.
+> * `criteria`: A description of the tasks the model suits. Can be a string or any other JSON-compatible value.
+>
+> Must contain at least one choice.
+>
+> **instructions** `str | dict | list` *required*
+>
+> Instructions the decision model follows when selecting a route.
+>
+> **classifier** `BaseDecisionModel` *required*
+>
+> Decision model that selects a route. If it raises an error, the error propagates and the run ends instead of falling back to another model.
+
+The router routes on the latest human message and raises a `ValueError` if the agent state has none.
 
 ### Auto mode
 
@@ -1227,6 +1260,24 @@ agent = create_agent(
     ],
 )
 ```
+
+> [accordion] Configuration options
+>
+> **tools** `list[str | BaseTool]` *required*
+>
+> Tool names or `BaseTool` instances to classify before they run. Tools not listed run without classification. Must contain at least one tool.
+>
+> **classifier** `BaseDecisionModel` *required*
+>
+> Decision model that classifies each call. It receives the proposed tool call (`id`, `name`, and `args`), the tool description, and up to the 30 most recent messages. If it raises an error, the error propagates and the tool does not run.
+>
+> **instructions** `str`
+>
+> Classification instructions sent to the decision model. Uses built-in instructions if not specified. The built-in instructions treat destructive actions, credential access, external sharing, and actions the user did not clearly authorize as risky.
+>
+> **criteria** `NoulCriteria | None` (default: None)
+>
+> Descriptions of the blocked outcome (`true`) and the allowed outcome (`false`). If not specified, no criteria are sent and the decision model relies on `instructions`.
 
 ### Provider tool search
 
@@ -1357,6 +1408,10 @@ agent = create_agent(
 >
 > Optional override for the registered shell tool description
 >
+> **tool\_name** `str` (default: shell)
+>
+> Name for the registered shell tool.
+>
 > **shell\_command** `Sequence[str] | str | None`
 >
 > Optional shell executable (string) or argument sequence used to launch the persistent session. Defaults to `/bin/bash`.
@@ -1480,7 +1535,7 @@ agent = create_agent(
         FilesystemMiddleware(
             backend=CompositeBackend(
                 default=StateBackend(),
-                routes={"/memories/": StoreBackend()}
+                routes={"/memories/": StoreBackend(namespace=lambda rt: (rt.server_info.user.identity,))}
             ),
             custom_tool_descriptions={
                 "ls": "Use the ls tool when...",

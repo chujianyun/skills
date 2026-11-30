@@ -8,7 +8,7 @@
 >
 > **LangChain vs. LangGraph vs. Deep Agents**
 >
-> Start with [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) for a batteries-included harness (context compression, virtual filesystem, subagents) when you want to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/deployment.md). Deep Agents is built on LangChain [agents](../Core%20components/Agents.md), which you can also use directly.
+> Start with [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) for a batteries-included harness (context compression, virtual filesystem, subagents) when you want to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](https://docs.langchain.com/oss/python/deepagents/overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md). Deep Agents is built on LangChain [agents](../Core%20components/Agents.md), which you can also use directly.
 >
 > Use [LangChain](../Core%20components/Agents.md) (`create_agent`) for a highly customizable harness, easily tailored to your use case and data.
 >

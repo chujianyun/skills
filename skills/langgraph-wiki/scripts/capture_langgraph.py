@@ -106,7 +106,7 @@ def capture(staging: Path, workers: int) -> None:
     if tree.get('truncated'):
         raise ValueError('Upstream source tree is truncated')
     sitemap = ET.fromstring(fetch(BASE + 'sitemap.xml')[0])
-    index = text(BASE + '_llms/agent-development-lifecycle/build/python.txt')
+    index = text(BASE + '_llms/agent-runtime/build/python.txt')
     tabs = [v for v in walk(config) if v.get('tab') == 'LangGraph'
             and PREFIX + 'overview' in v.get('pages', [])]
     if len(tabs) != 1:

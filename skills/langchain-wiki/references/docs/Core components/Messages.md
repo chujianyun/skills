@@ -125,6 +125,8 @@ response = model.invoke(messages)
 
 A [`HumanMessage`](https://reference.langchain.com/python/langchain-core/messages/human/HumanMessage) represents user input and interactions. They can contain text, images, audio, files, and any other amount of multimodal [content](#message-content).
 
+When an agent adds a human message that the user did not type, such as a conversation summary, it can mark the message with [notification metadata](#notifications).
+
 #### Text content
 
 ```python Message object
@@ -263,6 +265,41 @@ response.usage_metadata
 
 See [`UsageMetadata`](https://reference.langchain.com/python/langchain-core/messages/ai/UsageMetadata) for details.
 
+#### Finish reason
+
+> [!NOTE]
+>
+> Finish reason fields require `langchain-core>=1.8.4` and an integration that maps finish reasons, such as `langchain-openai>=1.8.5`, `langchain-anthropic>=1.7.12`, `langchain-google-genai>=4.5.2`, or `langchain-aws>=1.10.0`.
+
+An [`AIMessage`](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessage) records why the model stopped in its `response_metadata`:
+
+| Key | Value |
+| - | - |
+| `finish_reason` | The provider's raw value, such as `end_turn` from Anthropic or `MAX_TOKENS` from Gemini. |
+| `normalized_finish_reason` | The same reason in one shared set of values, listed below. |
+| `finish_state` | Anthropic only. `complete`, or `suspended` when the caller must send another request to continue the turn (`pause_turn`). |
+
+| `normalized_finish_reason` | Meaning |
+| - | - |
+| `stop` | The model finished its answer. |
+| `length` | The output hit the token limit. |
+| `context_exceeded` | The conversation hit the context window limit. |
+| `tool_call` | The model is requesting tool calls. |
+| `content_filter` | A provider safety or policy filter blocked the output. |
+| `refusal` | The model declined to answer. The message also has a [`refusal` content block](#content-block-reference). |
+| `error` | The response ended in an error status but still returned output. |
+| `other` | LangChain has no mapping for the provider's value. Check `finish_reason`. |
+
+Use `normalized_finish_reason` to handle the same outcome across providers, and `finish_reason` when you need the provider's exact value:
+
+```python
+response = model.invoke("Hello!")
+if response.response_metadata.get("normalized_finish_reason") == "length":
+    ...  # Retry with a higher token limit, or continue the answer
+```
+
+The provider integration sets these keys, so they are absent when the integration doesn't map finish reasons or the provider doesn't report one. Messages from `invoke` and from event streaming carry them; individual chunks from `stream` do not.
+
 #### Streaming and chunks
 
 During streaming, you'll receive [`AIMessageChunk`](https://reference.langchain.com/python/langchain-core/messages/ai/AIMessageChunk) objects that can be combined into a full message object:
@@ -290,6 +327,8 @@ for chunk in model.stream("Hi"):
 For models that support [tool calling](Models.md#tool-calling), AI messages can contain tool calls. Tool messages are used to pass the results of a single tool execution back to the model.
 
 [Tools](Tools.md) can generate [`ToolMessage`](https://reference.langchain.com/python/langchain-core/messages/tool/ToolMessage) objects directly. Below, we show a simple example. Read more in the [tools guide](Tools.md).
+
+When middleware creates a tool message instead of running the tool, it can mark the message with [notification metadata](#notifications). For example, [human-in-the-loop middleware](../Advanced%20usage/Human-in-the-loop.md#interrupt-decision-types) marks the tool message for a `reject` or `respond` decision.
 
 ```python
 from langchain.messages import AIMessage
@@ -997,6 +1036,59 @@ Content blocks are represented (either when creating a message or accessing the 
 > Content blocks were introduced as a new property on messages in LangChain v1 to standardize content formats across providers while maintaining backward compatibility with existing code.
 >
 > Content blocks are not a replacement for the [`content`](https://reference.langchain.com/python/langchain-core/messages/base/BaseMessage) property, but rather a new property that can be used to access the content of a message in a standardized format.
+
+## Notifications
+
+An agent harness sometimes adds a human message that the user did not type, such as a background task update or a conversation summary. Notification metadata marks these messages so that your frontend can show them differently from user input. Middleware can also mark a tool message that it creates instead of running the tool.
+
+> [!NOTE]
+>
+> Notification metadata requires `langchain-core>=1.7.2`.
+
+`add_notification_metadata` returns a copy of a `HumanMessage` or `ToolMessage` with a `source` that names the feature that added it, and optional `data` with that feature's fields:
+
+```python
+from langchain.messages import HumanMessage
+from langchain_core.messages import add_notification_metadata
+
+notification = add_notification_metadata(
+    HumanMessage("Background task t_42 finished."),
+    source="background_job",
+    data={"task_id": "t_42", "status": "success"},
+)
+```
+
+`get_notification_metadata` returns the `source` and `data` of a notification, or `None` for any other message:
+
+```python
+from langchain_core.messages import get_notification_metadata
+
+for message in messages:
+    metadata = get_notification_metadata(message)
+    if metadata is None:
+        print(message.text)  # A regular message
+    else:
+        print(f"[{metadata['source']}]", metadata.get("data"))
+```
+
+The metadata does not change the message content: the model reads the content as written. LangChain's chat model integrations do not send the metadata to the model. Anyone who can send input to a thread can set it, so do not use it to decide whether to trust a message. A notification can be a tool message, so check the message type before you show a notification as user input.
+
+LangChain notification sources include:
+
+| Source | Added when | Details |
+| - | - | - |
+| `hitl_interrupt_decision` | The human-in-the-loop middleware creates a tool message for a `reject` or `respond` decision. `data` has `decision`. | [Interrupt decision types](../Advanced%20usage/Human-in-the-loop.md#interrupt-decision-types) |
+| `summarization` | The summarization middleware summarizes the conversation history. | [Summarization](../Middleware/Prebuilt%20middleware.md#summarization) |
+
+Deep Agents notification sources include:
+
+| Source | Added when | Details |
+| - | - | - |
+| `async_subagent` | An async subagent task finishes, fails, or waits for input. `data` is the task event. | [Async subagents](https://docs.langchain.com/oss/python/deepagents/async-subagents.md#understand-the-lifecycle) |
+| `summarization` | The agent summarizes the conversation history. | [Summarization](https://docs.langchain.com/oss/python/deepagents/context-engineering.md#summarization) |
+| `pinned_skill` | The agent adds a pinned skill to the conversation. | [Pin skills](https://docs.langchain.com/oss/python/deepagents/skills.md#pin-skills) |
+| `rubric_grader` | The rubric grader asks the agent to revise its output. | [Grading rubrics](https://docs.langchain.com/oss/python/deepagents/rubric.md#rubric-verdicts) |
+| `read_file_media` | `read_file` attaches frames sampled from a video file. `data` has `path` and `tool_call_id`. | [Built-in `read_file` tool](https://docs.langchain.com/oss/python/deepagents/multimodal#built-in-read_file-tool) |
 
 ## Serialization
 

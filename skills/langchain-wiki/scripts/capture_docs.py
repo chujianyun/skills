@@ -22,7 +22,7 @@ import xml.etree.ElementTree as ET
 
 ORIGIN = 'https://docs.langchain.com'
 ROOT = ORIGIN + '/oss/python/langchain/overview'
-INDEX = ORIGIN + '/_llms/agent-development-lifecycle/build/python.txt'
+INDEX = ORIGIN + '/_llms/agent-runtime/build/python.txt'
 REPO = 'https://raw.githubusercontent.com/langchain-ai/docs'
 PREFIX = '/oss/python/langchain/'
 SHARED = '/oss/python/deepagents/retrieval'

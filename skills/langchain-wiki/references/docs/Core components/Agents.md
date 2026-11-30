@@ -62,7 +62,7 @@ Building on that, you can configure the basics directly with the `model=`, `tool
 
 > [!TIP]
 >
-> [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) builds on `create_agent` and comes with commonly useful capabilities already assembled, such as planning, file system tools, subagents, and memory. For maximum flexibility while using the same Deep Agents harness, use [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview.md) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/deployment.md). Use `create_agent` when you need to configure a smaller harness yourself.
+> [Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-overview.md) builds on `create_agent` and comes with commonly useful capabilities already assembled, such as planning, file system tools, subagents, and memory. For maximum flexibility while using the same Deep Agents harness, use [Deep Agents](https://docs.langchain.com/oss/python/deepagents/overview.md) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md). Use `create_agent` when you need to configure a smaller harness yourself.
 
 ## Core components
 
@@ -702,7 +702,7 @@ result = agent.invoke(
 
 > [!NOTE]
 >
-> Persisting conversation history with `thread_id` requires the agent to be configured with a [checkpointer](../Advanced%20usage/Long-term%20memory.md). When deployed on [LangSmith](https://docs.langchain.com/langsmith/deployment.md), a checkpointer is provisioned automatically. Locally, pass one explicitly, for example `create_agent(..., checkpointer=InMemorySaver())`.
+> Persisting conversation history with `thread_id` requires the agent to be configured with a [checkpointer](../Advanced%20usage/Long-term%20memory.md). When deployed on [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md#persistence), a checkpointer is provisioned automatically. Locally, pass one explicitly, for example `create_agent(..., checkpointer=InMemorySaver())`.
 
 If you also need to pass per-run configuration (such as a user ID, API keys, or feature flags) to tools and middleware, pass it as `context` alongside `config`. Define the shape of that data with `context_schema` and access it through `runtime.context`:
 
@@ -1713,6 +1713,8 @@ agent = create_agent(
 ```
 
 See [`ModelRetryMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_retry/ModelRetryMiddleware), [`ToolRetryMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/tool_retry/ToolRetryMiddleware), [Prebuilt middleware](../Middleware/Prebuilt%20middleware.md).
+
+Without another limit, an agent that keeps calling tools stops only at its recursion limit. `create_agent` sets that limit to 9,999 steps. For production agents, pass a lower `recursion_limit` in the invoke config, or cap model calls with [`ModelCallLimitMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_call_limit/ModelCallLimitMiddleware).
 
 ### Guardrails
 

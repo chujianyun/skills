@@ -140,7 +140,7 @@ async def make_graph():
 >
 > In a `langgraph dev` graph factory, the annotated parameter types and the return type must be importable at runtime, not only under `TYPE_CHECKING`. `langgraph-api` classifies the factory with `typing.get_type_hints()`; if an annotation cannot resolve, it injects a config dict instead of the runtime.
 
-On [Agent Server](https://docs.langchain.com/langsmith/agent-server-overview.md), register that factory in `langgraph.json` instead of exporting a static compiled graph. Tools from `list_tools()` stay callable after the adapter context exits, so returning the agent after discovery is enough for most MCP setups. Use a [context manager factory](https://docs.langchain.com/langsmith/graph-rebuild.md#context-manager-factory) when you need teardown around the run, or when you skip expensive MCP work on schema and state reads with `execution_runtime`.
+On [Agent Server](https://docs.langchain.com/langsmith/agent-server.md), register that factory in `langgraph.json` instead of exporting a static compiled graph. Tools from `list_tools()` stay callable after the adapter context exits, so returning the agent after discovery is enough for most MCP setups. Use a [context manager factory](https://docs.langchain.com/langsmith/graph-rebuild.md#context-manager-factory) when you need teardown around the run, or when you skip expensive MCP work on schema and state reads with `execution_runtime`.
 
 For a fully worked deployment example, including per-user authentication that mints a token for each caller, see [Authentication](Authentication.md#per-user-authentication).
 

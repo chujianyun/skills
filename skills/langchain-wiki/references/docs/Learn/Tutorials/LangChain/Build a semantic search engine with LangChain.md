@@ -19,7 +19,7 @@ The guide also includes a minimal RAG implementation on top of the search engine
 This tutorial focuses on text retrieval and covers the following concepts:
 
 * [`Document`](https://reference.langchain.com/python/langchain-core/documents/base/Document)
-* [Text splitters](https://docs.langchain.com/oss/python/integrations/splitters.md)
+* [Text splitters](https://docs.langchain.com/oss/python/integrations/splitters.md) and [chunking strategy](Chunk%20documents%20for%20retrieval.md)
 * [Embeddings](https://docs.langchain.com/oss/python/integrations/embeddings.md)
 * [Vector stores](https://docs.langchain.com/oss/python/integrations/vectorstores.md) and [retrievers](https://docs.langchain.com/oss/python/integrations/retrievers.md)
 
@@ -596,7 +596,7 @@ print(len(docs))
 107
 ```
 
-A page is often too coarse for retrieval. Split pages further so relevant passages are not diluted by surrounding text. [`RecursiveCharacterTextSplitter`](https://reference.langchain.com/python/langchain-text-splitters/character/RecursiveCharacterTextSplitter) recursively splits on common separators (such as newlines) until each chunk is the target size. This is the recommended text splitter for generic text use cases.
+A page is often too coarse for retrieval. Split pages further so relevant passages are not diluted by surrounding text. [`RecursiveCharacterTextSplitter`](https://reference.langchain.com/python/langchain-text-splitters/character/RecursiveCharacterTextSplitter) recursively splits on common separators (such as newlines) until each chunk is the target size. This is the recommended text splitter for generic text use cases. For guidance on choosing chunk size, overlap, and other strategies, see [Chunk documents for retrieval](Chunk%20documents%20for%20retrieval.md).
 
 Set `add_start_index=True` so each split keeps a `start_index` metadata field for its character offset in the original document.
 
@@ -812,6 +812,8 @@ For more on RAG:
 
 * [Retrieval overview](../../../Advanced%20usage/Retrieval.md)
 * [RAG with Deep Agents](https://docs.langchain.com/oss/python/deepagents/rag.md)
+* [Chunk documents for retrieval](Chunk%20documents%20for%20retrieval.md)
+* [Improve retrieval quality](Improve%20retrieval%20quality.md)
 * [Evaluate a RAG application](https://docs.langchain.com/langsmith/evaluate-rag-tutorial.md)
 
 ***

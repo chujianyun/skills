@@ -1,6 +1,6 @@
 # CopilotKit
 
-> Use CopilotKit with LangGraph, Deep Agents, and React with custom endpoints, the Python AG-UI bridge, structured generative UI, and messaging-platform channels
+> Use CopilotKit with LangGraph, Deep Agents, and React with custom endpoints, the Python AG-UI bridge, structured generative UI, messaging-platform channels, and OpenBot
 
 [CopilotKit](https://www.copilotkit.ai/) provides a full React chat runtime and pairs especially well with LangGraph when you want the agent to return **structured UI payloads** instead of only plain text. The frontend talks to a CopilotKit runtime URL and parses assistant messages into dynamic React components.
 
@@ -641,10 +641,30 @@ The Channel moves from **Waiting for runtime** to **Online** in Intelligence onc
 
 Managed Slack is generally available. Managed Teams is a controlled integration target. The Channels SDK also ships direct adapters for Teams, Discord, Telegram, and WhatsApp. See the [Channels overview](https://docs.copilotkit.ai/slack) for the current platform list and per-platform setup.
 
+## OpenBot
+
+[OpenBot](https://open.bot) is an open source, self-hostable workspace for AI coworkers, built on CopilotKit and AG-UI. Connect your LangChain agent as a Bot to run it on a schedule, give it connected apps and a computer with a browser, and put its actions under the workspace's tool permissions, approvals, and audit log. The agent code stays where it runs today.
+
+OpenBot connects to agents over [AG-UI](https://docs.ag-ui.com/), so any agent with an AG-UI endpoint that OpenBot can reach can become a Bot.
+
+The [FastAPI bridge on this page](#extend-the-langgraph-deployment-with-a-custom-endpoint) is that endpoint. `add_langgraph_fastapi_endpoint` serves the AG-UI route that OpenBot calls, so OpenBot does not need the Node CopilotKit runtime.
+
+To connect the agent:
+
+1. In OpenBot, create a Bot and give it a name and instructions.
+2. Choose to bring your own agent, and select LangChain as the framework.
+3. Enter the URL of the agent's AG-UI endpoint.
+4. (Optional) Add a key. OpenBot sends it with every request to the endpoint.
+
+OpenBot checks that the endpoint answers before it saves the Bot.
+
+For the full setup, see the [OpenBot guide for builders](https://open.bot/builders). For a LangGraph agent that also uses the tools OpenBot sends with each run, see [`agent-langgraph-agui`](https://github.com/CopilotKit/OpenBot/tree/main/agent-langgraph-agui) in the [OpenBot repository](https://github.com/CopilotKit/OpenBot).
+
 ## Resources
 
 * [Deep Agents and CopilotKit](https://docs.copilotkit.ai/langgraph/deep-agents) in the CopilotKit documentation — end-to-end Next.js, dev server, and **Deep Agent** path
 * [CopilotKit: LangGraph features](https://docs.copilotkit.ai/langgraph) — generative UI, HITL, shared state
+* [OpenBot](https://open.bot) — open source workspace that runs your agent as a Bot over AG-UI
 * [LangGraph deployment](https://docs.langchain.com/oss/python/langgraph/deploy.md) — production and dev server
 
 ## Best practices
