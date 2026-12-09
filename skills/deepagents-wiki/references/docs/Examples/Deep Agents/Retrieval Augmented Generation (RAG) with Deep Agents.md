@@ -8,7 +8,7 @@ These applications use a technique known as Retrieval Augmented Generation, or [
 
 [Deep Agents](../../Deep%20Agents%20overview.md) gives you primitives for RAG: custom retrieval tools, a [filesystem backend](../../Execution%20environment/Backends.md), [subagents](../../Delegation/Subagents.md), [skills](../../Context%20management/Skills.md), and [grading rubrics](../../Steering/Grading%20rubrics.md). You can combine them in different ways depending on your corpus size, latency requirements, and how strictly answers must be grounded in source data.
 
-This guide introduces several RAG patterns and walks through one end-to-end example: a documentation Q\&A agent that indexes a subset of [docs.langchain.com](https://docs.langchain.com/index.md), retrieves relevant chunks at query time, offloads them to the filesystem, and delegates analysis to subagents so the orchestrator context stays clean.
+This guide introduces several RAG patterns and walks through one end-to-end example: a documentation Q\&A agent that indexes a subset of [docs.langchain.com](https://docs.langchain.com), retrieves relevant chunks at query time, offloads them to the filesystem, and delegates analysis to subagents so the orchestrator context stays clean.
 
 ## RAG patterns
 
@@ -17,11 +17,11 @@ Deep Agents allows you to orchestrate retrieval, analysis, and synthesis in seve
 * **Skills-guided retrieval**: The user asks a question. The agent loads a relevant skill that describes how to search your corpus (which index to use, query formulation, citation format). The agent calls your retrieval tool following that guidance, then synthesizes an answer.
 * **Rubric-checked grounding**: The user asks a question. The agent retrieves evidence and drafts an answer. A grader sub-agent, configured with `RubricMiddleware`, evaluates whether the response is grounded in the retrieved source material. The agent revises until the rubric passes or an iteration cap is reached.
 * **Todo-driven investigation**: The user asks a question. If you [opt into task planning](../../Deep%20Agents%20overview.md#task-planning), the agent uses the planning tool to create a todo list of documentation pages or search queries to investigate. It retrieves results for each item, then synthesizes a response from the collected evidence.
-* **Retrieve, offload, and delegate**: The user asks a question. The agent retrieves matching chunks and writes them to the filesystem backend rather than keeping full text in the orchestrator context. Subagents read, search, and summarize individual files in parallel. For large documents, the agent can paginate through files with built-in search tools or run a [code interpreter](https://docs.langchain.com/oss/deepagents/code/overview.md) to produce tables, timelines, or visuals from source data.
+* **Retrieve, offload, and delegate**: The user asks a question. The agent retrieves matching chunks and writes them to the filesystem backend rather than keeping full text in the orchestrator context. Subagents read, search, and summarize individual files in parallel. For large documents, the agent can paginate through files with built-in search tools or run a [code interpreter](https://docs.langchain.com/oss/deepagents/code/overview) to produce tables, timelines, or visuals from source data.
 
 > [!NOTE]
 >
-> Grading rubrics require `deepagents>=0.6.5` and are currently in [beta](https://docs.langchain.com/langsmith/release-stages.md).
+> Grading rubrics require `deepagents>=0.6.5`.
 
 This tutorial implements the **retrieve, offload, and delegate** pattern. The same primitives appear in the other patterns: skills often wrap retrieval workflows, rubrics can grade any of these flows, and opt-in todo planning helps break complex questions into focused searches.
 
@@ -44,7 +44,7 @@ from langchain.messages import HumanMessage
 EXAMPLE_QUERY = "How do I stream intermediate tool results from a subagent?"
 
 baseline_agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[],
     system_prompt=(
         "You are a helpful LangChain documentation assistant. "
@@ -66,7 +66,7 @@ from langchain.messages import HumanMessage
 EXAMPLE_QUERY = "How do I stream intermediate tool results from a subagent?"
 
 baseline_agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[],
     system_prompt=(
         "You are a helpful LangChain documentation assistant. "
@@ -279,7 +279,7 @@ Indexing commonly works in four steps:
 3. **[Embed](#select-an-embeddings-model)**: [Embeddings](https://docs.langchain.com/oss/python/integrations/embeddings.md) models convert each chunk into a numeric vector that captures its meaning, enabling similarity search over your content.
 4. **[Store](#store-chunks-and-embeddings-in-vectorstore)**: Use a [VectorStore](https://docs.langchain.com/oss/python/integrations/vectorstores.md) to index chunks and their embeddings for retrieval.
 
-![index\_diagram](../../../assets/images/rag_indexing.png)
+![index\\_diagram](../../../assets/images/rag_indexing.png)
 
 In the indexing step, fetch documentation pages, split them into chunks, embed the chunks, and store them in a `VectorStore`. The agent searches this index at runtime; it does not re-fetch the full site on every question.
 
@@ -391,7 +391,7 @@ print(f"Split documentation into {len(all_splits)} chunks.")
 Split documentation into 782 chunks.
 ```
 
-If you want to learn more about text splitters, check out the [`TextSplitter` interface](https://reference.langchain.com/python/langchain-text-splitters/base/TextSplitter) and [text splitter integrations](https://docs.langchain.com/oss/python/integrations/splitters.md).
+If you want to learn more about text splitters, check out the [`TextSplitter` interface](https://reference.langchain.com/python/langchain-text-splitters/base/TextSplitter) and [text splitter integrations](https://docs.langchain.com/oss/python/integrations/splitters.md). For guidance on choosing chunk size and a splitting strategy, see [Chunk documents for retrieval](https://docs.langchain.com/oss/python/langchain/chunking.md).
 
 ### Select an embeddings model
 
@@ -650,6 +650,10 @@ You can choose from many different [embedding integrations](https://docs.langcha
 > embeddings = IsaacusEmbeddings(model="kanon-2-embedder")
 > ```
 
+> [!WARNING]
+>
+> Use the same embedding model, with a compatible vector dimension, when indexing documents and querying them. If you change embedding models, re-embed and re-index your documents.
+
 ### Store chunks and embeddings in VectorStore
 
 A [`VectorStore`](https://docs.langchain.com/oss/python/integrations/vectorstores) persists document chunks and their embeddings, enabling similarity search to retrieve relevant sections when a user asks a question.
@@ -869,7 +873,7 @@ The next step is to build a Deep Agent that searches this index at run time, off
 1. **Retrieve**: Given a user input, relevant splits are retrieved from storage using a [Retriever](https://docs.langchain.com/oss/python/integrations/retrievers.md).
 2. **Generate**: A [model](https://docs.langchain.com/oss/python/langchain/models.md) produces an answer using a prompt that includes both the question and the retrieved data.
 
-![retrieval\_diagram](../../../assets/images/rag_retrieval_generation.png)
+![retrieval\\_diagram](../../../assets/images/rag_retrieval_generation.png)
 
 ## Build the agent
 
@@ -1001,7 +1005,7 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="google_genai:gemini-3.6-flash")
+model = init_chat_model(model="google_genai:gemini-4-hydrogen")
 
 agent = create_deep_agent(
     model=model,
@@ -1037,7 +1041,7 @@ chunk_analyst_subagent = {
     "system_prompt": CHUNK_ANALYST_INSTRUCTIONS,
 }
 
-model = init_chat_model(model="openai:gpt-5.5")
+model = init_chat_model(model="openai:gpt-6.1-sol")
 
 agent = create_deep_agent(
     model=model,
@@ -1468,8 +1472,9 @@ You implemented one RAG pattern with [`create_deep_agent`](https://reference.lan
 
 * Add [Skills](../../Context%20management/Skills.md) to package retrieval workflows and domain-specific search guidance
 * [Evaluate a RAG application](https://docs.langchain.com/langsmith/evaluate-rag-tutorial.md) with LangSmith datasets and evaluators
+* [Chunk documents for retrieval](https://docs.langchain.com/oss/python/langchain/chunking.md) to improve retrieval quality
 * Read [Context engineering](../../Context%20management/Context%20engineering%20in%20Deep%20Agents.md) for offloading and subagent isolation strategies
-* Deploy with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, host agents yourself or use a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md)
+* Deploy with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, host agents yourself or use a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md)
 * Use [Grading rubrics](../../Steering/Grading%20rubrics.md) to verify answers are grounded in retrieved source material
 
 ***

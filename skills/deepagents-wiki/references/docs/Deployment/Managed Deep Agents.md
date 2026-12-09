@@ -6,14 +6,16 @@ Managed Deep Agents (MDA) is the simplest way to build and deploy production age
 
 > [!NOTE]
 >
-> Managed Deep Agents is in **public [beta](https://docs.langchain.com/langsmith/release-stages.md)** on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> Managed Deep Agents is in [beta](https://docs.langchain.com/langsmith/release-stages.md) on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
 
 You write the agent's intelligence: its instructions, the tools it can call, the skills it follows, and you select the model that drives it. MDA provides everything underneath:
 
 * **The Deep Agents harness**: The agent loop that plans, calls tools, manages a filesystem, and delegates to subagents. See [Deep Agents](../Deep%20Agents%20overview.md).
-* **A managed runtime**: Every deployment runs on [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server-overview.md). You get the Agent Server API, threads, runs, streaming, and the [MCP endpoint](https://docs.langchain.com/langsmith/python/managed-deep-agents-mcp-endpoint.md) without operating the server yourself.
+* **A managed runtime**: Every deployment runs on [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md). You get the Agent Server API, threads, runs, streaming, and the [MCP endpoint](https://docs.langchain.com/langsmith/python/managed-deep-agents-mcp-endpoint.md) without operating the server yourself.
+* **Proactive runs**: [Memory](https://docs.langchain.com/langsmith/python/managed-deep-agents-memory.md), [channels](https://docs.langchain.com/langsmith/python/managed-deep-agents-channels.md), and [schedules](https://docs.langchain.com/langsmith/python/managed-deep-agents-schedules.md) keep an agent useful between conversations. Schedules run digests, reminders, and check-ins without a user message.
+* **Evals**: Opt-in [Harbor](https://www.harborframework.com/docs/tasks) tasks that test the agent. `mda evals init` sets up the workspace; results can record to LangSmith. See [Evals](https://docs.langchain.com/langsmith/python/managed-deep-agents-evals.md).
 
-![Your agent definition runs inside the Deep Agents harness, surrounded by managed Agent Server, channels, memory, sandboxes, schedules, and connections.](../../assets/images/managed-deep-agents-overview-light.png)
+![Your agent definition runs inside the Deep Agents harness, within a managed runtime that includes Agent Server, channels, memory, sandboxes, schedules, and connections. LangSmith adds traces, evals, and Engine.](../../assets/images/managed-deep-agents-overview-light.png)
 
 ## Example agent
 
@@ -29,7 +31,7 @@ A managed deep agent consists of a project folder that contains the business log
 >
 > agent = define_deep_agent(
 >     name="research-assistant",
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     tools=[internet_search],
 >     middleware=[log_tool_calls],
 > )
@@ -144,14 +146,14 @@ For the full layout, see [Project structure](https://docs.langchain.com/langsmit
 
 Managed Deep Agents runs the open source [Deep Agents](../Deep%20Agents%20overview.md) harness rather than a second framework. The agent loop, filesystem tools, subagents, and skills are the same, so there is no second API to learn and an agent you already built keeps working.
 
-Managed Deep Agents adds the layer around the agent. The sandbox, durable memory, channels, and schedules above are declarations in a project file rather than services you build and operate. [Connections](https://docs.langchain.com/langsmith/python/managed-deep-agents-connections.md) run OAuth, so end users authorize their own accounts instead of you provisioning credentials for each one. LangSmith hosts the result on [Agent Server](https://docs.langchain.com/langsmith/agent-server-overview.md). In the code, the difference is narrower: who compiles the agent.
+Managed Deep Agents adds the layer around the agent. The sandbox, durable memory, channels, and schedules above are declarations in a project file rather than services you build and operate. [Connections](https://docs.langchain.com/langsmith/python/managed-deep-agents-connections.md) run OAuth, so end users authorize their own accounts instead of you provisioning credentials for each one. LangSmith hosts the result on [Agent Server](https://docs.langchain.com/langsmith/agent-server.md). In the code, the difference is narrower: who compiles the agent.
 
 * [create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent) returns a compiled agent. You run it, and you own the backend, store, checkpointer, and server around it.
 * `define_deep_agent` returns a definition. The `mda` CLI hands it to the managed runtime, which supplies those pieces along with memory, skills, and the system prompt, then compiles the agent with [create\_deep\_agent](https://reference.langchain.com/python/deepagents/graph/create_deep_agent).
 
 So `define_deep_agent` takes the same parameters minus the managed ones, plus a required static `name`. Every `define_*` function works this way: declare what the agent needs, and leave the lifecycle to the runtime.
 
-Start with Managed Deep Agents to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](../Deep%20Agents%20overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md). For a side-by-side comparison and steps to convert an agent you already built, see [Move from Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-migrate.md).
+Start with Managed Deep Agents to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](../Deep%20Agents%20overview.md#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md). For a side-by-side comparison and steps to convert an agent you already built, see [Move from Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-migrate.md).
 
 ## Next steps
 
@@ -159,11 +161,23 @@ Start with Managed Deep Agents to run production agents without having to manage
 >
 > Create and deploy your first Managed Deep Agent with the `mda` CLI.
 
-> [card] [Tutorial](https://docs.langchain.com/langsmith/python/managed-deep-agents-tutorial.md)
+> [card] [Daily digest](https://docs.langchain.com/langsmith/python/managed-deep-agents-tutorial.md)
 >
-> Add a custom search tool, durable memory, and a daily schedule.
+> Add durable memory and a daily schedule to the quickstart agent.
 
-> [card] [Agent Server](https://docs.langchain.com/langsmith/agent-server-overview.md)
+> [card] [Design agent template](https://docs.langchain.com/langsmith/python/managed-deep-agents-design-agent.md)
+>
+> Deploy LangChain's open-source design agent to Slack.
+
+> [card] [Paid media agent template](https://docs.langchain.com/langsmith/python/managed-deep-agents-paid-media-agent.md)
+>
+> Deploy LangChain's open-source paid media agent to Slack.
+
+> [card] [Evals](https://docs.langchain.com/langsmith/python/managed-deep-agents-evals.md)
+>
+> Develop Harbor evals with a coding agent and the eval-engineering skill.
+
+> [card] [Agent Server](https://docs.langchain.com/langsmith/agent-server.md)
 >
 > Explore the runtime that hosts Managed Deep Agents deployments.
 

@@ -81,10 +81,10 @@ Define subagents as dictionaries matching the [`SubAgent`](https://reference.lan
 | - | - | - |
 | `name` | `str` | Required. Unique identifier for the subagent. The main agent uses this name when calling the `task()` tool. The subagent name becomes metadata for `AIMessage`s and for streaming, which helps to differentiate between agents. |
 | `description` | `str` | Required. Description of what this subagent does. Be specific and action-oriented. The main agent uses this to decide when to delegate. |
-| `system_prompt` | `str` | Required for `mode: "isolated"` (the default). Instructions for the subagent. Custom isolated subagents must define their own. Include tool usage guidance and output format requirements. Does not inherit from main agent. For `mode: "fork"`, omit this field unless you need a fork-only addendum. See [Forked subagents](#forked-subagents). |
+| `system_prompt` | `str` | Required for `mode: "isolated"` (the default). Instructions for the subagent. Custom isolated subagents must define their own. Include tool usage guidance and output format requirements. Does not inherit from main agent. For `mode: "fork"`, the fork keeps the parent's system prompt unchanged and delivers these instructions with the task message after the inherited conversation, preserving the parent's cached prompt prefix. See [Forked subagents](#forked-subagents). |
 | `mode` | `"isolated"` \| `"fork"` | Optional. Context mode. Defaults to `"isolated"`, where the subagent only sees the delegated task. Set to `"fork"` to inherit the parent's conversation and system prompt instead. See [Forked subagents](#forked-subagents). |
 | `tools` | `list[Callable]` | Optional. Tools the subagent can use. Keep this minimal and include only what's needed. Inherits from main agent by default. When specified, overrides the inherited tools entirely. |
-| `model` | `str` \| `BaseChatModel` | Optional. Overrides the main agent's model. Omit to use the main agent's model. Inherits from main agent by default. You can pass either a model identifier string like `'openai:gpt-5.5'` (using the `'provider:model'` format) or a LangChain chat model object (`init_chat_model("gpt-5.5")` or `ChatOpenAI(model="gpt-5.5")`). |
+| `model` | `str` \| `BaseChatModel` | Optional. Overrides the main agent's model. Omit to use the main agent's model. Inherits from main agent by default. You can pass either a model identifier string like `'openai:gpt-6.1-sol'` (using the `'provider:model'` format) or a LangChain chat model object (`init_chat_model("gpt-6.1-sol")` or `ChatOpenAI(model="gpt-6.1-sol")`). |
 | `middleware` | `list[Middleware]` | Optional. Additional middleware for custom behavior, logging, or rate limiting. Isolated subagents do not inherit the main agent's custom middleware. For inheritance and overrides in fork mode, see [Configure a forked subagent](#configure-a-forked-subagent). Merged into the [synchronous subagent stack](../Get%20started/Customize%20Deep%20Agents.md#synchronous-subagent-stack): an instance whose `.name` matches a default replaces it in place, anything else lands after the last core middleware entry and before profile, prompt-caching, and memory. See [Override a default middleware instance](../Get%20started/Customize%20Deep%20Agents.md#override-a-default-middleware-instance). For example, include a [`FilesystemMiddleware`](https://reference.langchain.com/python/deepagents/middleware/filesystem/FilesystemMiddleware) instance with a `tools` allowlist here to restrict the subagent's filesystem tools independently of the main agent. For more information, see the "Restricting filesystem tools" section under [Virtual filesystem access](../Deep%20Agents%20overview.md#virtual-filesystem-access). |
 | `interrupt_on` | `dict[str, bool \| InterruptOnConfig]` | Optional. Configure [human-in-the-loop](../Steering/Human-in-the-loop.md) for specific tools. Options:`True`, `False`, or an `InterruptOnConfig` with `allowed_decisions`. Requires checkpointer. Inherits from main agent by default. Subagent value overrides the default. |
 | `skills` | `list[str]` | Optional. [Skills](../Context%20management/Skills.md) source paths. When specified, the subagent loads skills from these directories (for example, `["/skills/researcher/"]`, a container whose subdirectories are skills). This allows subagents to have different skill sets than the main agent. Does not inherit from main agent. Only the general-purpose subagent inherits the main agent's skills. When a subagent has skills, it runs its own independent [`SkillsMiddleware`](https://reference.langchain.com/python/deepagents/middleware/skills/SkillsMiddleware) instance. Skill state is fully isolated—a subagent's loaded skills are not visible to the parent, and vice versa. |
@@ -134,12 +134,12 @@ research_subagent = {
     "description": "Used to research more in depth questions",
     "system_prompt": "You are a great researcher",
     "tools": [internet_search],
-    "model": "openai:gpt-5.5",  # Optional override, defaults to main agent model
+    "model": "openai:gpt-6.1-sol",  # Optional override, defaults to main agent model
 }
 subagents = [research_subagent]
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=subagents,
 )
 ```
@@ -149,7 +149,7 @@ agent = create_deep_agent(
 For more complex use cases, you can provide your custom subagents with [`CompiledSubAgent`](https://reference.langchain.com/python/deepagents/middleware/subagents/CompiledSubAgent).
 You can create a custom subagent using LangChain's [`create_agent`](https://reference.langchain.com/python/langchain/agents/factory/create_agent) or by making a custom LangGraph graph using the [graph API](https://docs.langchain.com/oss/python/langgraph/graph-api.md).
 
-If you're creating a custom LangGraph graph, make sure that the graph has a [state key called `"messages"`](https://docs.langchain.com/oss/python/langgraph/quickstart#3-define-state):
+If you're creating a custom LangGraph graph, make sure that the graph has a [state key called `"messages"`](https://docs.langchain.com/oss/python/langgraph/quickstart#2-define-state):
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import CompiledSubAgent, create_deep_agent
@@ -162,7 +162,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -182,7 +182,7 @@ custom_subagent = CompiledSubAgent(
 subagents = [custom_subagent]
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[internet_search],
     system_prompt=research_instructions,
     subagents=subagents,
@@ -200,7 +200,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -220,7 +220,7 @@ custom_subagent = CompiledSubAgent(
 subagents = [custom_subagent]
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[internet_search],
     system_prompt=research_instructions,
     subagents=subagents,
@@ -238,7 +238,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -276,7 +276,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -314,7 +314,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -352,7 +352,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -390,7 +390,7 @@ def internet_search(query: str) -> str:
 
 
 research_instructions = "You are a research coordinator."
-your_model = "openai:gpt-5.5"
+your_model = "openai:gpt-6.1-sol"
 specialized_tools: list = []
 
 # Create a custom agent graph
@@ -461,9 +461,13 @@ Forks inherit the custom middleware passed to the parent's `create_deep_agent`. 
 
 By default, the fork inherits all tools passed to the parent. Set `tools` to replace those tools, not add to them. For example, a list containing one tool replaces the inherited list with that one tool. Filesystem and other middleware-provided tools are added separately.
 
-`skills` is rejected if provided. `system_prompt` is appended to the parent's inherited prompt as an addendum. Leave it unset unless you need fork-only instructions.
+`skills` is rejected if provided. The fork keeps the parent's system prompt unchanged. If you set `system_prompt`, its instructions are added to the fork's task message, after the inherited conversation, so the fork can still reuse the parent's prompt cache.
 
-A `wrap_model_call` hook receives the fork's inherited prompt through `request.system_message`. It can rewrite the fork's outgoing request with `request.override(system_message=...)` without changing the parent's prompt. This differs from `system_prompt`, which appends instructions.
+> [!NOTE]
+>
+> Fork `system_prompt` delivery with the task message requires `deepagents>=0.7.35`.
+
+A `wrap_model_call` hook receives the fork's inherited prompt through `request.system_message`. It can rewrite the fork's outgoing request with `request.override(system_message=...)` without changing the parent's prompt. This differs from `system_prompt`, which adds instructions to the task message.
 
 Avoid rewriting the shared inherited prefix or changing tool definitions unless you accept reduced cache reuse and potentially higher model costs. For example, this hook fragment prepends text before the inherited prefix, preventing reuse of that prefix:
 
@@ -477,7 +481,7 @@ rewritten = SystemMessage(content=[
 return handler(request.override(system_message=rewritten))
 ```
 
-Additional middleware or appended instructions do not necessarily prevent reuse of an unchanged prefix.
+Additional middleware does not necessarily prevent reuse of an unchanged prefix.
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
@@ -496,7 +500,7 @@ comment_writer = {
 }
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.7-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[read_diff],
     subagents=[comment_writer],
 )
@@ -519,7 +523,7 @@ result = agent.invoke(
 
 ### How it works
 
-A fork receives the parent's effective conversation history plus the delegated task description. Deep Agents removes the trailing delegation call and appends the task description with a continuation preamble. If the parent has compacted its history, the fork receives that compacted context, not every original message.
+A fork receives the parent's effective conversation history plus the delegated task description. Deep Agents removes the trailing delegation call and appends the task description with a continuation preamble. If the fork sets its own `system_prompt`, those instructions go in the same message, between the preamble and the task description. If the parent has compacted its history, the fork receives that compacted context, not every original message.
 
 Here, forking means inheriting context for delegated work, not copying a persisted thread's checkpoint history. The subagent receives state prepared for its invocation, with parent-only fields excluded. When it finishes, its answer returns as a normal tool result, and the parent continues.
 
@@ -545,7 +549,7 @@ Here, forking means inheriting context for delegated work, not copying a persist
 ]
 ```
 
-A fork can reuse the parent's prompt cache for the matching prefix of their requests. Changing the system prompt, tools, or earlier messages shortens that shared prefix across providers. Leave the fork's configuration unchanged to maximize reuse, though cache hits are not guaranteed.
+A fork can reuse the parent's prompt cache for the matching prefix of their requests. Changing tools or earlier messages shortens that shared prefix across providers. Setting `system_prompt` on the fork does not change the inherited system prompt. Those instructions go in the task message instead. Leave the fork's tools and model unchanged to maximize reuse, though cache hits are not guaranteed.
 
 A [`CompiledSubAgent`](https://reference.langchain.com/python/deepagents/middleware/subagents/CompiledSubAgent) supports `mode: "fork"` too, though it keeps its own system prompt since the graph is already built.
 
@@ -556,7 +560,7 @@ Compare isolated and forked modes along these dimensions:
 | Dimension | Isolated (default) | Forked |
 | - | - | - |
 | **Context** | Only the task description you pass in | The parent's effective conversation history and inherited state, plus the task description |
-| **System prompt and skills** | You set them on the subagent | Inherits skills and the parent's base prompt. An optional system prompt appends instructions and can reduce cache reuse. |
+| **System prompt and skills** | You set them on the subagent | Inherits skills and the parent's base prompt. An optional `system_prompt` is delivered with the task message to preserve cache reuse. |
 | **Calling other subagents** | Can use the `task` tool | Cannot use `task`; must finish the work itself |
 | **Best for** | Focused work that needs little prior context | Continuing an investigation the parent has already started |
 
@@ -587,7 +591,7 @@ from deepagents import create_deep_agent
 from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=[{
         "name": "reviewer",
         "description": "Reviews code for security issues, citing lines and severity",
@@ -602,7 +606,7 @@ from deepagents import create_deep_agent
 from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     subagents=[{
         "name": "reviewer",
         "description": "Reviews code for security issues, citing lines and severity",
@@ -749,7 +753,7 @@ from deepagents import (
 )
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt=(
         "You are a project coordinator with no research knowledge. "
         "For every user request, you must call the task() tool with "
@@ -804,7 +808,7 @@ from deepagents import (
 )
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt=(
         "You are a project coordinator with no research knowledge. "
         "For every user request, you must call the task() tool with "
@@ -1132,9 +1136,25 @@ if __name__ == "__main__":
 >
 > Open a public LangSmith run for this example.
 
+### Checkpoint namespace on task result
+
+When a subagent finishes with checkpointing active, the `task` tool's `ToolMessage` carries `artifact.checkpoint_ns`, the namespace the subagent saved under. Clients can load that subagent's history from the namespace instead of scanning the thread.
+
+> [!NOTE]
+>
+> The `checkpoint_ns` artifact on task results requires `deepagents>=0.7.36`.
+
 ### LangSmith tracing
 
 As your deep agent runs, all runs executed by a subagent or the coordinator will have the agent name in their metadata under the `lc_agent_name` key—for example, `{'lc_agent_name': 'research-agent'}`. This lets you identify and filter runs by subagent in LangSmith.
+
+Subagent runs also carry an `lc_subagent_tool_call_id` metadata key that holds the ID of the `task` tool call that spawned the subagent.
+
+Checkpointers and stream consumers that copy config metadata can use this key to correlate a subagent run back to the exact delegation call in the parent.
+
+> [!NOTE]
+>
+> The `lc_subagent_tool_call_id` metadata key requires `deepagents>=0.7.33`.
 
 ![LangSmith Example trace showing the metadata](../../assets/images/deepagents-langsmith.png)
 
@@ -1146,20 +1166,22 @@ As your deep agent runs, all runs executed by a subagent or the coordinator will
 
 Because each subagent's `name` is written to the `lc_agent_name` metadata key on every run it produces, you can use LangSmith's metadata filtering to isolate all runs from a specific subagent — useful for debugging, monitoring, or comparing subagent behavior over time.
 
+To narrow results to a single `task` call, filter on `lc_subagent_tool_call_id` instead of (or in addition to) `lc_agent_name`.
+
 ### Filter in the LangSmith UI
 
-1. Open your tracing project in [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-subagents).
-2. Switch the view to **Runs** on the Tracing project page to see individual spans.
+1. In the [LangSmith UI](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-subagents), select your agent, go to **Tracing**, and select the environment.
+2. Switch the view to **Runs** to see individual spans.
 3. Click **Add filter** and select **Metadata**.
 4. Set the **Key** to `lc_agent_name` and the **Value** to the subagent name, for example `coordinator`.
 
-![LangSmith Runs view with a metadata filter on lc\_agent\_name set to coordinator](../../assets/images/deepagents-lc-agent-name-filter.png)
+![LangSmith Runs view with a metadata filter on lc\\_agent\\_name set to coordinator](../../assets/images/deepagents-lc-agent-name-filter.png)
 
 This shows only the runs produced by that subagent. You can save the filter as a named view for reuse. For a full reference on filtering options, see [Filter traces](https://docs.langchain.com/langsmith/filter-traces.md).
 
 ### Filter programmatically with the SDK
 
-Use the `has` comparator in the LangSmith filter query language to match runs by metadata key-value pair:
+Use the `has` comparator in the LangSmith filter query language to match runs by metadata key-value pair. Replace `<environment-tracer-session-name>` with the agent environment's [`tracer_session_name`](https://docs.langchain.com/langsmith/create-an-agent#use-an-environment-project):
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from langsmith import Client
@@ -1167,19 +1189,18 @@ from langsmith import Client
 client = Client()
 
 runs = client.list_runs(
-    project_name="<your-project>",
+    project_name="<environment-tracer-session-name>",
     filter='has(metadata, \'{"lc_agent_name": "research-agent"}\')',
 )
-
-for run in runs:
-    print(run.name, run.start_time, run.status)
 ```
+
+Iterate the results to print each run's name, start time, and status.
 
 To fetch runs from *any* named subagent (excluding the main agent), filter for runs that have the `lc_agent_name` key at all:
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 runs = client.list_runs(
-    project_name="<your-project>",
+    project_name="<environment-tracer-session-name>",
     filter="has(metadata, 'lc_agent_name')",
 )
 ```
@@ -1226,7 +1247,7 @@ research_subagent = {
 }
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=[research_subagent],
 )
 
@@ -1272,7 +1293,7 @@ research_subagent = {
 }
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     subagents=[research_subagent],
 )
 
@@ -1536,6 +1557,10 @@ This covers a subagent whose last message is a [`refusal` content block](https:/
 
 The main agent raises [`ModelRefusalError`](https://reference.langchain.com/python/langchain-core/exceptions/ModelRefusalError) when its own model refuses, because [`ModelRefusalMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_refusal/ModelRefusalMiddleware) is in the [Deep Agents stack](../Get%20started/Customize%20Deep%20Agents.md#full-stack). A [`ModelFallbackMiddleware`](https://reference.langchain.com/python/langchain/agents/middleware/model_fallback/ModelFallbackMiddleware) you pass catches the refusal first and retries the request on the next model. See [Handle a refusal](../Middleware/Prebuilt%20middleware.md#handle-a-refusal) for ways to respond.
 
+> [!NOTE]
+>
+> Subagent refusal results require `deepagents>=0.7.33`.
+
 ## The general-purpose subagent
 
 In addition to any user-defined subagents, every deep agent has access to a `general-purpose` subagent at all times. This subagent:
@@ -1560,7 +1585,7 @@ def internet_search(query: str) -> str:
 
 # Main agent uses Gemini; general-purpose subagent uses GPT
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[internet_search],
     subagents=[
         {
@@ -1568,7 +1593,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1585,7 +1610,7 @@ def internet_search(query: str) -> str:
 
 # Main agent uses Gemini; general-purpose subagent uses GPT
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[internet_search],
     subagents=[
         {
@@ -1593,7 +1618,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1618,7 +1643,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1643,7 +1668,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1668,7 +1693,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1693,7 +1718,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1718,7 +1743,7 @@ agent = create_deep_agent(
             "description": "General-purpose agent for research and multi-step tasks",
             "system_prompt": "You are a general-purpose assistant.",
             "tools": [internet_search],
-            "model": "openai:gpt-5.5",  # Different model for delegated tasks
+            "model": "openai:gpt-6.1-sol",  # Different model for delegated tasks
         },
     ],
 )
@@ -1759,7 +1784,7 @@ research_subagent = {
 }
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     skills=["/skills/main/"],  # Main agent and GP subagent get these
     subagents=[research_subagent],  # Researcher gets only its own skills
 )
@@ -1831,14 +1856,14 @@ subagents = [
         "description": "Reviews legal documents and contracts",
         "system_prompt": "You are an expert legal reviewer...",
         "tools": [read_document, analyze_contract],
-        "model": "google_genai:gemini-3.6-flash",  # Large context for long documents
+        "model": "google_genai:gemini-4-hydrogen",  # Large context for long documents
     },
     {
         "name": "financial-analyst",
         "description": "Analyzes financial data and market trends",
         "system_prompt": "You are an expert financial analyst...",
         "tools": [get_stock_price, analyze_fundamentals],
-        "model": "openai:gpt-5.5",  # Better for numerical analysis
+        "model": "openai:gpt-6.1-sol",  # Better for numerical analysis
     },
 ]
 ```
@@ -1894,7 +1919,7 @@ subagents = [
 ]
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt="You coordinate data analysis and reporting. Use subagents for specialized tasks.",
     subagents=subagents,
 )
@@ -1925,7 +1950,7 @@ subagents = [
 ]
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt="You coordinate data analysis and reporting. Use subagents for specialized tasks.",
     subagents=subagents,
 )
@@ -2131,7 +2156,7 @@ research_subagent = {
 }
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=[research_subagent],
     context_schema=Context,
 )
@@ -2172,7 +2197,7 @@ research_subagent = {
 }
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     subagents=[research_subagent],
     context_schema=Context,
 )
@@ -2418,7 +2443,7 @@ def verify_claim(claim: str, runtime: ToolRuntime[Context]) -> str:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=[
         {
             "name": "fact-checker",
@@ -2465,7 +2490,7 @@ def verify_claim(claim: str, runtime: ToolRuntime[Context]) -> str:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     subagents=[
         {
             "name": "fact-checker",
@@ -2802,7 +2827,7 @@ def flexible_search(query: str, runtime: ToolRuntime[Context]) -> str:
    from deepagents import create_deep_agent
 
    agent = create_deep_agent(
-       model="google_genai:gemini-3.6-flash",
+       model="google_genai:gemini-4-hydrogen",
        system_prompt="""...your instructions...
 
        IMPORTANT: For complex tasks, delegate to your subagents using the task() tool.
@@ -2821,7 +2846,7 @@ def flexible_search(query: str, runtime: ToolRuntime[Context]) -> str:
    from deepagents import create_deep_agent
 
    agent = create_deep_agent(
-       model="openai:gpt-5.5",
+       model="openai:gpt-6.1-sol",
        system_prompt="""...your instructions...
 
        IMPORTANT: For complex tasks, delegate to your subagents using the task() tool.

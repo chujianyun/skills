@@ -23,7 +23,7 @@ from deepagents import create_deep_agent
 from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=[{
         "name": "reviewer",
         "description": "Reviews code for security issues, citing lines and severity",
@@ -38,7 +38,7 @@ from deepagents import create_deep_agent
 from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     subagents=[{
         "name": "reviewer",
         "description": "Reviews code for security issues, citing lines and severity",
@@ -141,7 +141,7 @@ result = agent.invoke({
 
 > [!NOTE]
 >
-> Using dynamic subagents with `dcode`, the LangChain terminal coding agent? `dcode` ships with the code interpreter enabled, so dynamic subagents work out of the box. See the [dcode subagents page](https://docs.langchain.com/oss/deepagents/code/subagents.md) for setup and usage details.
+> Using dynamic subagents with `dcode`, the LangChain terminal coding agent? `dcode` ships with the code interpreter enabled, so dynamic subagents work out of the box. See the [dcode subagents page](https://docs.langchain.com/oss/deepagents/code/subagents) for setup and usage details.
 
 ## How it works
 
@@ -213,7 +213,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     subagents=[
 >         {
 >             "name": "bug-fixer",
@@ -240,7 +240,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     subagents=[
 >         {
 >             "name": "bug-fixer",
@@ -444,7 +444,7 @@ Discovering files from interpreter code requires [programmatic tool calling (PTC
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     subagents=[{
 >         "name": "reviewer",
 >         "description": "Reviews code for security issues, citing lines and severity",
@@ -459,7 +459,7 @@ Discovering files from interpreter code requires [programmatic tool calling (PTC
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     subagents=[{
 >         "name": "reviewer",
 >         "description": "Reviews code for security issues, citing lines and severity",
@@ -595,7 +595,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     subagents=[
 >         {
 >             "name": "reviewer",
@@ -617,7 +617,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     subagents=[
 >         {
 >             "name": "reviewer",
@@ -795,7 +795,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     subagents=[{
 >         "name": "architect",
 >         "description": "Proposes a database schema design with tradeoff analysis",
@@ -810,7 +810,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     subagents=[{
 >         "name": "architect",
 >         "description": "Proposes a database schema design with tradeoff analysis",
@@ -940,7 +940,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     subagents=[
 >         {
 >             "name": "writer",
@@ -962,7 +962,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     subagents=[
 >         {
 >             "name": "writer",
@@ -1137,7 +1137,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     subagents=[{
 >         "name": "analyzer",
 >         "description": "Analyzes code for unused exports, functions, and dead code paths",
@@ -1152,7 +1152,7 @@ graph LR
 > from langchain_quickjs import CodeInterpreterMiddleware
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     subagents=[{
 >         "name": "analyzer",
 >         "description": "Analyzes code for unused exports, functions, and dead code paths",
@@ -1270,7 +1270,7 @@ from deepagents import create_deep_agent
 from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=[{"name": "reviewer", "description": "Reviews code", "system_prompt": "Review code."}],
     middleware=[CodeInterpreterMiddleware(subagents=False)],
 )
@@ -1281,7 +1281,7 @@ from deepagents import create_deep_agent
 from langchain_quickjs import CodeInterpreterMiddleware
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     subagents=[{"name": "reviewer", "description": "Reviews code", "system_prompt": "Review code."}],
     middleware=[CodeInterpreterMiddleware(subagents=False)],
 )

@@ -305,7 +305,7 @@ from langgraph.checkpoint.memory import InMemorySaver
 checkpointer = InMemorySaver()
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[slack_send_message],
     backend=backend,
     checkpointer=checkpointer,
@@ -724,7 +724,7 @@ Now that you've built a data analysis agent, explore these resources to extend i
 * [Backends](../../Execution%20environment/Backends.md): Learn about the Deep Agents backend system
 * [Sandboxes](../../Execution%20environment/Sandboxes.md): Review backends for sandboxed code execution, including security considerations and advanced configurations
 * [Customization](../../Get%20started/Customize%20Deep%20Agents.md): Discover how to customize your agent with different models, tools, prompts, and optional [task planning](../../Deep%20Agents%20overview.md#task-planning)
-* [Code](https://docs.langchain.com/oss/deepagents/code/overview.md): Try Deep Agents Code as a terminal coding agent to assist with data analysis and other agentic tasks locally
+* [Code](https://docs.langchain.com/oss/deepagents/code/overview): Try Deep Agents Code as a terminal coding agent to assist with data analysis and other agentic tasks locally
 * [Skills](../../Context%20management/Skills.md): Equip your agent with reusable skills for common workflows
 * [Human-in-the-loop](../../Steering/Human-in-the-loop.md): Add interactive approval steps for critical operations in your data analysis workflow
 

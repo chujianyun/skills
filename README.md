@@ -134,17 +134,7 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 
 ---
 
-### 10. 微信工具类（Tool Wrapper / Generator）
-
-这类 skill 适合把微信生态里的固定规则、入口和操作路径固化成可复用流程。
-
-| Skill | 模式 | 适用场景 |
-|---|---|---|
-| [wechat-official-account-qr](skills/wechat-official-account-qr/SKILL.md) | Tool Wrapper / Generator | 根据公众号 ID / `gh_...` 生成关注二维码，并提供微信内获取公众号 ID 的引导图 |
-
----
-
-### 11. 运维 / 排障类（Runbook / Tool Wrapper）
+### 10. 运维 / 排障类（Runbook / Tool Wrapper）
 
 这类 skill 适合处理“系统坏了、服务挂了、渠道断了、命令不会用”的场景。
 
@@ -153,10 +143,8 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 | [openclaw-ops](skills/openclaw-ops/SKILL.md) | Tool Wrapper / Runbook | OpenClaw 状态检查、日志排查、Gateway/渠道/Agent 故障处理 |
 | [openclaw-session-cleaner](skills/openclaw-session-cleaner/SKILL.md) | Tool Wrapper / Runbook | 清理 OpenClaw 膨胀的 session 文件、删除旧 cron session、重建 `sessions.json` 引用 |
 | [will-codex-quota-reset](skills/will-codex-quota-reset/SKILL.md) | Tool Wrapper | 查询 Codex 配额重置预测概率、最近重置时间和距上次重置时长 |
-| [broadband-test](skills/broadband-test/SKILL.md) | Tool Wrapper / Runbook | 本机浏览器依次调用中科大、南京大学、测速网，汇总延迟、抖动、下载和上传速度 |
 | [copaw-ops](skills/copaw-ops/SKILL.md) | Tool Wrapper / Runbook | CoPaw 服务状态检查、配置排障、模型问题、cron 异常、渠道故障 |
 | [hermes-ops](skills/hermes-ops/SKILL.md) | Tool Wrapper / Runbook | Hermes Agent 运维、故障排查、gateway 异常、平台掉线、cron 不执行、profile 配置问题 |
-| [hermes-qq](skills/hermes-qq/SKILL.md) | Pipeline | 为 Hermes Agent 正式版 main 分支补充 QQ 平台支持、QQ Bot 接入、QQ 文件发送 |
 
 **这类 skill 的共同原则：**
 - 先做状态检查，再决定是否修复
@@ -164,7 +152,7 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 
 ---
 
-### 12. 安装类（Pipeline）
+### 11. 安装类（Pipeline）
 
 这类 skill 偏工具链管理，负责把能力装上去。
 
@@ -188,7 +176,6 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 - **想把录音、音频或视频转成文字** → 用 `local-audio-transcriber` skill
 - **想给照片、身份证、学历证书或资质文件添加版权 / 限定用途水印** → 用 `add-photo-certificate-watermarks` skill
 - **想批量下载摄影相册原图** → 用下载 / 采集工具类 skill
-- **想根据公众号 ID 生成关注二维码** → 用 `wechat-official-account-qr` skill
 - **服务出问题、命令不会用、要排障** → 用运维类 skill
 - **要把能力装到工具里、同步到多个目录** → 用安装同步类 skill
 

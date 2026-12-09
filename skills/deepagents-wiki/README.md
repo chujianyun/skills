@@ -10,6 +10,6 @@
 
 ## 更新与边界
 
-- 更新规则见 `references/UPDATE.md`，来源和许可边界见 `references/SOURCE.md`。
+- 更新规则见 `references/UPDATE.md`，来源和许可边界见 `references/SOURCE.md`，原始入口见 `references/INPUT-URLS.md`。
 - 这是离线快照；版本敏感问题需要核对规范来源。
 - 不包含真实凭据，不绕过登录、付费墙或访问控制。

@@ -355,7 +355,7 @@ The A2A protocol uses two identifiers to maintain conversational continuity:
 
 On the first message, omit both - the agent generates and returns them. For all subsequent messages in the conversation, send back the `contextId` from the prior response and omit `taskId`, so each turn opens a new task inside the same conversation. Send a `taskId` only to add to a task that is still running, such as one waiting on input.
 
-**LangSmith Tracing:** The Langsmith Deployment A2A endpoint automatically converts the A2A `contextId` to `thread_id` for LangSmith tracing, grouping all messages in the conversation under a single thread.
+**LangSmith Tracing:** The Agent Server A2A endpoint automatically converts the A2A `contextId` to `thread_id` for LangSmith tracing, grouping all messages in the conversation under a single thread.
 
 For example:
 
@@ -447,7 +447,7 @@ graph = (
 
 ## Agent-to-agent communication
 
-Once your agents are running locally via `langgraph dev` or [deployed to production](https://docs.langchain.com/langsmith/deployment.md), you can facilitate communication between them using the A2A protocol.
+Once your agents are running locally via `langgraph dev` or [deployed to production](https://docs.langchain.com/langsmith/deploy-overview.md), you can facilitate communication between them using the A2A protocol.
 
 This example demonstrates how two agents can communicate by sending JSON-RPC messages to each other's A2A endpoints. The script simulates a multi-turn conversation where each agent processes the other's response and continues the dialogue.
 
@@ -548,7 +548,7 @@ For complete working examples, see:
 
 ## Distributed tracing
 
-For non-LangGraph agents in an agent-based workspace, [register the agent and configure agent addressing](https://docs.langchain.com/langsmith/create-an-agent.md#configure-tracing-for-the-agent) before tracing. LangSmith deployments already provision their agents.
+For non-LangGraph agents, [register the agent and configure agent addressing](https://docs.langchain.com/langsmith/create-an-agent.md#configure-tracing-for-the-agent) before tracing. LangSmith deployments already provision their agents.
 
 When multiple agents communicate over A2A, LangSmith can group all their [traces](https://docs.langchain.com/langsmith/observability-concepts.md#traces) into a single [thread](https://docs.langchain.com/langsmith/observability-concepts.md#threads), which gives you a unified view of the entire multi-agent conversation.
 

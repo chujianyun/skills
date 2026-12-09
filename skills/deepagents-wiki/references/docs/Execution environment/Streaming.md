@@ -2,10 +2,6 @@
 
 > Stream real-time updates from deep agent runs and subagent execution
 
-> [!TIP]
->
-> For new applications, we recommend [event streaming](Event%20streaming.md)—the typed-projection API introduced in Deep Agents v0.6. Event streaming gives you separate iterators per projection (subagents, messages, tool calls, values) so you can consume them independently instead of branching on `stream_mode` chunks.
-
 Deep Agents build on LangGraph's streaming infrastructure with first-class support for subagent streams. When a deep agent delegates work to subagents, you can stream updates from each subagent independently—tracking progress, LLM tokens, and tool calls in real time.
 
 What's possible with deep agent streaming:
@@ -23,7 +19,7 @@ Deep Agents use LangGraph's subgraph streaming to surface events from subagent e
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt="You are a helpful research assistant",
     subagents=[
         {
@@ -54,7 +50,7 @@ for chunk in agent.stream(
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt="You are a helpful research assistant",
     subagents=[
         {
@@ -244,7 +240,8 @@ When `subgraphs` is enabled, each streaming event includes a **namespace** that 
 | - | - |
 | `()` (empty) | Main agent |
 | `("tools:abc123",)` | A subagent spawned by the main agent's `task` tool call `abc123` |
-| `("tools:abc123", "model_request:def456")` | The model request node inside a subagent |
+
+Within each update chunk, the dict keys are [graph node names](#inspect-graph-nodes) such as `tools` and the model node (`model`).
 
 Use namespaces to route events to the correct UI component:
 
@@ -271,6 +268,31 @@ for chunk in agent.stream(
             print(f"Main agent: {chunk['data']}")
 ```
 
+## Inspect graph nodes
+
+`create_deep_agent` returns a compiled LangGraph graph.
+
+With `stream_mode="updates"`, each chunk is keyed by node name, so you need those names to filter or render progress.
+
+Prefer [event streaming](Event%20streaming.md) when you do not need the raw update keys.
+
+To list the nodes for your agent configuration:
+
+```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from deepagents import create_deep_agent
+
+agent = create_deep_agent(
+    model="google_genai:gemini-4-hydrogen",
+)
+print(list(agent.get_graph().nodes))
+```
+
+Every deep agent includes the core loop nodes `model` and `tools`. Middleware that implements `before_agent`, `before_model`, `after_model`, or `after_agent` hooks adds nodes named `{MiddlewareName}.{hook}`, for example `PatchToolCallsMiddleware.before_agent`.
+
+The exact set depends on the middleware the harness and your configuration attach.
+
+For LangChain agent progress streaming that filters on these same keys, see [Agent progress](https://docs.langchain.com/oss/python/langchain/streaming.md#agent-progress).
+
 ## Subagent progress
 
 Use `stream_mode="updates"` to track subagent progress as each step completes. This is useful for showing which subagents are active and what work they've completed.
@@ -279,7 +301,7 @@ Use `stream_mode="updates"` to track subagent progress as each step completes. T
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt=(
         "You are a project coordinator with no research knowledge. "
         "For every user request, you must call the task() tool with "
@@ -327,7 +349,7 @@ for chunk in agent.stream(
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt=(
         "You are a project coordinator with no research knowledge. "
         "For every user request, you must call the task() tool with "
@@ -612,14 +634,14 @@ for chunk in agent.stream(
 ```
 
 ```shell title="Output" theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
-[main agent] step: model_request
-  [tools:call_abc123] step: model_request
+[main agent] step: model
+  [tools:call_abc123] step: model
   [tools:call_abc123] step: tools
-  [tools:call_abc123] step: model_request
+  [tools:call_abc123] step: model
 
 Subagent complete: task
   Result: ## AI Safety Report...
-[main agent] step: model_request
+[main agent] step: model
 ```
 
 ## LLM tokens
@@ -738,7 +760,7 @@ def analyze_data(topic: str) -> str:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt=(
         "You are a coordinator. For any analysis request, you MUST delegate "
         "to the analyst subagent using the task tool. Never try to answer directly. "
@@ -805,7 +827,7 @@ def analyze_data(topic: str) -> str:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt=(
         "You are a coordinator. For any analysis request, you MUST delegate "
         "to the analyst subagent using the task tool. Never try to answer directly. "
@@ -1355,7 +1377,7 @@ for namespace, mode, data in agent.stream(
     stream_mode=["updates", "messages", "custom"],
     subgraphs=True,
 ):
-    print(mode)       # "updates", "messages", or "custom"
+    print(mode)  # "updates", "messages", or "custom"
     print(namespace)  # () for main agent, ("tools:<id>",) for subagent
     print(data)
 ```

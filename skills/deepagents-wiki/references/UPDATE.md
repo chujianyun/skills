@@ -22,11 +22,11 @@
 
 ## Deep Agents 来源发现与目录规则
 
-1. 抓取 `https://docs.langchain.com/llms.txt` 并沿索引找到 Python 文档索引；同时抓取 `https://docs.langchain.com/sitemap.xml`、Deep Agents overview 的在线导航，以及 `https://raw.githubusercontent.com/langchain-ai/docs/main/src/docs.json`。
-2. 选取包含 `oss/python/deepagents/overview` 的 Deep Agents tab，以及 Python Examples 中的 Deep Agents group。递归展开 `pages` 和带正文的 `root`；与 sitemap 中的 `/oss/python/deepagents/` 路径合并去重。参考 `NAVIGATION.json` 中保存的分组、旧入口和规范来源，但必须重新盘点，不能固定为 44 页。
-3. 优先请求官方页面的 `.md` 导出。跟随重定向；若旧 `.md` 路径最终返回 HTML，则为规范目标补上 `.md` 再抓取。按最终规范 URL 去重。范围外的目标只抓导航直接引用的那一页，不递归展开整个 LangSmith、OpenWiki 或 LangChain 子站。
-4. 目录沿用导航分组与现有文档映射，分组有正文时使用 `index.md`。保留全部代码、标签页、折叠区和表格。移除文首的 Documentation Index 提示；只在代码围栏之外改写链接，按规范 URL 与旧入口的完整映射将范围内链接改为本地相对路径。
-5. 在生成哈希前，将明确以 `your-`、`your_` 或尖括号形式表示的 API 密钥占位符统一为 `<API_KEY>`。只处理已确认的示例占位符；发现疑似真实凭据时停止并报告位置，不回显原值。
-6. 正文配图优先定位到官方 `langchain-ai/docs` 仓库的 `src/` 文件，使用当次固定提交下载到 `assets/images/`，避免保存 CDN 查询签名；同一图片去重。保留上游 MIT 许可。
+1. 抓取 `https://docs.langchain.com/llms.txt`（Deep Agents 属于 AGENT RUNTIME 产品索引）、`https://docs.langchain.com/sitemap.xml`，以及 `https://raw.githubusercontent.com/langchain-ai/docs/main/src/docs.json`；同时把 docs.json 当次的提交 SHA 固定为配图下载地址。
+2. 当前 docs.json 使用 `navigation.products[].menu[].dropdowns[]` 结构：进入 `AGENT RUNTIME → Build → dropdowns[Python]`，取 `tabs[].tab == "Deep Agents"` 的全部页面（含 group 的 `root` 与嵌套 group），再取 `tabs[].tab == "Learn"` 下 `oss/python/deepagents/*` 的教程页；与 sitemap 中 `/oss/python/deepagents/` 路径合并去重。参考 `NAVIGATION.json` 中保存的分组、旧入口和规范来源，但必须重新盘点，不能固定为 44 页。
+3. 优先请求官方页面的 `.md` 导出并跟随重定向。`changelog-py` 的重定向终点只返回 HTML，需要直接抓取 `https://docs.langchain.com/oss/python/releases/changelog.md`。按最终规范 URL 去重：`mcp` → LangChain MCP、`a2a` → Agent Server A2A、`openwiki` → OpenWiki overview、`managed-deep-agents` → `managed-deep-agents-overview`。
+4. 目录沿用现有文档映射（本地 `Examples/Deep Agents/` 对应导航 Learn → Tutorials → Deep Agents），分组自身有正文时使用该目录下的 `index.md`。保留全部代码、标签页、折叠区和表格；移除文首的 Documentation Index 提示；只在代码围栏之外改写链接，按规范 URL 与旧入口的完整映射将范围内链接改为本地相对路径（空格与括号做百分号编码，锚点保留）。
+5. 在生成哈希前，把形如 `NAME_API_KEY="your-…"` 或 `NAME_API_KEY="<…API_KEY>"` 的示例密钥占位符统一为 `<API_KEY>`；`<LANGSMITH_AGENT_ID>`、URL、模型名等非密钥占位符保持原样。发现疑似真实凭据时停止并报告位置，不回显原值。
+6. 正文配图在官方 `.md` 导出中以 `https://mintcdn.com/<project>/<token>/<repo path>` 形式出现；把 `<repo path>` 拼到 `https://raw.githubusercontent.com/langchain-ai/docs/<固定提交>/src/` 下载到 `assets/images/`，文件名取 URL 最后一段，同一图片去重，Markdown 中的图片说明按需转义下划线。保留上游 MIT 许可。
 7. 在执行本页前面的 dry-run/sync 后，按实际盘点同步 `NAVIGATION.json` 和 `SOURCE.md` 的覆盖数、目录映射和来源证据。若语料、来源与映射均未变化，这些说明文件也不得重写。
-8. 运行本地全文检索至少验证 `create_deep_agent`、`CompositeBackend`、`interrupt_on`；检查所有本地图片与 Markdown 链接实际存在，再按所在仓库的注册、提交与安装规则收尾。
+8. 已知上游瑕疵：`Context management/Skills.md` 示例代码块中的 `references/api-patterns.md` 是仓库相对路径，不对应站内页面，保留原文不改写。运行本地全文检索至少验证 `create_deep_agent`、`CompositeBackend`、`interrupt_on`；检查所有本地图片与 Markdown 链接实际存在，再按所在仓库的注册、提交与安装规则收尾。

@@ -15,6 +15,7 @@ description: "Deep Agents Python SDK 官方离线 Wiki，覆盖快速入门、�
 
 - [文档索引](references/INDEX.md)：浏览完整主题结构或搜索词不确定时读取。
 - [来源与范围](references/SOURCE.md)：回答版本、许可证、完整性或时效性问题时读取。
+- [用户提供的来源链接](references/INPUT-URLS.md)：记录用户给出的原始入口，更新时据此恢复语言、版本和范围。
 - [更新协议](references/UPDATE.md)：用户要求刷新、同步或自动更新本 Wiki Skill 时读取。
 - `references/docs/`：保持 Wiki 导航层级的 Markdown 正文；只读取与问题直接相关的文件。
 - [导航映射](references/NAVIGATION.json)：抓取范围、导航层级与重定向证据。
@@ -45,7 +46,7 @@ description: "Deep Agents Python SDK 官方离线 Wiki，覆盖快速入门、�
 
 ## 更新入口
 
-用户要求更新本 Wiki Skill 时，完整阅读 [更新协议](references/UPDATE.md)。必须重新抓取完整范围到临时目录并先 dry-run；内容与元数据都没变化时保持正文、索引和清单原样。未经授权不得归档上游删页、创建后台任务、提交、推送或公开发布。
+用户要求更新本 Wiki Skill 时，先读取 [用户提供的来源链接](references/INPUT-URLS.md) 与 [来源与范围](references/SOURCE.md) 恢复入口和范围，再完整阅读 [更新协议](references/UPDATE.md)。必须重新抓取完整范围到临时目录并先 dry-run；内容与元数据都没变化时保持正文、索引和清单原样。未经授权不得归档上游删页、创建后台任务、提交、推送或公开发布。
 
 ## 常见陷阱
 

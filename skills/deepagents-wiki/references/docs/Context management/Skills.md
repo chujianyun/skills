@@ -522,7 +522,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > }
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=backend,
 >     skills=["/skills/"],
 >     checkpointer=checkpointer,
@@ -557,7 +557,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > }
 >
 > agent = create_deep_agent(
->     model="openai:gpt-5.5",
+>     model="openai:gpt-6.1-sol",
 >     backend=backend,
 >     skills=["/skills/"],
 >     checkpointer=checkpointer,
@@ -771,7 +771,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > )
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=backend,
 >     store=store,
 >     skills=["/skills/"],
@@ -804,7 +804,7 @@ Deep Agents supports different backends depending on how you want to store and m
 > )
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=backend,
 >     skills=["/skills/"],
 >     interrupt_on={
@@ -930,7 +930,7 @@ Reset the stored metadata to load every source again at the start of the next ru
 
 > [!NOTE]
 >
-> Local runs often have no checkpointer, so skill edits take effect immediately and skills appear to reload on their own. [LangSmith Deployments](https://docs.langchain.com/langsmith/deployment.md) configure a persistent checkpointer automatically, so the same agent holds its skills for the life of a thread once deployed. See [Going to production](../Deployment/Going%20to%20production/index.md).
+> Local runs often have no checkpointer, so skill edits take effect immediately and skills appear to reload on their own. [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md#persistence) configures a persistent checkpointer automatically, so the same agent holds its skills for the life of a thread once deployed. See [Going to production](../Deployment/Going%20to%20production/index.md).
 
 > [!NOTE]
 >
@@ -1015,7 +1015,7 @@ Before the next model call, `SkillsMiddleware` reads each named skill's `SKILL.m
 </skill>
 ```
 
-Each message also sets `additional_kwargs["lc_source"]` to `"pinned_skill"`, and puts the skill's `name`, `path`, and `description` in `additional_kwargs["skill"]`. A chat UI can use these fields to show a pinned skill as a label instead of its full text.
+Each message carries [notification metadata](https://docs.langchain.com/oss/python/langchain/messages.md#notifications) with the source `"pinned_skill"`, which `get_notification_metadata` returns. The message also puts the skill's `name`, `path`, and `description` in `additional_kwargs["skill"]`. A frontend can use these fields to show a pinned skill as a label instead of its full text.
 
 Pinned skills follow these rules:
 
@@ -1067,7 +1067,7 @@ research_subagent = {
 }
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     skills=["/skills/main/"],  # Main agent and GP subagent get these
     subagents=[research_subagent],  # Researcher gets only its own skills
 )
@@ -1088,10 +1088,10 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     backend=CompositeBackend(
         default=StateBackend(),
         routes={
@@ -1117,10 +1117,10 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     backend=CompositeBackend(
         default=StateBackend(),
         routes={
@@ -1146,7 +1146,7 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="anthropic:claude-sonnet-5",
@@ -1175,7 +1175,7 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="openrouter:z-ai/glm-5.2",
@@ -1204,7 +1204,7 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="fireworks:accounts/fireworks/models/glm-5p2",
@@ -1233,7 +1233,7 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="baseten:zai-org/GLM-5.2",
@@ -1262,7 +1262,7 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Good for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Good for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="ollama:north-mini-code-1.0",
@@ -1301,7 +1301,7 @@ from deepagents import FilesystemPermission, create_deep_agent
 from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 from langgraph.store.memory import InMemoryStore
 
-store = InMemoryStore()  # Use for local dev; omit for LangSmith Deployment
+store = InMemoryStore()  # Use for local dev; omit for LangSmith Agent Server
 
 agent = create_deep_agent(
     model="anthropic:claude-sonnet-4-6",
@@ -1427,9 +1427,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1441,11 +1444,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -1483,11 +1485,11 @@ async def main() -> None:
 
     try:
         agent = create_deep_agent(
-            model="google_genai:gemini-3.6-flash",
+            model="google_genai:gemini-4-hydrogen",
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:
@@ -1520,9 +1522,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1534,11 +1539,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -1576,11 +1580,11 @@ async def main() -> None:
 
     try:
         agent = create_deep_agent(
-            model="openai:gpt-5.5",
+            model="openai:gpt-6.1-sol",
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:
@@ -1613,9 +1617,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1627,11 +1634,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -1673,7 +1679,7 @@ async def main() -> None:
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:
@@ -1706,9 +1712,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1720,11 +1729,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -1766,7 +1774,7 @@ async def main() -> None:
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:
@@ -1799,9 +1807,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1813,11 +1824,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -1859,7 +1869,7 @@ async def main() -> None:
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:
@@ -1892,9 +1902,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1906,11 +1919,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -1952,7 +1964,7 @@ async def main() -> None:
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:
@@ -1985,9 +1997,12 @@ SKILLS_SHARED_NAMESPACE = ("skills", "builtin")
 class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
     """Copy shared skill files from the store into the sandbox before each agent run."""
 
-    def __init__(self, backend: CompositeBackend) -> None:
+    def __init__(self, sandbox: LangSmithSandbox) -> None:
         super().__init__()
-        self.backend = backend
+        # Call the sandbox directly. CompositeBackend routes /skills/ to
+        # StoreBackend, so aupload_files on the composite would write back to
+        # the store instead of seeding the container for script execution.
+        self.sandbox = sandbox
 
     async def abefore_agent(self, state: AgentState, runtime: Runtime[Any]) -> None:
         store = runtime.store
@@ -1999,11 +2014,10 @@ class SkillSandboxSyncMiddleware(AgentMiddleware[AgentState, Any, Any]):
                 msg = f"Invalid key: {key}"
                 raise ValueError(msg)
             normalized = key if key.startswith("/") else f"/{key}"
-            # CompositeBackend routes paths and batches uploads to the right backend.
             files.append((f"/skills{normalized}", item.value["content"].encode()))
 
         if files:
-            await self.backend.aupload_files(files)
+            await self.sandbox.aupload_files(files)
 
 
 async def seed_skill_store(store: InMemoryStore) -> None:
@@ -2045,7 +2059,7 @@ async def main() -> None:
             backend=backend,
             skills=["/skills/"],
             store=store,
-            middleware=[SkillSandboxSyncMiddleware(backend)],
+            middleware=[SkillSandboxSyncMiddleware(sandbox_backend)],
         )
 
     finally:

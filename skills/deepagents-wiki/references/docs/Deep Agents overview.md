@@ -4,7 +4,7 @@
 
 Deep Agents is the [agent harness](https://docs.langchain.com/oss/python/concepts/products.md#agent-harnesses-like-the-deep-agents-sdk) for complex, multi-step work. It adds planning, a virtual filesystem for context, subagent spawning, and long-term memory on top of LangChain and LangGraph.
 
-Start with [Managed Deep Agents](Deployment/Managed%20Deep%20Agents.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md).
+Start with [Managed Deep Agents](Deployment/Managed%20Deep%20Agents.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the [Deep Agents SDK](#self-host-with-the-sdk) and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md).
 
 ## Choose how to run Deep Agents
 
@@ -14,7 +14,7 @@ Start with [Managed Deep Agents](Deployment/Managed%20Deep%20Agents.md) to run p
 
 > [card] [Deep Agents SDK](#self-host-with-the-sdk)
 >
-> The same deep agents harness with maximum flexibility. Host agents yourself, or run a custom LangSmith Deployment when you need more control over the runtime.
+> The same deep agents harness with maximum flexibility. Host agents yourself, or run a custom Agent Server when you need more control over the runtime.
 
 Deep Agents includes the following capabilities:
 
@@ -29,7 +29,7 @@ Optional capabilities such as [task planning](#task-planning) and [skills](#skil
 
 ## Self-host with the SDK
 
-Use the open source SDK when you run the agent in your own process or container, need a custom [backend](Execution%20environment/Backends.md), store, or checkpointer, or want a [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md) you configure yourself. For managed deployment instead, see [Managed Deep Agents](Deployment/Managed%20Deep%20Agents.md).
+Use the open source SDK when you run the agent in your own process or container, need a custom [backend](Execution%20environment/Backends.md), store, or checkpointer, or want an [Agent Server](https://docs.langchain.com/langsmith/agent-server.md) you configure yourself. For managed deployment instead, see [Managed Deep Agents](Deployment/Managed%20Deep%20Agents.md).
 
 ### Try it
 
@@ -45,7 +45,7 @@ def get_weather(city: str) -> str:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[get_weather],
     system_prompt="You are a helpful assistant",
 )
@@ -66,7 +66,7 @@ def get_weather(city: str) -> str:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[get_weather],
     system_prompt="You are a helpful assistant",
 )
@@ -439,7 +439,7 @@ from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     middleware=[TodoListMiddleware()],
 )
 ```
@@ -449,7 +449,7 @@ from deepagents import create_deep_agent
 from langchain.agents.middleware import TodoListMiddleware
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     middleware=[TodoListMiddleware()],
 )
 ```
@@ -552,7 +552,7 @@ For more information, see [Human-in-the-loop](Steering/Human-in-the-loop.md).
 >
 > Learn about SDK customization options
 
-> [card] [Code](https://docs.langchain.com/oss/deepagents/code/overview.md)
+> [card] [Code](https://docs.langchain.com/oss/deepagents/code/overview)
 >
 > Use Deep Agents Code
 

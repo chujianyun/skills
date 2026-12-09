@@ -245,15 +245,6 @@
       ]
     },
     {
-      "name": "hermes-qq",
-      "description": "当用户想在 Hermes Agent 正式版 main 分支上补充 QQ platform 支持，或明确提到“给 hermes main 增加 QQ 渠道”“把 QQ support 作为 skill 安装到 Hermes”“让正式版 Hermes 支持 QQ 和文件发送”时使用。这个技能会把当前仓库补成支持 QQ Bot、QQ 文件发送、QQ 平台配置和工具集接线的版本。",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/hermes-qq"
-      ]
-    },
-    {
       "name": "remove-ai-flavor",
       "description": "去除 AI 味道的文章风格优化技能。用于识别并改写文章、公众号稿、自媒体稿、口播稿、演讲稿、课程稿、产品文案中的 AI 痕迹、模板腔、资料味、翻译腔、空洞大词、过度金句、破折号滥用、bullet 堆叠、动不动加粗等问题。不用于事实核查、从零选题策划、论文转公众号、纯标题生成或追求 AI 检测器通过率。",
       "source": "./",
@@ -278,15 +269,6 @@
       "strict": false,
       "skills": [
         "./skills/photoplus-downloader"
-      ]
-    },
-    {
-      "name": "wechat-official-account-qr",
-      "description": "微信公众号关注二维码生成助手。当用户要根据公众号 ID、微信号、原始 ID 或 gh_... 生成公众号二维码、下载成本地图片并在 Agent/Codex 聊天里显示，或不知道如何在微信里找到公众号 ID、需要操作引导图时使用此技能。只适用于微信公众号二维码，不用于小程序码、个人微信二维码或企业微信二维码。",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/wechat-official-account-qr"
       ]
     },
     {
@@ -368,15 +350,6 @@
       "strict": false,
       "skills": [
         "./skills/wuming-ontology"
-      ]
-    },
-    {
-      "name": "broadband-test",
-      "description": "宽带测试：依次调用中科大、南京大学与测速网，聚合延迟、抖动、下载和上传速度",
-      "source": "./",
-      "strict": false,
-      "skills": [
-        "./skills/broadband-test"
       ]
     },
     {

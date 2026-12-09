@@ -33,13 +33,13 @@ API keys for:
 
 ## Choose your path
 
-This guide shows how to build this agenet with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) and the Deep Agnets SDK. Managed Deep Agents laets you deploy agents without having to manage infrastructure. The Deep Agents SDK, lets you have maximum flexibility while using the same Deep Agents harness and you can host agents yourself, or run a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md).
+This guide shows how to build this agent with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) and the Deep Agents SDK. Managed Deep Agents lets you deploy agents without having to manage infrastructure. The Deep Agents SDK, lets you have maximum flexibility while using the same Deep Agents harness and you can host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md).
 
 > [tab] Managed Deep Agents
 >
 > > [!NOTE]
 > >
-> > Managed Deep Agents is in **public [beta](https://docs.langchain.com/langsmith/release-stages.md)** on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> > Managed Deep Agents is in [beta](https://docs.langchain.com/langsmith/release-stages.md) on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
 >
 > ### Setup
 >
@@ -328,7 +328,7 @@ This guide shows how to build this agenet with [Managed Deep Agents](../../Deplo
 > >
 > > agent = define_deep_agent(
 > >     name="deep-research",
-> >     model="anthropic:claude-sonnet-4-5-20250929",
+> >     model="anthropic:claude-sonnet-5-5",
 > >     tools=[tavily_search],
 > >     subagents=[research_sub_agent],
 > >     middleware=[TodoListMiddleware()],
@@ -746,7 +746,7 @@ This guide shows how to build this agenet with [Managed Deep Agents](../../Deplo
 > >     "tools": [tavily_search],
 > > }
 > >
-> > model = init_chat_model(model="anthropic:claude-sonnet-4-5-20250929", temperature=0.0)
+> > model = init_chat_model(model="anthropic:claude-sonnet-5-5")
 > >
 > > agent = create_deep_agent(
 > >     model=model,

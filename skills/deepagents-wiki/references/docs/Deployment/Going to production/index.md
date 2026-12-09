@@ -2,7 +2,7 @@
 
 > Take your deep agent to production with persistent memory, sandboxes, resilience middleware, and deployment options
 
-This guide covers considerations for taking a deep agent from a local prototype to a production deployment with the SDK. To run production agents without having to manage infrastructure, start with [Managed Deep Agents](../Managed%20Deep%20Agents.md) or [migrate to Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-migrate.md) instead. The rest of this page walks through scoping memory, configuring execution environments, adding guardrails, and connecting a frontend when you host agents yourself or run a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md).
+This guide covers considerations for taking a deep agent from a local prototype to a production deployment with the SDK. To run production agents without having to manage infrastructure, start with [Managed Deep Agents](../Managed%20Deep%20Agents.md) or [migrate to Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-migrate.md) instead. The rest of this page walks through scoping memory, configuring execution environments, adding guardrails, and connecting a frontend when you host agents yourself or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md).
 
 ## Overview
 
@@ -15,20 +15,20 @@ In production, there are a few primitives that determine how information is shar
 
 This page covers:
 
-* **[LangSmith Deployments](#langsmith-deployments)**: Managed Deep Agents (recommended), or a custom LangSmith Deployment with auth, webhooks, and cron
+* **[LangSmith Agent Server](#langsmith-deployments)**: Managed Deep Agents (recommended), or a custom Agent Server with auth, webhooks, and cron
 * **[Production considerations](#production-considerations)**: invocation, multi-tenancy, authentication, credentials, async, and durability
 * **[Memory](#memory)**: persist information across conversations
 * **[Execution environment](#execution-environment)**: file storage and code execution
 * **[Guardrails](#guardrails)**: permissions and data privacy
 * **[Frontend](#frontend)**: connect your UI to a deployed agent
 
-## LangSmith Deployments
+## LangSmith Agent Server
 
 ![Managed Deep Agents packages your agent configuration, tools, and runtime settings for LangSmith](../../../assets/images/deepagents-deploy-config.png)
 
 The recommended path for taking a Deep Agent to production is [Managed Deep Agents](../Managed%20Deep%20Agents.md), a CLI-first hosted runtime for creating, running, and operating deep agents in LangSmith. Managed Deep Agents is in public [beta](https://docs.langchain.com/langsmith/release-stages.md) on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC. It runs the same Deep Agents harness, but you author the agent as a project of files and declare it for the managed runtime rather than compiling it yourself. See [Relationship to Deep Agents](../Managed%20Deep%20Agents.md#relationship-to-deep-agents).
 
-For teams that need custom application code, custom routes, advanced authentication, you can configure a [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md) directly. Either path provisions the infrastructure your agent needs: [threads](https://docs.langchain.com/langsmith/use-threads.md), [runs](https://docs.langchain.com/langsmith/runs.md), a store, and a checkpointer, so you don't have to set these up yourself. A traditional LangSmith Deployment also gives you [authentication](https://docs.langchain.com/langsmith/auth.md), [webhooks](https://docs.langchain.com/langsmith/use-webhooks.md), [cron jobs](https://docs.langchain.com/langsmith/cron-jobs.md), and [observability](https://docs.langchain.com/langsmith/observability.md) out of the box, and can expose your agent via [MCP](https://docs.langchain.com/langsmith/server-mcp.md) or [A2A](../../Protocols/A2A%20endpoint%20in%20Agent%20Server.md).
+For teams that need custom application code, custom routes, advanced authentication, you can configure [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md) directly. Either path provisions the infrastructure your agent needs: [threads](https://docs.langchain.com/langsmith/use-threads.md), [runs](https://docs.langchain.com/langsmith/runs.md), a store, and a checkpointer, so you don't have to set these up yourself. A custom Agent Server also gives you [authentication](https://docs.langchain.com/langsmith/auth.md), [webhooks](https://docs.langchain.com/langsmith/use-webhooks.md), [cron jobs](https://docs.langchain.com/langsmith/cron-jobs.md), and [observability](https://docs.langchain.com/langsmith/observability.md) out of the box, and can expose your agent via [MCP](https://docs.langchain.com/langsmith/server-mcp.md) or [A2A](../../Protocols/A2A%20endpoint%20in%20Agent%20Server.md).
 
 > [!TIP]
 >
@@ -46,7 +46,7 @@ All code snippets on this page use the following `langgraph.json` unless otherwi
 }
 ```
 
-`langgraph.json` is the configuration file that tells the LangGraph platform how to build and run your application. It lives at the root of your project and is required for both local development (with `langgraph dev`) and production deployment. The key fields are:
+`langgraph.json` is the configuration file that tells the LangGraph CLI and Agent Server how to build and run your application. It lives at the root of your project and is required for both local development (with `langgraph dev`) and production deployment. The key fields are:
 
 | Field | Description |
 | - | - |
@@ -80,7 +80,7 @@ class Context:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     context_schema=Context,
 )
 
@@ -113,7 +113,7 @@ class Context:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     context_schema=Context,
 )
 
@@ -332,7 +332,7 @@ When your agent serves multiple users, you need to handle three concerns: verify
 
 #### User identity and access control
 
-[LangSmith Deployments](https://docs.langchain.com/langsmith/deployment.md) supports [custom authentication](https://docs.langchain.com/langsmith/custom-auth.md) to establish user identity and [authorization handlers](https://docs.langchain.com/langsmith/auth.md) to control access to resources like threads, assistants, and store namespaces. Authorization handlers run after authentication succeeds and can:
+[LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md) supports [custom authentication](https://docs.langchain.com/langsmith/custom-auth.md) to establish user identity and [authorization handlers](https://docs.langchain.com/langsmith/auth.md) to control access to resources like threads, assistants, and store namespaces. Authorization handlers run after authentication succeeds and can:
 
 * Tag resources with ownership metadata (e.g., `owner: user_id`)
 * Return filters so users only see their own resources
@@ -380,7 +380,7 @@ async def github_action(runtime: ToolRuntime):
 
 **Credential injection for sandboxes.** If your agent runs code inside a [sandbox](#sandboxes) that calls external APIs, the [sandbox auth proxy](https://docs.langchain.com/langsmith/sandbox-auth-proxy.md) can inject credentials into outbound requests automatically, so sandbox code never receives raw API keys. See [Managing secrets](#managing-secrets) for setup details.
 
-**Workspace secrets.** For API keys shared across all users (for example your organization's LLM provider keys, search API keys), store them as [workspace secrets](https://docs.langchain.com/langsmith/set-up-hierarchy.md#configure-workspace-settings) in LangSmith. See [Managing secrets](#managing-secrets) for details.
+**Workspace secrets.** For API keys shared across all users (for example your organization's LLM provider keys, search API keys), store them as [workspace secrets](https://docs.langchain.com/langsmith/workspace-secrets.md) in LangSmith. See [Managing secrets](#managing-secrets) for details.
 
 ### Async
 
@@ -410,7 +410,7 @@ Checkpointing also enables:
 
 > [!TIP]
 >
-> [LangSmith Deployments](https://docs.langchain.com/langsmith/deployment.md) configure a persistent checkpointer automatically. If you are self-hosting, see [persistence](https://docs.langchain.com/oss/python/langgraph/persistence.md) for setup instructions.
+> [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md#persistence) configures a persistent checkpointer automatically. If you are self-hosting, see [persistence](https://docs.langchain.com/oss/python/langgraph/persistence.md) for setup instructions.
 
 ## Memory
 
@@ -450,7 +450,7 @@ Otherwise, to share memory across threads, route a path like `/memories/` to a [
 > from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=CompositeBackend(
 >         default=StateBackend(),
 >         routes={
@@ -479,7 +479,7 @@ Otherwise, to share memory across threads, route a path like `/memories/` to a [
 > from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=CompositeBackend(
 >         default=StateBackend(),
 >         routes={
@@ -502,7 +502,7 @@ Otherwise, to share memory across threads, route a path like `/memories/` to a [
 > from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=CompositeBackend(
 >         default=StateBackend(),
 >         routes={
@@ -523,7 +523,7 @@ Otherwise, to share memory across threads, route a path like `/memories/` to a [
 > from deepagents.backends import CompositeBackend, StateBackend, StoreBackend
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=CompositeBackend(
 >         default=StateBackend(),
 >         routes={
@@ -610,7 +610,7 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 >             idle_ttl_seconds=3600,  # TTL: clean up when idle
 >         )
 >     return create_deep_agent(
->         model="google_genai:gemini-3.6-flash",
+>         model="google_genai:gemini-4-hydrogen",
 >         backend=LangSmithSandbox(sandbox=ls_sandbox),
 >     )
 > ```
@@ -641,7 +641,7 @@ The key decision is how long a sandbox lives. Does each conversation get a fresh
 >     else:
 >         ls_sandbox = client.create_sandbox(name=sandbox_name)
 >     return create_deep_agent(
->         model="google_genai:gemini-3.6-flash",
+>         model="google_genai:gemini-4-hydrogen",
 >         backend=LangSmithSandbox(sandbox=ls_sandbox),
 >     )
 > ```
@@ -736,13 +736,14 @@ For provider-specific file transfer examples, see [working with files](../../Exe
 >
 > [Skill](../../Context%20management/Skills.md) scripts that the agent needs to execute must be uploaded into the sandbox before the agent runs. You may also want to sync [memories](../../Context%20management/Memory.md) so the agent can read and update them inside the container. Use [custom middleware](../../Middleware/Custom%20middleware.md) with `before_agent` and `after_agent` hooks to move files across the sandbox boundary:
 >
-> ```python agent.py theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 > from deepagents import create_deep_agent
 > from deepagents.backends import CompositeBackend, StoreBackend
 > from deepagents.backends.langsmith import LangSmithSandbox
 > from langchain.agents.middleware import AgentMiddleware, AgentState
 > from langgraph.runtime import Runtime
 > from langsmith.sandbox import SandboxClient
+>
 >
 >
 > def _safe_filename(key: str) -> str:
@@ -756,9 +757,12 @@ For provider-specific file transfer examples, see [working with files](../../Exe
 > class SandboxSyncMiddleware(AgentMiddleware):
 >     """Sync skills and memories between the store and the sandbox."""
 >
->     def __init__(self, backend: CompositeBackend):
+>     def __init__(self, sandbox: LangSmithSandbox):
 >         super().__init__()
->         self.backend = backend
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
 >
 >     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
 >         """Upload skill scripts and memories into the sandbox."""
@@ -772,14 +776,14 @@ For provider-specific file transfer examples, see [working with files](../../Exe
 >             name = _safe_filename(item.key)
 >             files.append((f"/memories/{name}", item.value["content"].encode()))
 >         if files:
->             await self.backend.upload_files(files)
+>             await self.sandbox.aupload_files(files)
 >
 >     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
 >         """Sync updated memories back to the store."""
 >         user_id = runtime.server_info.user.identity  # [!code highlight]
 >         store = runtime.store
 >         items = await store.asearch(("memories", user_id))
->         results = await self.backend.download_files(
+>         results = await self.sandbox.adownload_files(
 >             [f"/memories/{item.key}" for item in items]
 >         )
 >         for result in results:
@@ -793,26 +797,516 @@ For provider-specific file transfer examples, see [working with files](../../Exe
 >
 > client = SandboxClient()
 > ls_sandbox = client.create_sandbox()
->
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
 >
 > backend = CompositeBackend(
->     default=LangSmithSandbox(sandbox=ls_sandbox),
+>     default=sandbox_backend,
 >     routes={
 >         "/skills/": StoreBackend(
->             rt,
 >             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
 >         ),
 >         "/memories/": StoreBackend(
->             rt,
 >             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
 >         ),
 >     },
 > )
 >
 > agent = create_deep_agent(
->     model="google_genai:gemini-3.6-flash",
+>     model="google_genai:gemini-4-hydrogen",
 >     backend=backend,
->     middleware=[SandboxSyncMiddleware(backend)],
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model="openai:gpt-6.1-sol",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python Anthropic theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model="anthropic:claude-sonnet-5",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python OpenRouter theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model="openrouter:z-ai/glm-5.2",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python Fireworks theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model="fireworks:accounts/fireworks/models/glm-5p2",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python Baseten theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model="baseten:zai-org/GLM-5.2",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
+> )
+> ```
+>
+> ```python Ollama theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+> from deepagents import create_deep_agent
+> from deepagents.backends import CompositeBackend, StoreBackend
+> from deepagents.backends.langsmith import LangSmithSandbox
+> from langchain.agents.middleware import AgentMiddleware, AgentState
+> from langgraph.runtime import Runtime
+> from langsmith.sandbox import SandboxClient
+>
+>
+>
+> def _safe_filename(key: str) -> str:
+>     """Reject keys that contain path traversal or glob characters."""
+>     name = key.split("/")[-1]
+>     if ".." in name or any(c in name for c in ("*", "?")):
+>         raise ValueError(f"Invalid key: {key}")
+>     return name
+>
+>
+> class SandboxSyncMiddleware(AgentMiddleware):
+>     """Sync skills and memories between the store and the sandbox."""
+>
+>     def __init__(self, sandbox: LangSmithSandbox):
+>         super().__init__()
+>         # Call the sandbox directly. CompositeBackend routes /skills/ and
+>         # /memories/ to StoreBackend, so upload_files on the composite would
+>         # write back to the store instead of seeding the container.
+>         self.sandbox = sandbox
+>
+>     async def abefore_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Upload skill scripts and memories into the sandbox."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         files = []
+>         for item in await store.asearch(("skills", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/skills/{name}", item.value["content"].encode()))
+>         for item in await store.asearch(("memories", user_id)):
+>             name = _safe_filename(item.key)
+>             files.append((f"/memories/{name}", item.value["content"].encode()))
+>         if files:
+>             await self.sandbox.aupload_files(files)
+>
+>     async def aafter_agent(self, state: AgentState, runtime: Runtime) -> None:
+>         """Sync updated memories back to the store."""
+>         user_id = runtime.server_info.user.identity  # [!code highlight]
+>         store = runtime.store
+>         items = await store.asearch(("memories", user_id))
+>         results = await self.sandbox.adownload_files(
+>             [f"/memories/{item.key}" for item in items]
+>         )
+>         for result in results:
+>             if result.content is not None:
+>                 await store.aput(
+>                     ("memories", user_id),
+>                     result.path.split("/")[-1],
+>                     {"content": result.content.decode()},
+>                 )
+>
+>
+> client = SandboxClient()
+> ls_sandbox = client.create_sandbox()
+> sandbox_backend = LangSmithSandbox(sandbox=ls_sandbox)
+>
+> backend = CompositeBackend(
+>     default=sandbox_backend,
+>     routes={
+>         "/skills/": StoreBackend(
+>             namespace=lambda rt: ("skills", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>         "/memories/": StoreBackend(
+>             namespace=lambda rt: ("memories", rt.server_info.user.identity),  # [!code highlight]
+>         ),
+>     },
+> )
+>
+> agent = create_deep_agent(
+>     model="ollama:north-mini-code-1.0",
+>     backend=backend,
+>     middleware=[SandboxSyncMiddleware(sandbox_backend)],
 > )
 > ```
 
@@ -847,9 +1341,9 @@ Sandboxes are isolated containers, so environment variables from your host aren'
 }
 ```
 
-The `${SECRET_KEY}` references resolve against secrets stored in your LangSmith [workspace settings](https://docs.langchain.com/langsmith/set-up-hierarchy.md#configure-workspace-settings). Configure secrets there before creating a template that references them.
+The `${SECRET_KEY}` references resolve against your LangSmith [workspace secrets](https://docs.langchain.com/langsmith/workspace-secrets.md). Add the secrets before creating a template that references them.
 
-**Workspace secrets.** For API keys that don't need proxy-based injection (e.g., keys used by the agent server itself, not sandbox code), store them as [workspace secrets](https://docs.langchain.com/langsmith/set-up-hierarchy.md#configure-workspace-settings) in LangSmith. These are available as environment variables at runtime for all agents in the workspace.
+**Workspace secrets.** For API keys that do not need proxy-based injection (for example, keys used by the agent server itself, not sandbox code), store them as [workspace secrets](https://docs.langchain.com/langsmith/workspace-secrets.md) in LangSmith. These are available as environment variables at runtime for all agents in the workspace.
 
 > [!WARNING]
 >
@@ -880,7 +1374,7 @@ from deepagents import create_deep_agent
 from langchain.agents.middleware import PIIMiddleware
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     middleware=[
         PIIMiddleware("email", strategy="redact", apply_to_input=True),
         PIIMiddleware("credit_card", strategy="mask", apply_to_input=True),
@@ -897,7 +1391,7 @@ For the default Deep Agents middleware stack, see [Customization](../../Get%20st
 
 Deep Agents use [`useStream`](https://docs.langchain.com/oss/python/langchain/frontend/overview) to connect your UI to the agent backend. [`useStream`](https://reference.langchain.com/javascript/langchain-react/index/useStream) is a frontend hook (available for React, Vue, Svelte, and Angular) that streams messages, subagent progress, and custom state from your agent in real time.
 
-Locally, `useStream` points at `http://localhost:2024`. In production, point it at your [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md) and configure reconnection so users don't lose progress if their connection drops.
+Locally, `useStream` points at `http://localhost:2024`. In production, point it at your [Agent Server](https://docs.langchain.com/langsmith/agent-server.md) and configure reconnection so users don't lose progress if their connection drops.
 
 ```tsx theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 import { useStream } from "@langchain/react";

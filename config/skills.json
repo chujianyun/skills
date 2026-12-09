@@ -7,7 +7,6 @@
     "ant-design-wiki",
     "article-interpreter",
     "baize",
-    "broadband-test",
     "claude-config-advisor",
     "claudian-installer",
     "copaw-ops",
@@ -18,7 +17,6 @@
     "folotoy-ai-passport-wiki",
     "github-code-interpreter",
     "hermes-ops",
-    "hermes-qq",
     "langchain-wiki",
     "langgraph-wiki",
     "langsmith-wiki",
@@ -42,7 +40,6 @@
     "skill-optimizer",
     "tokendance-wiki",
     "typesafe-wiki",
-    "wechat-official-account-qr",
     "will-codex-quota-reset",
     "workbuddy-wiki",
     "wuming-ontology"

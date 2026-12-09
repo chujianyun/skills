@@ -142,7 +142,7 @@ def get_thread_id_from_config() -> str:
 
 def agent():
     return create_deep_agent(
-        model="google_genai:gemini-3.6-flash",
+        model="google_genai:gemini-4-hydrogen",
         backend=lambda _runtime: get_or_create_sandbox_for_thread(
             get_thread_id_from_config()
         ),
@@ -174,7 +174,7 @@ def get_thread_id_from_config() -> str:
 
 def agent():
     return create_deep_agent(
-        model="openai:gpt-5.5",
+        model="openai:gpt-6.1-sol",
         backend=lambda _runtime: get_or_create_sandbox_for_thread(
             get_thread_id_from_config()
         ),
@@ -426,9 +426,9 @@ async def read_file(
 ### Configure `langgraph.json`
 
 Register both the agent graph and the API server. The `http.app` field tells
-the LangGraph platform to serve your custom routes alongside the default ones.
+Agent Server to serve your custom routes alongside the default ones.
 See [application structure](https://docs.langchain.com/oss/python/langgraph/application-structure.md) and
-[LangSmith Deployments](../../Deployment/Going%20to%20production/index.md#langsmith-deployments)
+[LangSmith Agent Server](../../Deployment/Going%20to%20production/index.md#langsmith-deployments)
 for the full set of `langgraph.json` options.
 
 ```json theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
@@ -459,7 +459,7 @@ chat panel. It uses [`useStream`](https://reference.langchain.com/javascript/lan
 endpoints for file browsing.
 
 For production deployment, point `apiUrl` at your
-[LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md), and pass a stable
+[Agent Server URL](https://docs.langchain.com/langsmith/agent-server.md), and pass a stable
 `thread_id` on each run. See
 [Frontend](../../Deployment/Going%20to%20production/index.md#frontend) in
 [Going to production](../../Deployment/Going%20to%20production/index.md) for those settings

@@ -52,7 +52,7 @@ Your custom system prompt is prepended to the built-in system prompt, which incl
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt=(
         "You are a research assistant specializing in scientific literature. "
         "Always cite sources. Use subagents for parallel research on different topics."
@@ -64,7 +64,7 @@ agent = create_deep_agent(
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt=(
         "You are a research assistant specializing in scientific literature. "
         "Always cite sources. Use subagents for parallel research on different topics."
@@ -149,14 +149,14 @@ Memory files ([`AGENTS.md`](https://agents.md/)) provide persistent context that
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     memory=["/project/AGENTS.md", "~/.deepagents/preferences.md"],
 )
 ```
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     memory=["/project/AGENTS.md", "~/.deepagents/preferences.md"],
 )
 ```
@@ -206,14 +206,14 @@ Skills provide **on-demand** capabilities. The agent reads frontmatter from each
 
 ```python Google theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     skills=["/skills/"],
 )
 ```
 
 ```python OpenAI theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     skills=["/skills/"],
 )
 ```
@@ -351,7 +351,7 @@ def fetch_user_data(query: str, runtime: ToolRuntime[Context]) -> str:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[fetch_user_data],
     context_schema=Context,
 )
@@ -383,7 +383,7 @@ def fetch_user_data(query: str, runtime: ToolRuntime[Context]) -> str:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[fetch_user_data],
     context_schema=Context,
 )
@@ -590,7 +590,7 @@ def cite_page(runtime: ToolRuntime) -> str:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     tools=[cite_page],
     state_schema=ResearchState,
 )
@@ -621,7 +621,7 @@ def cite_page(runtime: ToolRuntime) -> str:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     tools=[cite_page],
     state_schema=ResearchState,
 )
@@ -840,6 +840,8 @@ This process has two components:
 
 This dual approach ensures the agent maintains awareness of its goals and progress (via the summary) while preserving the ability to recover text details when needed (via filesystem search).
 
+The summary reaches the model as a `HumanMessage` with [notification metadata](https://docs.langchain.com/oss/python/langchain/messages.md#notifications) whose source is `"summarization"`. A frontend can read it to show the summary differently from user messages.
+
 Summarization changes the messages sent to the model, not the persisted `state["messages"]` history. Preserving that history supports replay and evaluation.
 
 For context management in custom middleware, transform the outgoing model request rather than deleting or reordering persisted messages. Reserve history edits for intentional application behavior, not routine context compression. Editing source messages does not regenerate an existing summary.
@@ -885,7 +887,7 @@ from deepagents.middleware.summarization import create_summarization_tool_middle
 
 backend = StateBackend  # if using default backend
 
-model = "google_genai:gemini-3.6-flash"
+model = "google_genai:gemini-4-hydrogen"
 agent = create_deep_agent(
     model=model,
     middleware=[  # [!code highlight]
@@ -901,7 +903,7 @@ from deepagents.middleware.summarization import create_summarization_tool_middle
 
 backend = StateBackend  # if using default backend
 
-model = "openai:gpt-5.5"
+model = "openai:gpt-6.1-sol"
 agent = create_deep_agent(
     model=model,
     middleware=[  # [!code highlight]
@@ -1044,7 +1046,7 @@ from langgraph.store.memory import InMemoryStore
 store = InMemoryStore()
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     store=store,
     backend=CompositeBackend(
         default=StateBackend(),
@@ -1065,7 +1067,7 @@ from langgraph.store.memory import InMemoryStore
 store = InMemoryStore()
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     store=store,
     backend=CompositeBackend(
         default=StateBackend(),

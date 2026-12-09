@@ -4,7 +4,7 @@
 
 > [!NOTE]
 >
-> `RubricMiddleware` requires `deepagents>=0.6.5`. It is in [**beta**](https://docs.langchain.com/oss/python/versioning.md); the API may change in the future.
+> `RubricMiddleware` requires `deepagents>=0.6.5`.
 
 Some agent tasks have a clear definition of "done" that the working model alone cannot reliably hit on the first try: a haiku in the right syllable pattern, a refactor with all tests passing, or a report that hits every required section. `RubricMiddleware` lets you declare *what done looks like* as a rubric and have the agent **self-evaluate and iterate** until the rubric is satisfied, or until a configured maximum iteration cap is hit.
 
@@ -47,7 +47,7 @@ from deepagents import RubricMiddleware, create_deep_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     middleware=[
         RubricMiddleware(
             model="anthropic:claude-haiku-4-5",
@@ -63,7 +63,7 @@ from deepagents import RubricMiddleware, create_deep_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     middleware=[
         RubricMiddleware(
             model="anthropic:claude-haiku-4-5",
@@ -236,6 +236,8 @@ When the deep agent finishes reasoning and has an output, the LLM-as-a-judge gra
 | `failed` | The grader judged the rubric malformed or impossible to evaluate against the transcript. | No |
 | `grader_error` | The LLM-as-a-judge grader sub-agent itself raised an exception (provider timeout, missing credentials, malformed structured response, etc.). | No |
 
+On `needs_revision`, the middleware adds the grader feedback as a `HumanMessage` with [notification metadata](https://docs.langchain.com/oss/python/langchain/messages.md#notifications) whose source is `"rubric_grader"`. A frontend can read it to show the feedback differently from user messages.
+
 ## Observe iteration progress
 
 `on_evaluation` is a callback that fires after each grading iteration with the grader's verdict, whether you call `invoke()` or `stream_events()`. If you are not reading rubric events from `stream.custom` (with `CustomTransformer`) or [tracing the run with LangSmith](https://docs.langchain.com/langsmith/trace-with-langgraph.md), it is the main way to inspect what happened during grading.
@@ -252,10 +254,10 @@ def log_evaluation(ev: RubricEvaluation) -> None:
 
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     middleware=[
         RubricMiddleware(
-            model="google_genai:gemini-3.6-flash",
+            model="google_genai:gemini-4-hydrogen",
             on_evaluation=log_evaluation,
         ),
     ],
@@ -287,10 +289,10 @@ def log_evaluation(ev: RubricEvaluation) -> None:
 
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     middleware=[
         RubricMiddleware(
-            model="openai:gpt-5.5",
+            model="openai:gpt-6.1-sol",
             on_evaluation=log_evaluation,
         ),
     ],
@@ -558,7 +560,7 @@ def run_test_suite(code: str) -> dict:
 
 
 rubric_middleware = RubricMiddleware(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt="You are a code reviewer grading generated code against a rubric.",
     tools=[run_test_suite],
     max_iterations=5,
@@ -602,7 +604,7 @@ def run_test_suite(code: str) -> dict:
 
 
 rubric_middleware = RubricMiddleware(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt="You are a code reviewer grading generated code against a rubric.",
     tools=[run_test_suite],
     max_iterations=5,
@@ -838,7 +840,7 @@ from deepagents import create_deep_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt=(
         "You are a careful Python engineer. Write correct, readable code. "
         "Follow the user's instructions exactly."
@@ -853,7 +855,7 @@ from deepagents import create_deep_agent
 from langgraph.checkpoint.memory import InMemorySaver
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     system_prompt=(
         "You are a careful Python engineer. Write correct, readable code. "
         "Follow the user's instructions exactly."

@@ -38,13 +38,13 @@ Python 3.11 or later.
 
 ## Choose your path
 
-Start with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the Deep Agents SDK and host agents yourself, or run a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md).
+Start with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to run production agents without having to manage infrastructure. Alternatively, for maximum flexibility while using the same Deep Agents harness, use the Deep Agents SDK and host agents yourself, or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md).
 
 > [tab] Managed Deep Agents
 >
 > > [!NOTE]
 > >
-> > Managed Deep Agents is in **public [beta](https://docs.langchain.com/langsmith/release-stages.md)** on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
+> > Managed Deep Agents is in [beta](https://docs.langchain.com/langsmith/release-stages.md) on [LangSmith Cloud](https://docs.langchain.com/langsmith/cloud.md) and [Bring Your Own Cloud (BYOC)](https://docs.langchain.com/langsmith/byoc.md). Use Managed Deep Agents CLI and SDK v0.10 or later for BYOC.
 >
 > Managed Deep Agents scaffolds a project and hosts the runtime. Brand voice goes in `instructions.md`, skills stay under `skills/`, and you declare tools and the researcher subagent in code. Image tools write under the project directory during `mda dev`.
 >
@@ -621,7 +621,7 @@ Start with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to
 >
 > agent = define_deep_agent(
 >     name="content-builder",
->     model="anthropic:claude-sonnet-4-5-20250929",
+>     model="anthropic:claude-sonnet-5-5",
 >     tools=[generate_cover, generate_social_image],
 >     subagents=[researcher],
 > )
@@ -654,7 +654,7 @@ Start with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to
 
 > [tab] Deep Agents SDK
 >
-> Use the open source SDK when you want to host the agent yourself or run a custom [LangSmith Deployment](https://docs.langchain.com/langsmith/deployment.md). The example keeps behavior in memory files, skills, and subagent definitions, plus a [FilesystemBackend](../../Execution%20environment/Backends.md).
+> Use the open source SDK when you want to host the agent yourself or run a custom [Agent Server](https://docs.langchain.com/langsmith/agent-server.md). The example keeps behavior in memory files, skills, and subagent definitions, plus a [FilesystemBackend](../../Execution%20environment/Backends.md).
 >
 > ### Setup
 >
@@ -1264,7 +1264,7 @@ Start with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to
 > def create_content_writer():
 >     """Create a content writer agent configured by filesystem files."""
 >     return create_deep_agent(
->         model="google_genai:gemini-3.6-flash",
+>         model="google_genai:gemini-4-hydrogen",
 >         memory=["./AGENTS.md"],
 >         skills=["./skills/"],
 >         tools=[generate_cover, generate_social_image],
@@ -1281,7 +1281,7 @@ Start with [Managed Deep Agents](../../Deployment/Managed%20Deep%20Agents.md) to
 > def create_content_writer():
 >     """Create a content writer agent configured by filesystem files."""
 >     return create_deep_agent(
->         model="openai:gpt-5.5",
+>         model="openai:gpt-6.1-sol",
 >         memory=["./AGENTS.md"],
 >         skills=["./skills/"],
 >         tools=[generate_cover, generate_social_image],

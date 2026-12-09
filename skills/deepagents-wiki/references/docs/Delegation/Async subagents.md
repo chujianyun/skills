@@ -2,35 +2,37 @@
 
 > Launch background subagents that run concurrently while the supervisor continues interacting with the user
 
-Async subagents let a supervisor agent launch background tasks that return immediately, so the supervisor can continue interacting with the user while subagents work concurrently. The supervisor can check progress, send follow-up instructions, or cancel tasks at any point.
+Async subagents let a supervisor agent launch background tasks that return immediately. The supervisor can continue interacting with the user while subagents work concurrently. The supervisor can check a task's status, send follow-up instructions, or cancel it at any point. On Agent Server, subagents also report back when they finish, fail, or need input. The supervisor does not have to check.
 
 This builds on [subagents](Subagents.md), which run synchronously and block the supervisor until completion. Use async subagents when tasks are long-running, parallelizable, or need mid-flight steering.
 
-On an Agent Server, the supervisor also learns when a task finishes, fails, or needs input, so it does not have to check.
+To run async subagents in a managed agent, enable them with `async: true`. See [Async subagents in Managed Deep Agents](https://docs.langchain.com/langsmith/python/managed-deep-agents-subagents.md#async-subagents).
 
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 graph TB
-    User([User]) --> Supervisor[Supervisor Agent]
+    User([User]) <--> Supervisor[Supervisor Agent]
 
     Supervisor --> |launch| Researcher[Researcher]
     Supervisor --> |launch| Coder[Coder]
 
-    Researcher --> |check| Supervisor
-    Coder --> |check| Supervisor
+    Researcher -.-> |notify| Supervisor
+    Coder -.-> |notify| Supervisor
 ```
 
 > [!NOTE]
 >
-> Async subagents communicate with any server that implements the [Agent Protocol](https://github.com/langchain-ai/agent-protocol). You can use [LangSmith Deployments](https://docs.langchain.com/langsmith/deployment.md), or self-host any Agent Protocol-compatible server. Each subagent runs independently of the supervisor, which controls them through the SDK to launch, check, update, and cancel.
+> Async subagents run on any server that implements the [Agent Protocol](https://github.com/langchain-ai/agent-protocol), such as [LangSmith Agent Server](https://docs.langchain.com/langsmith/agent-server.md) or a self-hosted Agent Protocol server. Each subagent runs independently of the supervisor. The supervisor starts, checks, updates, and cancels it through the SDK. Notifications and webhooks require [Agent Server](https://docs.langchain.com/langsmith/agent-server.md).
 
-## When to use async subagents
+## Compare sync and async subagents
 
 | Dimension | Sync subagents | Async subagents |
 | - | - | - |
-| **Execution model** | Supervisor blocks until subagent completes | Returns job ID immediately; supervisor continues |
+| **Execution model** | Supervisor blocks until subagent completes | Returns a task ID immediately; supervisor continues |
+| **Where it runs** | Inside the supervisor's run | On its own thread on a server (Agent Server or another Agent Protocol server) |
 | **Concurrency** | Parallel but blocking | Parallel and non-blocking |
+| **Results** | Returned as the tool result | On Agent Server, the subagent notifies the supervisor; otherwise the supervisor calls `check_async_task` |
 | **Mid-task updates** | Not possible | Send follow-up instructions via `update_async_task` |
-| **Cancellation** | Not possible | Cancel running tasks via `cancel_async_task` |
+| **Cancellation** | Not possible without stopping the supervisor | Cancel a task via `cancel_async_task` |
 | **Statefulness** | Stateless -- no persistent state between invocations | Stateful -- maintains state on its own thread across interactions |
 | **Best for** | Tasks where the agent should wait for results before continuing | Long-running, complex tasks managed interactively in a chat |
 
@@ -57,7 +59,7 @@ async_subagents = [
 ]
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     subagents=async_subagents,
 )
 ```
@@ -72,7 +74,7 @@ agent = create_deep_agent(
 | `mode` | `"isolated" \| "fork"` | Optional. Controls what conversation context the subagent receives at launch. Defaults to `"isolated"`. See [Choose a launch mode](#choose-a-launch-mode). |
 | `update_strategy` | `"interrupt" \| "enqueue"` | Optional. How `update_async_task` sends a follow-up while a run is active. Defaults to `"interrupt"`. See [Understand the lifecycle](#understand-the-lifecycle). |
 | `webhook` | `str` | Optional. URL the Agent Server calls whenever a run of this subagent finishes. See [Deliver results through your app](#deliver-results-through-your-app). |
-| `notify_parent` | `bool` | Optional. Whether the subagent may wake the supervisor when it finishes while the supervisor is idle. Defaults to `True`. |
+| `notify_parent` | `bool` | Optional. Whether the subagent may wake the supervisor when it finishes or fails while the supervisor is idle. Defaults to `True`. |
 
 For LangGraph-based deployments, register all graphs in the same `langgraph.json` for co-deployed setups:
 
@@ -93,10 +95,10 @@ The [`AsyncSubAgentMiddleware`](https://reference.langchain.com/python/deepagent
 | Tool | Purpose | Returns |
 | - | - | - |
 | `start_async_task` | Start a new background task | Task ID (immediately) |
-| `check_async_task` | Get current status and result of a task | Status + result (if complete) |
-| `update_async_task` | Send new instructions to a running task | Confirmation + updated status |
-| `cancel_async_task` | Stop a running task | Confirmation |
-| `list_async_tasks` | List all tracked tasks with live statuses | Summary of all tasks |
+| `check_async_task` | Get the current status of a task, with its result, error, or what it is asking the user | Status, plus the result, the error, or the pending request |
+| `update_async_task` | Send new instructions to a task | Confirmation that the follow-up started or was queued |
+| `cancel_async_task` | Stop a task | Confirmation |
+| `list_async_tasks` | List tracked tasks with their live statuses, optionally filtered by status | Status of each task (no results) |
 
 The supervisor's LLM calls these tools like any other tool. The middleware handles thread creation, run management, and state persistence automatically.
 
@@ -104,33 +106,34 @@ The supervisor's LLM calls these tools like any other tool. The middleware handl
 
 A typical interaction follows this sequence:
 
+> [!NOTE]
+>
+> On Agent Server, the supervisor does not need to check on the task: when the subagent finishes, the task notifies the supervisor.
+
 ```mermaid theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 sequenceDiagram
     participant User
     participant Supervisor
-    participant Platform as Agent Protocol Server
+    participant Researcher
 
     User->>Supervisor: "Research topic X"
-    Supervisor->>Platform: launch(researcher, "topic X")
-    Platform-->>Supervisor: task_id: abc123
+    Supervisor->>Researcher: start_async_task("topic X")
+    Researcher-->>Supervisor: task_id (immediately)
+    Supervisor-->>User: "I have started the research. You can keep chatting while it runs."
 
-    Note over Platform: Researcher working...
+    Note over User,Supervisor: User keeps chatting with the supervisor
+    Note over Researcher: Researcher working...
 
-    Supervisor-->>User: "Started task abc123"
-
-    Note over User,Platform: User continues conversation
-
-    User->>Supervisor: "How's the research going?"
-    Supervisor->>Platform: check(abc123)
-    Platform-->>Supervisor: status: success, result: "findings..."
-    Supervisor-->>User: "Here are the results"
+    Researcher-->>Supervisor: notification: success + result
+    Note over Supervisor: Woken by the notification
+    Supervisor-->>User: "The research is done. Here is what it found..."
 ```
 
-* **Launch** creates a new thread on the server and starts a run with input determined by the [launch mode](#choose-a-launch-mode). Isolated mode sends only the task description; fork mode also sends the parent's effective conversation history. The thread ID is returned as the task ID. The supervisor reports this ID to the user and does not poll for completion.
-* **Check** fetches the current run status. If the run succeeded, it retrieves the thread state to extract the subagent's final output. If still running, it reports that to the user.
+* **Launch** creates a new thread on the server and starts a run with input determined by the [launch mode](#choose-a-launch-mode). Isolated mode sends only the task description. Fork mode also sends the parent's effective conversation history. `start_async_task` returns the thread ID as the task ID.
+* **Check** fetches the task's current status, plus its result, error, or what it is asking the user.
 * **Update** creates a new run on the same thread. By default it interrupts the previous run, and the subagent restarts with the full conversation history plus the new instructions. The task ID stays the same.
 * **Cancel** calls `runs.cancel()` on the server and marks the task as `"cancelled"`.
-* **List** iterates over all tracked tasks. For non-terminal tasks, it fetches live status from the server in parallel. Terminal statuses (`success`, `error`, `cancelled`) are returned from cache.
+* **List** iterates over all tracked tasks. For non-terminal tasks, it fetches live status from the server in parallel. For terminal statuses (`success`, `error`, `timeout`, `cancelled`, `interrupted`), it uses the cached status.
 
 To let follow-ups wait, set `update_strategy="enqueue"`. **Update** then queues the new run behind the current one, and the task is `pending` until it starts. Cancelling the task also cancels earlier runs that are still active.
 If the current run pauses for input or approval before the follow-up starts, the follow-up still starts and that request is dropped.
@@ -141,19 +144,29 @@ If the current run pauses for input or approval before the follow-up starts, the
 
 If a subagent paused for input or approval, **check** and **list** report it as `waiting`. Updating a `waiting` task drops its pending request, and cancelling one only marks it as `"cancelled"`, since it has no active run. See [Handle subagents waiting for input](#handle-subagents-waiting-for-input).
 
-When running on an [Agent Protocol](https://github.com/langchain-ai/agent-protocol) server, subagents automatically update the supervisor as they complete. If using a [single deployment](#single-deployment) for the supervisor and subagents, subagents will wake the supervisor if it is idle; otherwise it receives the update at the start of its next run.
+On [Agent Server](https://docs.langchain.com/langsmith/agent-server.md), subagents notify the supervisor when they finish, fail, or need input. While the supervisor is busy, it receives those notifications before its next model call. A subagent that finishes or fails wakes an idle supervisor with a new run, if both are on the [same deployment](#single-deployment). Only subagents that are deep agents wake an idle supervisor. A subagent waiting for input does not wake the supervisor. The supervisor receives that notification on its next run.
 
 > [!NOTE]
 >
-> Task notifications require `deepagents>=0.7.26`. They are in [**beta**](https://docs.langchain.com/oss/python/versioning.md); APIs and behavior may change between releases.
+> Task notifications require `deepagents>=0.7.26`, and notification metadata requires `deepagents>=0.7.33`. They are in [**beta**](https://docs.langchain.com/oss/python/versioning.md); APIs and behavior may change between releases.
 
-Notifications are returned to the supervisor as a `HumanMessage`. They can include images and other multimodal media. The message carries a [`TaskEvent`](https://reference.langchain.com/python/deepagents/middleware/async_subagents/TaskEvent) (`task_id`, `agent_name`, `status`, `run_id`) in `additional_kwargs["deepagents_notification"]`, so your app can show notifications differently from user messages:
+The supervisor receives each notification as a `HumanMessage`. Notifications can include images and other multimodal media. Each notification carries [notification metadata](https://docs.langchain.com/oss/python/langchain/messages.md#notifications): its `source` is `"async_subagent"`, and its `data` is a [`TaskEvent`](https://reference.langchain.com/python/deepagents/middleware/async_subagents/TaskEvent) (`task_id`, `agent_name`, `status`, `run_id`). Read it with `get_notification_metadata` to show notifications differently from user messages:
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
+from langchain_core.messages import get_notification_metadata
+
 for message in state["messages"]:
-    if event := message.additional_kwargs.get("deepagents_notification"):
+    metadata = get_notification_metadata(message)
+    if metadata and metadata["source"] == "async_subagent":
+        event = metadata["data"]
         print(event["agent_name"], event["status"])  # success, error, timeout, cancelled, or waiting
 ```
+
+> [!NOTE]
+>
+> Refusal results from async subagents require `deepagents>=0.7.33`.
+
+If a subagent's run ends with a model refusal, the supervisor receives a short result that says so, instead of the refusal itself. See [Model refusals](Subagents.md#model-refusals).
 
 ### Deliver results through your app
 
@@ -161,7 +174,7 @@ for message in state["messages"]:
 >
 > `webhook` and `notify_parent` require `deepagents>=0.7.30`. `notify_parent` is in [**beta**](https://docs.langchain.com/oss/python/versioning.md); APIs and behavior may change between releases.
 
-Set `webhook` to have the Agent Server call your app whenever a run of the subagent finishes. The call includes the run's thread ID, run ID, status, and metadata, including `parent_thread_id` and `subagent_name`. To deliver results through your app instead of waking the supervisor, also turn off parent notifications. The supervisor still receives the subagent's updates while it runs.
+Set `webhook` to have the Agent Server call your app whenever a run of the subagent finishes. The call includes the run's thread ID, run ID, status, and metadata, including `parent_thread_id` and `subagent_name`. To deliver results through your app instead of waking the supervisor, also turn off parent notifications. The supervisor still receives notifications while it is running.
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import AsyncSubAgent
@@ -183,7 +196,7 @@ async_subagents = [
 >
 > The `waiting` status requires `deepagents>=0.7.26`. It is in [**beta**](https://docs.langchain.com/oss/python/versioning.md); APIs and behavior may change between releases.
 
-When a subagent pauses for input or approval with `interrupt()` or [human-in-the-loop](../Steering/Human-in-the-loop.md), the **check** and **list** tools report it as `waiting` with its pending interrupts. The supervisor cannot answer or approve on the user's behalf. The request is for the user.
+When a subagent pauses for input or approval with `interrupt()` or [human-in-the-loop](../Steering/Human-in-the-loop.md), `check_async_task` and `list_async_tasks` report it as `waiting`. Only `check_async_task` also returns its pending interrupts. The supervisor cannot answer or approve on the user's behalf. The request is for the user.
 
 Your app answers it on the subagent's own thread. The task ID is the subagent's thread ID:
 
@@ -234,7 +247,7 @@ def researcher(config: RunnableConfig):
     # Set when a supervisor launched this run with `start_async_task`
     parent_thread_id = (config.get("metadata") or {}).get("parent_thread_id")
     return create_deep_agent(
-        model="google_genai:gemini-3.8-flash",
+        model="openai:gpt-5.5",
         system_prompt="You research topics thoroughly.",
     )
 ```
@@ -277,7 +290,7 @@ The `mode` field on each [`AsyncSubAgent`](https://reference.langchain.com/pytho
 | `"isolated"` (default) | Sends only the delegated task description. The subagent starts fresh with no knowledge of the parent's conversation history. |
 | `"fork"` | Sends a snapshot of the parent's conversation at launch, followed by the task description. The subagent can use that context while working in the background. |
 
-`"isolated"` is the right choice for most tasks. Use `"fork"` when the subagent needs established context — for example, a background drafting agent that should write in the style and voice already set up in the conversation.
+`"isolated"` is the right choice for most tasks. Use `"fork"` when the subagent needs established context. For example, use `"fork"` for a background drafting agent that should write in the style and voice already set up in the conversation.
 
 ### Fork mode
 
@@ -372,23 +385,25 @@ AsyncSubAgent(
 )
 ```
 
-### Trace with thread IDs
+### Trace subagent runs
 
-When using LangGraph-based deployments, every async subagent run is a standard LangGraph run, fully visible in LangSmith. The supervisor's trace shows tool calls for `launch`, `check`, `update`, `cancel`, and `list`. Each subagent run appears as a separate trace, linked by thread ID. Use the thread ID (task ID) to correlate supervisor orchestration traces with subagent execution traces.
+When using LangGraph-based deployments, every async subagent run is a standard LangGraph run, fully visible in LangSmith. The supervisor's trace shows its `start_async_task`, `check_async_task`, `update_async_task`, `cancel_async_task`, and `list_async_tasks` calls. By default, each subagent run appears as a separate trace. Use the thread ID (task ID) to match a subagent's traces to the supervisor's.
+
+Subagents on the same deployment also receive the supervisor's trace headers. To show a subagent's runs nested under the supervisor's trace, have the subagent's graph adopt those trace headers. See [distributed tracing on Agent Server](https://docs.langchain.com/langsmith/agent-server-distributed-tracing.md).
 
 ## Troubleshooting
 
 ### Supervisor polls immediately after launch
 
-**Problem**: The supervisor calls `check` in a loop right after launching, turning async execution into blocking.
+**Problem**: The supervisor calls `check_async_task` in a loop right after launching, turning async execution into blocking.
 
-**Solution**: The middleware injects system prompt rules to prevent this. If polling persists, reinforce the behavior in your supervisor's system prompt:
+**Solution**: The supervisor does not need to check. On Agent Server, the subagent notifies the supervisor when the task finishes, fails, or needs input. The `start_async_task` tool description already tells the model not to check status right after launching. If polling persists, reinforce this in your supervisor's system prompt:
 
 ```python theme={"theme":{"light":"catppuccin-latte","dark":"catppuccin-mocha"}}
 from deepagents import create_deep_agent
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     system_prompt="""...your instructions...
 
     After launching an async subagent, ALWAYS return control to the user.
@@ -399,15 +414,15 @@ agent = create_deep_agent(
 
 ### Supervisor reports stale status
 
-**Problem**: The supervisor references a task status from earlier in conversation history instead of making a fresh `check` call.
+**Problem**: The supervisor reports a task status from earlier in the conversation instead of checking the task again.
 
-**Solution**: The middleware prompt instructs the model that "task statuses in conversation history are always stale." If this still occurs, add explicit instructions to always call `check` or `list` before reporting status.
+**Solution**: The `check_async_task` and `list_async_tasks` tool descriptions tell the model that statuses in conversation history are stale. If this still occurs, add instructions to call `check_async_task` or `list_async_tasks` before reporting a task's status. With notifications on, the supervisor learns about each status change without checking.
 
 ### Task ID lookup failures
 
-**Problem**: The supervisor truncates or reformats the task ID, causing `check` or `cancel` to fail.
+**Problem**: The supervisor truncates or reformats the task ID, causing `check_async_task` or `cancel_async_task` to fail.
 
-**Solution**: The middleware prompt instructs the model to always use the full task ID. If truncation persists, this is typically a model-specific issue -- try a different model or add "always show the full task\_id, never truncate or abbreviate it" to your system prompt.
+**Solution**: The task ID argument of each tool tells the model to pass the full task ID. If truncation persists, the cause is typically model-specific. Try a different model, or add "always show the full task\_id, never truncate or abbreviate it" to your system prompt.
 
 ### Subagent launches queue instead of running
 
@@ -417,7 +432,7 @@ agent = create_deep_agent(
 
 ## Reference implementation
 
-The [async-deep-agents](https://github.com/langchain-ai/async-deep-agents) repository contains working examples in both Python and TypeScript that deploy to LangSmith Deployments. It demonstrates a supervisor with researcher and coder subagents running as background tasks.
+The [async-deep-agents](https://github.com/langchain-ai/async-deep-agents) repository contains working examples in both Python and TypeScript that deploy to LangSmith Agent Server. It demonstrates a supervisor with researcher and coder subagents running as background tasks.
 
 ***
 

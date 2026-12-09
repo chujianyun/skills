@@ -89,6 +89,10 @@ Each component is modular: you can swap loaders, splitters, embeddings, or vecto
 >
 > A retriever is an interface that returns documents given an unstructured query.
 
+> [!TIP]
+>
+> For guidance on choosing chunk size and a splitting strategy, see [Chunk documents for retrieval](https://docs.langchain.com/oss/python/langchain/chunking.md). To improve what the retriever returns after indexing, see [Improve retrieval quality](https://docs.langchain.com/oss/python/langchain/retrieval-optimization.md).
+
 ## RAG architectures
 
 RAG can be implemented in multiple ways, depending on your system's needs. We outline each type in the sections below.

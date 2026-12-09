@@ -47,7 +47,7 @@ Sandboxes are especially useful for:
 
 > [!TIP]
 >
-> **Using Deep Agents Code?** Deep Agents Code has built-in sandbox support via the `--sandbox` flag. See [Use remote sandboxes](https://docs.langchain.com/oss/deepagents/code/remote-sandboxes.md) for Deep Agents Code-specific setup, flags (`--sandbox-id`, `--sandbox-setup`), and examples.
+> **Using Deep Agents Code?** Deep Agents Code has built-in sandbox support via the `--sandbox` flag. See [Use remote sandboxes](https://docs.langchain.com/oss/deepagents/code/remote-sandboxes) for Deep Agents Code-specific setup, flags (`--sandbox-id`, `--sandbox-setup`), and examples.
 
 > [!NOTE]
 >
@@ -309,6 +309,10 @@ These examples assume you have already created a sandbox/devbox using the provid
 >     sandbox.stop()
 > ```
 
+> [tab] Other
+>
+> For other sandbox providers, see [sandbox integrations](https://docs.langchain.com/oss/python/integrations/sandboxes.md).
+
 > [!TIP]
 >
 > [LangSmith](https://smith.langchain.com?utm_source=docs\&utm_medium=cta\&utm_campaign=langsmith-signup\&utm_content=oss-deepagents-sandboxes) traces show which shell commands ran inside a sandbox and how the agent used filesystem tools. Follow the [observability quickstart](https://docs.langchain.com/langsmith/observability-quickstart.md) to get set up. For managed sandbox hosting, see [LangSmith Sandboxes](https://docs.langchain.com/langsmith/sandboxes.md).
@@ -325,7 +329,7 @@ Most applications choose either one sandbox per [thread](https://docs.langchain.
 
 Sandboxes consume resources and cost money until they are shut down. Make sure you shut sandboxes down once they are no longer in use.
 
-For the full lifecycle table, async [graph factory](https://docs.langchain.com/langsmith/graph-rebuild.md) notes, TTL behavior, LangGraph Deployment wiring, and client-side examples, see [Sandbox lifecycle](../Deployment/Going%20to%20production/index.md#lifecycle) in Going to production.
+For the full lifecycle table, async [graph factory](https://docs.langchain.com/langsmith/graph-rebuild.md) notes, TTL behavior, Agent Server wiring, and client-side examples, see [Sandbox lifecycle](../Deployment/Going%20to%20production/index.md#lifecycle) in Going to production.
 
 ### Thread-scoped (default)
 
@@ -360,7 +364,7 @@ async def agent(config: RunnableConfig):
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
     return create_deep_agent(
-        model="google_genai:gemini-3.6-flash",
+        model="google_genai:gemini-4-hydrogen",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
     )
 ```
@@ -390,7 +394,7 @@ async def agent(config: RunnableConfig):
             idle_ttl_seconds=3600,  # TTL: clean up when idle
         )
     return create_deep_agent(
-        model="openai:gpt-5.5",
+        model="openai:gpt-6.1-sol",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
     )
 ```
@@ -575,7 +579,7 @@ async def agent(config: RunnableConfig):
     else:
         ls_sandbox = client.create_sandbox(name=sandbox_name)
     return create_deep_agent(
-        model="google_genai:gemini-3.6-flash",
+        model="google_genai:gemini-4-hydrogen",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
     )
 ```
@@ -602,7 +606,7 @@ async def agent(config: RunnableConfig):
     else:
         ls_sandbox = client.create_sandbox(name=sandbox_name)
     return create_deep_agent(
-        model="openai:gpt-5.5",
+        model="openai:gpt-6.1-sol",
         backend=LangSmithSandbox(sandbox=ls_sandbox),
     )
 ```
@@ -800,7 +804,7 @@ ls_sandbox = client.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
-    model="google_genai:gemini-3.6-flash",
+    model="google_genai:gemini-4-hydrogen",
     backend=backend,
     system_prompt="You are a coding assistant with sandbox access. You can create and run code in the sandbox.",
 )
@@ -831,7 +835,7 @@ ls_sandbox = client.create_sandbox()
 backend = LangSmithSandbox(sandbox=ls_sandbox)
 
 agent = create_deep_agent(
-    model="openai:gpt-5.5",
+    model="openai:gpt-6.1-sol",
     backend=backend,
     system_prompt="You are a coding assistant with sandbox access. You can create and run code in the sandbox.",
 )
@@ -1260,6 +1264,10 @@ You can also call the backend `execute()` method directly in your application co
 >     sandbox.stop()
 > ```
 
+> [tab] Other
+>
+> For other sandbox providers, see [sandbox integrations](https://docs.langchain.com/oss/python/integrations/sandboxes.md).
+
 For example:
 
 ```
@@ -1521,6 +1529,10 @@ Use `upload_files()` to populate the sandbox before the agent runs. Paths must b
 > )
 > ```
 
+> [tab] Other
+>
+> For other sandbox providers, see [sandbox integrations](https://docs.langchain.com/oss/python/integrations/sandboxes.md).
+
 ### Retrieving artifacts
 
 Use `download_files()` to retrieve files from the sandbox after the agent finishes:
@@ -1727,6 +1739,10 @@ Use `download_files()` to retrieve files from the sandbox after the agent finish
 >     else:
 >         print(f"Failed to download {result.path}: {result.error}")
 > ```
+
+> [tab] Other
+>
+> For other sandbox providers, see [sandbox integrations](https://docs.langchain.com/oss/python/integrations/sandboxes.md).
 
 > [!NOTE]
 >

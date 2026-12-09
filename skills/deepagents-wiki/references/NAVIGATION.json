@@ -1,22 +1,24 @@
 {
-  "navigation_source": "https://github.com/langchain-ai/docs/blob/f04b70472550aa935a546599c383036d420acf85/src/docs.json",
-  "llms_index": "https://docs.langchain.com/_llms/agent-development-lifecycle/build/python.txt",
+  "navigation_source": "https://github.com/langchain-ai/docs/blob/eba7f0f95fae178aeba639e6d1187f707b9fe355/src/docs.json",
+  "llms_index": "https://docs.langchain.com/llms.txt",
   "sitemap": "https://docs.langchain.com/sitemap.xml",
-  "scope": "Python Deep Agents navigation and Python Deep Agents examples; direct cross-product targets only",
+  "scope": "Python Deep Agents navigation and Python Deep Agents tutorials; direct cross-product targets only",
   "navigation_pages": 40,
   "example_pages": 4,
   "sitemap_deepagents_pages": 36,
   "canonical_pages": 44,
   "assets": 20,
-  "local_document_links": 474,
+  "local_document_links": 498,
   "pages": [
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/overview",
       "groups": [],
       "canonical_url": "https://docs.langchain.com/oss/python/deepagents/overview",
       "local_path": "Deep Agents overview.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/quickstart",
       "groups": [
         "Get started"
@@ -25,6 +27,7 @@
       "local_path": "Get started/Quickstart.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/customization",
       "groups": [
         "Get started"
@@ -33,6 +36,7 @@
       "local_path": "Get started/Customize Deep Agents.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/models",
       "groups": [
         "Get started"
@@ -41,6 +45,7 @@
       "local_path": "Get started/Models.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/comparison",
       "groups": [
         "Get started"
@@ -49,6 +54,7 @@
       "local_path": "Get started/Comparison with Claude Agent SDK.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/changelog-py",
       "groups": [
         "Get started"
@@ -57,6 +63,7 @@
       "local_path": "Get started/Changelog.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/langsmith/python/managed-deep-agents",
       "groups": [
         "Deployment"
@@ -65,6 +72,17 @@
       "local_path": "Deployment/Managed Deep Agents.md"
     },
     {
+      "tab": "Deep Agents",
+      "navigation_url": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance",
+      "groups": [
+        "Deployment",
+        "Going to production"
+      ],
+      "canonical_url": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance",
+      "local_path": "Deployment/Going to production/Fault tolerance.md"
+    },
+    {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/going-to-production",
       "groups": [
         "Deployment",
@@ -75,15 +93,7 @@
       "local_path": "Deployment/Going to production/index.md"
     },
     {
-      "navigation_url": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance",
-      "groups": [
-        "Deployment",
-        "Going to production"
-      ],
-      "canonical_url": "https://docs.langchain.com/oss/python/deepagents/fault-tolerance",
-      "local_path": "Deployment/Going to production/Fault tolerance.md"
-    },
-    {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/tools",
       "groups": [
         "Execution environment"
@@ -92,6 +102,7 @@
       "local_path": "Execution environment/Tools.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/backends",
       "groups": [
         "Execution environment"
@@ -100,6 +111,7 @@
       "local_path": "Execution environment/Backends.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/permissions",
       "groups": [
         "Execution environment"
@@ -108,6 +120,7 @@
       "local_path": "Execution environment/Permissions.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/multimodal",
       "groups": [
         "Execution environment"
@@ -116,6 +129,7 @@
       "local_path": "Execution environment/Multimodal inputs and outputs.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/sandboxes",
       "groups": [
         "Execution environment"
@@ -124,6 +138,7 @@
       "local_path": "Execution environment/Sandboxes.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/browser-use",
       "groups": [
         "Execution environment"
@@ -132,6 +147,7 @@
       "local_path": "Execution environment/Browser use.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/interpreters",
       "groups": [
         "Execution environment"
@@ -140,14 +156,7 @@
       "local_path": "Execution environment/Interpreters.md"
     },
     {
-      "navigation_url": "https://docs.langchain.com/oss/python/deepagents/event-streaming",
-      "groups": [
-        "Execution environment"
-      ],
-      "canonical_url": "https://docs.langchain.com/oss/python/deepagents/event-streaming",
-      "local_path": "Execution environment/Event streaming.md"
-    },
-    {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/streaming",
       "groups": [
         "Execution environment"
@@ -156,6 +165,16 @@
       "local_path": "Execution environment/Streaming.md"
     },
     {
+      "tab": "Deep Agents",
+      "navigation_url": "https://docs.langchain.com/oss/python/deepagents/event-streaming",
+      "groups": [
+        "Execution environment"
+      ],
+      "canonical_url": "https://docs.langchain.com/oss/python/deepagents/event-streaming",
+      "local_path": "Execution environment/Event streaming.md"
+    },
+    {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/skills",
       "groups": [
         "Context management"
@@ -164,6 +183,7 @@
       "local_path": "Context management/Skills.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/memory",
       "groups": [
         "Context management"
@@ -172,6 +192,7 @@
       "local_path": "Context management/Memory.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/retrieval",
       "groups": [
         "Context management"
@@ -180,6 +201,7 @@
       "local_path": "Context management/Retrieval.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/context-engineering",
       "groups": [
         "Context management"
@@ -188,6 +210,7 @@
       "local_path": "Context management/Context engineering in Deep Agents.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/profiles",
       "groups": [
         "Context management"
@@ -196,6 +219,7 @@
       "local_path": "Context management/Profiles.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/openwiki",
       "groups": [
         "Context management"
@@ -204,6 +228,7 @@
       "local_path": "Context management/OpenWiki.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/subagents",
       "groups": [
         "Delegation"
@@ -212,6 +237,7 @@
       "local_path": "Delegation/Subagents.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/dynamic-subagents",
       "groups": [
         "Delegation"
@@ -220,6 +246,7 @@
       "local_path": "Delegation/Dynamic subagents.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/async-subagents",
       "groups": [
         "Delegation"
@@ -228,6 +255,7 @@
       "local_path": "Delegation/Async subagents.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/human-in-the-loop",
       "groups": [
         "Steering"
@@ -236,6 +264,7 @@
       "local_path": "Steering/Human-in-the-loop.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/rubric",
       "groups": [
         "Steering"
@@ -244,6 +273,7 @@
       "local_path": "Steering/Grading rubrics.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/langchain/middleware/overview",
       "groups": [
         "Middleware"
@@ -252,6 +282,7 @@
       "local_path": "Middleware/Middleware overview.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/langchain/middleware/built-in",
       "groups": [
         "Middleware"
@@ -260,6 +291,7 @@
       "local_path": "Middleware/Prebuilt middleware.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/langchain/middleware/custom",
       "groups": [
         "Middleware"
@@ -268,6 +300,7 @@
       "local_path": "Middleware/Custom middleware.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/frontend/overview",
       "groups": [
         "Frontend"
@@ -276,6 +309,7 @@
       "local_path": "Frontend/Overview.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/frontend/subagent-streaming",
       "groups": [
         "Frontend",
@@ -285,6 +319,7 @@
       "local_path": "Frontend/Patterns/Subagent streaming.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/frontend/todo-list",
       "groups": [
         "Frontend",
@@ -294,6 +329,7 @@
       "local_path": "Frontend/Patterns/Todo list.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/frontend/sandbox",
       "groups": [
         "Frontend",
@@ -303,6 +339,7 @@
       "local_path": "Frontend/Patterns/Sandbox.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/acp",
       "groups": [
         "Protocols"
@@ -311,6 +348,7 @@
       "local_path": "Protocols/Agent Client Protocol (ACP).md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/mcp",
       "groups": [
         "Protocols"
@@ -319,6 +357,7 @@
       "local_path": "Protocols/Model Context Protocol (MCP).md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/a2a",
       "groups": [
         "Protocols"
@@ -327,6 +366,7 @@
       "local_path": "Protocols/A2A endpoint in Agent Server.md"
     },
     {
+      "tab": "Deep Agents",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/ag-ui",
       "groups": [
         "Protocols"
@@ -335,36 +375,40 @@
       "local_path": "Protocols/Agent User Interaction Protocol (AG-UI).md"
     },
     {
+      "tab": "Learn",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/data-analysis",
       "groups": [
-        "Examples",
+        "Tutorials",
         "Deep Agents"
       ],
       "canonical_url": "https://docs.langchain.com/oss/python/deepagents/data-analysis",
       "local_path": "Examples/Deep Agents/Build a data analysis agent.md"
     },
     {
+      "tab": "Learn",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/deep-research",
       "groups": [
-        "Examples",
+        "Tutorials",
         "Deep Agents"
       ],
       "canonical_url": "https://docs.langchain.com/oss/python/deepagents/deep-research",
       "local_path": "Examples/Deep Agents/Build a deep research agent.md"
     },
     {
+      "tab": "Learn",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/content-builder",
       "groups": [
-        "Examples",
+        "Tutorials",
         "Deep Agents"
       ],
       "canonical_url": "https://docs.langchain.com/oss/python/deepagents/content-builder",
       "local_path": "Examples/Deep Agents/Build a content builder agent.md"
     },
     {
+      "tab": "Learn",
       "navigation_url": "https://docs.langchain.com/oss/python/deepagents/rag",
       "groups": [
-        "Examples",
+        "Tutorials",
         "Deep Agents"
       ],
       "canonical_url": "https://docs.langchain.com/oss/python/deepagents/rag",
