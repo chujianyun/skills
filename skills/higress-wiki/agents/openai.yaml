@@ -1,0 +1,4 @@
+interface:
+  display_name: "Higress Wiki"
+  short_description: "Higress 离线 Wiki 检索与有依据问答，支持本地文档索引"
+  default_prompt: "请用 $higress-wiki 查询 Higress 的 AI Token 限流配置，列出前提和对应文档。"

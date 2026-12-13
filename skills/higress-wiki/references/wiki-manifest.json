@@ -1,0 +1,1541 @@
+{
+  "assets": {
+    "blog/CustomResourceDefinition/higress-api.png": {
+      "content_hash": "sha256:42d4c1a58078deb564e233e720d1831fec31ec61372db9ec0162e29a49a7d2e6",
+      "local_path": "blog/CustomResourceDefinition/higress-api.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/higress-api.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/ingress-config-event.png": {
+      "content_hash": "sha256:bb38adf9e0aeaaca70015f9d02a51621d6e6dbf4190cc1f2ed4cf7d555a0ecbc",
+      "local_path": "blog/CustomResourceDefinition/ingress-config-event.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/ingress-config-event.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/ingress-config-initial.png": {
+      "content_hash": "sha256:3bcdd9391bf537dd290f0ed99cf3054a76ccd0fa88e5dc42b3e244086ab13f37",
+      "local_path": "blog/CustomResourceDefinition/ingress-config-initial.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/ingress-config-initial.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/ingress-config.png": {
+      "content_hash": "sha256:a2af466235746c66799487c63ff4025f450aae730f4b056112930633b61ad4e6",
+      "local_path": "blog/CustomResourceDefinition/ingress-config.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/ingress-config.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/kubernetes-client-api-operate.png": {
+      "content_hash": "sha256:d1476f3d682476dc7d8fe8be52b215e8579b6f2b0f8a9b920c37c544552cc567",
+      "local_path": "blog/CustomResourceDefinition/kubernetes-client-api-operate.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/kubernetes-client-api-operate.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/kubernetes-client-api.png": {
+      "content_hash": "sha256:1856af6418415c2ed539af5c59ca907240970581f314651b7476a594bf1fd424",
+      "local_path": "blog/CustomResourceDefinition/kubernetes-client-api.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/kubernetes-client-api.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/kubernetes-client-informer-lister.png": {
+      "content_hash": "sha256:a11bf5af5e8388c069687892a01c654edd4569117a0619b315527eb086f29c67",
+      "local_path": "blog/CustomResourceDefinition/kubernetes-client-informer-lister.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/kubernetes-client-informer-lister.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/kubernetes-client-informer.png": {
+      "content_hash": "sha256:f30f6b1b0dec86e9ae9d71eff7937fdd9e112cf284719fcf42ac0d1a718880c1",
+      "local_path": "blog/CustomResourceDefinition/kubernetes-client-informer.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/kubernetes-client-informer.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "blog/CustomResourceDefinition/kubernetes-customresuource-definition.png": {
+      "content_hash": "sha256:dbc3b65fe960c565ff05f5b512da76a3a30a8b2a5b0f9ad7f0c505121274446c",
+      "local_path": "blog/CustomResourceDefinition/kubernetes-customresuource-definition.png",
+      "source_url": "https://higress.ai/img/blog/CustomResourceDefinition/kubernetes-customresuource-definition.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/prometheus/zh-cn/builtin.png": {
+      "content_hash": "sha256:5722de5ca0239dc08af3318c6ffc1f8a419f2766b28658e73ed644a75a61228c",
+      "local_path": "user/prometheus/zh-cn/builtin.png",
+      "source_url": "https://higress.ai/img/user/prometheus/zh-cn/builtin.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/prometheus/zh-cn/external-after.png": {
+      "content_hash": "sha256:3b282f9ad19b623a7acdf0b83b806f201c094bcb88df203c346582c2199d9283",
+      "local_path": "user/prometheus/zh-cn/external-after.png",
+      "source_url": "https://higress.ai/img/user/prometheus/zh-cn/external-after.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/prometheus/zh-cn/external-before.png": {
+      "content_hash": "sha256:97e86216bb9418f4176ece1ba4bf12dc6c6a26545030679ef8e3236d0f72dbd7",
+      "local_path": "user/prometheus/zh-cn/external-before.png",
+      "source_url": "https://higress.ai/img/user/prometheus/zh-cn/external-before.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/quickstart/zh-cn/domain_management.png": {
+      "content_hash": "sha256:0c13fef722613762a1de3ffdcdb36b42ed126f6c8b80f743f8db4fe88683beb1",
+      "local_path": "user/quickstart/zh-cn/domain_management.png",
+      "source_url": "https://higress.ai/img/user/quickstart/zh-cn/domain_management.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/quickstart/zh-cn/init.png": {
+      "content_hash": "sha256:3de11209f3a891778df234dc327f2d70d3018a6311f4ea3533a720a955d49191",
+      "local_path": "user/quickstart/zh-cn/init.png",
+      "source_url": "https://higress.ai/img/user/quickstart/zh-cn/init.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/quickstart/zh-cn/login.png": {
+      "content_hash": "sha256:f0a61ab72475ff4b003759cd8f11d34eed1a11ab41735a9d43dbf6c523913b1d",
+      "local_path": "user/quickstart/zh-cn/login.png",
+      "source_url": "https://higress.ai/img/user/quickstart/zh-cn/login.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/quickstart/zh-cn/route_management.png": {
+      "content_hash": "sha256:52d4660bfcf0f9cf5f1744ee386417bb86c13c3f1c6c391351c5e7497b75da36",
+      "local_path": "user/quickstart/zh-cn/route_management.png",
+      "source_url": "https://higress.ai/img/user/quickstart/zh-cn/route_management.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/quickstart/zh-cn/route_management_standalone.png": {
+      "content_hash": "sha256:7f9d35e446108218861903dffcd4ca10402b229db5cba834fbf7ca99d78662e5",
+      "local_path": "user/quickstart/zh-cn/route_management_standalone.png",
+      "source_url": "https://higress.ai/img/user/quickstart/zh-cn/route_management_standalone.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "user/quickstart/zh-cn/service_source_management_standalone.png": {
+      "content_hash": "sha256:5f7a5430ea550447c95ade069d29afa8f43bab29d7acf4f87ef63b2a2bdd9978",
+      "local_path": "user/quickstart/zh-cn/service_source_management_standalone.png",
+      "source_url": "https://higress.ai/img/user/quickstart/zh-cn/service_source_management_standalone.png",
+      "updated_at": "2026-12-13T07:34:26Z"
+    }
+  },
+  "coverage": {
+    "captured": 99,
+    "complete": true,
+    "discovered": 99,
+    "excluded": [
+      {
+        "reason": "其他语言",
+        "url": "https://higress.ai/en/docs/latest/"
+      },
+      {
+        "reason": "博客",
+        "url": "https://higress.ai/blog/"
+      },
+      {
+        "reason": "独立产品文档",
+        "url": "https://higress.ai/docs/ai/"
+      },
+      {
+        "reason": "独立产品文档",
+        "url": "https://higress.ai/docs/himarket/"
+      }
+    ],
+    "failed": []
+  },
+  "created_at": "2026-12-13T07:34:26Z",
+  "documents": {
+    "开发者指南/Higress自定义CRD开发指引.md": {
+      "content_hash": "sha256:a109cea075b78e48aeb30ca224bb38067ac0386f89c8b3ff75ac2edb61b065f6",
+      "keywords": [
+        "CRD",
+        "customresourcedefinition",
+        "higress"
+      ],
+      "local_path": "开发者指南/Higress自定义CRD开发指引.md",
+      "source_path": "/docs/latest/dev/customresourcedefinition/",
+      "source_url": "https://higress.ai/docs/latest/dev/customresourcedefinition/",
+      "summary": "介绍Higress中自定义CRD的整个研发流程",
+      "title": "Higress自定义CRD开发指引",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "开发者指南/教程：如何在本地开发和调试 Higress 控制台.md": {
+      "content_hash": "sha256:b8d02805dbf61b449183d78fcfcea834346a6c911c5fe849850abb349b0ca02f",
+      "keywords": [
+        "console",
+        "console-dev",
+        "higress"
+      ],
+      "local_path": "开发者指南/教程：如何在本地开发和调试 Higress 控制台.md",
+      "source_path": "/docs/latest/dev/console-dev/",
+      "source_url": "https://higress.ai/docs/latest/dev/console-dev/",
+      "summary": "仅提供外部教程链接",
+      "title": "教程：如何在本地开发和调试 Higress 控制台",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/教程：如何在本地进行higress调试和端到端测试.md": {
+      "content_hash": "sha256:fe48c19f0b33fe149d46b8216e6587c7896d82f7d673bc066d602e722d916f30",
+      "keywords": [
+        "e2e-debug",
+        "higress"
+      ],
+      "local_path": "开发者指南/教程：如何在本地进行higress调试和端到端测试.md",
+      "source_path": "/docs/latest/dev/e2e-debug/",
+      "source_url": "https://higress.ai/docs/latest/dev/e2e-debug/",
+      "summary": "仅提供外部教程链接",
+      "title": "教程：如何在本地进行higress调试和端到端测试",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/源码阅读指引.md": {
+      "content_hash": "sha256:16999891e654693a6af5cfa22b82e4234558942a58551546fe23490fa125e005",
+      "keywords": [
+        "code",
+        "coding",
+        "higress"
+      ],
+      "local_path": "开发者指南/源码阅读指引.md",
+      "source_path": "/docs/latest/dev/code/",
+      "source_url": "https://higress.ai/docs/latest/dev/code/",
+      "summary": "Higress 源码阅读指引",
+      "title": "源码阅读指引",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/参与贡献.md": {
+      "content_hash": "sha256:e8654b8efa5d22ac87340e17893e3d2951d973ab3d1ecf91dedae438cf89f4bc",
+      "keywords": [
+        "Higress",
+        "guide_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/参与贡献.md",
+      "source_path": "/docs/latest/developers/guide_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/guide_dev/",
+      "summary": "如果您有兴趣攻克Higress，欢迎您。首先，我们非常鼓励这种意愿。这是为您提供帮助的列表",
+      "title": "参与贡献",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/提交者指南/版本发布向导.md": {
+      "content_hash": "sha256:cc5e29344bbf9a6c5a9c0e9c3047d59b80891aa6b71fed8e279edab659246a83",
+      "keywords": [
+        "Higress",
+        "release-guide_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/提交者指南/版本发布向导.md",
+      "source_path": "/docs/latest/developers/committer-guide/release-guide_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/committer-guide/release-guide_dev/",
+      "summary": "上游仅标注 TBD，未提供发布步骤",
+      "title": "版本发布向导",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/提交者指南/给问题打标签.md": {
+      "content_hash": "sha256:a5fb37e11b209644d5e87a4c510c524b46d8029a74e631deabd4d1f1f2f91f98",
+      "keywords": [
+        "Higress",
+        "label-an-issue-guide_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/提交者指南/给问题打标签.md",
+      "source_path": "/docs/latest/developers/committer-guide/label-an-issue-guide_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/committer-guide/label-an-issue-guide_dev/",
+      "summary": "如果您正在处理一个问题，请记得给这个问题标记一个或者多个您认为有意义的标签。有了标签，其他开发人员就会很轻松地识别出问题，以便对其进行分类并跟踪进度",
+      "title": "给问题打标签",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/提交者指南/网站向导.md": {
+      "content_hash": "sha256:1c776699cff579a7e2fdc95c9e1ff641c6a738d175a1e5144df24643a286fd15",
+      "keywords": [
+        "Higress",
+        "website-guide_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/提交者指南/网站向导.md",
+      "source_path": "/docs/latest/developers/committer-guide/website-guide_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/committer-guide/website-guide_dev/",
+      "summary": "Higress 网站向导",
+      "title": "网站向导",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/贡献者指南/如何汇报安全漏洞.md": {
+      "content_hash": "sha256:c5dc74bdf14226ed6186741fb5f4f9505de854f905f7c46a8cebebde3e313e2f",
+      "keywords": [
+        "Higress",
+        "reporting-security-issues_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/贡献者指南/如何汇报安全漏洞.md",
+      "source_path": "/docs/latest/developers/contributor-guide/reporting-security-issues_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/contributor-guide/reporting-security-issues_dev/",
+      "summary": "Higress在消除其软件项目中的安全性问题方面采取严格的立场，对与其功能和特性有关的问题非常敏感并很快提出",
+      "title": "如何汇报安全漏洞",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/贡献者指南/新贡献者向导.md": {
+      "content_hash": "sha256:650d7b5835a9554f868f7c252b821122fcd243e36702007f91eee644fe7094d4",
+      "keywords": [
+        "Higress",
+        "new-contributor-guide_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/贡献者指南/新贡献者向导.md",
+      "source_path": "/docs/latest/developers/contributor-guide/new-contributor-guide_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/contributor-guide/new-contributor-guide_dev/",
+      "summary": "这篇向导旨在给正在准备向 Higress 提交贡献的新手提供指导",
+      "title": "新贡献者向导",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/社区贡献/贡献者指南/测试覆盖率向导.md": {
+      "content_hash": "sha256:f51749ea2cfbdceaf1e9ef8f79ce6a52a51753aeb9001051e30aa9be2d283e91",
+      "keywords": [
+        "Higress",
+        "test-coverage-guide_dev"
+      ],
+      "local_path": "开发者指南/社区贡献/贡献者指南/测试覆盖率向导.md",
+      "source_path": "/docs/latest/developers/contributor-guide/test-coverage-guide_dev/",
+      "source_url": "https://higress.ai/docs/latest/developers/contributor-guide/test-coverage-guide_dev/",
+      "summary": "测试覆盖率向导",
+      "title": "测试覆盖率向导",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "开发者指南/组件编译说明.md": {
+      "content_hash": "sha256:04e8168b24ed49762d2e3a2ceafb50f5c609048d09d86a682a193b3576109f8b",
+      "keywords": [
+        "architecture",
+        "higress"
+      ],
+      "local_path": "开发者指南/组件编译说明.md",
+      "source_path": "/docs/latest/dev/architecture/",
+      "source_url": "https://higress.ai/docs/latest/dev/architecture/",
+      "summary": "Higress 组件编译说明",
+      "title": "组件编译说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "概述/FAQ.md": {
+      "content_hash": "sha256:c647dbc18002df3a7a1cea77651a5b053aa8b1635510deec70b2215ae3abacdf",
+      "keywords": [
+        "Higress",
+        "faq"
+      ],
+      "local_path": "概述/FAQ.md",
+      "source_path": "/docs/latest/overview/faq/",
+      "source_url": "https://higress.ai/docs/latest/overview/faq/",
+      "summary": "Higress FAQ",
+      "title": "FAQ",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "概述/Higress 是什么.md": {
+      "content_hash": "sha256:dc3db1cbe0f6c964d7da92d6833d148dc1977dcbb54fb5dc0c3e5d7241ba2499",
+      "keywords": [
+        "Higress",
+        "what-is-higress"
+      ],
+      "local_path": "概述/Higress 是什么.md",
+      "source_path": "/docs/latest/overview/what-is-higress/",
+      "source_url": "https://higress.ai/docs/latest/overview/what-is-higress/",
+      "summary": "Higress 是 CNCF Sandbox 开源 AI 网关，基于 Istio 与 Envoy 构建，统一治理 LLM API、AI Agent、MCP Server 与云原生流量",
+      "title": "Higress 是什么?",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "概述/llms.txt.md": {
+      "content_hash": "sha256:1f65a675f103a0f11e43cad0222d551ee938b7fe1778dc6a108ee6feebe14304",
+      "keywords": [
+        "AI",
+        "LLM",
+        "llms",
+        "llms.txt",
+        "大语言模型",
+        "网站索引"
+      ],
+      "local_path": "概述/llms.txt.md",
+      "source_path": "/docs/latest/overview/llms/",
+      "source_url": "https://higress.ai/docs/latest/overview/llms/",
+      "summary": "llms.txt 是为大语言模型（LLM）优化网站内容访问的新标准，提供了一个机器可读的网站说明文件",
+      "title": "llms.txt",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "概述/术语表.md": {
+      "content_hash": "sha256:cbabf73311498b6fb5ad062b9a991920269cd4d8e0a452097897d8244f282cae",
+      "keywords": [
+        "Higress",
+        "terminology"
+      ],
+      "local_path": "概述/术语表.md",
+      "source_path": "/docs/latest/overview/terminology/",
+      "source_url": "https://higress.ai/docs/latest/overview/terminology/",
+      "summary": "Higress Terminology",
+      "title": "术语表",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "概述/版本计划.md": {
+      "content_hash": "sha256:465a2a27f00e4f40f122b41e139004866549d9ec14ad7580b5c327910f9506f0",
+      "keywords": [
+        "Higress",
+        "roadmap"
+      ],
+      "local_path": "概述/版本计划.md",
+      "source_path": "/docs/latest/overview/roadmap/",
+      "source_url": "https://higress.ai/docs/latest/overview/roadmap/",
+      "summary": "Higress 版本计划",
+      "title": "版本计划",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/参考手册/HTTP 转 Dubbo 配置说明.md": {
+      "content_hash": "sha256:031182378d7320b7aa8db9ce7f5557be0bc1695c8582c1bd5c50fda667479e86",
+      "keywords": [
+        "Dubbo",
+        "discovery",
+        "dubbo-http2rpc"
+      ],
+      "local_path": "用户指南/参考手册/HTTP 转 Dubbo 配置说明.md",
+      "source_path": "/docs/latest/user/dubbo-http2rpc/",
+      "source_url": "https://higress.ai/docs/latest/user/dubbo-http2rpc/",
+      "summary": "HTTP 转 Dubbo Http2Rpc 相关配置",
+      "title": "HTTP 转 Dubbo 配置说明",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/参考手册/Mcp Bridge 配置说明.md": {
+      "content_hash": "sha256:ec4eb0f3b00f1ff4ccf071393d41eefaec63171cd78b0ff6ee456538805769c5",
+      "keywords": [
+        "discovery",
+        "mcp-bridge"
+      ],
+      "local_path": "用户指南/参考手册/Mcp Bridge 配置说明.md",
+      "source_path": "/docs/latest/user/mcp-bridge/",
+      "source_url": "https://higress.ai/docs/latest/user/mcp-bridge/",
+      "summary": "Higress Mcp Bridge 配置说明",
+      "title": "Mcp Bridge 配置说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/参考手册/Nginx Ingress Annotation 兼容说明.md": {
+      "content_hash": "sha256:934f8e2526ee0deae4711ba0f949da5a9d5cb104f576c65c68420e8a6be9a7f2",
+      "keywords": [
+        "Ingress",
+        "annotation"
+      ],
+      "local_path": "用户指南/参考手册/Nginx Ingress Annotation 兼容说明.md",
+      "source_path": "/docs/latest/user/annotation/",
+      "source_url": "https://higress.ai/docs/latest/user/annotation/",
+      "summary": "Higress Ingress Annotation 配置说明",
+      "title": "Nginx Ingress Annotation 兼容说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/参考手册/Wasm 插件镜像规范.md": {
+      "content_hash": "sha256:a2d3d066fe297cf275aee3b32a50b13ba9824ad46f46d39d48d702ab6c4b3583",
+      "keywords": [
+        "image",
+        "oci",
+        "wasm",
+        "wasm-image-spec"
+      ],
+      "local_path": "用户指南/参考手册/Wasm 插件镜像规范.md",
+      "source_path": "/docs/latest/user/wasm-image-spec/",
+      "source_url": "https://higress.ai/docs/latest/user/wasm-image-spec/",
+      "summary": "Wasm 插件镜像规范",
+      "title": "Wasm 插件镜像规范",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/参考手册/全局配置说明.md": {
+      "content_hash": "sha256:dcb0c787b549b1e89178b34e3dc273be79eed1cdd2865b7e5bc53f063e472ed0",
+      "keywords": [
+        "Ingress",
+        "configmap"
+      ],
+      "local_path": "用户指南/参考手册/全局配置说明.md",
+      "source_path": "/docs/latest/user/configmap/",
+      "source_url": "https://higress.ai/docs/latest/user/configmap/",
+      "summary": "全局配置说明",
+      "title": "全局配置说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/参考手册/运维参数配置说明.md": {
+      "content_hash": "sha256:0be572a5de0548ee4d53f78f4313aaae8fb38995e973cf1d9e19517d33a427bf",
+      "keywords": [
+        "Higress",
+        "configurations"
+      ],
+      "local_path": "用户指南/参考手册/运维参数配置说明.md",
+      "source_path": "/docs/latest/user/configurations/",
+      "source_url": "https://higress.ai/docs/latest/user/configurations/",
+      "summary": "Higress 参数配置",
+      "title": "运维参数配置说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/参考手册/通过Ingress Annotation实现高阶流量治理.md": {
+      "content_hash": "sha256:1d25f364fffc96f9240de43c982b1edaa7e054c7788b67fe293d5fac3880c284",
+      "keywords": [
+        "Ingress Annotation",
+        "annotation-use-case"
+      ],
+      "local_path": "用户指南/参考手册/通过Ingress Annotation实现高阶流量治理.md",
+      "source_path": "/docs/latest/user/annotation-use-case/",
+      "source_url": "https://higress.ai/docs/latest/user/annotation-use-case/",
+      "summary": "在Higress上使用Ingress并借助Annotation实现高阶流量治理",
+      "title": "通过Ingress Annotation实现高阶流量治理",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/大模型 API 供应/AI 代理.md": {
+      "content_hash": "sha256:a63924f4d5eafda8daa8cd85e67028094082ccd6eb44affc95a3b0e7a51adfdd",
+      "keywords": [
+        "AI代理",
+        "AI网关",
+        "ai-proxy"
+      ],
+      "local_path": "用户指南/大模型 API 供应/AI 代理.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-provider/ai-proxy/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-provider/ai-proxy/",
+      "summary": "AI 代理插件配置参考",
+      "title": "AI 代理",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/大模型 API 供应/AI 内容安全.md": {
+      "content_hash": "sha256:898193bbc114ece9e20b9badd49fc767ccf01588376e6c5f276a5a92b7f01829",
+      "keywords": [
+        "AI",
+        "ai-security-guard",
+        "higress",
+        "security"
+      ],
+      "local_path": "用户指南/大模型 API 供应/AI 内容安全.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-provider/ai-security-guard/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-provider/ai-security-guard/",
+      "summary": "阿里云内容安全检测",
+      "title": "AI 内容安全",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/大模型 API 供应/AI 提示词.md": {
+      "content_hash": "sha256:32b651813e113522af613229ccd2561b670c4d6efc39c7587c5eb4b51ba91ada",
+      "keywords": [
+        "AI提示词",
+        "AI网关",
+        "ai-prompt-decorator"
+      ],
+      "local_path": "用户指南/大模型 API 供应/AI 提示词.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-provider/ai-prompt-decorator/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-provider/ai-prompt-decorator/",
+      "summary": "AI 提示词插件配置参考",
+      "title": "AI 提示词",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/大模型 API 供应/AI 缓存.md": {
+      "content_hash": "sha256:6bfd40e8b2ec01c726e9ba85f1e723c713047786ed631137e1e1aab947cd7f49",
+      "keywords": [
+        "ai cache",
+        "ai-cache",
+        "higress"
+      ],
+      "local_path": "用户指南/大模型 API 供应/AI 缓存.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-provider/ai-cache/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-provider/ai-cache/",
+      "summary": "AI 缓存插件配置参考",
+      "title": "AI 缓存",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/快速开始.md": {
+      "content_hash": "sha256:c1a4fa7bac22594ea987bfc72a98158225eb4396f4245852c1f246e4870a6c8a",
+      "keywords": [
+        "Higress",
+        "quickstart"
+      ],
+      "local_path": "用户指南/快速开始.md",
+      "source_path": "/docs/latest/user/quickstart/",
+      "source_url": "https://higress.ai/docs/latest/user/quickstart/",
+      "summary": "Higress 快速开始",
+      "title": "快速开始",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/插件使用文档/AI/其他工具/AI RAG.md": {
+      "content_hash": "sha256:f132b0d6f5617596dbff37dd4c9582ee3368de5f5f8a323225dcd1cbd2faff8d",
+      "keywords": [
+        "AI RAG",
+        "AI网关",
+        "ai-rag"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/其他工具/AI RAG.md",
+      "source_path": "/docs/latest/user/plugins/ai/others/ai-rag/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/others/ai-rag/",
+      "summary": "AI RAG 插件配置参考",
+      "title": "AI RAG",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/其他工具/AI 历史对话.md": {
+      "content_hash": "sha256:c3ec812a9250423c26f95dd3e45c7109e37a79ec228fb9fe272381fffb1514e2",
+      "keywords": [
+        "AI历史对话",
+        "AI网关",
+        "ai-history"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/其他工具/AI 历史对话.md",
+      "source_path": "/docs/latest/user/plugins/ai/others/ai-history/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/others/ai-history/",
+      "summary": "AI 历史对话插件配置参考",
+      "title": "AI 历史对话",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/其他工具/AI 意图识别.md": {
+      "content_hash": "sha256:94f0c5cf7b8689d3f02758b196efa6e4a1e8e224f38475a30e9ef9af50df5324",
+      "keywords": [
+        "AI意图识别",
+        "AI网关",
+        "ai-intent"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/其他工具/AI 意图识别.md",
+      "source_path": "/docs/latest/user/plugins/ai/others/ai-intent/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/others/ai-intent/",
+      "summary": "AI 意图识别插件配置参考",
+      "title": "AI 意图识别",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/其他工具/AI 请求响应转换.md": {
+      "content_hash": "sha256:17a2a3eac25af96605907cd2f6412fa43e160a3027bf00c5ba7933151ada685d",
+      "keywords": [
+        "AI transformer",
+        "ai-transformer",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/其他工具/AI 请求响应转换.md",
+      "source_path": "/docs/latest/user/plugins/ai/others/ai-transformer/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/others/ai-transformer/",
+      "summary": "AI 请求响应转换插件配置参考",
+      "title": "AI 请求响应转换",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 开发/AI Agent.md": {
+      "content_hash": "sha256:18725b439b9325c192e1610d45c71fba16e539ca8e7ebd8f740e5c1f942fe86a",
+      "keywords": [
+        "AI Agent",
+        "AI网关",
+        "ai-agent"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 开发/AI Agent.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-dev/ai-agent/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-dev/ai-agent/",
+      "summary": "AI Agent插件配置参考",
+      "title": "AI Agent",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 开发/AI JSON 格式化.md": {
+      "content_hash": "sha256:47e82c8ef3822e8e2f4de9674b3bd23d4ebd731c16243f071e34aebe72fc418b",
+      "keywords": [
+        "AI JSON 格式化",
+        "AI网关",
+        "ai-json-resp"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 开发/AI JSON 格式化.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-dev/ai-json-resp/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-dev/ai-json-resp/",
+      "summary": "AI JSON 格式化插件配置参考",
+      "title": "AI JSON 格式化",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 开发/AI 提示词模版.md": {
+      "content_hash": "sha256:b4da355296063301d8a74837c0199880fe535e918082149681f7218b6efd09f9",
+      "keywords": [
+        "AI提示词模版",
+        "AI网关",
+        "ai-prompt-template"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 开发/AI 提示词模版.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-dev/ai-prompt-template/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-dev/ai-prompt-template/",
+      "summary": "AI 提示词模版配置参考",
+      "title": "AI 提示词模版",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 开发/AI 搜索增强.md": {
+      "content_hash": "sha256:8775673013e150bbf739348451139be80106d32e23db8b79f9e33c2cffbf2b0f",
+      "keywords": [
+        "ai search",
+        "ai-search",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 开发/AI 搜索增强.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-dev/ai-search/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-dev/ai-search/",
+      "summary": "higress 支持通过集成搜索引擎（Google/Bing/Arxiv/Elasticsearch等）的实时结果，增强DeepSeek-R1等模型等回答准确性和时效性",
+      "title": "AI 搜索增强",
+      "updated_at": "2026-12-13T07:35:06Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 消费/AI Token限流.md": {
+      "content_hash": "sha256:80ab50e91a77fac5450e988cd17571de08de1be989dfe3837dccc653ccf201c1",
+      "keywords": [
+        "AI token限流",
+        "AI网关",
+        "ai-token-ratelimit"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 消费/AI Token限流.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-consumer/ai-token-ratelimit/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-consumer/ai-token-ratelimit/",
+      "summary": "AI Token限流插件配置参考",
+      "title": "AI Token限流",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 消费/AI 数据脱敏.md": {
+      "content_hash": "sha256:3ea6ecf953687a82f7d21a57915ea114978ca8994a60ac59ad9b258924afb03f",
+      "keywords": [
+        "ai data masking",
+        "ai-data-masking",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 消费/AI 数据脱敏.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-consumer/ai-data-masking/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-consumer/ai-data-masking/",
+      "summary": "AI 数据脱敏插件配置参考",
+      "title": "AI 数据脱敏",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 消费/AI 配额管理.md": {
+      "content_hash": "sha256:46c16272a8b0bdef8f110041b4dd5a494643ec872ab7f36711e31744d9026bc3",
+      "keywords": [
+        "AI网关",
+        "AI配额",
+        "ai-quota"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 消费/AI 配额管理.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-consumer/ai-quota/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-consumer/ai-quota/",
+      "summary": "AI 配额管理插件配置参考",
+      "title": "AI 配额管理",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 观测/AI可观测.md": {
+      "content_hash": "sha256:579ea7b6300fa16f81fb46ac3c234328f0cbd18854625a9826d461d11e72bd8d",
+      "keywords": [
+        "AI",
+        "ai-statistics",
+        "higress",
+        "observability"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 观测/AI可观测.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-o11y/ai-statistics/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-o11y/ai-statistics/",
+      "summary": "AI可观测配置参考",
+      "title": "AI可观测",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/AI/大模型 API 观测/IP 地理位置.md": {
+      "content_hash": "sha256:1ebed11ac7c4ba2a5f59797c1ef27e81b0c86d37a44c542b279c41cd478d8d74",
+      "keywords": [
+        "geo ip",
+        "geo-ip",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/AI/大模型 API 观测/IP 地理位置.md",
+      "source_path": "/docs/latest/user/plugins/ai/api-o11y/geo-ip/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/ai/api-o11y/geo-ip/",
+      "summary": "IP 地理位置插件配置参考",
+      "title": "IP 地理位置",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/Wasm 插件开发/HTTP 调用.md": {
+      "content_hash": "sha256:9b21c0da90e4faddd64a4a205fc172834be9dd79e56507800a7a7eeba9f2e49d",
+      "keywords": [
+        "Higress",
+        "wasm17"
+      ],
+      "local_path": "用户指南/插件使用文档/Wasm 插件开发/HTTP 调用.md",
+      "source_path": "/docs/latest/user/plugins/wasm-dev/wasm17/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/wasm-dev/wasm17/",
+      "summary": "1 Envoy 集群（Cluster）名称和服务发现来源、1.1 FQDN、1.2 当前路由的服务",
+      "title": "HTTP 调用",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/Wasm 插件开发/Higress 插件 Go SDK 与处理流程.md": {
+      "content_hash": "sha256:95dd85419a349b307f26bcd71f3cbb86cb140e6b064f4beda713e510ab43221f",
+      "keywords": [
+        "Higress",
+        "wasm16"
+      ],
+      "local_path": "用户指南/插件使用文档/Wasm 插件开发/Higress 插件 Go SDK 与处理流程.md",
+      "source_path": "/docs/latest/user/plugins/wasm-dev/wasm16/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/wasm-dev/wasm16/",
+      "summary": "1 Higress 插件 Go SDK、2 Higress 插件 Go SDK 开发、2.1 启动入口和 VM 上下文（CommonVmCtx）",
+      "title": "Higress 插件 Go SDK 与处理流程",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/Wasm 插件开发/Redis 调用.md": {
+      "content_hash": "sha256:5582a0ab09203fd867d44e1128efddec2a404f70ee8f558fa0ae4710be7d2b75",
+      "keywords": [
+        "Higress",
+        "wasm18"
+      ],
+      "local_path": "用户指南/插件使用文档/Wasm 插件开发/Redis 调用.md",
+      "source_path": "/docs/latest/user/plugins/wasm-dev/wasm18/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/wasm-dev/wasm18/",
+      "summary": "1 Redis 调用、2 令牌桶限流、3 本地开发环境搭建",
+      "title": "Redis 调用",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/Wasm 插件开发/Wasm 插件介绍和开发自定义插件.md": {
+      "content_hash": "sha256:0fec03dcde4e2c386d0bff01034ca72228c7f63b95990f89f3864bf1fdc778b2",
+      "keywords": [
+        "Higress",
+        "wasm14"
+      ],
+      "local_path": "用户指南/插件使用文档/Wasm 插件开发/Wasm 插件介绍和开发自定义插件.md",
+      "source_path": "/docs/latest/user/plugins/wasm-dev/wasm14/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/wasm-dev/wasm14/",
+      "summary": "1 测试环境准备、2 Wasm 插件配置、3 Higress WasmPlugin CRD",
+      "title": "Wasm 插件介绍和开发自定义插件",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/Wasm 插件开发/Wasm 插件原理.md": {
+      "content_hash": "sha256:a30d31ec37e15d45eec8b64f17eee0f13ca522d669771c5e34f27b4143c6cbb3",
+      "keywords": [
+        "Higress",
+        "wasm15"
+      ],
+      "local_path": "用户指南/插件使用文档/Wasm 插件开发/Wasm 插件原理.md",
+      "source_path": "/docs/latest/user/plugins/wasm-dev/wasm15/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/wasm-dev/wasm15/",
+      "summary": "1 Wasm、TinyGo、Proxy-Wasm Go SDK、1.1 Wasm、1.1.1 什么是 Wasm ？",
+      "title": "Wasm 插件原理",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/Wasm 插件开发/Wasm 生效原理.md": {
+      "content_hash": "sha256:cedf2738a651397f7e61d70d976000499e94b21f57e36e212786de958356a053",
+      "keywords": [
+        "Higress",
+        "wasm19"
+      ],
+      "local_path": "用户指南/插件使用文档/Wasm 插件开发/Wasm 生效原理.md",
+      "source_path": "/docs/latest/user/plugins/wasm-dev/wasm19/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/wasm-dev/wasm19/",
+      "summary": "1 测试插件链结构、2 全局/路由/域名/服务级生效原理、3 Wasm插件的 phase 和 priority",
+      "title": "Wasm 生效原理",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/安全/Bot 拦截.md": {
+      "content_hash": "sha256:f3bb39d431dac03faf2ca3a7dddb323c4a0c6874f90e3ded8a3cc8418cad0979",
+      "keywords": [
+        "bot detect",
+        "bot-detect",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/安全/Bot 拦截.md",
+      "source_path": "/docs/latest/user/plugins/security/bot-detect/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/security/bot-detect/",
+      "summary": "Bot 拦截插件配置参考",
+      "title": "Bot 拦截",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/安全/IP 访问限制.md": {
+      "content_hash": "sha256:f7b49f069bbd41e3a7176623a27e55e930d36262f7f536b338beed9a618624b2",
+      "keywords": [
+        "higress",
+        "ip restriction",
+        "ip-restriction"
+      ],
+      "local_path": "用户指南/插件使用文档/安全/IP 访问限制.md",
+      "source_path": "/docs/latest/user/plugins/security/ip-restriction/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/security/ip-restriction/",
+      "summary": "IP 访问限制插件配置参考",
+      "title": "IP 访问限制",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/安全/WAF.md": {
+      "content_hash": "sha256:f553f6291481332955e08f427f298d80a132dad971a040786e1db423fda043a8",
+      "keywords": [
+        "higress",
+        "waf"
+      ],
+      "local_path": "用户指南/插件使用文档/安全/WAF.md",
+      "source_path": "/docs/latest/user/plugins/security/waf/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/security/waf/",
+      "summary": "WAF 插件配置参考",
+      "title": "WAF",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/安全/请求屏蔽.md": {
+      "content_hash": "sha256:5c56f12cc6ca5642ccdeda1720a4245cf4177b22a74b0bedacabb24520c5fb8c",
+      "keywords": [
+        "higress",
+        "request block",
+        "request-block"
+      ],
+      "local_path": "用户指南/插件使用文档/安全/请求屏蔽.md",
+      "source_path": "/docs/latest/user/plugins/security/request-block/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/security/request-block/",
+      "summary": "请求屏蔽插件配置参考",
+      "title": "请求屏蔽",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/安全/跨域资源共享.md": {
+      "content_hash": "sha256:4a45fda07922a44f730d84a0160ac6f96727efaf428ed0f82b5d8ef2f6a94ebe",
+      "keywords": [
+        "cors",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/安全/跨域资源共享.md",
+      "source_path": "/docs/latest/user/plugins/security/cors/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/security/cors/",
+      "summary": "跨域资源共享插件配置参考",
+      "title": "跨域资源共享",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/安全/防重放攻击.md": {
+      "content_hash": "sha256:0ac7d6e8d366365a1aceb489baf920b815a8d5e175d903c1e3cc54189a61e7d2",
+      "keywords": [
+        "higress",
+        "replay-protection"
+      ],
+      "local_path": "用户指南/插件使用文档/安全/防重放攻击.md",
+      "source_path": "/docs/latest/user/plugins/security/replay-protection/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/security/replay-protection/",
+      "summary": "防重放攻击插件配置参考",
+      "title": "防重放攻击",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/插件使用引导.md": {
+      "content_hash": "sha256:97717ad13b5fddcf464d375adc9cc3ad1577ec19a280b7f4c2d377c9a7ee094b",
+      "keywords": [
+        "higress",
+        "intro",
+        "wasm"
+      ],
+      "local_path": "用户指南/插件使用文档/插件使用引导.md",
+      "source_path": "/docs/latest/user/plugins/intro/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/intro/",
+      "summary": "Higress Wasm 插件使用引导",
+      "title": "插件使用引导",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/流量/基于 Key 的本地限流.md": {
+      "content_hash": "sha256:fd9e54dcc802042ff376a06686fc30c7d2148cae9d8198433ed7efaf6bbe1d9d",
+      "keywords": [
+        "higress",
+        "key rate limit",
+        "key-rate-limit"
+      ],
+      "local_path": "用户指南/插件使用文档/流量/基于 Key 的本地限流.md",
+      "source_path": "/docs/latest/user/plugins/traffic/key-rate-limit/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/traffic/key-rate-limit/",
+      "summary": "Key 本地限流插件配置参考",
+      "title": "基于 Key 的本地限流",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/插件使用文档/流量/基于 Key 集群限流.md": {
+      "content_hash": "sha256:435a3865f58327bed70185cf0fe40572248b5e8d7946d64b51af0cf15cfe71ff",
+      "keywords": [
+        "cluster-key-rate-limit",
+        "higress",
+        "rate-limit"
+      ],
+      "local_path": "用户指南/插件使用文档/流量/基于 Key 集群限流.md",
+      "source_path": "/docs/latest/user/plugins/traffic/cluster-key-rate-limit/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/traffic/cluster-key-rate-limit/",
+      "summary": "基于 Key 集群限流插件配置参考",
+      "title": "基于 Key 集群限流",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/插件使用文档/流量/流量染色.md": {
+      "content_hash": "sha256:d46662b8b73e865eb4c6df4874f59a2bba8beb293e4bdb98d3b93a097a12f108",
+      "keywords": [
+        "higress",
+        "traffic tag",
+        "traffic-tag"
+      ],
+      "local_path": "用户指南/插件使用文档/流量/流量染色.md",
+      "source_path": "/docs/latest/user/plugins/traffic/traffic-tag/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/traffic/traffic-tag/",
+      "summary": "流量染色插件配置参考",
+      "title": "流量染色",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/流量/请求协议校验.md": {
+      "content_hash": "sha256:1febe35debe250bf58daaeb3abd3ab7278dd5974e610fafa8e66834654b28151",
+      "keywords": [
+        "higress",
+        "request validation",
+        "request-validation"
+      ],
+      "local_path": "用户指南/插件使用文档/流量/请求协议校验.md",
+      "source_path": "/docs/latest/user/plugins/traffic/request-validation/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/traffic/request-validation/",
+      "summary": "请求协议校验插件配置参考",
+      "title": "请求协议校验",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/自定义插件.md": {
+      "content_hash": "sha256:427d255c9a20de0dda6bb2c0d3524a371391497e4a7d4a851bb30f2b8291f12c",
+      "keywords": [
+        "custom",
+        "higress",
+        "plugin"
+      ],
+      "local_path": "用户指南/插件使用文档/自定义插件.md",
+      "source_path": "/docs/latest/user/plugins/custom/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/custom/",
+      "summary": "自定义插件配置参考",
+      "title": "自定义插件",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/APISIX HMAC 认证.md": {
+      "content_hash": "sha256:85b5e9876c467dc3103d98f7c402f0b2fb7b329c963a63bd6f1e313ca08af653",
+      "keywords": [
+        "apisix",
+        "higress",
+        "hmac auth",
+        "hmac-auth-apisix"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/APISIX HMAC 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/hmac-auth-apisix/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/hmac-auth-apisix/",
+      "summary": "APISIX HMAC 认证插件配置参考",
+      "title": "APISIX HMAC 认证",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/Basic 认证.md": {
+      "content_hash": "sha256:9bd24ee9e9920b331f71e1522fc9d391923ce7220727664a3a208c468c7be33c",
+      "keywords": [
+        "basic auth",
+        "basic-auth",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/Basic 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/basic-auth/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/basic-auth/",
+      "summary": "Basic 认证插件配置参考",
+      "title": "Basic 认证",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/HMAC 认证.md": {
+      "content_hash": "sha256:8b4af46287da8ece14a1a3d1d238b7f540a4974d13bd2a02a2739132ac4ed3f4",
+      "keywords": [
+        "higress",
+        "hmac auth",
+        "hmac-auth"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/HMAC 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/hmac-auth/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/hmac-auth/",
+      "summary": "HMAC 认证插件配置参考",
+      "title": "HMAC 认证",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/JWT 认证.md": {
+      "content_hash": "sha256:441be6d155c850fb66882a33f97a3549032cf679fcfe07cc0e83d49a57d85b68",
+      "keywords": [
+        "higress",
+        "jwt auth",
+        "jwt-auth"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/JWT 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/jwt-auth/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/jwt-auth/",
+      "summary": "JWT 认证插件配置参考",
+      "title": "JWT 认证",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/Key 认证.md": {
+      "content_hash": "sha256:d1663aca89583b2b97ed2143664be7b6ade3e010015f7e55044b7d0c66c079d2",
+      "keywords": [
+        "higress",
+        "key auth",
+        "key-auth"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/Key 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/key-auth/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/key-auth/",
+      "summary": "Key 认证插件配置参考",
+      "title": "Key 认证",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/OAuth2 认证.md": {
+      "content_hash": "sha256:06974e0eb9d8a1f76a8f69ceff852c0112deb2fd0c54a0fc9ea2bfeefe5aefe3",
+      "keywords": [
+        "higress",
+        "oauth",
+        "oauth2"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/OAuth2 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/oauth/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/oauth/",
+      "summary": "OAuth2 认证插件配置参考",
+      "title": "OAuth2 认证",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/OIDC 认证.md": {
+      "content_hash": "sha256:c8c2b642298d27337fa9e7abbe97e651cebb0db3bea25645c0325a6b8dc8a44d",
+      "keywords": [
+        "higress",
+        "oidc"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/OIDC 认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/oidc/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/oidc/",
+      "summary": "OIDC 认证插件配置参考",
+      "title": "OIDC 认证",
+      "updated_at": "2026-12-13T07:35:06Z"
+    },
+    "用户指南/插件使用文档/认证/OPA.md": {
+      "content_hash": "sha256:e291cf81c21b4af4e02bcbf6978cfe22f90cc9dd5fa114ea420ee14fd454d31e",
+      "keywords": [
+        "higress",
+        "opa"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/OPA.md",
+      "source_path": "/docs/latest/user/plugins/authentication/opa/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/opa/",
+      "summary": "OPA 策略控制插件配置参考",
+      "title": "OPA",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/认证/外部认证.md": {
+      "content_hash": "sha256:7e032fec0942f9e64a9c40674ba21836b9d8854bd8b14e63240f23b0c0c971c9",
+      "keywords": [
+        "auth",
+        "ext-auth",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/认证/外部认证.md",
+      "source_path": "/docs/latest/user/plugins/authentication/ext-auth/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/authentication/ext-auth/",
+      "summary": "Ext 认证插件实现了调用外部授权服务进行认证鉴权的功能",
+      "title": "外部认证",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/插件使用文档/转换/DeGraphQL.md": {
+      "content_hash": "sha256:faa15790c1a2fa11e5f09bbb17105ca6178dd798ff46e91c642ac0a5499b5926",
+      "keywords": [
+        "DeGraphQL",
+        "de-graphql",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/转换/DeGraphQL.md",
+      "source_path": "/docs/latest/user/plugins/transformation/de-graphql/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/transformation/de-graphql/",
+      "summary": "DeGraphQL 插件配置参考",
+      "title": "DeGraphQL",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/转换/前端灰度.md": {
+      "content_hash": "sha256:0e47005fc74e22c8855a3a434b7c6e2e96a6416a9bf2d2ebea15843e9691c1fc",
+      "keywords": [
+        "frontend gray",
+        "frontend-gray",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/转换/前端灰度.md",
+      "source_path": "/docs/latest/user/plugins/transformation/frontend-gray/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/transformation/frontend-gray/",
+      "summary": "前端灰度插件配置参考",
+      "title": "前端灰度",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/转换/浏览器缓存控制.md": {
+      "content_hash": "sha256:fc0deef296ebd56d7140e3cdcfd03e39e6ce41bbe648b4d89763b43adfb08044",
+      "keywords": [
+        "cache-control",
+        "higress",
+        "浏览器缓存控制"
+      ],
+      "local_path": "用户指南/插件使用文档/转换/浏览器缓存控制.md",
+      "source_path": "/docs/latest/user/plugins/transformation/cache-control/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/transformation/cache-control/",
+      "summary": "浏览器缓存控制插件配置参考",
+      "title": "浏览器缓存控制",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/转换/自定义应答.md": {
+      "content_hash": "sha256:94095d875ad52d07f3e42143462a3ea76b9570aabcd35618bf544bb5b9d377ee",
+      "keywords": [
+        "custom-response",
+        "customn response",
+        "higress"
+      ],
+      "local_path": "用户指南/插件使用文档/转换/自定义应答.md",
+      "source_path": "/docs/latest/user/plugins/transformation/custom-response/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/transformation/custom-response/",
+      "summary": "自定义应答插件配置参考",
+      "title": "自定义应答",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/插件使用文档/转换/请求响应转换.md": {
+      "content_hash": "sha256:f4ba64501673ffe12f9dbc468e615eaeaae9e64b60861208836ba04966e7ab21",
+      "keywords": [
+        "higress",
+        "transformer"
+      ],
+      "local_path": "用户指南/插件使用文档/转换/请求响应转换.md",
+      "source_path": "/docs/latest/user/plugins/transformation/transformer/",
+      "source_url": "https://higress.ai/docs/latest/user/plugins/transformation/transformer/",
+      "summary": "请求响应转换插件配置参考",
+      "title": "请求响应转换",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/Higress + Skywalking + SpringBoot 链路追踪探索.md": {
+      "content_hash": "sha256:ce67575d3c28319463d9e6f4cba15af9379f5fcb7e85db8876238d662cfffa06",
+      "keywords": [
+        "skywalking-springboot"
+      ],
+      "local_path": "用户指南/最佳实践示例/Higress + Skywalking + SpringBoot 链路追踪探索.md",
+      "source_path": "/docs/latest/user/skywalking-springboot/",
+      "source_url": "https://higress.ai/docs/latest/user/skywalking-springboot/",
+      "summary": "分布式链路追踪介绍、Skywalking介绍、Higress链路追踪能力",
+      "title": "Higress + Skywalking + SpringBoot 链路追踪探索",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/Higress 对接 Dubbo 服务.md": {
+      "content_hash": "sha256:ccff198c0e313996716c8c9d9d65bb2dec9eda982099909a08eacc87fa3a3615",
+      "keywords": [
+        "Dubbo",
+        "discovery",
+        "dubbo"
+      ],
+      "local_path": "用户指南/最佳实践示例/Higress 对接 Dubbo 服务.md",
+      "source_path": "/docs/latest/user/dubbo/",
+      "source_url": "https://higress.ai/docs/latest/user/dubbo/",
+      "summary": "实现 Dubbo 服务发现和路由",
+      "title": "Higress 对接 Dubbo 服务",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/使用 GO 语言开发 WASM 插件.md": {
+      "content_hash": "sha256:1646a1854d8213306d4831f9de2b39d4a26fb3a3d4db38a0bc23dd7b59a8a7d4",
+      "keywords": [
+        "wasm",
+        "wasm-go"
+      ],
+      "local_path": "用户指南/最佳实践示例/使用 GO 语言开发 WASM 插件.md",
+      "source_path": "/docs/latest/user/wasm-go/",
+      "source_url": "https://higress.ai/docs/latest/user/wasm-go/",
+      "summary": "使用 GO 语言开发 WASM 插件",
+      "title": "使用 GO 语言开发 WASM 插件",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/基于 Prometheus 实现入口流量观测.md": {
+      "content_hash": "sha256:e4d8f84f96c0dd053c47415cebd71296651f8a4b9d32d977577630eb9d2291b4",
+      "keywords": [
+        "Higress",
+        "Prometheus",
+        "prometheus"
+      ],
+      "local_path": "用户指南/最佳实践示例/基于 Prometheus 实现入口流量观测.md",
+      "source_path": "/docs/latest/user/prometheus/",
+      "source_url": "https://higress.ai/docs/latest/user/prometheus/",
+      "summary": "基于 Prometheus 实现入口流量观测",
+      "title": "基于 Prometheus 实现入口流量观测",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/实现 SpringCloud 服务发现和路由.md": {
+      "content_hash": "sha256:2b051de99731b671bd0a59ce6b6ec463bce698cf0819812cdfd1c7e65764a802",
+      "keywords": [
+        "SpringCloud",
+        "discovery",
+        "spring-cloud"
+      ],
+      "local_path": "用户指南/最佳实践示例/实现 SpringCloud 服务发现和路由.md",
+      "source_path": "/docs/latest/user/spring-cloud/",
+      "source_url": "https://higress.ai/docs/latest/user/spring-cloud/",
+      "summary": "实现 SpringCloud 服务发现和路由",
+      "title": "实现 SpringCloud 服务发现和路由",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "用户指南/最佳实践示例/开启 WAF 防护的最佳实践.md": {
+      "content_hash": "sha256:b2ebddef1ad5a18b6b4058ecbca1955d9507d8bb9cb5f745b2bf2aff9806e407",
+      "keywords": [
+        "waf"
+      ],
+      "local_path": "用户指南/最佳实践示例/开启 WAF 防护的最佳实践.md",
+      "source_path": "/docs/latest/user/waf/",
+      "source_url": "https://higress.ai/docs/latest/user/waf/",
+      "summary": "相关知识介绍、ModSecurity、安全规则语言",
+      "title": "开启 WAF 防护的最佳实践",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/通过 OpenKruise Rollout 实现灰度发布.md": {
+      "content_hash": "sha256:6b1778fba4dc303aff54cec651dbad76d8f550479af2a6932efe4d723127aa04",
+      "keywords": [
+        "gray",
+        "kruise-rollout",
+        "rollout"
+      ],
+      "local_path": "用户指南/最佳实践示例/通过 OpenKruise Rollout 实现灰度发布.md",
+      "source_path": "/docs/latest/user/kruise-rollout/",
+      "source_url": "https://higress.ai/docs/latest/user/kruise-rollout/",
+      "summary": "通过 OpenKruise Rollout 实现灰度发布",
+      "title": "通过 OpenKruise Rollout 实现灰度发布",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "用户指南/最佳实践示例/配置 Ingress 转发给注册在 Nacos 的服务.md": {
+      "content_hash": "sha256:938c88ec99d8e191cd014e55924e8061a1ae54bc4338304da2d17f892f738e69",
+      "keywords": [
+        "higress nacos",
+        "ingress",
+        "nacos-route"
+      ],
+      "local_path": "用户指南/最佳实践示例/配置 Ingress 转发给注册在 Nacos 的服务.md",
+      "source_path": "/docs/latest/user/nacos-route/",
+      "source_url": "https://higress.ai/docs/latest/user/nacos-route/",
+      "summary": "配置 Ingress 转发给注册在 Nacos 的服务",
+      "title": "配置 Ingress 转发给注册在 Nacos 的服务",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/安装部署/hgctl 工具使用说明.md": {
+      "content_hash": "sha256:610e8d43fa57b78da3fd5e62279f1d1af7fcba0db113712f68c2884041e79831",
+      "keywords": [
+        "Ingress",
+        "hgctl"
+      ],
+      "local_path": "运维指南/安装部署/hgctl 工具使用说明.md",
+      "source_path": "/docs/latest/ops/hgctl/",
+      "source_url": "https://higress.ai/docs/latest/ops/hgctl/",
+      "summary": "hgctl 工具使用说明",
+      "title": "hgctl 工具使用说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "运维指南/安装部署/使用 Helm 进行云原生部署.md": {
+      "content_hash": "sha256:82e3238dd3ae393aaaa0b3114d6aeba57ce707518e6bc6ff0ff3eb0bb39243f0",
+      "keywords": [
+        "deploy",
+        "deploy-by-helm",
+        "helm",
+        "k8s",
+        "kubernetes",
+        "ops"
+      ],
+      "local_path": "运维指南/安装部署/使用 Helm 进行云原生部署.md",
+      "source_path": "/docs/latest/ops/deploy-by-helm/",
+      "source_url": "https://higress.ai/docs/latest/ops/deploy-by-helm/",
+      "summary": "Higress Helm部署",
+      "title": "使用 Helm 进行云原生部署",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "运维指南/安装部署/基于 Docker Compose 进行独立部署.md": {
+      "content_hash": "sha256:a313a398ce5323739bceb67300a915759a5bde86dd50886a05a009f18e893a37",
+      "keywords": [
+        "deploy",
+        "deploy-by-docker-compose",
+        "docker",
+        "docker compose",
+        "ops"
+      ],
+      "local_path": "运维指南/安装部署/基于 Docker Compose 进行独立部署.md",
+      "source_path": "/docs/latest/ops/deploy-by-docker-compose/",
+      "source_url": "https://higress.ai/docs/latest/ops/deploy-by-docker-compose/",
+      "summary": "如何使用 Docker Compose 实现 Higress 的独立部署",
+      "title": "基于 Docker Compose 进行独立部署",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/安装部署/基于 Docker 容器进行独立部署.md": {
+      "content_hash": "sha256:cb54a5bdb51fe92146e2afc20f35786b6425ef9a0e7ff154ea24248d5c5f7725",
+      "keywords": [
+        "all-in-one",
+        "deploy",
+        "deploy-by-docker",
+        "docker",
+        "ops"
+      ],
+      "local_path": "运维指南/安装部署/基于 Docker 容器进行独立部署.md",
+      "source_path": "/docs/latest/ops/deploy-by-docker/",
+      "source_url": "https://higress.ai/docs/latest/ops/deploy-by-docker/",
+      "summary": "如何使用 Docker All-in-One 容器实现 Higress 的独立部署",
+      "title": "基于 Docker 容器进行独立部署",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/安装部署/通过阿里云计算巢快速部署.md": {
+      "content_hash": "sha256:406867b2604657fa8a1a16d4a59d1fd80026a3cb4ff3a95e05ff6a54ddd325eb",
+      "keywords": [
+        "deploy",
+        "deploy-by-aliyun-computenest",
+        "docker",
+        "docker compose",
+        "ops",
+        "计算巢",
+        "阿里云"
+      ],
+      "local_path": "运维指南/安装部署/通过阿里云计算巢快速部署.md",
+      "source_path": "/docs/latest/ops/deploy-by-aliyun-computenest/",
+      "source_url": "https://higress.ai/docs/latest/ops/deploy-by-aliyun-computenest/",
+      "summary": "如何使用阿里云计算巢实现Higress的快速部署",
+      "title": "通过阿里云计算巢快速部署",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/Nacos 3 兼容（legacy adapter）.md": {
+      "content_hash": "sha256:a24e13204cffd9c44673dbd73ecad0b40453759118d4c2c0d980744257dfc2fe",
+      "keywords": [
+        "adapter",
+        "legacy",
+        "mcp",
+        "nacos",
+        "nacos-3-legacy-adapter",
+        "ops",
+        "troubleshooting"
+      ],
+      "local_path": "运维指南/操作指南/Nacos 3 兼容（legacy adapter）.md",
+      "source_path": "/docs/latest/ops/how-tos/nacos-3-legacy-adapter/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/nacos-3-legacy-adapter/",
+      "summary": "使用 Nacos 官方 nacos-api-legacy-adapter 恢复 v1/v2 HTTP API，解决 Higress MCP 动态发现请求 /nacos/v1/cs/configs 返回 404 的问题",
+      "title": "Nacos 3 兼容（legacy adapter）",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/使用 HTTP-HTTPS 协议加载 Wasm 插件.md": {
+      "content_hash": "sha256:5ed9429aaa80edd117d7f738666771e37ea95d1b5294c307f0c04566c2e7f13d",
+      "keywords": [
+        "config",
+        "http",
+        "https",
+        "load-wasm-with-http",
+        "ops",
+        "plugin",
+        "wasm"
+      ],
+      "local_path": "运维指南/操作指南/使用 HTTP-HTTPS 协议加载 Wasm 插件.md",
+      "source_path": "/docs/latest/ops/how-tos/load-wasm-with-http/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/load-wasm-with-http/",
+      "summary": "介绍如何为使用 HTTP/HTTPS 协议加载 Wasm 插件",
+      "title": "使用 HTTP/HTTPS 协议加载 Wasm 插件",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/修改 Gateway 监听端口.md": {
+      "content_hash": "sha256:460b9a1a76925fb8ead0bc9fc028f7be8a713d85ebfadb96c40c4bb498279bc7",
+      "keywords": [
+        "config",
+        "gateway-ports",
+        "ops",
+        "route",
+        "tcp"
+      ],
+      "local_path": "运维指南/操作指南/修改 Gateway 监听端口.md",
+      "source_path": "/docs/latest/ops/how-tos/gateway-ports/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/gateway-ports/",
+      "summary": "介绍如何让 Gateway 监听非 80、443 端口",
+      "title": "修改 Gateway 监听端口",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/修改内置插件的镜像地址.md": {
+      "content_hash": "sha256:e3a328819495dbc143454de1a1e89823f0f36e6befd555f32b3f5a676301c72f",
+      "keywords": [
+        "builtin-plugin-url",
+        "config",
+        "ops",
+        "plugin",
+        "repository",
+        "url"
+      ],
+      "local_path": "运维指南/操作指南/修改内置插件的镜像地址.md",
+      "source_path": "/docs/latest/ops/how-tos/builtin-plugin-url/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/builtin-plugin-url/",
+      "summary": "介绍如何修改 Higress Console 中内置插件的镜像地址",
+      "title": "修改内置插件的镜像地址",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/启用 Console 内的 Swagger UI.md": {
+      "content_hash": "sha256:166000f186ab6149a3473ef1be79f232b026bf4c2bf378d32ee6d87f9090b1b5",
+      "keywords": [
+        "console",
+        "enable-swagger",
+        "ops",
+        "swagger"
+      ],
+      "local_path": "运维指南/操作指南/启用 Console 内的 Swagger UI.md",
+      "source_path": "/docs/latest/ops/how-tos/enable-swagger/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/enable-swagger/",
+      "summary": "介绍如何启用 Higress Console 内的 Swagger UI",
+      "title": "启用 Console 内的 Swagger UI",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/查看日志.md": {
+      "content_hash": "sha256:eb769b740185b8da0a2b1bb0e652442221bf31d2d1503561ce7c2612bcbff364",
+      "keywords": [
+        "log",
+        "logging",
+        "ops",
+        "view-logs"
+      ],
+      "local_path": "运维指南/操作指南/查看日志.md",
+      "source_path": "/docs/latest/ops/how-tos/view-logs/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/view-logs/",
+      "summary": "介绍如何查看 Higress 的运行日志",
+      "title": "查看日志",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/查看运行时配置.md": {
+      "content_hash": "sha256:eec2a0fa13979fb2206a54e69b8f743f4b7f053a042575e5106aa1d7f761a6d4",
+      "keywords": [
+        "config",
+        "ops",
+        "runtime",
+        "view-configs"
+      ],
+      "local_path": "运维指南/操作指南/查看运行时配置.md",
+      "source_path": "/docs/latest/ops/how-tos/view-configs/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/view-configs/",
+      "summary": "介绍如何查看 Higress 的运行时配置",
+      "title": "查看运行时配置",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/配置 TCP 四层路由.md": {
+      "content_hash": "sha256:9f2f44de1a0e6b02537893f89e6ced991bc1ca115d5cd02aa7f5d7edd375cd76",
+      "keywords": [
+        "config",
+        "ops",
+        "route",
+        "tcp",
+        "tcp-route"
+      ],
+      "local_path": "运维指南/操作指南/配置 TCP 四层路由.md",
+      "source_path": "/docs/latest/ops/how-tos/tcp-route/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/tcp-route/",
+      "summary": "介绍如何配置 TCP 四层路由",
+      "title": "配置 TCP 四层路由",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/操作指南/配置路由指向 HTTPS 服务.md": {
+      "content_hash": "sha256:c4c9e9c34a2c2e075f136e98232cbb3b02431e92db6b7a8d454aa9fb54f075a4",
+      "keywords": [
+        "config",
+        "https",
+        "https-upstream",
+        "ops",
+        "route",
+        "upstream"
+      ],
+      "local_path": "运维指南/操作指南/配置路由指向 HTTPS 服务.md",
+      "source_path": "/docs/latest/ops/how-tos/https-upstream/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/https-upstream/",
+      "summary": "介绍如何为使用 HTTPS 协议的后端服务配置路由",
+      "title": "配置路由指向 HTTPS 服务",
+      "updated_at": "2026-12-13T07:35:44Z"
+    },
+    "运维指南/操作指南/配置路由指向 gRPC 服务.md": {
+      "content_hash": "sha256:a310f2702bfa0ccf7670e1db314eed22eee41964f8ca88c49d940d07e3f4cdc7",
+      "keywords": [
+        "config",
+        "grpc",
+        "grpc-upstream",
+        "ops",
+        "route",
+        "upstream"
+      ],
+      "local_path": "运维指南/操作指南/配置路由指向 gRPC 服务.md",
+      "source_path": "/docs/latest/ops/how-tos/grpc-upstream/",
+      "source_url": "https://higress.ai/docs/latest/ops/how-tos/grpc-upstream/",
+      "summary": "介绍如何为使用 gRPC 协议的后端服务配置路由",
+      "title": "配置路由指向 gRPC 服务",
+      "updated_at": "2026-12-13T07:34:26Z"
+    },
+    "运维指南/日志说明.md": {
+      "content_hash": "sha256:259dcea0762c9a0bf8cf726ed1c2cd072392ca947f1e178df88acc7c72bc2455",
+      "keywords": [
+        "higress",
+        "log"
+      ],
+      "local_path": "运维指南/日志说明.md",
+      "source_path": "/docs/latest/ops/log/",
+      "source_url": "https://higress.ai/docs/latest/ops/log/",
+      "summary": "Higress 日志说明",
+      "title": "日志说明",
+      "updated_at": "2026-12-13T07:36:33Z"
+    },
+    "运维指南/版本升级.md": {
+      "content_hash": "sha256:f2de6a83f055310ee52c0494df3573c4877159e06e0a53f614e01bcd880657ca",
+      "keywords": [
+        "Upgrade",
+        "upgrade"
+      ],
+      "local_path": "运维指南/版本升级.md",
+      "source_path": "/docs/latest/ops/upgrade/",
+      "source_url": "https://higress.ai/docs/latest/ops/upgrade/",
+      "summary": "Higress 版本升级",
+      "title": "版本升级",
+      "updated_at": "2026-12-13T07:36:33Z"
+    }
+  },
+  "last_sync_at": "2026-12-13T07:36:33Z",
+  "schema_version": 1,
+  "wiki": {
+    "input_urls": [
+      "https://higress.ai/docs/latest/overview/what-is-higress"
+    ],
+    "language": "简体中文 / latest",
+    "license": "Higress 官网项目采用 Apache License 2.0，见 [上游许可副本](LICENSE-Higress.txt)。",
+    "scope": "官网 /docs/latest/ 下的中文文档，含侧栏与同路径站点地图补充页。独立的 /docs/ai/、/docs/himarket/、博客和英文版不在范围内。",
+    "skill_name": "higress-wiki",
+    "source_root": "https://higress.ai/docs/latest",
+    "title": "Higress"
+  }
+}

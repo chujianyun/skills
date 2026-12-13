@@ -20,6 +20,7 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 |---|---|---|
 | [ant-design-wiki](skills/ant-design-wiki/SKILL.md) | Tool Wrapper | 检索 Ant Design (antd) 官方英文文档，覆盖 React 开发指南、全部 75 篇组件文档与代码示例、75 篇 Semantic DOM 规范、42 篇设计规范、DESIGN.md 与 Changelog |
 | [dify-wiki](skills/dify-wiki/SKILL.md) | Tool Wrapper | 检索 Dify 中文 Cloud 全部使用、学习与开发者文档，回答工作流、节点、知识库、CLI、插件与 API 问题 |
+| [higress-wiki](skills/higress-wiki/SKILL.md) | Tool Wrapper | 检索 Higress 中文官方文档，查询 Ingress 路由、AI 代理、Token 限流、Wasm 插件开发、部署与排障方法 |
 | [langchain-wiki](skills/langchain-wiki/SKILL.md) | Tool Wrapper | 检索 LangChain Python 官方文档，回答 Agent、模型、工具、中间件、记忆、MCP、多智能体、RAG、测试部署与排障问题；支持全文检索和增量更新 |
 | [langfuse-wiki](skills/langfuse-wiki/SKILL.md) | Tool Wrapper | 离线检索 Langfuse 官方英文文档，支持中文关键词查询链路追踪、SDK 升级、提示词与技能管理、评估、数据集与实验、AI Gateway 和权限配置 |
 | [langgraph-wiki](skills/langgraph-wiki/SKILL.md) | Tool Wrapper | 检索 LangGraph Python 官方文档，回答 Graph / Functional API、持久化、人工介入、流式输出、子图、部署和排障问题 |
