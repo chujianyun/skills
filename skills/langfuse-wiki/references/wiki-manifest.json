@@ -1,0 +1,2664 @@
+{
+  "assets": {
+    "images/blog/introducing-topics/launch-thumbnail.jpg": {
+      "content_hash": "sha256:59c4c85622cab498ac7c5c78b3288f8ef31fdbf86ec212806633213fbc775ae3",
+      "local_path": "images/blog/introducing-topics/launch-thumbnail.jpg",
+      "source_url": "https://langfuse.com/images/blog/introducing-topics/launch-thumbnail.jpg",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2025-01-21-audit-logs.png": {
+      "content_hash": "sha256:ee5b7f3d888bbc411385db7bec9bf9150ca71e46bdb487965a3258bb90fedf2d",
+      "local_path": "images/changelog/2025-01-21-audit-logs.png",
+      "source_url": "https://langfuse.com/images/changelog/2025-01-21-audit-logs.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2025-10-23-annotate-compare-view-overview.png": {
+      "content_hash": "sha256:66d81e0ee7a129ffb2d7e4336697385545cf6e4a10b1b034bcf37b868f2d3670",
+      "local_path": "images/changelog/2025-10-23-annotate-compare-view-overview.png",
+      "source_url": "https://langfuse.com/images/changelog/2025-10-23-annotate-compare-view-overview.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2025-10-29-comment-mentions.png": {
+      "content_hash": "sha256:3cb534b2ab23779ef028893335d6aeff36bd03670e2aec60e76c3ca2eff67313",
+      "local_path": "images/changelog/2025-10-29-comment-mentions.png",
+      "source_url": "https://langfuse.com/images/changelog/2025-10-29-comment-mentions.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-02-17-langfuse-cli.jpg": {
+      "content_hash": "sha256:b4837d6f3b4e29c3cf5fb06032c289450d709a12326a2410dc741d2590927d6e",
+      "local_path": "images/changelog/2026-02-17-langfuse-cli.jpg",
+      "source_url": "https://langfuse.com/images/changelog/2026-02-17-langfuse-cli.jpg",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-10-06-organization-usage-breakdown.png": {
+      "content_hash": "sha256:d1a10c26d970e6a844986bbddce4006664ad12da6eec282f30e1c4a3445613dc",
+      "local_path": "images/changelog/2026-10-06-organization-usage-breakdown.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-10-06-organization-usage-breakdown.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-11-03-skill-management-editor.png": {
+      "content_hash": "sha256:39ec2ca584cc705f0eef156a1aa257e9292b1bb950c14cdea9b458c118ce7946",
+      "local_path": "images/changelog/2026-11-03-skill-management-editor.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-11-03-skill-management-editor.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-11-03-skill-management-generation.png": {
+      "content_hash": "sha256:76eed80b9c84ca4a28bd7830ace2d78c43fa8a912926bc74761a3af14146f2d0",
+      "local_path": "images/changelog/2026-11-03-skill-management-generation.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-11-03-skill-management-generation.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-11-03-skill-management-list.png": {
+      "content_hash": "sha256:556413574b28e910c13f538a21e5b36f15210eb83c8b186d91c02970bb2b00bf",
+      "local_path": "images/changelog/2026-11-03-skill-management-list.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-11-03-skill-management-list.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-11-03-skill-management-tool-load.png": {
+      "content_hash": "sha256:f09a91143090f9a8334b9d1b3d10cdec20803d35e4ae9b8f0e19372c2508f205",
+      "local_path": "images/changelog/2026-11-03-skill-management-tool-load.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-11-03-skill-management-tool-load.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-11-03-skill-management-usage.png": {
+      "content_hash": "sha256:6aba6fd9f898cfc10e63495d278acd7d9e8c803cfdd9a594c6b5b7885f799d47",
+      "local_path": "images/changelog/2026-11-03-skill-management-usage.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-11-03-skill-management-usage.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-12-07-ai-gateway-policy-request-options.png": {
+      "content_hash": "sha256:1f90460a0a16dff2f5336bc3f0a4d8621ed6fa50af081ae11fd85d6ff78ebab7",
+      "local_path": "images/changelog/2026-12-07-ai-gateway-policy-request-options.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-12-07-ai-gateway-policy-request-options.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-12-08-ai-gateway-virtual-models.png": {
+      "content_hash": "sha256:8fc08abeeb838873cb6892a0196cf29fa4f6da9a06f822faa76c3eefa9f84c5b",
+      "local_path": "images/changelog/2026-12-08-ai-gateway-virtual-models.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-12-08-ai-gateway-virtual-models.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/changelog/2026-12-09-dashboards-editor.png": {
+      "content_hash": "sha256:867a08b3616752578fbf944ec3c0d2ae33608e8fb1d55c6121b139129fa0159a",
+      "local_path": "images/changelog/2026-12-09-dashboards-editor.png",
+      "source_url": "https://langfuse.com/images/changelog/2026-12-09-dashboards-editor.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/add_multiple_items_to_queue.png": {
+      "content_hash": "sha256:c263b3a25c46a878f71e44af5bdd596643aeb7363fcfe97440df37cb03500c74",
+      "local_path": "images/docs/add_multiple_items_to_queue.png",
+      "source_url": "https://langfuse.com/images/docs/add_multiple_items_to_queue.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/add_to_queue.png": {
+      "content_hash": "sha256:312fe6e2b7f1d78e2a025946e95a2b7332ad8247fa15b235cf632df661832464",
+      "local_path": "images/docs/add_to_queue.png",
+      "source_url": "https://langfuse.com/images/docs/add_to_queue.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/access-policies.png": {
+      "content_hash": "sha256:e364fa327d12292ed27e06a43a473c0df6e9408a087e239716146bb672264c66",
+      "local_path": "images/docs/ai-gateway/access-policies.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/access-policies.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/access-policy-dialog.png": {
+      "content_hash": "sha256:d967db8a051e0b57485a82b76fceb02c06888a4c343d0f00a54dfc4903255a48",
+      "local_path": "images/docs/ai-gateway/access-policy-dialog.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/access-policy-dialog.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/analytics.png": {
+      "content_hash": "sha256:c998af5915bb6f518e477e1bf47b17734f1755f3775861cb9b46517e0ec6c56e",
+      "local_path": "images/docs/ai-gateway/analytics.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/analytics.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/budgets.png": {
+      "content_hash": "sha256:9c8eae0a7b86735a03a801b3b02551cc38cb488f263f1f36d25778141ffaa939",
+      "local_path": "images/docs/ai-gateway/budgets.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/budgets.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/create-key.png": {
+      "content_hash": "sha256:c16ebdb6a95f36ecbb222c0486a0745c4d50b5db422ec99170739b257bfea722",
+      "local_path": "images/docs/ai-gateway/create-key.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/create-key.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/decision-model-guardrail.png": {
+      "content_hash": "sha256:195cb6189d0ec8071724cb115ee202ba83eacaf946b85ec912f7ba883b766b13",
+      "local_path": "images/docs/ai-gateway/decision-model-guardrail.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/decision-model-guardrail.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/guardrails.png": {
+      "content_hash": "sha256:7e38a5b2e1e0f5a1ac61e409ad818911c20d2aa2cf5aab8a6585a69e2bfbd96b",
+      "local_path": "images/docs/ai-gateway/guardrails.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/guardrails.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/models-list.png": {
+      "content_hash": "sha256:02c53e07ef839c550722f1b83c85f2e95c306a746a811f1350e95050a3977a5c",
+      "local_path": "images/docs/ai-gateway/models-list.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/models-list.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/models-manage.png": {
+      "content_hash": "sha256:14d913cd06d6ecf4289a9d42d741957a1e86af22f32d169417a5b58cf5c133c1",
+      "local_path": "images/docs/ai-gateway/models-manage.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/models-manage.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/setup-add-provider-credential.png": {
+      "content_hash": "sha256:287e72389c0e2fb8e5c5ea3dbd1142fcafaa6af693500c5d1c4b3e05508b1356",
+      "local_path": "images/docs/ai-gateway/setup-add-provider-credential.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/setup-add-provider-credential.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/setup-ingestion-mode.png": {
+      "content_hash": "sha256:276114e5f91a322d0ecae0a34e8cb2efbbe155128908eda81c0d858235eeca5e",
+      "local_path": "images/docs/ai-gateway/setup-ingestion-mode.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/setup-ingestion-mode.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/ai-gateway/tracing-session.png": {
+      "content_hash": "sha256:5d18181440192f2b92d08489db766fb16dbb82537c1b011b8ae9fe039a449cb6",
+      "local_path": "images/docs/ai-gateway/tracing-session.png",
+      "source_url": "https://langfuse.com/images/docs/ai-gateway/tracing-session.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/blob-storage.png": {
+      "content_hash": "sha256:f59c4b32a4ce8c16248d1f9a296f6f40c523dd5363074a09736fb052f52bd7e0",
+      "local_path": "images/docs/blob-storage.png",
+      "source_url": "https://langfuse.com/images/docs/blob-storage.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/configure_dataset_run.png": {
+      "content_hash": "sha256:7be4bb9d27331c222437d37639a6afdb3a6d44b09df58afc95d90e3f824aeb7f",
+      "local_path": "images/docs/configure_dataset_run.png",
+      "source_url": "https://langfuse.com/images/docs/configure_dataset_run.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/corrections-diff-view.png": {
+      "content_hash": "sha256:3d242afc7fcb6d4ed634c040a2f05f973c8a85585ad5fac16074e2dd8d622b1f",
+      "local_path": "images/docs/corrections-diff-view.png",
+      "source_url": "https://langfuse.com/images/docs/corrections-diff-view.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/create_dataset.png": {
+      "content_hash": "sha256:d8527e2bdb0da81d19daf5a3a020c7776d1d47961220b8e76926eb074a693d96",
+      "local_path": "images/docs/create_dataset.png",
+      "source_url": "https://langfuse.com/images/docs/create_dataset.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/dataset-delete-items.png": {
+      "content_hash": "sha256:9b65896a70ad46a06d20126b404216d7310c6a38650f0cdf8e9091b18cf12723",
+      "local_path": "images/docs/dataset-delete-items.png",
+      "source_url": "https://langfuse.com/images/docs/dataset-delete-items.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/dataset-versioned-items.png": {
+      "content_hash": "sha256:669d3f475986cb250888ec1a5ab68bae865b2ba1b9f8f5be9e8635977444aaea",
+      "local_path": "images/docs/dataset-versioned-items.png",
+      "source_url": "https://langfuse.com/images/docs/dataset-versioned-items.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/datasets-overview.png": {
+      "content_hash": "sha256:8e40d4f111c69b46503cc4fc716f038cd82fa993c21b5f990484cf40bb809761",
+      "local_path": "images/docs/datasets-overview.png",
+      "source_url": "https://langfuse.com/images/docs/datasets-overview.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/delete-account-settings.png": {
+      "content_hash": "sha256:71e012171f0bbf0afd70cc8091755fdff307539b5c8269c377691b684c950557",
+      "local_path": "images/docs/delete-account-settings.png",
+      "source_url": "https://langfuse.com/images/docs/delete-account-settings.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/delete-filtered-traces.png": {
+      "content_hash": "sha256:0e2071bb7a885d401b2ae55acd7082a22a7170d72026d12fbae5fa84fb23c9f7",
+      "local_path": "images/docs/delete-filtered-traces.png",
+      "source_url": "https://langfuse.com/images/docs/delete-filtered-traces.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/delete-single-trace.png": {
+      "content_hash": "sha256:3a67d94d38ecf7214ecb4449336ecdc6158cd4c85d6e7ec09db3f133835e8449",
+      "local_path": "images/docs/delete-single-trace.png",
+      "source_url": "https://langfuse.com/images/docs/delete-single-trace.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/delete-trace-batch.png": {
+      "content_hash": "sha256:44cd9a7f65404de7bc987bf9b968d2421bbe6f01a8eebfbc6731667e18cc983c",
+      "local_path": "images/docs/delete-trace-batch.png",
+      "source_url": "https://langfuse.com/images/docs/delete-trace-batch.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/attach-evaluator-rule.png": {
+      "content_hash": "sha256:03f83d4e9924ce458301a8a7b979c712c1ed1cf1e455dd89c21cb7a558de2e4d",
+      "local_path": "images/docs/evaluation/attach-evaluator-rule.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/attach-evaluator-rule.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/configure-decision-model-evaluator.png": {
+      "content_hash": "sha256:eeeaeb6361bfb0c11241d4ad8081e80836a255285300242c2531641d3e0e86cd",
+      "local_path": "images/docs/evaluation/configure-decision-model-evaluator.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/configure-decision-model-evaluator.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/create-decision-model-evaluator.png": {
+      "content_hash": "sha256:dc84282f3ba408877ef8a585ce43473f21a0d5334f7c510f17d6d7721f3abecf",
+      "local_path": "images/docs/evaluation/create-decision-model-evaluator.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/create-decision-model-evaluator.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/create-evaluator.png": {
+      "content_hash": "sha256:cc4a3f0f83f4c113d7820152fdb9eaf77f6ebedb077589842901608ee36a5556",
+      "local_path": "images/docs/evaluation/create-evaluator.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/create-evaluator.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/experiments-flow.jpg": {
+      "content_hash": "sha256:f3d2050a2c121617d0269b6eb8cc01e6ac7bbe5115ebbb0165fe349ff8d94b34",
+      "local_path": "images/docs/evaluation/experiments-flow.jpg",
+      "source_url": "https://langfuse.com/images/docs/evaluation/experiments-flow.jpg",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/llm-as-a-judge-multi-thread-mapping.png": {
+      "content_hash": "sha256:c5d7f84408da796b9d31d27a009f391db3f1166aeade86460641607625258fdf",
+      "local_path": "images/docs/evaluation/llm-as-a-judge-multi-thread-mapping.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/llm-as-a-judge-multi-thread-mapping.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/llm-as-a-judge-nested-thread-hidden.png": {
+      "content_hash": "sha256:6f9b7c67dbf0d38d454742ead42f8b75923cbb6e9d9d7122bc56b893dd49560d",
+      "local_path": "images/docs/evaluation/llm-as-a-judge-nested-thread-hidden.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/llm-as-a-judge-nested-thread-hidden.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/test-code-evaluator.png": {
+      "content_hash": "sha256:22d9f1ebaca79c8abf1569aecb9c63fdf1892cfc77678f4638e0c91adc033318",
+      "local_path": "images/docs/evaluation/test-code-evaluator.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/test-code-evaluator.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/evaluation/test-llm-evaluator.png": {
+      "content_hash": "sha256:dda2291020b16e05c1cd3d81b20abae6a7ad033af5bd53181a3a568f37753a2b",
+      "local_path": "images/docs/evaluation/test-llm-evaluator.png",
+      "source_url": "https://langfuse.com/images/docs/evaluation/test-llm-evaluator.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/experiment-comparison-peek-view.png": {
+      "content_hash": "sha256:5e53fcdc2b944052d0e94f863011daece712315f0c95859f921e12a7b702a872",
+      "local_path": "images/docs/experiment-comparison-peek-view.png",
+      "source_url": "https://langfuse.com/images/docs/experiment-comparison-peek-view.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/experiment-comparison-selection.png": {
+      "content_hash": "sha256:df103d1eff3ebdb61391f9d274feac6681ce40993d439f5470539c4e42410a58",
+      "local_path": "images/docs/experiment-comparison-selection.png",
+      "source_url": "https://langfuse.com/images/docs/experiment-comparison-selection.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-agent-collapsed-generation.png": {
+      "content_hash": "sha256:140ac4ac4857e7db2f71e0b5fe7882f3e2b46d5d8581816f2ff45be5addb9c2b",
+      "local_path": "images/docs/faq/good-trace-agent-collapsed-generation.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-agent-collapsed-generation.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-agent-graph.png": {
+      "content_hash": "sha256:22454d31bda41bd8c66954c852d35214594f3700a6b24822aa27f59f1acdea17",
+      "local_path": "images/docs/faq/good-trace-agent-graph.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-agent-graph.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-agent-interleaved-generations.png": {
+      "content_hash": "sha256:61e0e06183a61be6d5de021451a87146309e55c82a3971811ecf8d892992c7f2",
+      "local_path": "images/docs/faq/good-trace-agent-interleaved-generations.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-agent-interleaved-generations.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-generation-attributes.png": {
+      "content_hash": "sha256:ab19c596259e2f709ec431b280c13d200e0474194937189edfcaa7496262c1e1",
+      "local_path": "images/docs/faq/good-trace-generation-attributes.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-generation-attributes.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-noisy-spans.png": {
+      "content_hash": "sha256:eaa1b7294124073681bb6b43a22681b5581f1ba1173c58cc421e9f99ee6ae1c1",
+      "local_path": "images/docs/faq/good-trace-noisy-spans.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-noisy-spans.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-sessions-view.png": {
+      "content_hash": "sha256:e683a15a61432d0de8c1e38e5b3db7e5b24f49bdd24280c3b81927bdb21ab642",
+      "local_path": "images/docs/faq/good-trace-sessions-view.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-sessions-view.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-tracing-table-io.png": {
+      "content_hash": "sha256:b613e27f1939e8b036e0afda200f97b76bd5b5a18f0ef47d183ef9207c1f09b9",
+      "local_path": "images/docs/faq/good-trace-tracing-table-io.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-tracing-table-io.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/faq/good-trace-tree.png": {
+      "content_hash": "sha256:345fed15bb29a500a626589a1baa3c7e33cd64e04ccc5134e95f95ea90f5f8bf",
+      "local_path": "images/docs/faq/good-trace-tree.png",
+      "source_url": "https://langfuse.com/images/docs/faq/good-trace-tree.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/llm-analytics.png": {
+      "content_hash": "sha256:ef74b2893ec8ff29c82f8c8d3bb56286519c40907eb6c860cef19bcd0cfcb3f0",
+      "local_path": "images/docs/llm-analytics.png",
+      "source_url": "https://langfuse.com/images/docs/llm-analytics.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/llm-as-a-judge/observation-backfill.png": {
+      "content_hash": "sha256:92e98beb055758b416456a341ca1650258506dd1a37bfb9fb41368c920722b06",
+      "local_path": "images/docs/llm-as-a-judge/observation-backfill.png",
+      "source_url": "https://langfuse.com/images/docs/llm-as-a-judge/observation-backfill.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/llm-connection-provider-options.png": {
+      "content_hash": "sha256:9a528b010593f8c749b31688f113cb095f6b63ceabdf0ec6c1a288297724cde6",
+      "local_path": "images/docs/llm-connection-provider-options.png",
+      "source_url": "https://langfuse.com/images/docs/llm-connection-provider-options.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/mcp-server-trace.png": {
+      "content_hash": "sha256:764bcc439b8492356da8c442374a2707e21037b2f01a986a196da217cb27ae22",
+      "local_path": "images/docs/mcp-server-trace.png",
+      "source_url": "https://langfuse.com/images/docs/mcp-server-trace.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/monitors-list.png": {
+      "content_hash": "sha256:a542b76d0826b83b7d3e47595d8e1fe2245effb3b47ffdb5e37e71ebc29a7583",
+      "local_path": "images/docs/monitors-list.png",
+      "source_url": "https://langfuse.com/images/docs/monitors-list.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/multi-modal-trace-attachment.png": {
+      "content_hash": "sha256:4fd62d9e15293d3aa348eb930536be3470053284445b09ad8bd0e136772b3c8f",
+      "local_path": "images/docs/multi-modal-trace-attachment.png",
+      "source_url": "https://langfuse.com/images/docs/multi-modal-trace-attachment.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/multi-modal-trace-audio.png": {
+      "content_hash": "sha256:3b6bfefb7aa6452a40abef1b339743076a8a92ee0458e57b1aea2b59ee09a1a2",
+      "local_path": "images/docs/multi-modal-trace-audio.png",
+      "source_url": "https://langfuse.com/images/docs/multi-modal-trace-audio.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/multi-modal-trace-image.png": {
+      "content_hash": "sha256:c96ecb175c7e28f9322d62a573b69115bd0074dae882ab458d097936aee05731",
+      "local_path": "images/docs/multi-modal-trace-image.png",
+      "source_url": "https://langfuse.com/images/docs/multi-modal-trace-image.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/navigate-to-dataset.png": {
+      "content_hash": "sha256:aa1a0972dce3fc6cd3c42e1332c7f7e337d798eb42760a758fdd6ece2712c378",
+      "local_path": "images/docs/navigate-to-dataset.png",
+      "source_url": "https://langfuse.com/images/docs/navigate-to-dataset.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/first-trace-python.png": {
+      "content_hash": "sha256:75cf10aaa6e242f817fc3a7cbbdf9fa821c1f9596a2d6288704b98aa850a55d5",
+      "local_path": "images/docs/observability/first-trace-python.png",
+      "source_url": "https://langfuse.com/images/docs/observability/first-trace-python.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/first-trace.png": {
+      "content_hash": "sha256:40b728c4291aa2edae9e7b6ac63efa7f52ae19017099fd592f98f600e8f393b5",
+      "local_path": "images/docs/observability/first-trace.png",
+      "source_url": "https://langfuse.com/images/docs/observability/first-trace.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/llm-as-a-judge-feedback.png": {
+      "content_hash": "sha256:6ad009ea97d68de64dd505c0383a7b20617f05bd7835aa0d3feab9f2acdb9983",
+      "local_path": "images/docs/observability/llm-as-a-judge-feedback.png",
+      "source_url": "https://langfuse.com/images/docs/observability/llm-as-a-judge-feedback.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/messages-view-multi-thread.png": {
+      "content_hash": "sha256:8047d86d7b880848d30ac21725fac9ea0a0d87b5e9ff1445f23ed84a2ba49d6f",
+      "local_path": "images/docs/observability/messages-view-multi-thread.png",
+      "source_url": "https://langfuse.com/images/docs/observability/messages-view-multi-thread.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/messages-view-single-thread.png": {
+      "content_hash": "sha256:4e18fb02cff00000b402487c420077447cf8af347a573bcbf0b1d54d33ab8dcc",
+      "local_path": "images/docs/observability/messages-view-single-thread.png",
+      "source_url": "https://langfuse.com/images/docs/observability/messages-view-single-thread.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/user-feedback-example.png": {
+      "content_hash": "sha256:b725c2794122124c26446946abc8684fed551dc6fb483b2c909a145e80ff47fd",
+      "local_path": "images/docs/observability/user-feedback-example.png",
+      "source_url": "https://langfuse.com/images/docs/observability/user-feedback-example.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/observability/user-feedback-score.png": {
+      "content_hash": "sha256:36cfab698e394d9762585eb02218ae766a049a95b43d25ad606837e8d634055a",
+      "local_path": "images/docs/observability/user-feedback-score.png",
+      "source_url": "https://langfuse.com/images/docs/observability/user-feedback-score.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/playground-model-selection.png": {
+      "content_hash": "sha256:e16066ee42790e20996da70354f3dc5e2aea88c261fb91eb9d42c51bb9b69e6d",
+      "local_path": "images/docs/playground-model-selection.png",
+      "source_url": "https://langfuse.com/images/docs/playground-model-selection.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/playground-overview.png": {
+      "content_hash": "sha256:f2d7780e1d234d84b8613ade61904bc2080d30a7945a7876e9e3d91a6502dc83",
+      "local_path": "images/docs/playground-overview.png",
+      "source_url": "https://langfuse.com/images/docs/playground-overview.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/playground-variables.png": {
+      "content_hash": "sha256:3c61c75db21dd6492665ad072b73b005b1ee70a3d677167b21ca5cd0d74b3a28",
+      "local_path": "images/docs/playground-variables.png",
+      "source_url": "https://langfuse.com/images/docs/playground-variables.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/prompt-management-config.png": {
+      "content_hash": "sha256:8e6ee8ed424fe5288d5e7398cc6d3875419e16f4df6c82b1de39355446b63664",
+      "local_path": "images/docs/prompt-management-config.png",
+      "source_url": "https://langfuse.com/images/docs/prompt-management-config.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/prompt-management.png": {
+      "content_hash": "sha256:fb6f2a779c462e9e8f311007ba1a0e6890a886417670752914d617c7273e23cc",
+      "local_path": "images/docs/prompt-management.png",
+      "source_url": "https://langfuse.com/images/docs/prompt-management.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/prompt-performance-chart.png": {
+      "content_hash": "sha256:4b83120ebceccb9013366260b50b4c13e58ba7e98bcc62ab381414798a6a6a83",
+      "local_path": "images/docs/prompt-performance-chart.png",
+      "source_url": "https://langfuse.com/images/docs/prompt-performance-chart.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/prompt-placeholder.png": {
+      "content_hash": "sha256:1115a6809838e42c42681c1fbb8a86b40e67ba5dded24a7ce9705ef20c3f5cec",
+      "local_path": "images/docs/prompt-placeholder.png",
+      "source_url": "https://langfuse.com/images/docs/prompt-placeholder.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/score-analytics-boolean-compare.png": {
+      "content_hash": "sha256:19e0a957cfe651a0f539a145c06086cf9cb0db21decd02c6c766285de1ed8021",
+      "local_path": "images/docs/score-analytics-boolean-compare.png",
+      "source_url": "https://langfuse.com/images/docs/score-analytics-boolean-compare.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/score-analytics-boolean-single.png": {
+      "content_hash": "sha256:23c59591c7ed2fe01361106a1531cdd17e38dd90592c9f26393b70d9f4be6939",
+      "local_path": "images/docs/score-analytics-boolean-single.png",
+      "source_url": "https://langfuse.com/images/docs/score-analytics-boolean-single.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/scores_comment.png": {
+      "content_hash": "sha256:c3518a035acd6f6fbda5b8941dd50c60a071de2f6d5a28e3f00bf7a8b9459ad2",
+      "local_path": "images/docs/scores_comment.png",
+      "source_url": "https://langfuse.com/images/docs/scores_comment.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/see_created_scores.png": {
+      "content_hash": "sha256:3d9e8154f9774babb4190c653dc2e8f87d988aea2a38a6ec3c6c3b687a6034ec",
+      "local_path": "images/docs/see_created_scores.png",
+      "source_url": "https://langfuse.com/images/docs/see_created_scores.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/select_score_configs.png": {
+      "content_hash": "sha256:cbc4226b3d83a364fb35b9fc64dfe8c8f9435df32dd110a17104cda741eedcd9",
+      "local_path": "images/docs/select_score_configs.png",
+      "source_url": "https://langfuse.com/images/docs/select_score_configs.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/session.png": {
+      "content_hash": "sha256:1e5bdc701b75fd138649dc57ad7357f5b4cb805363ef4b729f822d61152e01f7",
+      "local_path": "images/docs/session.png",
+      "source_url": "https://langfuse.com/images/docs/session.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/set_score_values.png": {
+      "content_hash": "sha256:33d9eb90afb5410cae2f066ab213791444cab6fd41d813b879c0785ed29b8900",
+      "local_path": "images/docs/set_score_values.png",
+      "source_url": "https://langfuse.com/images/docs/set_score_values.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/slack/slack-connection-auth-init.png": {
+      "content_hash": "sha256:3e74648e4f47a355d40f11a805a348ee8c9aa69929eb383f60c2e1346cb8250e",
+      "local_path": "images/docs/slack/slack-connection-auth-init.png",
+      "source_url": "https://langfuse.com/images/docs/slack/slack-connection-auth-init.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/slack/slack-connection-channel-select.png": {
+      "content_hash": "sha256:446bfbd9ce777f828a8a062e16db451b0a81d7be49fd290930b5b05df63beaf7",
+      "local_path": "images/docs/slack/slack-connection-channel-select.png",
+      "source_url": "https://langfuse.com/images/docs/slack/slack-connection-channel-select.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/slack/slack-prompt-message.png": {
+      "content_hash": "sha256:40dde5d4bcbd84ed10877a6d1d8c563c5f24ab6496eec57f629ad101fc3405a2",
+      "local_path": "images/docs/slack/slack-prompt-message.png",
+      "source_url": "https://langfuse.com/images/docs/slack/slack-prompt-message.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/spend-alerts.png": {
+      "content_hash": "sha256:4a8190f8879d0fd3ce38ff0071cb35bfa8c0c27a2d57ce8eef81f010062a3e71",
+      "local_path": "images/docs/spend-alerts.png",
+      "source_url": "https://langfuse.com/images/docs/spend-alerts.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/tags-traces-table.png": {
+      "content_hash": "sha256:2b5eea8cb4adaed464a891ff09813933d26738e66e0bb7d144fb09491144b52d",
+      "local_path": "images/docs/tags-traces-table.png",
+      "source_url": "https://langfuse.com/images/docs/tags-traces-table.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trace-log-level.png": {
+      "content_hash": "sha256:858e9ca19a8ce298c051d4d4b66ac9200879fd6020e77da21233008a19eff035",
+      "local_path": "images/docs/trace-log-level.png",
+      "source_url": "https://langfuse.com/images/docs/trace-log-level.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/tracing-overview.png": {
+      "content_hash": "sha256:9d1d0683b22ca1e25667daeb613e5631354a046bbc8fb38989b7aed29d3c6fea",
+      "local_path": "images/docs/tracing-overview.png",
+      "source_url": "https://langfuse.com/images/docs/tracing-overview.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trigger-process-2.png": {
+      "content_hash": "sha256:ba466ca35d6a79e777ea317f6d60eaa9a7a346cc98deedc4106bd89f4e901305",
+      "local_path": "images/docs/trigger-process-2.png",
+      "source_url": "https://langfuse.com/images/docs/trigger-process-2.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trigger-process.png": {
+      "content_hash": "sha256:321b0608c36f26b42571b2944e51f9f886cc0a032cca96b65a5ade2bdc3e1dd7",
+      "local_path": "images/docs/trigger-process.png",
+      "source_url": "https://langfuse.com/images/docs/trigger-process.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trigger-remote-experiment-1.png": {
+      "content_hash": "sha256:d73a71de8510f126dd760df4ce12983719738a155c2e081806916d1ea3b4ca9f",
+      "local_path": "images/docs/trigger-remote-experiment-1.png",
+      "source_url": "https://langfuse.com/images/docs/trigger-remote-experiment-1.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trigger-remote-experiment-2.png": {
+      "content_hash": "sha256:0b7e8b993be03a622f24c1c7dad81b5fe1f47d64ad2f82ab036acadf8318d2ea",
+      "local_path": "images/docs/trigger-remote-experiment-2.png",
+      "source_url": "https://langfuse.com/images/docs/trigger-remote-experiment-2.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trigger-remote-experiment-3.png": {
+      "content_hash": "sha256:c93d512fba569690622cbed8e2aa9a0097183b1cc14abeb41f847a72e33929cc",
+      "local_path": "images/docs/trigger-remote-experiment-3.png",
+      "source_url": "https://langfuse.com/images/docs/trigger-remote-experiment-3.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/trigger_annotation.png": {
+      "content_hash": "sha256:67bb329b3baf08ab6e0e4c8eb9940de965fc711f11b3c49766a76e5647ebeed4",
+      "local_path": "images/docs/trigger_annotation.png",
+      "source_url": "https://langfuse.com/images/docs/trigger_annotation.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/version-attribute.png": {
+      "content_hash": "sha256:f8555c129a4962ad313cfd098c2e41490fab7c55a5c0d5bf55fe360e02428976",
+      "local_path": "images/docs/version-attribute.png",
+      "source_url": "https://langfuse.com/images/docs/version-attribute.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/webhook-action.png": {
+      "content_hash": "sha256:adacac6362d5950f2d88752f203f2e9701a409c357c6c6186651189037429e41",
+      "local_path": "images/docs/webhook-action.png",
+      "source_url": "https://langfuse.com/images/docs/webhook-action.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/webhook-create.png": {
+      "content_hash": "sha256:af0e3a022df2af5f587638ee1b743b11a884d94e53803d40c5b6937902baf468",
+      "local_path": "images/docs/webhook-create.png",
+      "source_url": "https://langfuse.com/images/docs/webhook-create.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/webhook-navigation.png": {
+      "content_hash": "sha256:adbcc88513900f6c20e21b272f7b1ebd7d1c60d0483f1b0bf52be7455187169a",
+      "local_path": "images/docs/webhook-navigation.png",
+      "source_url": "https://langfuse.com/images/docs/webhook-navigation.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/docs/webhook-trigger.png": {
+      "content_hash": "sha256:0fd2840438b4f0f0adbaf5cb56806f2dc0936d0916ea977b5a25be12cce9241e",
+      "local_path": "images/docs/webhook-trigger.png",
+      "source_url": "https://langfuse.com/images/docs/webhook-trigger.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "images/security/sso-signin.png": {
+      "content_hash": "sha256:a85c93041ad43f31a20613196ce8d1843a4ae38e619b369c347f2c265fe1e513",
+      "local_path": "images/security/sso-signin.png",
+      "source_url": "https://langfuse.com/images/security/sso-signin.png",
+      "updated_at": "2026-12-13T07:32:46Z"
+    }
+  },
+  "coverage": {
+    "captured": 135,
+    "complete": true,
+    "discovered": 135,
+    "excluded": [
+      {
+        "reason": "Redirects to https://langfuse.com/changelog/2026-08-17-langfuse-v4",
+        "url": "https://langfuse.com/docs/v4"
+      }
+    ],
+    "failed": []
+  },
+  "created_at": "2026-12-13T07:32:46Z",
+  "documents": {
+    "administration/access-control-rbac.md": {
+      "content_hash": "sha256:3b9e3b806bed3287015bdafc6dd6d8c5490b3ec865141b54aaca60e5099fe771",
+      "keywords": [
+        "Access Control (RBAC)",
+        "Administration",
+        "rbac"
+      ],
+      "local_path": "administration/access-control-rbac.md",
+      "source_path": "/docs/administration/rbac",
+      "source_url": "https://langfuse.com/docs/administration/rbac",
+      "summary": "Langfuse offers extensive RBAC capabilities to manage project sharing and permissions across different organizations and projects.",
+      "title": "Access Control (RBAC)",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/audit-logs.md": {
+      "content_hash": "sha256:55146042bd1316ac617e4faa0178fb8a6169db516e0a539711ec77df741093be",
+      "keywords": [
+        "Administration",
+        "Audit Logs",
+        "audit-logs"
+      ],
+      "local_path": "administration/audit-logs.md",
+      "source_path": "/docs/administration/audit-logs",
+      "source_url": "https://langfuse.com/docs/administration/audit-logs",
+      "summary": "Comprehensive audit logging in Langfuse tracks all system activities with detailed state capture and user attribution, and can record who read traces, observations, scores, sessions and experiments, for enterprise security and compliance requirements.",
+      "title": "Audit Logs",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/authentication-and-sso.md": {
+      "content_hash": "sha256:5dbc1fafcfd40922b6012b25efd0194d5de40be349dfa89cc288a0d7b5007782",
+      "keywords": [
+        "Administration",
+        "Authentication & SSO",
+        "authentication-and-sso"
+      ],
+      "local_path": "administration/authentication-and-sso.md",
+      "source_path": "/docs/administration/authentication-and-sso",
+      "source_url": "https://langfuse.com/docs/administration/authentication-and-sso",
+      "summary": "Overview of Single Sign-On (SSO) methods in Langfuse",
+      "title": "Authentication & SSO",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/billable-units.md": {
+      "content_hash": "sha256:77fcdb1f2a8197be6db163506040bb2ee5f581786b56a5be102b1e36ca55d212",
+      "keywords": [
+        "Administration",
+        "Billable Units",
+        "billable-units"
+      ],
+      "local_path": "administration/billable-units.md",
+      "source_path": "/docs/administration/billable-units",
+      "source_url": "https://langfuse.com/docs/administration/billable-units",
+      "summary": "Learn how billable units are calculated and monitor usage across your organization and within individual projects.",
+      "title": "Billable Units",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/data-deletion.md": {
+      "content_hash": "sha256:d9f3cc3e4dab6b07ac5d0fd3018663b53cd8b0c8cb876f5ed651468bdaadfbba",
+      "keywords": [
+        "Administration",
+        "Data Deletion",
+        "data-deletion"
+      ],
+      "local_path": "administration/data-deletion.md",
+      "source_path": "/docs/administration/data-deletion",
+      "source_url": "https://langfuse.com/docs/administration/data-deletion",
+      "summary": "Delete data from Langfuse",
+      "title": "Data Deletion",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/data-retention.md": {
+      "content_hash": "sha256:82ff77b61b1c0278f1d392ba18012c2d09b8d7949169b6bae53e78b029cd823d",
+      "keywords": [
+        "Administration",
+        "Data Retention",
+        "data-retention"
+      ],
+      "local_path": "administration/data-retention.md",
+      "source_path": "/docs/administration/data-retention",
+      "source_url": "https://langfuse.com/docs/administration/data-retention",
+      "summary": "Configure project data retention and understand what happens to traces, Halo conversations, audit logs, dataset items, experiment results, and media.",
+      "title": "Data Retention",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/llm-connections.md": {
+      "content_hash": "sha256:4ebfce40402676e266252762290d61070d1f3295a1abdb5a6e82e42733ba9b8c",
+      "keywords": [
+        "Administration",
+        "LLM Connections",
+        "llm-connection"
+      ],
+      "local_path": "administration/llm-connections.md",
+      "source_path": "/docs/administration/llm-connection",
+      "source_url": "https://langfuse.com/docs/administration/llm-connection",
+      "summary": "Configure model provider connections for the Playground, LLM-as-a-Judge evaluations, and Topics.",
+      "title": "LLM Connections",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/scim-and-org-api.md": {
+      "content_hash": "sha256:5a7af9a08b1e443e50e57805d63790c2777fb4a5146812f778d86992a096d7bd",
+      "keywords": [
+        "Administration",
+        "SCIM and Org API",
+        "scim-and-org-api"
+      ],
+      "local_path": "administration/scim-and-org-api.md",
+      "source_path": "/docs/administration/scim-and-org-api",
+      "source_url": "https://langfuse.com/docs/administration/scim-and-org-api",
+      "summary": "Langfuse is open and meant to be extended via custom workflows and integrations. You can use these endpoints to automate project and user management on your Langfuse organization.",
+      "title": "SCIM and Org API",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/spend-alerts.md": {
+      "content_hash": "sha256:798d4908bf191a841c6f3b4a4e99483ef10e37c445ffd5398c8201a3da95a5a5",
+      "keywords": [
+        "Administration",
+        "Spend Alerts",
+        "spend-alerts"
+      ],
+      "local_path": "administration/spend-alerts.md",
+      "source_path": "/docs/administration/spend-alerts",
+      "source_url": "https://langfuse.com/docs/administration/spend-alerts",
+      "summary": "Get notified when your organization's spend exceeds predefined monetary thresholds to better manage your Langfuse Cloud costs.",
+      "title": "Spend Alerts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "administration/troubleshooting-and-faq.md": {
+      "content_hash": "sha256:72398ee9dc485992227b3de1b9850688568bb27bee330c52ed1302635bcb5181",
+      "keywords": [
+        "Administration",
+        "Troubleshooting and FAQ",
+        "troubleshooting-and-faq"
+      ],
+      "local_path": "administration/troubleshooting-and-faq.md",
+      "source_path": "/docs/administration/troubleshooting-and-faq",
+      "source_url": "https://langfuse.com/docs/administration/troubleshooting-and-faq",
+      "summary": "Troubleshooting and FAQ for administering Langfuse.",
+      "title": "Troubleshooting and FAQ",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/concepts.md": {
+      "content_hash": "sha256:3fdb5a2fcf3198b036ff6b3f3261794ef079e6cae00a5487957e870d48189c7a",
+      "keywords": [
+        "AI Gateway",
+        "Concepts",
+        "concepts"
+      ],
+      "local_path": "ai-gateway/concepts.md",
+      "source_path": "/docs/gateway/concepts",
+      "source_url": "https://langfuse.com/docs/gateway/concepts",
+      "summary": "How the Langfuse AI Gateway routes model calls, which keys and connections are involved, and how each call becomes a Langfuse trace.",
+      "title": "Concepts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/analytics.md": {
+      "content_hash": "sha256:8fdaf505d9c255566cb600d71123ce4f4871ff3615fc1528fa57f23f7f260104",
+      "keywords": [
+        "AI Gateway",
+        "Analytics",
+        "Features",
+        "analytics"
+      ],
+      "local_path": "ai-gateway/features/analytics.md",
+      "source_path": "/docs/gateway/features/analytics",
+      "source_url": "https://langfuse.com/docs/gateway/features/analytics",
+      "summary": "Track cost, requests, and tokens of the Langfuse AI Gateway per user, API key, and model, and build your own dashboards in the gateway's ingestion project.",
+      "title": "Analytics",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/authentication.md": {
+      "content_hash": "sha256:49e0971d8a8f9ca49e1abb6617ecd1d861bbe8eb23342dab8ef379b5f571212a",
+      "keywords": [
+        "AI Gateway",
+        "Authentication",
+        "Features",
+        "api-keys"
+      ],
+      "local_path": "ai-gateway/features/authentication.md",
+      "source_path": "/docs/gateway/features/api-keys",
+      "source_url": "https://langfuse.com/docs/gateway/features/api-keys",
+      "summary": "Gateway API keys authenticate clients to the Langfuse AI Gateway. User keys vs. service account keys, who can create them, and how they set the trace user.",
+      "title": "Authentication",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/budgets.md": {
+      "content_hash": "sha256:f7a7441882ffeab8a1151a067c1ed83714dd5df648806ee0fec8a58f7175865e",
+      "keywords": [
+        "AI Gateway",
+        "Budgets",
+        "Features",
+        "budgets"
+      ],
+      "local_path": "ai-gateway/features/budgets.md",
+      "source_path": "/docs/gateway/features/budgets",
+      "source_url": "https://langfuse.com/docs/gateway/features/budgets",
+      "summary": "Cap what each gateway key, user, group, and the whole organization can spend on the Langfuse AI Gateway. Requests are rejected once a budget is reached.",
+      "title": "Budgets",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/guardrails.md": {
+      "content_hash": "sha256:abab9a06970274993cb0b9546c581a1946a15568addef8758ff885198d03bbab",
+      "keywords": [
+        "AI Gateway",
+        "Features",
+        "Guardrails",
+        "guardrails"
+      ],
+      "local_path": "ai-gateway/features/guardrails.md",
+      "source_path": "/docs/gateway/features/guardrails",
+      "source_url": "https://langfuse.com/docs/gateway/features/guardrails",
+      "summary": "Block, redact, or log PII, secrets, prompt injection, and harmful content with built-in rules, external providers, or decision models across AI Gateway requests and responses.",
+      "title": "Guardrails",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/models-and-providers.md": {
+      "content_hash": "sha256:a7dc439b6258e70938dc8dc4297b055ec9791e503dd8478ce02b059acf5cf65f",
+      "keywords": [
+        "AI Gateway",
+        "Features",
+        "Models and providers",
+        "models"
+      ],
+      "local_path": "ai-gateway/features/models-and-providers.md",
+      "source_path": "/docs/gateway/features/models",
+      "source_url": "https://langfuse.com/docs/gateway/features/models",
+      "summary": "See which models the Langfuse AI Gateway can call, control model access with policies, and choose the right model ID for your client.",
+      "title": "Models and providers",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/rest-api.md": {
+      "content_hash": "sha256:68f671ea20c802a8793d3be2625d93cfcd53f0488efa4b97dc724f7ef97e07d3",
+      "keywords": [
+        "AI Gateway",
+        "Features",
+        "REST API",
+        "rest-api"
+      ],
+      "local_path": "ai-gateway/features/rest-api.md",
+      "source_path": "/docs/gateway/features/rest-api",
+      "source_url": "https://langfuse.com/docs/gateway/features/rest-api",
+      "summary": "Base URLs, authentication, and endpoints of the Langfuse AI Gateway: models, Responses, Chat Completions, Decisions, Embeddings, and Anthropic Messages.",
+      "title": "REST API",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/tracing.md": {
+      "content_hash": "sha256:29087882bde5d25cfa1e18b03849b899fc3f3cb9333cc6e697a22264b167efb5",
+      "keywords": [
+        "AI Gateway",
+        "Features",
+        "Tracing",
+        "tracing"
+      ],
+      "local_path": "ai-gateway/features/tracing.md",
+      "source_path": "/docs/gateway/features/tracing",
+      "source_url": "https://langfuse.com/docs/gateway/features/tracing",
+      "summary": "What the Langfuse AI Gateway records for each model call, the FULL and USAGE ingestion modes, where traces are stored, and headers that enrich them.",
+      "title": "Tracing",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/features/virtual-models.md": {
+      "content_hash": "sha256:7379427965fc32641fd06c5fbd4e77228d911f3814715f44aaf9dc72b8fef996",
+      "keywords": [
+        "AI Gateway",
+        "Features",
+        "Virtual models",
+        "virtual-models"
+      ],
+      "local_path": "ai-gateway/features/virtual-models.md",
+      "source_path": "/docs/gateway/features/virtual-models",
+      "source_url": "https://langfuse.com/docs/gateway/features/virtual-models",
+      "summary": "Route one AI Gateway model name across multiple connections and providers with weighted load balancing and ordered fallback steps.",
+      "title": "Virtual models",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/get-started/send-your-first-request.md": {
+      "content_hash": "sha256:a038e64523015a65cace64ff6b02ed7ad905e862d34b18597a34dfe0f0be9ac1",
+      "keywords": [
+        "AI Gateway",
+        "Get Started",
+        "Send your first request",
+        "first-request"
+      ],
+      "local_path": "ai-gateway/get-started/send-your-first-request.md",
+      "source_path": "/docs/gateway/get-started/first-request",
+      "source_url": "https://langfuse.com/docs/gateway/get-started/first-request",
+      "summary": "Create a personal gateway API key, connect your coding agent, SDK, or app to the Langfuse AI Gateway, and see your first trace.",
+      "title": "Send your first request",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/get-started/set-up-gateway-as-an-admin.md": {
+      "content_hash": "sha256:67037b56932850418ec111d9be1e1ad616169bd03c2447def561fddd06df2e33",
+      "keywords": [
+        "AI Gateway",
+        "Get Started",
+        "Set up Gateway as an admin",
+        "admin-setup"
+      ],
+      "local_path": "ai-gateway/get-started/set-up-gateway-as-an-admin.md",
+      "source_path": "/docs/gateway/get-started/admin-setup",
+      "source_url": "https://langfuse.com/docs/gateway/get-started/admin-setup",
+      "summary": "Set up the Langfuse AI Gateway for an organization: pick the ingestion project and mode, add provider connections and models, and give your team access.",
+      "title": "Set up Gateway as an admin",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/overview.md": {
+      "content_hash": "sha256:3dd623122bff96719c94e39084b0110b40b47baec08ebb8c8551628bdb538f21",
+      "keywords": [
+        "AI Gateway",
+        "Overview",
+        "overview"
+      ],
+      "local_path": "ai-gateway/overview.md",
+      "source_path": "/docs/gateway/overview",
+      "source_url": "https://langfuse.com/docs/gateway/overview",
+      "summary": "Send OpenAI and Anthropic API calls through Langfuse to trace every model call, keep provider keys in one place, and track cost, with no SDK or code changes.",
+      "title": "Langfuse AI Gateway overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ai-gateway/troubleshooting-and-faq.md": {
+      "content_hash": "sha256:5d13b542945fdce59931eb748206d77940163f53f180fd5f333cfa32670c6460",
+      "keywords": [
+        "AI Gateway",
+        "Troubleshooting and FAQ",
+        "troubleshooting-and-faq"
+      ],
+      "local_path": "ai-gateway/troubleshooting-and-faq.md",
+      "source_path": "/docs/gateway/troubleshooting-and-faq",
+      "source_url": "https://langfuse.com/docs/gateway/troubleshooting-and-faq",
+      "summary": "Fix common Langfuse AI Gateway errors and review known limitations.",
+      "title": "Troubleshooting and FAQ",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/agent-skill.md": {
+      "content_hash": "sha256:1f9be1abc310c0423fed24757ab166fa25ea381359f398adb54776477983082f",
+      "keywords": [
+        "API & Data Platform",
+        "Agent Skill",
+        "Features",
+        "agent-skill"
+      ],
+      "local_path": "api-and-data-platform/features/agent-skill.md",
+      "source_path": "/docs/api-and-data-platform/features/agent-skill",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/agent-skill",
+      "summary": "Install the Langfuse agent skill to give your coding agent access to Langfuse tracing, prompt management, datasets, and documentation — right from the editor.",
+      "title": "Agent Skill",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/cli.md": {
+      "content_hash": "sha256:346f78dcee83bc3e5d287691b92bf89f560c8f1b227ca2a13af7b29651c00242",
+      "keywords": [
+        "API & Data Platform",
+        "CLI",
+        "Features",
+        "cli"
+      ],
+      "local_path": "api-and-data-platform/features/cli.md",
+      "source_path": "/docs/api-and-data-platform/features/cli",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/cli",
+      "summary": "Interact with the full Langfuse API from the command line. Built for AI agents and power users.",
+      "title": "CLI",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/export-from-ui.md": {
+      "content_hash": "sha256:55faa3a840aacdbb5d9b446f5c9bda8b4eb5d1659d69786d6e5883562abeb58d",
+      "keywords": [
+        "API & Data Platform",
+        "Export from UI",
+        "Features",
+        "export-from-ui"
+      ],
+      "local_path": "api-and-data-platform/features/export-from-ui.md",
+      "source_path": "/docs/api-and-data-platform/features/export-from-ui",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/export-from-ui",
+      "summary": "Export your Langfuse observability data from the UI for analysis, fine-tuning, and integration with external tools.",
+      "title": "Export from UI",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/export-to-blob-storage.md": {
+      "content_hash": "sha256:8be9c6d5bce73776c1c15ebd17a1f1d697e4848563d518b5d07d68b7354f98b2",
+      "keywords": [
+        "API & Data Platform",
+        "Export to Blob Storage",
+        "Features",
+        "export-to-blob-storage"
+      ],
+      "local_path": "api-and-data-platform/features/export-to-blob-storage.md",
+      "source_path": "/docs/api-and-data-platform/features/export-to-blob-storage",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/export-to-blob-storage",
+      "summary": "Export enriched observations, scores, and legacy traces and observations to Blob Storage, e.g. S3, GCS, or Azure Blob Storage.",
+      "title": "Export to blob storage",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/halo.md": {
+      "content_hash": "sha256:fa7739c5816156a02923c4f918b20713a03b7cd4df5c43f8b1681215d3b36fc3",
+      "keywords": [
+        "API & Data Platform",
+        "Features",
+        "Halo",
+        "halo"
+      ],
+      "local_path": "api-and-data-platform/features/halo.md",
+      "source_path": "/docs/api-and-data-platform/features/halo",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/halo",
+      "summary": "Use the same Langfuse project tools as external coding agents, directly from the Langfuse UI.",
+      "title": "Halo",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/mcp-server.md": {
+      "content_hash": "sha256:1fc8c295504aa994285cb2a7e9b0a15209857d14d858d9ea8cc089432f0c6482",
+      "keywords": [
+        "API & Data Platform",
+        "Features",
+        "MCP Server",
+        "mcp-server"
+      ],
+      "local_path": "api-and-data-platform/features/mcp-server.md",
+      "source_path": "/docs/api-and-data-platform/features/mcp-server",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/mcp-server",
+      "summary": "The Langfuse MCP server gives AI agents read and write access to evaluators, scores, datasets, experiments, prompts, traces and metrics in a Langfuse project.",
+      "title": "Langfuse MCP server",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/public-api.md": {
+      "content_hash": "sha256:62d10e99bbf054bacaf8a3aa6305447ed6b97b1d476ff400cab60885130a75fd",
+      "keywords": [
+        "API & Data Platform",
+        "Features",
+        "Public API",
+        "public-api"
+      ],
+      "local_path": "api-and-data-platform/features/public-api.md",
+      "source_path": "/docs/api-and-data-platform/features/public-api",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/public-api",
+      "summary": "All Langfuse data and features are available via the API. Follow this guide to authenticate, ingest traces, and retrieve observations, scores, and experiments.",
+      "title": "Public API",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/features/query-via-sdks.md": {
+      "content_hash": "sha256:c2f1bdd823accaed73b6f81260e4ca4c4fe8437623a68b1e2609f0572891812b",
+      "keywords": [
+        "API & Data Platform",
+        "Features",
+        "Query via SDKs",
+        "query-via-sdk"
+      ],
+      "local_path": "api-and-data-platform/features/query-via-sdks.md",
+      "source_path": "/docs/api-and-data-platform/features/query-via-sdk",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/features/query-via-sdk",
+      "summary": "Query Langfuse data via Python and JS/TS SDKs using the high-performance data APIs.",
+      "title": "Query via SDKs",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "api-and-data-platform/overview.md": {
+      "content_hash": "sha256:72ef971f0fa1e8c45a826833b57ecebf8988d758afc89410bebffc74f6ed631b",
+      "keywords": [
+        "API & Data Platform",
+        "Overview",
+        "overview"
+      ],
+      "local_path": "api-and-data-platform/overview.md",
+      "source_path": "/docs/api-and-data-platform/overview",
+      "source_url": "https://langfuse.com/docs/api-and-data-platform/overview",
+      "summary": "Langfuse is designed to be extensible and flexible. People using Langfuse are building all kinds of workflows and customizations on top of it. This is powered by our open data platform.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "ask-ai.md": {
+      "content_hash": "sha256:69cd4792f814c4d6e9a5828a1e0a57494a5081cb38688979683e645ca3285e71",
+      "keywords": [
+        "Ask AI",
+        "ask-ai"
+      ],
+      "local_path": "ask-ai.md",
+      "source_path": "/docs/ask-ai",
+      "source_url": "https://langfuse.com/docs/ask-ai",
+      "summary": "Ask AI questions about Langfuse features, integrations, SDK usage, and best practices. Get instant answers from our AI assistant trained on documentation, GitHub discussions, and API references.",
+      "title": "Ask AI",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/concepts.md": {
+      "content_hash": "sha256:c000c9c84d51a00a34fcc58fcd95971f6425c5dfe7301f3b9b4cbcf6a29359cd",
+      "keywords": [
+        "Concepts",
+        "Evaluation",
+        "core-concepts"
+      ],
+      "local_path": "evaluation/concepts.md",
+      "source_path": "/docs/evaluation/core-concepts",
+      "source_url": "https://langfuse.com/docs/evaluation/core-concepts",
+      "summary": "Learn the fundamental concepts behind LLM evaluation in Langfuse - Scores, Evaluation Methods, Targets, Production Traffic, and Experiments.",
+      "title": "Concepts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/evaluation-methods/annotation-queues.md": {
+      "content_hash": "sha256:953454c306b963e1b1a62992612e3ae0d1ab9612b549fd6cb55ec1b20a8904f7",
+      "keywords": [
+        "Annotation Queues",
+        "Evaluation",
+        "Evaluation Methods",
+        "annotation-queues"
+      ],
+      "local_path": "evaluation/evaluation-methods/annotation-queues.md",
+      "source_path": "/docs/evaluation/evaluation-methods/annotation-queues",
+      "source_url": "https://langfuse.com/docs/evaluation/evaluation-methods/annotation-queues",
+      "summary": "Manage your annotation tasks with ease using our new workflow tooling. Create queues, add traces to them, and get a simple UI to review and label LLM application traces in Langfuse.",
+      "title": "Annotation Queues",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/evaluation-methods/code-evaluators.md": {
+      "content_hash": "sha256:4f61de1e7a1643493dec2f049992c141e3d0082cd47a07908eacbe2c9f04b9b6",
+      "keywords": [
+        "Code evaluators",
+        "Evaluation",
+        "Evaluation Methods",
+        "code-evaluators"
+      ],
+      "local_path": "evaluation/evaluation-methods/code-evaluators.md",
+      "source_path": "/docs/evaluation/evaluation-methods/code-evaluators",
+      "source_url": "https://langfuse.com/docs/evaluation/evaluation-methods/code-evaluators",
+      "summary": "Use Python or TypeScript code in Langfuse to run deterministic evaluations on observations, traces, and experiments.",
+      "title": "Code evaluators",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/evaluation-methods/decision-model-evaluators.md": {
+      "content_hash": "sha256:0b171aca3dbd915841be8c9560d89d8f25ef55a11ee13702ec9712aea99ccc83",
+      "keywords": [
+        "Decision model evaluators",
+        "Evaluation",
+        "Evaluation Methods",
+        "decision-models"
+      ],
+      "local_path": "evaluation/evaluation-methods/decision-model-evaluators.md",
+      "source_path": "/docs/evaluation/evaluation-methods/decision-models",
+      "source_url": "https://langfuse.com/docs/evaluation/evaluation-methods/decision-models",
+      "summary": "Use decision models to ask typed questions about observations or traces and write structured evaluation scores.",
+      "title": "Decision model evaluators",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/evaluation-methods/llm-as-a-judge.md": {
+      "content_hash": "sha256:55c5b404137474dbe85bc5ea718c7f82d043d7365fc2761d132b46293ed734fc",
+      "keywords": [
+        "Evaluation",
+        "Evaluation Methods",
+        "LLM-as-a-Judge",
+        "llm-as-a-judge"
+      ],
+      "local_path": "evaluation/evaluation-methods/llm-as-a-judge.md",
+      "source_path": "/docs/evaluation/evaluation-methods/llm-as-a-judge",
+      "source_url": "https://langfuse.com/docs/evaluation/evaluation-methods/llm-as-a-judge",
+      "summary": "Learn how LLM-as-a-Judge evaluation works — use large language models to automatically score, evaluate, and monitor your LLM application outputs at scale with rubric-guided assessments.",
+      "title": "LLM-as-a-Judge",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/evaluation-methods/scores-via-api-sdk.md": {
+      "content_hash": "sha256:cbd1bc2dda87d3229b39b32d07a8f60828b4d18c39995a2caafdd5bd09a7c6cf",
+      "keywords": [
+        "Evaluation",
+        "Evaluation Methods",
+        "Scores via API/SDK",
+        "scores-via-sdk"
+      ],
+      "local_path": "evaluation/evaluation-methods/scores-via-api-sdk.md",
+      "source_path": "/docs/evaluation/evaluation-methods/scores-via-sdk",
+      "source_url": "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-sdk",
+      "summary": "Ingest custom scores via the Langfuse SDKs or API.",
+      "title": "Scores via API/SDK",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/evaluation-methods/scores-via-ui.md": {
+      "content_hash": "sha256:4d479cd660b187c4a42e79ce639a4227d01c37a5f8ff5abf2435106e18b9dbe0",
+      "keywords": [
+        "Evaluation",
+        "Evaluation Methods",
+        "Scores via UI",
+        "scores-via-ui"
+      ],
+      "local_path": "evaluation/evaluation-methods/scores-via-ui.md",
+      "source_path": "/docs/evaluation/evaluation-methods/scores-via-ui",
+      "source_url": "https://langfuse.com/docs/evaluation/evaluation-methods/scores-via-ui",
+      "summary": "Annotate traces and observations with scores in the Langfuse UI to record human-in-the-loop evaluations.",
+      "title": "Scores via UI",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/compare-experiments.md": {
+      "content_hash": "sha256:6fd18379313b42fe4d9a1f945d35634beb6f4784c96457444eb924d10e6e1282",
+      "keywords": [
+        "Compare Experiments",
+        "Evaluation",
+        "Experiments",
+        "compare-experiments"
+      ],
+      "local_path": "evaluation/experiments/compare-experiments.md",
+      "source_path": "/docs/evaluation/experiments/compare-experiments",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/compare-experiments",
+      "summary": "Compare application versions against a baseline, inspect individual regressions, and review failures in Langfuse.",
+      "title": "Compare experiments",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/data-model.md": {
+      "content_hash": "sha256:13be369b46112bbe01d7690439b2c3e72d2d32ea1ca1f437931776cdc6a72e69",
+      "keywords": [
+        "Data Model",
+        "Evaluation",
+        "Experiments",
+        "data-model"
+      ],
+      "local_path": "evaluation/experiments/data-model.md",
+      "source_path": "/docs/evaluation/experiments/data-model",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/data-model",
+      "summary": "Data model for Datasets, DatasetItems, DatasetRuns, DatasetRunItems, and function definitions for Tasks and Evaluators.",
+      "title": "Experiments Data Model",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/datasets.md": {
+      "content_hash": "sha256:ebf78c492639cb2b2f9788fa2804c4d6d00d1d0a4c34e94133414b73b331d83a",
+      "keywords": [
+        "Datasets",
+        "Evaluation",
+        "Experiments",
+        "datasets"
+      ],
+      "local_path": "evaluation/experiments/datasets.md",
+      "source_path": "/docs/evaluation/experiments/datasets",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/datasets",
+      "summary": "Use Langfuse Datasets to create structured experiments to test and benchmark LLM applications.",
+      "title": "Datasets",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/experiments-in-ci-cd.md": {
+      "content_hash": "sha256:d5188d8fd41f81cc851d0553c9c64f1b87e53ff7c1bcf9f6e7600a0517a7c65e",
+      "keywords": [
+        "Evaluation",
+        "Experiments",
+        "Experiments in CI/CD",
+        "experiments-ci-cd"
+      ],
+      "local_path": "evaluation/experiments/experiments-in-ci-cd.md",
+      "source_path": "/docs/evaluation/experiments/experiments-ci-cd",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/experiments-ci-cd",
+      "summary": "Run Langfuse experiments in CI and gate changes before production.",
+      "title": "Experiments in CI/CD",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/experiments-via-opentelemetry.md": {
+      "content_hash": "sha256:267216c7913464ab23867c623127dc3fe50c58d1b7cb55c26fd21c9d27b0c29f",
+      "keywords": [
+        "Evaluation",
+        "Experiments",
+        "Experiments via OpenTelemetry",
+        "experiments-via-opentelemetry"
+      ],
+      "local_path": "evaluation/experiments/experiments-via-opentelemetry.md",
+      "source_path": "/docs/evaluation/experiments/experiments-via-opentelemetry",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-opentelemetry",
+      "summary": "Group OpenTelemetry traces as Langfuse experiments by attaching experiment and item attributes.",
+      "title": "Experiments via OpenTelemetry",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/experiments-via-sdk.md": {
+      "content_hash": "sha256:98a7eebe9dcd6660a8e195d101659305387408b7a5da8944f13965f4ffffebad",
+      "keywords": [
+        "Evaluation",
+        "Experiments",
+        "Experiments via SDK",
+        "experiments-via-sdk"
+      ],
+      "local_path": "evaluation/experiments/experiments-via-sdk.md",
+      "source_path": "/docs/evaluation/experiments/experiments-via-sdk",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-sdk",
+      "summary": "Start experiments via the Langfuse SDK to programmatically test your application",
+      "title": "Experiments via SDK",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/experiments/experiments-via-ui.md": {
+      "content_hash": "sha256:d07732529b545e146752c5fe6cfa9293fe55b0deb6b2421682bf0c0f00d12223",
+      "keywords": [
+        "Evaluation",
+        "Experiments",
+        "Experiments via UI",
+        "experiments-via-ui"
+      ],
+      "local_path": "evaluation/experiments/experiments-via-ui.md",
+      "source_path": "/docs/evaluation/experiments/experiments-via-ui",
+      "source_url": "https://langfuse.com/docs/evaluation/experiments/experiments-via-ui",
+      "summary": "Experiment with different prompt versions and models on a dataset and compare the results side-by-side directly from the Langfuse UI.",
+      "title": "Experiments via UI",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/get-started/evaluate-experiments.md": {
+      "content_hash": "sha256:63476bd7e95757bca1467b62f8c7d3f34a9379c844b468e29ce3d0cfe69dff08",
+      "keywords": [
+        "Evaluate Experiments",
+        "Evaluation",
+        "Get Started",
+        "evaluate-experiments"
+      ],
+      "local_path": "evaluation/get-started/evaluate-experiments.md",
+      "source_path": "/docs/evaluation/get-started/evaluate-experiments",
+      "source_url": "https://langfuse.com/docs/evaluation/get-started/evaluate-experiments",
+      "summary": "Run your first experiment on a Langfuse dataset, evaluate the outputs, and compare prompt changes.",
+      "title": "Evaluate Experiments",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/get-started/evaluate-production-traffic.md": {
+      "content_hash": "sha256:c472040275fe2f59d47d4f0defb350b617e59cdb06ff7d94ec37ad796fddf657",
+      "keywords": [
+        "Evaluate Production Traffic",
+        "Evaluation",
+        "Get Started",
+        "evaluate-production-traffic"
+      ],
+      "local_path": "evaluation/get-started/evaluate-production-traffic.md",
+      "source_path": "/docs/evaluation/get-started/evaluate-production-traffic",
+      "source_url": "https://langfuse.com/docs/evaluation/get-started/evaluate-production-traffic",
+      "summary": "Evaluate production traffic in Langfuse. Set up an evaluator and a rule to run LLM-as-a-Judge or code checks on incoming observations or traces.",
+      "title": "Evaluate Production Traffic",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/more/agent-access.md": {
+      "content_hash": "sha256:c4ac8c11ed5bade0c4e1a12d54f0a6ed1a0631257089ad432f8fdd09deae91e5",
+      "keywords": [
+        "Agent Access",
+        "Evaluation",
+        "More",
+        "agentic-access"
+      ],
+      "local_path": "evaluation/more/agent-access.md",
+      "source_path": "/docs/evaluation/more/agentic-access",
+      "source_url": "https://langfuse.com/docs/evaluation/more/agentic-access",
+      "summary": "Let AI agents work with scores, datasets, experiments, evaluators, and annotation queues through the Agent Skill, CLI, or MCP server.",
+      "title": "Agentic access",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/more/troubleshooting-and-faq.md": {
+      "content_hash": "sha256:6dc47aae03a976c9beee560da41573ecc8ab96d103563e4ad3c679edfd1c14e3",
+      "keywords": [
+        "Evaluation",
+        "More",
+        "Troubleshooting and FAQ",
+        "troubleshooting-and-faq"
+      ],
+      "local_path": "evaluation/more/troubleshooting-and-faq.md",
+      "source_path": "/docs/evaluation/more/troubleshooting-and-faq",
+      "source_url": "https://langfuse.com/docs/evaluation/more/troubleshooting-and-faq",
+      "summary": "Troubleshooting and FAQ for Langfuse Evaluation.",
+      "title": "Troubleshooting and FAQ",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/overview.md": {
+      "content_hash": "sha256:2b0fefaa977cfdbd0a6557aa4d2f8cdad00b8c1ca56fbd0c3c251d0c33eb81eb",
+      "keywords": [
+        "Evaluation",
+        "Overview",
+        "overview"
+      ],
+      "local_path": "evaluation/overview.md",
+      "source_path": "/docs/evaluation/overview",
+      "source_url": "https://langfuse.com/docs/evaluation/overview",
+      "summary": "With Langfuse you can capture all your LLM evaluations in one place. You can combine a variety of different evaluation metrics like model-based evaluations (LLM-as-a-Judge), human annotations or fully custom evaluation workflows via API/SDKs. This allows you to measure quality, tonality, factual accuracy, completeness, and other dimensions of your LLM application.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/scores/analytics.md": {
+      "content_hash": "sha256:abdf9a4e0795c6db3cafc8136bba9d4ee54ecc825ac684dbbf371faf2d20ef17",
+      "keywords": [
+        "Analytics",
+        "Evaluation",
+        "Scores",
+        "score-analytics"
+      ],
+      "local_path": "evaluation/scores/analytics.md",
+      "source_path": "/docs/evaluation/scores/score-analytics",
+      "source_url": "https://langfuse.com/docs/evaluation/scores/score-analytics",
+      "summary": "Analyze and compare evaluation scores to validate reliability, uncover insights, and track quality trends in your LLM application. Visualize score distributions, measure agreement between evaluation methods, and monitor scores over time.",
+      "title": "Analytics",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/scores/data-model.md": {
+      "content_hash": "sha256:f99d552162331560064ed24128c278917200f9df98b8092c87a478c32156c6b0",
+      "keywords": [
+        "Data Model",
+        "Evaluation",
+        "Scores",
+        "data-model"
+      ],
+      "local_path": "evaluation/scores/data-model.md",
+      "source_path": "/docs/evaluation/scores/data-model",
+      "source_url": "https://langfuse.com/docs/evaluation/scores/data-model",
+      "summary": "Data model for Score and ScoreConfig objects in Langfuse.",
+      "title": "Data Model",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "evaluation/scores/overview.md": {
+      "content_hash": "sha256:e765af9bb5e144124adb5a7e31b76d01c5f84aecd2cc6722899646501a37869e",
+      "keywords": [
+        "Evaluation",
+        "Overview",
+        "Scores",
+        "overview"
+      ],
+      "local_path": "evaluation/scores/overview.md",
+      "source_path": "/docs/evaluation/scores/overview",
+      "source_url": "https://langfuse.com/docs/evaluation/scores/overview",
+      "summary": "Scores are Langfuse's universal data object for storing evaluation results. Learn about score types, how to create scores, and when to use them.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "example-project.md": {
+      "content_hash": "sha256:7e54c4e98745e840e342296e870520111b24e36c5475bfc83ef610dbc2baf1f7",
+      "keywords": [
+        "Example Project",
+        "demo"
+      ],
+      "local_path": "example-project.md",
+      "source_path": "/docs/demo",
+      "source_url": "https://langfuse.com/docs/demo",
+      "summary": "Try Langfuse in action with a live example project for free. Interact with the chatbot to see new traces and user feedback (👍/👎) in Langfuse. No credit card required.",
+      "title": "Example Project",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "glossary.md": {
+      "content_hash": "sha256:dc54d46b513f2edabaf090b50fe53d57aa66cd302932196373bf9bc793f05153",
+      "keywords": [
+        "Glossary",
+        "glossary"
+      ],
+      "local_path": "glossary.md",
+      "source_path": "/docs/glossary",
+      "source_url": "https://langfuse.com/docs/glossary",
+      "summary": "A comprehensive glossary of key terms and concepts used in Langfuse documentation.",
+      "title": "Glossary",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "index.md": {
+      "content_hash": "sha256:7b7bae9501f3d1ecaed351e34ffd7fc1124078a12c97698b2ae8da653883125e",
+      "keywords": [
+        "Overview",
+        "docs"
+      ],
+      "local_path": "index.md",
+      "source_path": "/docs",
+      "source_url": "https://langfuse.com/docs",
+      "summary": "Langfuse is an open-source AI engineering platform (GitHub) that helps teams collaboratively debug, analyze, and iterate on their AI agent applications. All platform features are natively integrated to accelerate the development workflow.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "langfuse-docs-mcp-server.md": {
+      "content_hash": "sha256:33af8c4fcc57141219875b65872cffde4dd953e68e5e6e66f50b6106001a6fa5",
+      "keywords": [
+        "Langfuse docs MCP server",
+        "docs-mcp"
+      ],
+      "local_path": "langfuse-docs-mcp-server.md",
+      "source_path": "/docs/docs-mcp",
+      "source_url": "https://langfuse.com/docs/docs-mcp",
+      "summary": "The Langfuse Docs MCP server exposes the Langfuse documentation to AI agents and coding assistants. How to connect it and which tools it provides.",
+      "title": "Langfuse docs MCP server",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "local-development.md": {
+      "content_hash": "sha256:b89b1963ef04f00df9553d097bb5a8730b411806b2b4214b886032f12e889d1d",
+      "keywords": [
+        "Local Development",
+        "langfuse-lite"
+      ],
+      "local_path": "local-development.md",
+      "source_path": "/docs/langfuse-lite",
+      "source_url": "https://langfuse.com/docs/langfuse-lite",
+      "summary": "langfuse-lite is a local emulator of Langfuse for development and coding agents. One command, no account, no API keys to create, no Docker. Works with the official Langfuse SDKs and OpenTelemetry for tracing, scores, datasets, and experiments.",
+      "title": "Local Development",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "metrics/features/custom-dashboards.md": {
+      "content_hash": "sha256:6b78d71c3d9ef07ddbb952d53cb998b46f3e5472cab206c6d479011f88d476af",
+      "keywords": [
+        "Custom dashboards",
+        "Features",
+        "Metrics",
+        "custom-dashboards"
+      ],
+      "local_path": "metrics/features/custom-dashboards.md",
+      "source_path": "/docs/metrics/features/custom-dashboards",
+      "source_url": "https://langfuse.com/docs/metrics/features/custom-dashboards",
+      "summary": "Calculate cost per trace, error rate, and custom ratios over time with multi-query formulas, and ask Halo or your MCP agent to build and maintain dashboards.",
+      "title": "Custom dashboards",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "metrics/features/metrics-api.md": {
+      "content_hash": "sha256:5e91f6d612e9100603dcdc04b13130ff209ccfc3eb8183abef1dace49cdab23f",
+      "keywords": [
+        "Features",
+        "Metrics",
+        "Metrics API",
+        "metrics-api"
+      ],
+      "local_path": "metrics/features/metrics-api.md",
+      "source_path": "/docs/metrics/features/metrics-api",
+      "source_url": "https://langfuse.com/docs/metrics/features/metrics-api",
+      "summary": "Retrieve custom metrics from Langfuse for flexible analytics and reporting.",
+      "title": "Metrics API",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "metrics/overview.md": {
+      "content_hash": "sha256:a12330ae21da5ca452adc4b2f78bd49e4ab86cb4647cdcca3d9c4674f65ca2d5",
+      "keywords": [
+        "Metrics",
+        "Overview",
+        "overview"
+      ],
+      "local_path": "metrics/overview.md",
+      "source_path": "/docs/metrics/overview",
+      "source_url": "https://langfuse.com/docs/metrics/overview",
+      "summary": "Improve your LLM application with open source metrics tracking latency, cost, and quality across various dimensions.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/best-practices.md": {
+      "content_hash": "sha256:ca25ffe8e4a761ae67672d819a4f1fb938d02612c6db48789c6275ae66a7e07d",
+      "keywords": [
+        "Best Practices",
+        "Observability",
+        "best-practices"
+      ],
+      "local_path": "observability/best-practices.md",
+      "source_path": "/docs/observability/best-practices",
+      "source_url": "https://langfuse.com/docs/observability/best-practices",
+      "summary": "Best practices for structuring Langfuse traces — scope, nesting, naming, input/output, and attributes — so that debugging, evaluation, and cost tracking work well.",
+      "title": "What does a good trace look like?",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/concepts.md": {
+      "content_hash": "sha256:216a0867994d707c5fa3976006be50dc549a78218f14d9a3f244dded934432d6",
+      "keywords": [
+        "Concepts",
+        "Observability",
+        "data-model"
+      ],
+      "local_path": "observability/concepts.md",
+      "source_path": "/docs/observability/data-model",
+      "source_url": "https://langfuse.com/docs/observability/data-model",
+      "summary": "Langfuse (open source) helps you trace and analyze LLM applications. Learn how traces and observations are structured in Langfuse.",
+      "title": "Concepts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/agent-access.md": {
+      "content_hash": "sha256:8ed3728b6f04ba2533f0eeaebd4ee60c8c975cdb6f2d15163cc9fde10c84d5dd",
+      "keywords": [
+        "Agent Access",
+        "Features",
+        "Observability",
+        "agentic-access"
+      ],
+      "local_path": "observability/features/agent-access.md",
+      "source_path": "/docs/observability/features/agentic-access",
+      "source_url": "https://langfuse.com/docs/observability/features/agentic-access",
+      "summary": "Let AI agents investigate observations, query metrics, and work with your Langfuse observability data through the Agent Skill, CLI, or MCP server.",
+      "title": "Agentic access",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/agent-graphs.md": {
+      "content_hash": "sha256:e3db864fa19c15177803f4c3d3caace1a1bc5e553ad5ee2553e4bdfcc7f98ac6",
+      "keywords": [
+        "Agent Graphs",
+        "Features",
+        "Observability",
+        "agent-graphs"
+      ],
+      "local_path": "observability/features/agent-graphs.md",
+      "source_path": "/docs/observability/features/agent-graphs",
+      "source_url": "https://langfuse.com/docs/observability/features/agent-graphs",
+      "summary": "Visualize and analyze complex agent workflows with Langfuse's agent graph view — as an aggregated overview or an expanded, as-it-ran DAG.",
+      "title": "Agent Graphs",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/alerts.md": {
+      "content_hash": "sha256:b70f96766e60fab9fabe0dd249eb0ec999c35ac4019609f295e7d12cf7c95998",
+      "keywords": [
+        "Alerts",
+        "Features",
+        "Observability",
+        "alerts"
+      ],
+      "local_path": "observability/features/alerts.md",
+      "source_path": "/docs/observability/features/alerts",
+      "source_url": "https://langfuse.com/docs/observability/features/alerts",
+      "summary": "Set threshold-based alerts on your LLM application metrics and route notifications through automations when thresholds are breached.",
+      "title": "Alerts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/chart-any-table.md": {
+      "content_hash": "sha256:8e75e943ded87e73e399481f9710b9e95c31fdafd719af7f8de6348f18d5cb1c",
+      "keywords": [
+        "Chart any table",
+        "Features",
+        "Observability",
+        "events-table-charts"
+      ],
+      "local_path": "observability/features/chart-any-table.md",
+      "source_path": "/docs/observability/features/events-table-charts",
+      "source_url": "https://langfuse.com/docs/observability/features/events-table-charts",
+      "summary": "Toggle the Observations table into a chart over the same query. Pick a chart type, metric, aggregation, and breakdown, then add the chart to a dashboard.",
+      "title": "Chart any table",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/comments.md": {
+      "content_hash": "sha256:85c26e77bf4b44fd710065ab106ed7c41361ac6e79c51971c60be050c9f69929",
+      "keywords": [
+        "Comments",
+        "Features",
+        "Observability",
+        "comments"
+      ],
+      "local_path": "observability/features/comments.md",
+      "source_path": "/docs/observability/features/comments",
+      "source_url": "https://langfuse.com/docs/observability/features/comments",
+      "summary": "Add contextual comments to traces, observations, sessions, and prompts in Langfuse for team collaboration.",
+      "title": "Comments",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/corrections.md": {
+      "content_hash": "sha256:becf6608ffeeee9f6df65e413268ccf66c41068467c4218bd03f4fb51a729a3d",
+      "keywords": [
+        "Corrections",
+        "Features",
+        "Observability",
+        "corrections"
+      ],
+      "local_path": "observability/features/corrections.md",
+      "source_path": "/docs/observability/features/corrections",
+      "source_url": "https://langfuse.com/docs/observability/features/corrections",
+      "summary": "Capture improved versions of LLM outputs directly in traces and observations to build better datasets and drive continuous improvement.",
+      "title": "Corrections",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/environments.md": {
+      "content_hash": "sha256:c8ffb1fa7b56c2b7477afb89a4c12296414eeac633758babfc2ae366167269dc",
+      "keywords": [
+        "Environments",
+        "Features",
+        "Observability",
+        "environments"
+      ],
+      "local_path": "observability/features/environments.md",
+      "source_path": "/docs/observability/features/environments",
+      "source_url": "https://langfuse.com/docs/observability/features/environments",
+      "summary": "Configure environments to organize your traces, observations, and scores.",
+      "title": "Environments",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/event-queuing-batching.md": {
+      "content_hash": "sha256:202878253898207c39dab765e2082a0db605a04026645ee135dcbd0b53858634",
+      "keywords": [
+        "Event queuing/batching",
+        "Features",
+        "Observability",
+        "queuing-batching"
+      ],
+      "local_path": "observability/features/event-queuing-batching.md",
+      "source_path": "/docs/observability/features/queuing-batching",
+      "source_url": "https://langfuse.com/docs/observability/features/queuing-batching",
+      "summary": "Queuing/batching configuration for Langfuse Tracing.",
+      "title": "Event queuing/batching",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/filter-search-bar.md": {
+      "content_hash": "sha256:dc6f2108bec83d1cd6e8d4c14d1d27e225c5c034a07a013d0a3fd08226799179",
+      "keywords": [
+        "Features",
+        "Filter Search Bar",
+        "Observability",
+        "filter-search-bar"
+      ],
+      "local_path": "observability/features/filter-search-bar.md",
+      "source_path": "/docs/observability/features/filter-search-bar",
+      "source_url": "https://langfuse.com/docs/observability/features/filter-search-bar",
+      "summary": "Filter and search traces and observations by typing — fields, operators, wildcards, aliases, and full-text search in one query bar with autocomplete.",
+      "title": "Filter search bar",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/full-text-search.md": {
+      "content_hash": "sha256:ac7c465b862328eca513c1c5750df484559d636377ee493fc69208d55adea9e0",
+      "keywords": [
+        "Features",
+        "Full-Text Search",
+        "Observability",
+        "full-text-search"
+      ],
+      "local_path": "observability/features/full-text-search.md",
+      "source_path": "/docs/observability/features/full-text-search",
+      "source_url": "https://langfuse.com/docs/observability/features/full-text-search",
+      "summary": "Find content across the inputs, outputs, and metadata of your traces and observations with full-text search in Langfuse.",
+      "title": "Full-Text Search",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/log-levels.md": {
+      "content_hash": "sha256:1d2f69466af6f73173f1fa90d38aba68b9c8768266b00ab4e70076cc17fe6c44",
+      "keywords": [
+        "Features",
+        "Log Levels",
+        "Observability",
+        "log-levels"
+      ],
+      "local_path": "observability/features/log-levels.md",
+      "source_path": "/docs/observability/features/log-levels",
+      "source_url": "https://langfuse.com/docs/observability/features/log-levels",
+      "summary": "Use Log Levels to control the verbosity of your logs and highlight errors and warnings.",
+      "title": "Log Levels",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/masking.md": {
+      "content_hash": "sha256:5049ce276fe051596a22292ee9e8b6cd199d00e61304ea5fc93ba54923a32255",
+      "keywords": [
+        "Features",
+        "Masking",
+        "Observability",
+        "masking"
+      ],
+      "local_path": "observability/features/masking.md",
+      "source_path": "/docs/observability/features/masking",
+      "source_url": "https://langfuse.com/docs/observability/features/masking",
+      "summary": "Configure masking to redact sensitive information from Langfuse SDK data and OpenTelemetry span attributes before they are sent to Langfuse.",
+      "title": "Masking",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/mcp-tracing.md": {
+      "content_hash": "sha256:218e500cdeeff01c6170d83068e5a82b83f5e7c2437b3b527d6bb75cc06ac373",
+      "keywords": [
+        "Features",
+        "MCP Tracing",
+        "Observability",
+        "mcp-tracing"
+      ],
+      "local_path": "observability/features/mcp-tracing.md",
+      "source_path": "/docs/observability/features/mcp-tracing",
+      "source_url": "https://langfuse.com/docs/observability/features/mcp-tracing",
+      "summary": "End-to-end tracing of MCP clients and servers with Langfuse.",
+      "title": "MCP Tracing",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/messages.md": {
+      "content_hash": "sha256:e81f40230117f14b316eb6cc0f1ca03d131334ebe5d65b4e1295f344783511d5",
+      "keywords": [
+        "Features",
+        "Messages",
+        "Observability",
+        "messages"
+      ],
+      "local_path": "observability/features/messages.md",
+      "source_path": "/docs/observability/features/messages",
+      "source_url": "https://langfuse.com/docs/observability/features/messages",
+      "summary": "Read a trace's LLM calls as trace messages, with repeated history removed. Learn how messages and threads are built, which message formats Langfuse reads, and why a trace can have no messages.",
+      "title": "Messages",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/metadata.md": {
+      "content_hash": "sha256:9fa8df2dcfb2f4fe1e8302647d476399313a5a169d371c1a3e209c81510b1457",
+      "keywords": [
+        "Features",
+        "Metadata",
+        "Observability",
+        "metadata"
+      ],
+      "local_path": "observability/features/metadata.md",
+      "source_path": "/docs/observability/features/metadata",
+      "source_url": "https://langfuse.com/docs/observability/features/metadata",
+      "summary": "Add custom metadata to your observations to better understand and correlate your observations",
+      "title": "Metadata",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/multi-modality.md": {
+      "content_hash": "sha256:24683958955d5af38d487f7a72000f29f5a4c550553db607be28f57a37663bae",
+      "keywords": [
+        "Features",
+        "Multi-Modality",
+        "Observability",
+        "multi-modality"
+      ],
+      "local_path": "observability/features/multi-modality.md",
+      "source_path": "/docs/observability/features/multi-modality",
+      "source_url": "https://langfuse.com/docs/observability/features/multi-modality",
+      "summary": "Langfuse fully supports multi-modal LLM traces, including text, images, audio, and attachments.",
+      "title": "Multi-Modality",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/observation-types.md": {
+      "content_hash": "sha256:d76ea583a264260351cccecf3b2531f55f169001df70792dcc41ccb1ae490e92",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Observation Types",
+        "observation-types"
+      ],
+      "local_path": "observability/features/observation-types.md",
+      "source_path": "/docs/observability/features/observation-types",
+      "source_url": "https://langfuse.com/docs/observability/features/observation-types",
+      "summary": "Structured tracing with observation types in Langfuse",
+      "title": "Observation Types",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/pulse.md": {
+      "content_hash": "sha256:ec3af1f324227d82e20df4837a1d5b2879c5f73c9709d108958d5b1e410d35e6",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Pulse",
+        "pulse"
+      ],
+      "local_path": "observability/features/pulse.md",
+      "source_path": "/docs/observability/features/pulse",
+      "source_url": "https://langfuse.com/docs/observability/features/pulse",
+      "summary": "A compact outlier chart strip above the Observations table. See count, cost, and latency spikes over time, then click or drag a spike to narrow the table to that window.",
+      "title": "Pulse",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/releases-and-versioning.md": {
+      "content_hash": "sha256:93fef7a54bb8ca67bb762790cc0ac4d5fa8a08bf9f305f5370688cee8d1d448f",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Releases & Versioning",
+        "releases-and-versioning"
+      ],
+      "local_path": "observability/features/releases-and-versioning.md",
+      "source_path": "/docs/observability/features/releases-and-versioning",
+      "source_url": "https://langfuse.com/docs/observability/features/releases-and-versioning",
+      "summary": "Langfuse allows for rapid iteration on LLM applications by providing insights into the effect of experiments such as A/B tests on LLM costs, latencies and quality.",
+      "title": "Releases & Versioning",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/sampling.md": {
+      "content_hash": "sha256:a88a209b1b4232983830bc4bc675ed7d3fe02df237854f3be3484b10fbca5c11",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Sampling",
+        "sampling"
+      ],
+      "local_path": "observability/features/sampling.md",
+      "source_path": "/docs/observability/features/sampling",
+      "source_url": "https://langfuse.com/docs/observability/features/sampling",
+      "summary": "Configure sampling to control the volume of traces collected by the Langfuse server.",
+      "title": "Sampling",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/sessions.md": {
+      "content_hash": "sha256:017cb6202ff9915464bc98f83d1fb1c1095f11a1bffdbd03e70528a912b48c86",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Sessions",
+        "sessions"
+      ],
+      "local_path": "observability/features/sessions.md",
+      "source_path": "/docs/observability/features/sessions",
+      "source_url": "https://langfuse.com/docs/observability/features/sessions",
+      "summary": "Track LLM chat conversations across multiple observations and traces into a single session. Replay the entire interaction to debug or analyze the conversation.",
+      "title": "Sessions",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/tags.md": {
+      "content_hash": "sha256:dcb10e846737ae6622465a5d21b5cfae8f961aeee6084e1b37eb230e1852d9f4",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Tags",
+        "tags"
+      ],
+      "local_path": "observability/features/tags.md",
+      "source_path": "/docs/observability/features/tags",
+      "source_url": "https://langfuse.com/docs/observability/features/tags",
+      "summary": "Tags help to filter and organize traces and observations in Langfuse based on use case, functions/apis used, environment and other criteria.",
+      "title": "Tags",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/token-and-cost-tracking.md": {
+      "content_hash": "sha256:8352fb3f689ac3f4ae9397546cc89e8011c7dc718c1e2cd009a8647f2c0d5e06",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Token & Cost Tracking",
+        "token-and-cost-tracking"
+      ],
+      "local_path": "observability/features/token-and-cost-tracking.md",
+      "source_path": "/docs/observability/features/token-and-cost-tracking",
+      "source_url": "https://langfuse.com/docs/observability/features/token-and-cost-tracking",
+      "summary": "Langfuse tracks usage and cost of LLM generations for various models (incl OpenAI, Anthropic, Google, and more). You can always add your own models.",
+      "title": "Token & Cost Tracking",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/topics.md": {
+      "content_hash": "sha256:f52732370f694fd6baf0d4679e4bfd2d377459e27e122db29d73290c2df76598",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Topics",
+        "topics"
+      ],
+      "local_path": "observability/features/topics.md",
+      "source_path": "/docs/observability/features/topics",
+      "source_url": "https://langfuse.com/docs/observability/features/topics",
+      "summary": "Continuously surface topics in your traces to understand which traces matter most.",
+      "title": "Topics",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/trace-ids-and-distributed-tracing.md": {
+      "content_hash": "sha256:615579c583902e72c1e1666cca56907f2f70e337632ec6366c90cf129519d519",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Trace IDs & Distributed Tracing",
+        "trace-ids-and-distributed-tracing"
+      ],
+      "local_path": "observability/features/trace-ids-and-distributed-tracing.md",
+      "source_path": "/docs/observability/features/trace-ids-and-distributed-tracing",
+      "source_url": "https://langfuse.com/docs/observability/features/trace-ids-and-distributed-tracing",
+      "summary": "Use custom trace IDs and tracer IDs for distributed tracing in Langfuse. Link traces across services, use deterministic IDs, and integrate with your existing tracing infrastructure.",
+      "title": "Trace IDs & Distributed Tracing",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/trace-urls.md": {
+      "content_hash": "sha256:887533739582b27a7b50bdda25f5ecc39138ec4a7e9a3945f61d99434a2912ba",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Trace URLs",
+        "url"
+      ],
+      "local_path": "observability/features/trace-urls.md",
+      "source_path": "/docs/observability/features/url",
+      "source_url": "https://langfuse.com/docs/observability/features/url",
+      "summary": "Each trace has a unique URL that you can use to share it with others or to access it directly.",
+      "title": "Trace URLs",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/user-feedback.md": {
+      "content_hash": "sha256:5e6864d939162156a3120004e4bfa7964889c613f5e4ee377b54c47481ffb113",
+      "keywords": [
+        "Features",
+        "Observability",
+        "User Feedback",
+        "user-feedback"
+      ],
+      "local_path": "observability/features/user-feedback.md",
+      "source_path": "/docs/observability/features/user-feedback",
+      "source_url": "https://langfuse.com/docs/observability/features/user-feedback",
+      "summary": "Collect user feedback on LLM or agent outputs to improve model performance and user satisfaction.",
+      "title": "User Feedback",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/user-tracking.md": {
+      "content_hash": "sha256:21f3072334eb5c1424411bd9170548033aebae91bdc7b1b3f7097a169518e2f0",
+      "keywords": [
+        "Features",
+        "Observability",
+        "User Tracking",
+        "users"
+      ],
+      "local_path": "observability/features/user-tracking.md",
+      "source_path": "/docs/observability/features/users",
+      "source_url": "https://langfuse.com/docs/observability/features/users",
+      "summary": "User-level LLM observability to track token usage, usage volume and individual user feedback.",
+      "title": "User Tracking",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/features/web-callouts.md": {
+      "content_hash": "sha256:710106bf794c4eb66b478313ba6b47040896525d0db013d67bc1250580fe13eb",
+      "keywords": [
+        "Features",
+        "Observability",
+        "Web Callouts",
+        "web-callouts"
+      ],
+      "local_path": "observability/features/web-callouts.md",
+      "source_path": "/docs/observability/features/web-callouts",
+      "source_url": "https://langfuse.com/docs/observability/features/web-callouts",
+      "summary": "Trigger an HTTP callout from a trace, observation, or session in Langfuse.",
+      "title": "Web Callouts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/get-started.md": {
+      "content_hash": "sha256:194597733ca7b713fd15037cd92f863bbe315bf6ff15818743b7fa41cd078dbc",
+      "keywords": [
+        "Get Started",
+        "Observability",
+        "get-started"
+      ],
+      "local_path": "observability/get-started.md",
+      "source_path": "/docs/observability/get-started",
+      "source_url": "https://langfuse.com/docs/observability/get-started",
+      "summary": "Get started with LLM observability with Langfuse in minutes before diving into all platform features.",
+      "title": "Get Started",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/overview.md": {
+      "content_hash": "sha256:ea9c371f8272394721c226e0aff333915b24e0208dcc3720e03b351f9d1e158a",
+      "keywords": [
+        "Observability",
+        "Overview",
+        "overview"
+      ],
+      "local_path": "observability/overview.md",
+      "source_path": "/docs/observability/overview",
+      "source_url": "https://langfuse.com/docs/observability/overview",
+      "summary": "Open source application tracing and observability for LLM apps. Capture traces, monitor latency, track costs, and debug issues across OpenAI, LangChain, LlamaIndex, and more.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/advanced-features.md": {
+      "content_hash": "sha256:90db60f1700b804ddf903f4220609283026fcfaad8eea970e1f960adf3d6c38f",
+      "keywords": [
+        "Advanced Features",
+        "Observability",
+        "SDKs",
+        "advanced-features"
+      ],
+      "local_path": "observability/sdks/advanced-features.md",
+      "source_path": "/docs/observability/sdk/advanced-features",
+      "source_url": "https://langfuse.com/docs/observability/sdk/advanced-features",
+      "summary": "Configure masking, logging, sampling, multi-project routing, evaluations, and environment-specific behaviors for Python and JS/TS.",
+      "title": "Advanced Features",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/instrumentation.md": {
+      "content_hash": "sha256:e0c2d378123498b169679affb0dc853ba9888a4240ee7b4709611c196bfa66cd",
+      "keywords": [
+        "Instrumentation",
+        "Observability",
+        "SDKs",
+        "instrumentation"
+      ],
+      "local_path": "observability/sdks/instrumentation.md",
+      "source_path": "/docs/observability/sdk/instrumentation",
+      "source_url": "https://langfuse.com/docs/observability/sdk/instrumentation",
+      "summary": "Use native integrations or custom instrumentation patterns in Python and JavaScript/TypeScript to capture rich traces.",
+      "title": "Instrumentation",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/overview.md": {
+      "content_hash": "sha256:90a0d8c9b73e2b615cd3827c1c68f00cc5584f875f53ea503d7b912b88a093f3",
+      "keywords": [
+        "Observability",
+        "Overview",
+        "SDKs",
+        "overview"
+      ],
+      "local_path": "observability/sdks/overview.md",
+      "source_path": "/docs/observability/sdk/overview",
+      "source_url": "https://langfuse.com/docs/observability/sdk/overview",
+      "summary": "Fully typed SDKs for Python and JavaScript/TypeScript with unified setup, instrumentation, and advanced guidance.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/troubleshooting-and-faq.md": {
+      "content_hash": "sha256:a205ec69e6f710f4a85896951a6afe797d6372547335dde464298d86d44c7d53",
+      "keywords": [
+        "Observability",
+        "SDKs",
+        "Troubleshooting & FAQ",
+        "troubleshooting-and-faq"
+      ],
+      "local_path": "observability/sdks/troubleshooting-and-faq.md",
+      "source_path": "/docs/observability/sdk/troubleshooting-and-faq",
+      "source_url": "https://langfuse.com/docs/observability/sdk/troubleshooting-and-faq",
+      "summary": "Resolve common Python and JS/TS SDK issues with side-by-side guidance.",
+      "title": "Troubleshooting & FAQ",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/index.md": {
+      "content_hash": "sha256:d0e5ed405ba40a5a1743319664602cbcd552c3194a3e91f061ac2e80ca3ce27c",
+      "keywords": [
+        "Observability",
+        "SDKs",
+        "Upgrade Path",
+        "Upgrade path",
+        "upgrade-path"
+      ],
+      "local_path": "observability/sdks/upgrade-path/index.md",
+      "source_path": "/docs/observability/sdk/upgrade-path",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path",
+      "summary": "Migration guides for Python SDK v4 → v5, v3 → v4, v2 → v3 and JS/TS SDK v5 → v6, v4 → v5, v3 → v4.",
+      "title": "Upgrade path",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/js-ts-v3-to-v4.md": {
+      "content_hash": "sha256:2b404c519c7211127d66c817e942feef8147acf2cbddb5ccce55ba6e2839b019",
+      "keywords": [
+        "JS/TS v3 → v4",
+        "Observability",
+        "SDKs",
+        "Upgrade Path",
+        "js-v3-to-v4"
+      ],
+      "local_path": "observability/sdks/upgrade-path/js-ts-v3-to-v4.md",
+      "source_path": "/docs/observability/sdk/upgrade-path/js-v3-to-v4",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path/js-v3-to-v4",
+      "summary": "Migration guide for upgrading the Langfuse JS/TS SDK from v3 to v4.",
+      "title": "JS/TS v3 → v4",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/js-ts-v4-to-v5.md": {
+      "content_hash": "sha256:ff4cefea6f9500f9c1521bf2efbf8d410dd5d9410e0073da85e2a0cf6f75b472",
+      "keywords": [
+        "JS/TS v4 → v5",
+        "Observability",
+        "SDKs",
+        "Upgrade Path",
+        "js-v4-to-v5"
+      ],
+      "local_path": "observability/sdks/upgrade-path/js-ts-v4-to-v5.md",
+      "source_path": "/docs/observability/sdk/upgrade-path/js-v4-to-v5",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path/js-v4-to-v5",
+      "summary": "Migration guide for upgrading the Langfuse JS/TS SDK from v4 to v5.",
+      "title": "JS/TS v4 → v5",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/js-ts-v5-to-v6.md": {
+      "content_hash": "sha256:ec1e78ca43f0d25535228b0b1b02a1d20580e9814b9c1061e92b284d5f71191f",
+      "keywords": [
+        "JS/TS v5 → v6",
+        "Observability",
+        "SDKs",
+        "Upgrade Path",
+        "js-v5-to-v6"
+      ],
+      "local_path": "observability/sdks/upgrade-path/js-ts-v5-to-v6.md",
+      "source_path": "/docs/observability/sdk/upgrade-path/js-v5-to-v6",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path/js-v5-to-v6",
+      "summary": "Migration guide for upgrading the Langfuse JS/TS SDK from v5 to v6.",
+      "title": "JS/TS v5 → v6",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/python-v2-to-v3.md": {
+      "content_hash": "sha256:209584b88c05d1ecaa244b3e7acaf500b1cd3ffcf37b7f50e5ae955cf19faa5e",
+      "keywords": [
+        "Observability",
+        "Python v2 → v3",
+        "SDKs",
+        "Upgrade Path",
+        "python-v2-to-v3"
+      ],
+      "local_path": "observability/sdks/upgrade-path/python-v2-to-v3.md",
+      "source_path": "/docs/observability/sdk/upgrade-path/python-v2-to-v3",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path/python-v2-to-v3",
+      "summary": "Migration guide for upgrading the Langfuse Python SDK from v2 to v3.",
+      "title": "Python v2 → v3",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/python-v3-to-v4.md": {
+      "content_hash": "sha256:29c276fd3bc6d1087d10ca680ffe52fc0131b30b05d1ffc875082ce8973f7aa4",
+      "keywords": [
+        "Observability",
+        "Python v3 → v4",
+        "SDKs",
+        "Upgrade Path",
+        "python-v3-to-v4"
+      ],
+      "local_path": "observability/sdks/upgrade-path/python-v3-to-v4.md",
+      "source_path": "/docs/observability/sdk/upgrade-path/python-v3-to-v4",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path/python-v3-to-v4",
+      "summary": "Migration guide for upgrading the Langfuse Python SDK from v3 to v4.",
+      "title": "Python v3 → v4",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/sdks/upgrade-path/python-v4-to-v5.md": {
+      "content_hash": "sha256:c39635527c3326b6983a397b68e9427391aaa1293146573b499bd1de36b0429a",
+      "keywords": [
+        "Observability",
+        "Python v4 → v5",
+        "SDKs",
+        "Upgrade Path",
+        "python-v4-to-v5"
+      ],
+      "local_path": "observability/sdks/upgrade-path/python-v4-to-v5.md",
+      "source_path": "/docs/observability/sdk/upgrade-path/python-v4-to-v5",
+      "source_url": "https://langfuse.com/docs/observability/sdk/upgrade-path/python-v4-to-v5",
+      "summary": "Migration guide for upgrading the Langfuse Python SDK from v4 to v5.",
+      "title": "Python v4 → v5",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "observability/troubleshooting-and-faq.md": {
+      "content_hash": "sha256:dda585cf53d4b69d207308d307c3853b7554454388f98eb4da412435baefe675",
+      "keywords": [
+        "Observability",
+        "Troubleshooting & FAQ",
+        "troubleshooting-and-faq"
+      ],
+      "local_path": "observability/troubleshooting-and-faq.md",
+      "source_path": "/docs/observability/troubleshooting-and-faq",
+      "source_url": "https://langfuse.com/docs/observability/troubleshooting-and-faq",
+      "summary": "Troubleshooting and FAQ for Langfuse Tracing.",
+      "title": "Troubleshooting & FAQ",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/concepts.md": {
+      "content_hash": "sha256:39243f322242cdd38469392cc7cc6f2c0917dbca30a4270ea50fdec679b90cc0",
+      "keywords": [
+        "Concepts",
+        "Prompt & Skill Management",
+        "concepts"
+      ],
+      "local_path": "prompt-and-skill-management/concepts.md",
+      "source_path": "/docs/prompt-and-skill-management/concepts",
+      "source_url": "https://langfuse.com/docs/prompt-and-skill-management/concepts",
+      "summary": "Core concepts of Langfuse Prompt and Skill Management, including runtime behavior, versioning, labels, structure, and configuration.",
+      "title": "Concepts",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/a-b-testing.md": {
+      "content_hash": "sha256:9d78b65097b4c49364f7fde22c112b561ae40cbded4647c165ecad9151ca96c5",
+      "keywords": [
+        "A/B Testing",
+        "Features",
+        "Prompt & Skill Management",
+        "a-b-testing"
+      ],
+      "local_path": "prompt-and-skill-management/features/a-b-testing.md",
+      "source_path": "/docs/prompt-management/features/a-b-testing",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/a-b-testing",
+      "summary": "Use Open Source Prompt Management in Langfuse to systematically test and improve your LLM prompts with A/B testing.",
+      "title": "A/B Testing",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/caching.md": {
+      "content_hash": "sha256:aae0b156c907b3684a0ffa3caf4dc80995fa3f02269bea3be089f11cc60a4cf9",
+      "keywords": [
+        "Caching",
+        "Features",
+        "Prompt & Skill Management",
+        "caching"
+      ],
+      "local_path": "prompt-and-skill-management/features/caching.md",
+      "source_path": "/docs/prompt-management/features/caching",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/caching",
+      "summary": "Langfuse prompts are cached client-side in the SDKs, so there's no latency impact after the first use.",
+      "title": "Caching",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/composability.md": {
+      "content_hash": "sha256:3c4d583fd72bfc1b7b195f51032e33cfa5746110a9f0e8dac43db22daaa5990d",
+      "keywords": [
+        "Composability",
+        "Features",
+        "Prompt & Skill Management",
+        "composability"
+      ],
+      "local_path": "prompt-and-skill-management/features/composability.md",
+      "source_path": "/docs/prompt-management/features/composability",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/composability",
+      "summary": "Reference other prompts in your prompts using a simple tag format.",
+      "title": "Prompt Composability",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/config.md": {
+      "content_hash": "sha256:79d5054ef2ced264f30189a88ae0026ea051baa2c90f3b2a8d870e7ec077a55c",
+      "keywords": [
+        "Config",
+        "Features",
+        "Prompt & Skill Management",
+        "config"
+      ],
+      "local_path": "prompt-and-skill-management/features/config.md",
+      "source_path": "/docs/prompt-management/features/config",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/config",
+      "summary": "The prompt config in Langfuse is an optional JSON object attached to each prompt that stores structured data such as model parameters (like model name, temperature), function/tool parameters, or JSON schemas.",
+      "title": "Config",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/folders.md": {
+      "content_hash": "sha256:c82dde44e3035adfdf60138a3a1824985b0f1be57d1e686663cf1acbb49e79d8",
+      "keywords": [
+        "Features",
+        "Folders",
+        "Prompt & Skill Management",
+        "folders"
+      ],
+      "local_path": "prompt-and-skill-management/features/folders.md",
+      "source_path": "/docs/prompt-management/features/folders",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/folders",
+      "summary": "Organize prompts into virtual folders to group prompts with similar purposes. Use folder hierarchies to manage prompt libraries at scale.",
+      "title": "Folders",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/github-integration.md": {
+      "content_hash": "sha256:25053ee02fbc181db99c9dba3972037addef9aeeac3e7dcdd914705c5cc51978",
+      "keywords": [
+        "Features",
+        "GitHub Integration",
+        "Prompt & Skill Management",
+        "github-integration"
+      ],
+      "local_path": "prompt-and-skill-management/features/github-integration.md",
+      "source_path": "/docs/prompt-management/features/github-integration",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/github-integration",
+      "summary": "Integrate Langfuse prompts with GitHub using webhooks for version control, CI/CD workflows, and automated synchronization",
+      "title": "GitHub Integration",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/guaranteed-availability.md": {
+      "content_hash": "sha256:9ce068ff5132a57dc1c093cf053e205dd252a02ce6e5efa963350b4bde21263b",
+      "keywords": [
+        "Features",
+        "Guaranteed Availability",
+        "Prompt & Skill Management",
+        "guaranteed-availability"
+      ],
+      "local_path": "prompt-and-skill-management/features/guaranteed-availability.md",
+      "source_path": "/docs/prompt-management/features/guaranteed-availability",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/guaranteed-availability",
+      "summary": "Ensure 100% availability of prompts by pre-fetching them on application startup and providing a fallback prompt.",
+      "title": "Guaranteed Availability",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/message-placeholders.md": {
+      "content_hash": "sha256:51b0d11de81505bd0012434efce9591434a20976a9d8ed2a3ff01e0d375bd5c6",
+      "keywords": [
+        "Features",
+        "Message Placeholders",
+        "Prompt & Skill Management",
+        "message-placeholders"
+      ],
+      "local_path": "prompt-and-skill-management/features/message-placeholders.md",
+      "source_path": "/docs/prompt-management/features/message-placeholders",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/message-placeholders",
+      "summary": "Use message placeholders in chat prompts to insert a list of chat messages at specific positions within a chat prompt.",
+      "title": "Message Placeholders",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/n8n-node.md": {
+      "content_hash": "sha256:c9886514182850a98e22d91afc2e6382494f5fc741e90c64ca05dc1d96a79b52",
+      "keywords": [
+        "Features",
+        "Prompt & Skill Management",
+        "n8n Node",
+        "n8n-node"
+      ],
+      "local_path": "prompt-and-skill-management/features/n8n-node.md",
+      "source_path": "/docs/prompt-management/features/n8n-node",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/n8n-node",
+      "summary": "Community-maintained n8n node that enables seamless integration of Langfuse prompt management capabilities into n8n workflows.",
+      "title": "n8n Node",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/playground.md": {
+      "content_hash": "sha256:ccb670f1b8185a4b8a4b2d27de796b8c8c0505b21e4c49c96f67beee4e9c5939",
+      "keywords": [
+        "Features",
+        "Playground",
+        "Prompt & Skill Management",
+        "playground"
+      ],
+      "local_path": "prompt-and-skill-management/features/playground.md",
+      "source_path": "/docs/prompt-management/features/playground",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/playground",
+      "summary": "Test, iterate, and compare different prompts and models within the LLM Playground.",
+      "title": "Playground",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/prompt-link-to-traces.md": {
+      "content_hash": "sha256:192f10c085c12fd9242377c2ce9b005bb17b7cd95e50342c64eae43e6c92eb3f",
+      "keywords": [
+        "Features",
+        "Link to Traces",
+        "Prompt & Skill Management",
+        "link-to-traces"
+      ],
+      "local_path": "prompt-and-skill-management/features/prompt-link-to-traces.md",
+      "source_path": "/docs/prompt-management/features/link-to-traces",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/link-to-traces",
+      "summary": "Link Langfuse Prompts to Traces.",
+      "title": "Link to Traces",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/prompt-version-control.md": {
+      "content_hash": "sha256:340e18860e4fdcb23e970faf52aca6eb7a9a148c030c19990fb2679ba6af1e6a",
+      "keywords": [
+        "Features",
+        "Prompt & Skill Management",
+        "Version Control",
+        "prompt-version-control"
+      ],
+      "local_path": "prompt-and-skill-management/features/prompt-version-control.md",
+      "source_path": "/docs/prompt-management/features/prompt-version-control",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/prompt-version-control",
+      "summary": "Use prompt labels to fetch specific prompt versions in the SDKs.",
+      "title": "Version Control",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/skill-link-to-traces.md": {
+      "content_hash": "sha256:fef8f238a11f2aab2540075241b1a862f1799209d75c0c331fe84c26eced7be1",
+      "keywords": [
+        "Features",
+        "Link to Traces",
+        "Prompt & Skill Management",
+        "tracing"
+      ],
+      "local_path": "prompt-and-skill-management/features/skill-link-to-traces.md",
+      "source_path": "/docs/skill-management/tracing",
+      "source_url": "https://langfuse.com/docs/skill-management/tracing",
+      "summary": "Report available skills on generations and inspect skill-loading tools in Langfuse traces.",
+      "title": "Link to Traces",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/skill-version-control.md": {
+      "content_hash": "sha256:545176abab6bbbdbcd73d1abbe8963c3d0772c49192d1e0822031e19e30c0a98",
+      "keywords": [
+        "Features",
+        "Prompt & Skill Management",
+        "Version Control",
+        "version-control"
+      ],
+      "local_path": "prompt-and-skill-management/features/skill-version-control.md",
+      "source_path": "/docs/skill-management/version-control",
+      "source_url": "https://langfuse.com/docs/skill-management/version-control",
+      "summary": "Use skill labels to fetch specific skill versions with the CLI, SDKs, or API.",
+      "title": "Version Control",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/variables.md": {
+      "content_hash": "sha256:34f4f07f9c798dd50e706fe40469aec7c7b1f577b3e823a80e3d612fd0ffe765",
+      "keywords": [
+        "Features",
+        "Prompt & Skill Management",
+        "Variables",
+        "variables"
+      ],
+      "local_path": "prompt-and-skill-management/features/variables.md",
+      "source_path": "/docs/prompt-management/features/variables",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/variables",
+      "summary": "Insert dynamic text into prompts using variables that are resolved at runtime.",
+      "title": "Variables",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/features/webhooks.md": {
+      "content_hash": "sha256:8c2f980c9d183a29ab1f2e09bfd730c36f1a2fab3b70581e57783f1508bf9519",
+      "keywords": [
+        "Features",
+        "Prompt & Skill Management",
+        "Webhooks",
+        "webhooks-slack-integrations"
+      ],
+      "local_path": "prompt-and-skill-management/features/webhooks.md",
+      "source_path": "/docs/prompt-management/features/webhooks-slack-integrations",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/webhooks-slack-integrations",
+      "summary": "Use webhooks to receive real‑time notifications whenever a prompt version is created, updated, or deleted in Langfuse.",
+      "title": "Webhooks",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/get-started/get-started-with-prompts.md": {
+      "content_hash": "sha256:133ecd402f55fb3d27ec8015d566a7c65b47fad124d543a7a2d10e2f79c8a108",
+      "keywords": [
+        "Get Started",
+        "Get Started with Prompts",
+        "Prompt & Skill Management",
+        "get-started"
+      ],
+      "local_path": "prompt-and-skill-management/get-started/get-started-with-prompts.md",
+      "source_path": "/docs/prompt-management/get-started",
+      "source_url": "https://langfuse.com/docs/prompt-management/get-started",
+      "summary": "Get started with Langfuse Prompt Management.",
+      "title": "Get Started",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/get-started/get-started-with-skills.md": {
+      "content_hash": "sha256:ee1568523f613b216dc02efa705fc8aa5b6b51ac19b631f2c48fd5b9bb64eeea",
+      "keywords": [
+        "Get Started",
+        "Get Started with Skills",
+        "Prompt & Skill Management",
+        "get-started"
+      ],
+      "local_path": "prompt-and-skill-management/get-started/get-started-with-skills.md",
+      "source_path": "/docs/skill-management/get-started",
+      "source_url": "https://langfuse.com/docs/skill-management/get-started",
+      "summary": "Create a versioned agent skill and load it with the CLI, Python SDK, JavaScript/TypeScript SDK, or REST API.",
+      "title": "Get Started",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/more/agent-access.md": {
+      "content_hash": "sha256:04ea613b4b1869803def5f1cebe075d997182159828c13ec2bf579d144fce1d1",
+      "keywords": [
+        "Agent Access",
+        "More",
+        "Prompt & Skill Management",
+        "agentic-access"
+      ],
+      "local_path": "prompt-and-skill-management/more/agent-access.md",
+      "source_path": "/docs/prompt-management/features/agentic-access",
+      "source_url": "https://langfuse.com/docs/prompt-management/features/agentic-access",
+      "summary": "Let AI agents retrieve, create, migrate, and update Langfuse prompts through the Agent Skill, CLI, or MCP server.",
+      "title": "Agentic Prompt Management",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/more/troubleshooting-and-faq.md": {
+      "content_hash": "sha256:643f5ba3f17391326109db8b5d6e42b6636006b82f66f8a4b6056a577e28db34",
+      "keywords": [
+        "More",
+        "Prompt & Skill Management",
+        "Troubleshooting and FAQ",
+        "troubleshooting-and-faq"
+      ],
+      "local_path": "prompt-and-skill-management/more/troubleshooting-and-faq.md",
+      "source_path": "/docs/prompt-management/troubleshooting-and-faq",
+      "source_url": "https://langfuse.com/docs/prompt-management/troubleshooting-and-faq",
+      "summary": "Troubleshooting and FAQ for Langfuse Prompt and Skill Management.",
+      "title": "Troubleshooting and FAQ",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/overview.md": {
+      "content_hash": "sha256:779c17c7d02b129ed470717038ce29d2590e7ce8c3065acbf9dc59ae7e06d5b2",
+      "keywords": [
+        "Overview",
+        "Prompt & Skill Management",
+        "overview"
+      ],
+      "local_path": "prompt-and-skill-management/overview.md",
+      "source_path": "/docs/prompt-and-skill-management/overview",
+      "source_url": "https://langfuse.com/docs/prompt-and-skill-management/overview",
+      "summary": "Manage and version your prompts and agent skills in Langfuse (open source). Update them without redeploying your application.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/prompts/overview.md": {
+      "content_hash": "sha256:9a73c3d4cc2c8cb613179f750f9fdf075a06d6b1009e81782bb806634a7eba4c",
+      "keywords": [
+        "Overview",
+        "Prompt & Skill Management",
+        "Prompts",
+        "overview"
+      ],
+      "local_path": "prompt-and-skill-management/prompts/overview.md",
+      "source_path": "/docs/prompt-management/overview",
+      "source_url": "https://langfuse.com/docs/prompt-management/overview",
+      "summary": "Manage and version your prompts in Langfuse (open source). When retrieved, they are cached by the Langfuse SDKs for low latency.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "prompt-and-skill-management/skills/overview.md": {
+      "content_hash": "sha256:01ad4461a9a1984ff22db6fbff5df70c1ea20a72b1b0eac38f096efaf85a8372",
+      "keywords": [
+        "Overview",
+        "Prompt & Skill Management",
+        "Skills",
+        "overview"
+      ],
+      "local_path": "prompt-and-skill-management/skills/overview.md",
+      "source_path": "/docs/skill-management/overview",
+      "source_url": "https://langfuse.com/docs/skill-management/overview",
+      "summary": "Manage agent instructions and supporting files as versioned skills in Langfuse.",
+      "title": "Overview",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "roadmap.md": {
+      "content_hash": "sha256:d73bc817ea9eaab0c85870dea00d45500e4aed58700d48e54b4e48d30fc84491",
+      "keywords": [
+        "Roadmap",
+        "roadmap"
+      ],
+      "local_path": "roadmap.md",
+      "source_path": "/docs/roadmap",
+      "source_url": "https://langfuse.com/docs/roadmap",
+      "summary": "Explore the current product focus areas for Langfuse.",
+      "title": "Roadmap",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "security-and-guardrails.md": {
+      "content_hash": "sha256:a02c6a31092b556b8bec9e96991f6c64e3681694b7696001fff29209befa2fbf",
+      "keywords": [
+        "Security & Guardrails",
+        "security-and-guardrails"
+      ],
+      "local_path": "security-and-guardrails.md",
+      "source_path": "/docs/security-and-guardrails",
+      "source_url": "https://langfuse.com/docs/security-and-guardrails",
+      "summary": "Comprehensive guide to LLM security guardrails — protect against prompt injection, PII leakage, and harmful content. Learn how to use LLM Guard, NeMo Guardrails, and Langfuse to monitor and evaluate LLM safety.",
+      "title": "Security & Guardrails",
+      "updated_at": "2026-12-13T07:32:46Z"
+    },
+    "versions-and-compatibility.md": {
+      "content_hash": "sha256:79de310820a5a10f8f695d185f65004a1f07d150854b5a598093a3ea76a4affb",
+      "keywords": [
+        "Versions & Compatibility",
+        "compatibility"
+      ],
+      "local_path": "versions-and-compatibility.md",
+      "source_path": "/docs/compatibility",
+      "source_url": "https://langfuse.com/docs/compatibility",
+      "summary": "How Langfuse server, SDK, and API versions relate across Langfuse Cloud and self-hosted deployments, including the SDK ↔ server compatibility matrix.",
+      "title": "Versions & Compatibility",
+      "updated_at": "2026-12-13T07:32:46Z"
+    }
+  },
+  "last_sync_at": "2026-12-13T07:32:46Z",
+  "schema_version": 1,
+  "wiki": {
+    "input_urls": [
+      "https://langfuse.com/docs"
+    ],
+    "language": "英文，Langfuse 在线产品文档，含 Python 和 JS/TS SDK 升级指南",
+    "license": "上游文档与配图遵循 MIT 许可，Copyright (c) 2022-2025 Langfuse GmbH。见 [许可原文](LICENSE.langfuse.txt)。",
+    "scope": "langfuse.com/docs 的公开产品文档。独立的 Integrations、Self Hosting、Academy、Guides、FAQ、更新日志和 SDK/API 参考站不在离线范围内。",
+    "skill_name": "langfuse-wiki",
+    "source_root": "https://langfuse.com/docs",
+    "title": "Langfuse"
+  }
+}

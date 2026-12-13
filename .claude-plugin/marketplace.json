@@ -371,6 +371,15 @@
       ]
     },
     {
+      "name": "langfuse-wiki",
+      "description": "离线检索 Langfuse 官方产品文档。用于回答 Langfuse 追踪与可观测性、OpenTelemetry、Python 和 JS/TS SDK 接入升级、Prompt 与 Skill 管理、LLM 评估、数据集与实验、AI Gateway、指标、API 和权限排障问题。不用于 LangSmith 文档查询或直接操作线上项目。",
+      "source": "./",
+      "strict": false,
+      "skills": [
+        "./skills/langfuse-wiki"
+      ]
+    },
+    {
       "name": "langsmith-wiki",
       "description": "LangSmith 官方文档离线 Wiki。用于查询 LangSmith Evaluation、数据集与实验、评估器（测评器）、LLM-as-judge、在线与离线评估、标注队列、Playground、Studio、追踪与可观测性、Prompt、部署、自托管和 REST API；不用于替代 LangChain 或 LangGraph SDK 的独立文档。",
       "source": "./",
