@@ -1,6 +1,6 @@
-# wuming-ontology
+# 悟鸣本体（wuming-ontology）
 
-面向 Agent 的本体建模与产物生成 Skill，核心内容来自 [Palantir Foundry Ontology 官方文档](https://www.palantir.com/docs/foundry/ontology/overview)。支持交付 OWL Turtle（`.ttl`）和离线 HTML 可视化。
+**悟鸣本体（wuming-ontology）** 是面向 Agent 的本体建模与产物生成 Skill，核心内容来自 [Palantir Foundry Ontology 官方文档](https://www.palantir.com/docs/foundry/ontology/overview)。支持交付 OWL Turtle（`.ttl`）和离线 HTML 可视化。
 
 随 Skill 打包的检索语料为该文档的[官方中文版本](https://www.palantir.com/docs/zh/foundry/ontology/overview)快照；OWL 映射及产物工具由本 Skill 扩展，不代表 Palantir 官方导出格式或背书。
 
