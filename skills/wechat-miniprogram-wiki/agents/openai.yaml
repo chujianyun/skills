@@ -1,0 +1,4 @@
+interface:
+  display_name: "微信小程序 Wiki"
+  short_description: "离线查询微信小程序开发、介绍、设计、运营、数据与安全文档"
+  default_prompt: "Use $wechat-miniprogram-wiki to answer my question with documentation-backed guidance."

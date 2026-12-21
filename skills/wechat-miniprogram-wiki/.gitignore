@@ -1,0 +1,7 @@
+__pycache__/
+references/docs/
+references/assets/
+references/.baize-trash/
+references/wiki-manifest.json
+references/INDEX.md
+*.sqlite3*

@@ -35,6 +35,7 @@ README 的能力地图按使用场景分组展示，分组只是阅读视角，�
 | [deepseek-harness-wiki](skills/deepseek-harness-wiki/SKILL.md) | Tool Wrapper | 检索 DeepSeek Harness 开发文档，回答插件、工具、配置、生命周期、服务、事件与 Cordis 教程问题 |
 | [deepagents-wiki](skills/deepagents-wiki/SKILL.md) | Tool Wrapper | 检索 Deep Agents Python SDK 官方文档，回答模型、后端、沙箱、Skills、Memory、子智能体、审批、前端与实战问题；支持全文检索和增量更新 |
 | [folotoy-ai-passport-wiki](skills/folotoy-ai-passport-wiki/SKILL.md) | Tool Wrapper | 查询 FoloToy AI Passport 中文教程：设备首次使用、小程序与身份卡、固件恢复、社区玩法及 AI Agent 玩法开发 |
+| [wechat-miniprogram-wiki](skills/wechat-miniprogram-wiki/SKILL.md) | Tool Wrapper | 按开发、介绍、设计、运营、数据、安全六栏检索微信小程序官方文档，覆盖 3,738 个页面入口。可[在本地构建全文索引](skills/wechat-miniprogram-wiki/references/OFFLINE.md)，查询 wx.login、接入流程、备案与留存分析等问题 |
 | [workbuddy-wiki](skills/workbuddy-wiki/SKILL.md) | Tool Wrapper | 检索 WorkBuddy 官方文档，回答安装、Craft/Plan/Ask 模式、任务管理、Skills/MCP、连接器、知识库、定时任务、模型与计费、渠道接入和排障问题 |
 
 ---
