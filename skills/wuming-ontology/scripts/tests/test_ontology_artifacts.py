@@ -85,6 +85,23 @@ ex:one a ex:Person ; ex:age 12 ; rdfs:label "个体"@zh .
         self.assertNotIn("innerHTML", html)
         self.assertNotIn("<script src=", html)
 
+    def test_html_defaults_to_light_theme_without_local_storage_override(self):
+        source = ROOT / "assets/example-ontology.ttl"
+        model = ARTIFACTS.build_model(source)
+        output = self.root / "model.html"
+        ARTIFACTS.render_html(model, output, source)
+        html = output.read_text(encoding="utf-8")
+        self.assertIn('<html lang="zh-CN" data-theme="light">', html)
+        self.assertIn("--bg-canvas-3d: #FFFFFF;", html)
+        self.assertIn("--bg-canvas: #F8FAFC;", html)
+        self.assertIn('theme: "light"', html)
+        self.assertNotIn("wuming-ontology-theme", html)
+        self.assertNotIn("localStorage", html)
+        self.assertIn('id="theme-btn"', html)
+        self.assertIn('$("theme-btn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); };', html)
+        self.assertIn('state.theme === "dark" ? "切换浅色主题（纯白图谱）" : "切换深色主题（深空墨蓝）"', html)
+        self.assertIn('document.documentElement.setAttribute("data-theme", state.theme);', html)
+
     def test_existing_output_is_unchanged_without_overwrite(self):
         source = self.source(PREFIXES + "ex:A a owl:Class .")
         output = self.root / "model.html"

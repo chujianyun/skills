@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -10,40 +10,47 @@
   --font-sans: "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
   --font-mono: "SF Mono", "JetBrains Mono", "Fira Code", ui-monospace, Menlo, Consolas, monospace;
 
-  --bg-canvas: #F4F7FA;
-  --dot-grid: #D2DCE8;
+  --bg-canvas: #F8FAFC;
+  --bg-canvas-3d: #FFFFFF;
+  --dot-grid: #D8E1EC;
   --bg-surface: #FFFFFF;
-  --bg-subtle: #EDF2F7;
-  --bg-hover: #E6EEF6;
-  --bg-active: #E0EAFF;
+  --bg-subtle: #F3F5F9;
+  --bg-hover: #EBF0F7;
+  --bg-active: #EEF2FF;
 
   --ink-primary: #0F172A;
   --ink-secondary: #475569;
   --ink-muted: #64748B;
 
-  --accent-primary: #1D4ED8;
+  /* Harmonized Bailian Ontology Knowledge Graph palette: Blue · Violet · Teal */
+  --accent-primary: #3B82F6;
+  --accent-primary-deep: #1D4ED8;
   --accent-primary-soft: #EFF6FF;
-  --accent-teal: #0D9488;
+  --accent-purple: #7C3AED;
+  --accent-purple-deep: #5B21B6;
+  --accent-purple-soft: #F5F3FF;
+  --accent-teal: #14B8A6;
+  --accent-teal-deep: #0F766E;
   --accent-teal-soft: #F0FDFA;
-  --accent-indigo: #4F46E5;
+  --accent-indigo: #6366F1;
   --accent-indigo-soft: #EEF2FF;
   --accent-amber: #D97706;
   --accent-amber-soft: #FFFBEB;
   --accent-rose: #DC2626;
   --accent-rose-soft: #FEF2F2;
 
-  --border-hairline: #E2E8F0;
+  --border-hairline: #E6EAF0;
   --border-strong: #CBD5E1;
 
   --shadow-card: 0 1px 2px rgba(15, 23, 42, 0.04), 0 4px 12px rgba(15, 23, 42, 0.04);
-  --shadow-float: 0 8px 24px rgba(15, 23, 42, 0.08), 0 2px 6px rgba(15, 23, 42, 0.04);
-  --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.18);
+  --shadow-float: 0 6px 22px rgba(15, 23, 42, 0.07), 0 1px 4px rgba(15, 23, 42, 0.04);
+  --shadow-modal: 0 20px 50px rgba(15, 23, 42, 0.16);
 
   --svg-card-bg: #FFFFFF;
   --svg-header-bg: #F8FAFC;
   --svg-card-border: #CBD5E1;
-  --svg-edge-default: #8A9BB0;
-  --svg-edge-inherit: #6366F1;
+  --svg-edge-default: #94A3B8;
+  --svg-edge-inherit: #7C3AED;
   --svg-label-bg: #FFFFFF;
   --svg-label-border: #CBD5E1;
   --svg-text-primary: #0F172A;
@@ -51,28 +58,36 @@
   --svg-text-muted: #64748B;
   --svg-chip-bg: #F1F5F9;
   --svg-divider: #E2E8F0;
-  --svg-shadow: rgba(15, 23, 42, 0.08);
-  --backdrop-float: rgba(255, 255, 255, 0.92);
+  --svg-shadow: rgba(15, 23, 42, 0.07);
+  --backdrop-float: rgba(255, 255, 255, 0.94);
+  --btn-solid-bg: #0F172A;
+  --btn-solid-ink: #FFFFFF;
 }
 
 [data-theme="dark"] {
   --bg-canvas: #0B1120;
+  --bg-canvas-3d: #0B1120;
   --dot-grid: #1E293B;
   --bg-surface: #111827;
   --bg-subtle: #1E293B;
   --bg-hover: #253348;
-  --bg-active: rgba(59, 130, 246, 0.18);
+  --bg-active: rgba(99, 102, 241, 0.2);
 
   --ink-primary: #F1F5F9;
   --ink-secondary: #94A3B8;
   --ink-muted: #64748B;
 
-  --accent-primary: #3B82F6;
-  --accent-primary-soft: rgba(59, 130, 246, 0.16);
-  --accent-teal: #14B8A6;
-  --accent-teal-soft: rgba(20, 184, 166, 0.16);
+  --accent-primary: #60A5FA;
+  --accent-primary-deep: #3B82F6;
+  --accent-primary-soft: rgba(59, 130, 246, 0.18);
+  --accent-purple: #A78BFA;
+  --accent-purple-deep: #7C3AED;
+  --accent-purple-soft: rgba(124, 58, 237, 0.2);
+  --accent-teal: #2DD4BF;
+  --accent-teal-deep: #14B8A6;
+  --accent-teal-soft: rgba(20, 184, 166, 0.18);
   --accent-indigo: #818CF8;
-  --accent-indigo-soft: rgba(99, 102, 241, 0.18);
+  --accent-indigo-soft: rgba(99, 102, 241, 0.2);
   --accent-amber: #F59E0B;
   --accent-amber-soft: rgba(245, 158, 11, 0.16);
   --accent-rose: #FB7185;
@@ -81,15 +96,15 @@
   --border-hairline: #1E293B;
   --border-strong: #334155;
 
-  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.32);
-  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.45);
-  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.65);
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.34);
+  --shadow-float: 0 10px 28px rgba(0, 0, 0, 0.48);
+  --shadow-modal: 0 24px 60px rgba(0, 0, 0, 0.68);
 
   --svg-card-bg: #131D2E;
   --svg-header-bg: #18253A;
   --svg-card-border: #2B3B54;
   --svg-edge-default: #526885;
-  --svg-edge-inherit: #818CF8;
+  --svg-edge-inherit: #A78BFA;
   --svg-label-bg: #131D2E;
   --svg-label-border: #334155;
   --svg-text-primary: #F1F5F9;
@@ -98,7 +113,9 @@
   --svg-chip-bg: #1E2D45;
   --svg-divider: #24334A;
   --svg-shadow: rgba(0, 0, 0, 0.48);
-  --backdrop-float: rgba(17, 24, 39, 0.9);
+  --backdrop-float: rgba(17, 24, 39, 0.92);
+  --btn-solid-bg: #F1F5F9;
+  --btn-solid-ink: #0F172A;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
@@ -122,7 +139,6 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .mono { font-family: var(--font-mono); }
 
-/* Thin scrollbars */
 .scroll { scrollbar-width: thin; scrollbar-color: var(--border-strong) transparent; }
 .scroll::-webkit-scrollbar { width: 6px; height: 6px; }
 .scroll::-webkit-scrollbar-track { background: transparent; }
@@ -156,11 +172,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   gap: 10px;
   min-width: 0;
 }
-.brand-logo {
-  width: 28px;
-  height: 28px;
-  flex-shrink: 0;
-}
+.brand-logo { width: 28px; height: 28px; flex-shrink: 0; }
 .brand-meta { min-width: 0; }
 .brand-title {
   font-size: 14.5px;
@@ -169,7 +181,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
-  max-width: 320px;
+  max-width: 340px;
   margin: 0;
 }
 .brand-sub {
@@ -207,8 +219,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .mode-tab:hover { color: var(--ink-primary); }
 .mode-tab.active {
   background: var(--bg-surface);
-  color: var(--accent-primary);
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
+  color: var(--ink-primary);
+  box-shadow: 0 1px 3px rgba(15, 23, 42, 0.08);
   font-weight: 600;
 }
 
@@ -232,9 +244,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .status-chip.ok {
   background: var(--accent-teal-soft);
-  color: var(--accent-teal);
-  border-color: rgba(13, 148, 136, 0.28);
+  color: var(--accent-teal-deep);
+  border-color: rgba(20, 184, 166, 0.28);
 }
+[data-theme="dark"] .status-chip.ok { color: var(--accent-teal); }
 .status-chip.warn {
   background: var(--accent-amber-soft);
   color: var(--accent-amber);
@@ -258,7 +271,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .icon-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
 .icon-btn.square { width: 30px; padding: 0; }
 
-/* Optional slim warning strip */
+/* Warning strip */
 .warn-strip {
   flex-shrink: 0;
   background: var(--accent-amber-soft);
@@ -267,11 +280,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   font-size: 12px;
   color: var(--ink-primary);
 }
-.warn-strip summary {
-  cursor: pointer;
-  font-weight: 600;
-  color: var(--accent-amber);
-}
+.warn-strip summary { cursor: pointer; font-weight: 600; color: var(--accent-amber); }
 .warn-strip ul {
   margin: 6px 0 2px;
   padding-left: 18px;
@@ -296,14 +305,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   z-index: 20;
   transition: width 0.16s ease;
 }
-.sidebar-left {
-  width: 268px;
-  border-right: 1px solid var(--border-hairline);
-}
-.sidebar-right {
-  width: 364px;
-  border-left: 1px solid var(--border-hairline);
-}
+.sidebar-left { width: 268px; border-right: 1px solid var(--border-hairline); }
+.sidebar-right { width: 368px; border-left: 1px solid var(--border-hairline); }
 .sidebar.collapsed { width: 42px; }
 .sidebar.collapsed .sb-content,
 .sidebar.collapsed .sb-tabs-inner { display: none; }
@@ -325,12 +328,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   border-bottom: 1px solid var(--border-hairline);
   flex-shrink: 0;
 }
-.sb-tabs-inner {
-  display: flex;
-  flex: 1;
-  gap: 2px;
-  min-width: 0;
-}
+.sb-tabs-inner { display: flex; flex: 1; gap: 2px; min-width: 0; }
 .sb-tab {
   flex: 1;
   display: inline-flex;
@@ -347,8 +345,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .sb-tab:hover { background: var(--bg-hover); }
 .sb-tab.active {
-  background: var(--accent-primary-soft);
-  color: var(--accent-primary);
+  background: var(--accent-purple-soft);
+  color: var(--accent-purple);
   font-weight: 600;
 }
 .sb-toggle {
@@ -371,35 +369,32 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   padding: 12px;
 }
 
-/* Search Input & Filter Pills */
-.search-wrap {
-  position: relative;
-  margin-bottom: 10px;
-}
+/* Search & Filter Pills */
+.search-wrap { position: relative; margin-bottom: 10px; }
 .search-input {
   width: 100%;
   padding: 7px 10px 7px 30px;
-  border-radius: 8px;
+  border-radius: 999px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-subtle);
   font-size: 12px;
   color: var(--ink-primary);
+  transition: border-color 0.14s, background 0.14s;
+}
+.search-input:focus {
+  background: var(--bg-surface);
+  border-color: var(--accent-primary);
 }
 .search-input::placeholder { color: var(--ink-muted); }
 .search-icon {
   position: absolute;
-  left: 9px;
+  left: 11px;
   top: 50%;
   transform: translateY(-50%);
   color: var(--ink-muted);
   pointer-events: none;
 }
-.pill-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 4px;
-  margin-bottom: 10px;
-}
+.pill-row { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 10px; }
 .filter-pill {
   padding: 3px 8px;
   border-radius: 6px;
@@ -413,9 +408,10 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .filter-pill:hover { background: var(--bg-hover); }
 .filter-pill.active {
   background: var(--accent-primary-soft);
-  color: var(--accent-primary);
+  color: var(--accent-primary-deep);
   font-weight: 600;
 }
+[data-theme="dark"] .filter-pill.active { color: var(--accent-primary); }
 .section-meta {
   font-size: 11px;
   color: var(--ink-muted);
@@ -425,7 +421,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 
 /* Entity Index Items */
-.entity-list { display: flex; flex-direction: column; gap: 3px; }
+.entity-list { display: flex; flex-direction: column; gap: 2px; }
 .entity-item {
   display: flex;
   align-items: center;
@@ -439,13 +435,13 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .entity-item:hover { background: var(--bg-hover); }
 .entity-item.active {
-  background: var(--accent-primary-soft);
-  border-color: rgba(29, 78, 216, 0.25);
+  background: var(--accent-purple-soft);
+  border-color: rgba(124, 58, 237, 0.24);
 }
 .entity-dot {
-  width: 10px;
-  height: 10px;
-  border-radius: 3px;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
   flex-shrink: 0;
 }
 .entity-item-body { min-width: 0; flex: 1; }
@@ -466,7 +462,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .entity-badge {
   font-size: 10px;
-  padding: 2px 5px;
+  padding: 2px 6px;
   border-radius: 5px;
   background: var(--bg-subtle);
   color: var(--ink-muted);
@@ -480,10 +476,28 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   min-width: 0;
   position: relative;
   overflow: hidden;
+  background-color: var(--bg-canvas-3d);
+  background-image: none;
+  transition: background-color 0.2s ease;
+}
+.canvas-stage.mode-2d {
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(circle, var(--dot-grid) 1.25px, transparent 1.25px);
+  background-image: radial-gradient(circle, var(--dot-grid) 1.2px, transparent 1.2px);
   background-size: 24px 24px;
 }
+
+#graph-3d {
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+  cursor: grab;
+  user-select: none;
+}
+#graph-3d:active { cursor: grabbing; }
+#graph-3d.pointer-hover { cursor: pointer; }
+#graph-3d.hidden { display: none; }
+
 #graph {
   width: 100%;
   height: 100%;
@@ -493,6 +507,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   user-select: none;
 }
 #graph:active { cursor: grabbing; }
+#graph.hidden { display: none; }
 
 @keyframes edgeFlowDash {
   from { stroke-dashoffset: 32; }
@@ -503,31 +518,30 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   .edge-flow { animation: none; }
 }
 
-/* Floating Canvas Overlays */
+/* Floating Top Canvas Toolbar (Bailian-inspired crisp pill) */
 .canvas-toolbar {
   position: absolute;
-  top: 12px;
+  top: 14px;
   left: 50%;
   transform: translateX(-50%);
-  z-index: 15;
+  z-index: 16;
   display: flex;
   align-items: center;
   gap: 4px;
-  padding: 4px 6px;
-  border-radius: 999px;
+  padding: 4px 7px;
+  border-radius: 12px;
   background: var(--backdrop-float);
   border: 1px solid var(--border-hairline);
   box-shadow: var(--shadow-float);
-  backdrop-filter: blur(10px);
+  backdrop-filter: blur(12px);
   white-space: nowrap;
   max-width: calc(100% - 24px);
-  overflow-x: auto;
 }
 .seg-group {
   display: flex;
   align-items: center;
   padding: 2px;
-  border-radius: 999px;
+  border-radius: 8px;
   background: var(--bg-subtle);
   flex-shrink: 0;
 }
@@ -536,7 +550,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   align-items: center;
   gap: 4px;
   padding: 4px 10px;
-  border-radius: 999px;
+  border-radius: 6px;
   font-size: 11.5px;
   font-weight: 500;
   color: var(--ink-secondary);
@@ -547,42 +561,125 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 .tool-pill:hover { color: var(--ink-primary); }
 .tool-pill.active {
   background: var(--bg-surface);
-  color: var(--accent-primary);
+  color: var(--ink-primary);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.08);
 }
 .tool-pill.layout-active {
   background: var(--accent-primary-soft);
-  color: var(--accent-primary);
+  color: var(--accent-primary-deep);
   font-weight: 600;
+}
+[data-theme="dark"] .tool-pill.layout-active { color: var(--accent-primary); }
+.tool-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 26px;
+  min-width: 26px;
+  padding: 0 6px;
+  border-radius: 7px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  transition: background 0.12s, color 0.12s;
+}
+.tool-icon-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+.tool-icon-btn.active {
+  background: var(--accent-purple-soft);
+  color: var(--accent-purple);
+}
+.tool-zoom-pct {
+  min-width: 44px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--ink-primary);
+  font-variant-numeric: tabular-nums;
 }
 .tool-divider {
   width: 1px;
-  height: 16px;
+  height: 15px;
   background: var(--border-hairline);
   margin: 0 3px;
   flex-shrink: 0;
 }
+.toolbar-group { display: inline-flex; align-items: center; gap: 3px; }
+.toolbar-group.hidden { display: none; }
 
+/* Settings Popover */
+.settings-popover {
+  position: absolute;
+  top: 56px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  width: 248px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float);
+}
+.settings-popover.hidden { display: none; }
+.settings-title {
+  font-size: 11.5px;
+  font-weight: 700;
+  color: var(--ink-muted);
+  margin: 0 0 8px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.setting-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 6px 2px;
+  font-size: 12px;
+  color: var(--ink-primary);
+  cursor: pointer;
+}
+.setting-row input[type="checkbox"] {
+  accent-color: var(--accent-purple);
+  width: 14px;
+  height: 14px;
+  cursor: pointer;
+}
+.settings-foot {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--border-hairline);
+  display: flex;
+  gap: 6px;
+}
+
+/* Highlight / Focus Banner */
 .hl-banner {
   position: absolute;
-  top: 54px;
+  top: 56px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 15;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 4px 12px;
+  padding: 5px 12px;
   border-radius: 999px;
   background: var(--backdrop-float);
-  border: 1px solid var(--accent-teal);
-  color: var(--accent-teal);
+  border: 1px solid rgba(124, 58, 237, 0.35);
+  color: var(--accent-purple);
   font-size: 11.5px;
   font-weight: 600;
   box-shadow: var(--shadow-card);
   white-space: nowrap;
 }
+.hl-banner.teal {
+  border-color: rgba(20, 184, 166, 0.45);
+  color: var(--accent-teal-deep);
+}
+[data-theme="dark"] .hl-banner.teal { color: var(--accent-teal); }
 .hl-banner.hidden { display: none; }
 .hl-clear {
   font-size: 11px;
@@ -590,6 +687,115 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   text-decoration: underline;
 }
 
+/* Floating Hover Tooltip for 3D Graph */
+.graph-tooltip {
+  position: absolute;
+  z-index: 19;
+  pointer-events: none;
+  max-width: 260px;
+  padding: 8px 11px;
+  border-radius: 10px;
+  background: var(--backdrop-float);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(8px);
+}
+.graph-tooltip.hidden { display: none; }
+.tt-head { display: flex; align-items: center; gap: 6px; margin-bottom: 3px; }
+.tt-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.tt-title { font-size: 12.5px; font-weight: 700; color: var(--ink-primary); overflow-wrap: anywhere; }
+.tt-meta { font-size: 11px; color: var(--ink-muted); line-height: 1.45; overflow-wrap: anywhere; }
+
+/* Bottom Floating 3D Legend Bar (exact Bailian style) */
+.legend-3d {
+  position: absolute;
+  bottom: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 16;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: var(--backdrop-float);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float);
+  backdrop-filter: blur(12px);
+  font-size: 12px;
+  color: var(--ink-secondary);
+  white-space: nowrap;
+  max-width: calc(100% - 28px);
+  overflow-x: auto;
+}
+.legend-3d.hidden { display: none; }
+.legend-3d-label { font-weight: 600; color: var(--ink-primary); }
+.legend-3d-item {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 2px 6px;
+  border-radius: 999px;
+  font-size: 12px;
+  color: var(--ink-secondary);
+  transition: background 0.12s, opacity 0.15s;
+}
+.legend-3d-item:hover { background: var(--bg-hover); color: var(--ink-primary); }
+.legend-3d-item.muted-off { opacity: 0.4; text-decoration: line-through; }
+.legend-3d-dot { width: 8px; height: 8px; border-radius: 50%; flex-shrink: 0; }
+.legend-3d-stat {
+  color: var(--ink-muted);
+  font-variant-numeric: tabular-nums;
+  font-size: 12px;
+}
+.legend-3d-info-btn {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 11px;
+  color: var(--ink-muted);
+  border: 1px solid var(--border-hairline);
+}
+.legend-3d-info-btn:hover { background: var(--bg-hover); color: var(--ink-primary); }
+
+.scope-popover {
+  position: absolute;
+  bottom: 58px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 22;
+  width: min(380px, calc(100% - 32px));
+  padding: 11px 13px;
+  border-radius: 12px;
+  background: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+  box-shadow: var(--shadow-float);
+  font-size: 11.5px;
+  line-height: 1.55;
+  color: var(--ink-secondary);
+}
+.scope-popover.hidden { display: none; }
+
+/* 3D Gesture Hint (centered neatly below legend bar, never collides) */
+.hint-3d {
+  position: absolute;
+  bottom: 5px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 14;
+  font-size: 10.5px;
+  color: var(--ink-muted);
+  opacity: 0.72;
+  pointer-events: none;
+  user-select: none;
+  white-space: nowrap;
+}
+.hint-3d.hidden { display: none; }
+
+/* 2D Mode Bottom Controls */
 .zoom-bar {
   position: absolute;
   bottom: 14px;
@@ -605,6 +811,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   box-shadow: var(--shadow-float);
   backdrop-filter: blur(10px);
 }
+.zoom-bar.hidden { display: none; }
 .zoom-btn {
   display: inline-flex;
   align-items: center;
@@ -628,7 +835,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   font-variant-numeric: tabular-nums;
 }
 
-/* Collapsible Legend */
+/* 2D Collapsible Legend */
 .legend-box {
   position: absolute;
   bottom: 14px;
@@ -643,6 +850,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   backdrop-filter: blur(10px);
   overflow: hidden;
 }
+.legend-box.hidden { display: none; }
 .legend-toggle {
   width: 100%;
   display: flex;
@@ -722,7 +930,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   margin-bottom: 10px;
 }
 .info-card.soft { background: var(--bg-subtle); }
-.info-card.teal { background: var(--accent-teal-soft); border-color: rgba(13, 148, 136, 0.25); }
+.info-card.teal { background: var(--accent-teal-soft); border-color: rgba(20, 184, 166, 0.25); }
+.info-card.purple { background: var(--accent-purple-soft); border-color: rgba(124, 58, 237, 0.24); }
 .info-card.indigo { background: var(--accent-indigo-soft); border-color: rgba(99, 102, 241, 0.28); }
 .info-card.amber { background: var(--accent-amber-soft); border-color: rgba(217, 119, 6, 0.3); }
 .card-title {
@@ -735,23 +944,53 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   justify-content: space-between;
   gap: 8px;
 }
+
+/* Bailian-inspired Inspector Neighbor Bar */
+.neighbor-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 0 10px;
+  margin-bottom: 10px;
+  border-bottom: 1px solid var(--border-hairline);
+}
+.neighbor-stat {
+  font-size: 12px;
+  color: var(--ink-secondary);
+  font-variant-numeric: tabular-nums;
+}
+.neighbor-stat strong { color: var(--ink-primary); font-weight: 700; }
+.btn-expand-nb {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 5px 12px;
+  border-radius: 7px;
+  background: var(--btn-solid-bg);
+  color: var(--btn-solid-ink);
+  font-size: 11.5px;
+  font-weight: 600;
+  transition: opacity 0.14s, transform 0.1s;
+}
+.btn-expand-nb:hover { opacity: 0.88; }
+.btn-expand-nb.expanded {
+  background: var(--accent-purple);
+  color: #FFFFFF;
+}
+
 .detail-heading {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 10px;
-  margin-bottom: 10px;
+  margin-bottom: 8px;
 }
-.detail-title-row {
-  display: flex;
-  align-items: center;
-  gap: 9px;
-  min-width: 0;
-}
+.detail-title-row { display: flex; align-items: center; gap: 9px; min-width: 0; }
 .detail-badge-icon {
   width: 34px;
   height: 34px;
-  border-radius: 9px;
+  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -759,12 +998,26 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   font-size: 14px;
   color: #fff;
   flex-shrink: 0;
+  box-shadow: 0 3px 10px rgba(15, 23, 42, 0.12);
 }
-.detail-title {
-  font-size: 15.5px;
-  font-weight: 700;
-  margin: 0;
-  overflow-wrap: anywhere;
+.detail-title { font-size: 16px; font-weight: 700; margin: 0; overflow-wrap: anywhere; }
+.detail-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 4px 0 10px;
+}
+.kind-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  font-size: 11px;
+  font-weight: 600;
+  background: var(--bg-subtle);
+  color: var(--ink-secondary);
 }
 .iri-box {
   display: flex;
@@ -781,17 +1034,19 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   margin-bottom: 10px;
 }
 .copy-btn {
-  padding: 2px 6px;
+  padding: 2px 7px;
   border-radius: 5px;
   font-size: 10.5px;
   font-family: var(--font-sans);
-  color: var(--accent-primary);
+  color: var(--accent-primary-deep);
   background: var(--accent-primary-soft);
   flex-shrink: 0;
+  font-weight: 500;
 }
+[data-theme="dark"] .copy-btn { color: var(--accent-primary); }
 .detail-desc {
   font-size: 12.5px;
-  line-height: 1.6;
+  line-height: 1.65;
   color: var(--ink-secondary);
   margin: 0 0 12px;
   overflow-wrap: anywhere;
@@ -840,14 +1095,16 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
 }
 .rel-btn:hover { background: var(--bg-hover); border-color: var(--border-strong); }
 .rel-dir { font-size: 10.5px; font-family: var(--font-mono); color: var(--ink-muted); flex-shrink: 0; }
-.rel-label { font-size: 12px; font-weight: 600; color: var(--accent-primary); }
+.rel-label { font-size: 12px; font-weight: 600; color: var(--accent-primary-deep); }
+[data-theme="dark"] .rel-label { color: var(--accent-primary); }
 .rel-target { font-size: 12px; color: var(--ink-primary); overflow-wrap: anywhere; }
 .link-inline {
-  color: var(--accent-primary);
+  color: var(--accent-primary-deep);
   text-align: left;
   overflow-wrap: anywhere;
   font-weight: 500;
 }
+[data-theme="dark"] .link-inline { color: var(--accent-primary); }
 .link-inline:hover { text-decoration: underline; }
 
 /* Path Finder */
@@ -868,7 +1125,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   gap: 6px;
   padding: 8px 14px;
   border-radius: 8px;
-  background: var(--accent-primary);
+  background: var(--accent-purple);
   color: #FFFFFF;
   font-size: 12px;
   font-weight: 600;
@@ -878,7 +1135,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  padding: 8px 12px;
+  padding: 7px 11px;
   border-radius: 8px;
   border: 1px solid var(--border-hairline);
   background: var(--bg-surface);
@@ -886,7 +1143,7 @@ button:focus-visible, input:focus-visible, select:focus-visible, [tabindex]:focu
   font-size: 12px;
   font-weight: 500;
 }
-.btn-ghost:hover { background: var(--bg-hover); }
+.btn-ghost:hover { background: var(--bg-hover); color: var(--ink-primary); }
 .path-card {
   width: 100%;
   text-align: left;
@@ -920,11 +1177,7 @@ details.raw-triples summary {
 .raw-triple-row:first-child { border-top: none; }
 
 /* Full Triples Mode */
-.triples-view {
-  flex-direction: column;
-  padding: 18px 24px;
-  overflow: hidden;
-}
+.triples-view { flex-direction: column; padding: 18px 24px; overflow: hidden; }
 .triples-shell {
   flex: 1;
   min-height: 0;
@@ -1045,10 +1298,10 @@ table.triple-table {
   flex-shrink: 0;
 }
 
-/* Toast — centered in open lane between zoom bar and legend on desktop */
+/* Toast */
 .toast {
   position: fixed;
-  bottom: 16px;
+  bottom: 66px;
   left: 50%;
   transform: translateX(-50%);
   z-index: 70;
@@ -1065,12 +1318,7 @@ table.triple-table {
 .toast.hidden { display: none; }
 
 .muted { color: var(--ink-muted); font-size: 11.5px; line-height: 1.55; }
-.provenance-foot {
-  font-size: 11px;
-  color: var(--ink-muted);
-  overflow-wrap: anywhere;
-  line-height: 1.6;
-}
+.provenance-foot { font-size: 11px; color: var(--ink-muted); overflow-wrap: anywhere; line-height: 1.6; }
 .ns-row {
   display: flex;
   gap: 8px;
@@ -1081,13 +1329,15 @@ table.triple-table {
   overflow-wrap: anywhere;
 }
 .ns-row:first-child { border-top: none; }
-.ns-prefix { color: var(--accent-primary); font-weight: 600; min-width: 56px; flex-shrink: 0; }
+.ns-prefix { color: var(--accent-primary-deep); font-weight: 600; min-width: 56px; flex-shrink: 0; }
+[data-theme="dark"] .ns-prefix { color: var(--accent-primary); }
 
 /* Responsive */
 @media (max-width: 1180px) {
   .sidebar-left { width: 224px; }
   .sidebar-right { width: 320px; }
   .brand-sub { display: none; }
+  .hint-3d { display: none; }
 }
 @media (max-width: 900px) {
   html, body { overflow: auto; }
@@ -1105,9 +1355,10 @@ table.triple-table {
   .sidebar.collapsed .sb-tabs-inner { display: flex; }
   .sidebar.collapsed .sb-collapse-strip { display: none; }
   .sb-content { max-height: 260px; }
-  .canvas-stage { height: 420px; flex: none; }
+  .canvas-stage { height: 480px; flex: none; }
   .triples-view { padding: 12px; overflow: visible; }
   .triples-shell { min-height: 520px; }
+  .hint-3d { display: none; }
 }
 </style>
 </head>
@@ -1117,11 +1368,18 @@ table.triple-table {
   <header class="topbar">
     <div class="brand-group">
       <svg class="brand-logo" viewBox="0 0 32 32" aria-hidden="true">
-        <rect width="32" height="32" rx="8" fill="#1D4ED8"/>
-        <circle cx="10" cy="11" r="3.3" fill="#FFFFFF"/>
-        <circle cx="22" cy="11" r="3.3" fill="#5EEAD4"/>
-        <circle cx="16" cy="22" r="3.3" fill="#FFFFFF"/>
-        <path d="M13.2 11h5.6M11.6 14l3 5.2M20.4 14l-3 5.2" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
+        <defs>
+          <linearGradient id="brand-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#3B82F6"/>
+            <stop offset="55%" stop-color="#7C3AED"/>
+            <stop offset="100%" stop-color="#14B8A6"/>
+          </linearGradient>
+        </defs>
+        <rect width="32" height="32" rx="9" fill="url(#brand-grad)"/>
+        <circle cx="10.5" cy="11.5" r="3.2" fill="#FFFFFF"/>
+        <circle cx="22" cy="11.5" r="3.2" fill="#99F6E4"/>
+        <circle cx="16" cy="22" r="3.5" fill="#EDE9FE"/>
+        <path d="M13.5 11.5h5.5M12 14.2l2.8 5M20.2 14.2l-2.8 5" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" stroke-opacity="0.9"/>
       </svg>
       <div class="brand-meta">
         <h1 class="brand-title" id="title">本体浏览器</h1>
@@ -1130,7 +1388,7 @@ table.triple-table {
     </div>
 
     <nav class="mode-tabs" aria-label="视图切换">
-      <button class="mode-tab active" id="tab-studio" type="button">图谱工作台</button>
+      <button class="mode-tab active" id="tab-studio" type="button">本体知识图谱</button>
       <button class="mode-tab" id="tab-triples" type="button">完整三元组</button>
     </nav>
 
@@ -1165,7 +1423,7 @@ table.triple-table {
       <div class="sb-content scroll">
         <div class="search-wrap">
           <span class="search-icon" aria-hidden="true">⌕</span>
-          <input class="search-input" id="search" type="search" placeholder="搜索名称、IRI、注释或值..." aria-label="搜索本体">
+          <input class="search-input" id="search" type="search" placeholder="支持模糊搜索名称、IRI、注释..." aria-label="搜索本体">
         </div>
         <div class="pill-row" id="kind-pills"></div>
         <div class="section-meta"><span id="entity-count"></span></div>
@@ -1173,17 +1431,69 @@ table.triple-table {
       </div>
     </aside>
 
-    <!-- Center Pure-SVG Canvas -->
+    <!-- Center Stage: 3D Knowledge Graph (Default) + 2D Schema Studio -->
     <main class="canvas-stage" id="canvas-stage">
-      <div class="canvas-toolbar" role="toolbar" aria-label="画布视图与布局">
+      <!-- Top Centered Floating Toolbar -->
+      <div class="canvas-toolbar" role="toolbar" aria-label="画布视图与控制">
         <div class="seg-group">
-          <button class="tool-pill active" id="view-schema" type="button" title="显示类的数据属性、XSD 类型与实例数量">架构卡片</button>
-          <button class="tool-pill" id="view-compact" type="button" title="紧凑卡片总览类与关系网络">紧凑图谱</button>
+          <button class="tool-pill active" id="engine-3d" type="button" title="3D 球形本体知识图谱（支持旋转与聚焦）">3D 图谱</button>
+          <button class="tool-pill" id="engine-2d" type="button" title="2D 架构卡片与类关系图">2D 架构</button>
         </div>
         <div class="tool-divider"></div>
-        <button class="tool-pill layout-active" id="layout-hierarchical" type="button">分层</button>
-        <button class="tool-pill" id="layout-force" type="button">力导向</button>
-        <button class="tool-pill" id="layout-radial" type="button">环形</button>
+
+        <!-- 3D Controls (Bailian-style compact zoom + rotate + settings + reset) -->
+        <div class="toolbar-group" id="controls-3d">
+          <button class="tool-icon-btn" id="zoom-in-3d" type="button" aria-label="放大 3D 图谱" title="放大">+</button>
+          <span class="tool-zoom-pct" id="zoom-pct-3d">100%</span>
+          <button class="tool-icon-btn" id="zoom-out-3d" type="button" aria-label="缩小 3D 图谱" title="缩小">−</button>
+          <div class="tool-divider"></div>
+          <button class="tool-icon-btn active" id="autorotate-btn" type="button" aria-label="开关自动旋转" title="自动缓慢旋转">⟳</button>
+          <button class="tool-icon-btn" id="settings-3d-btn" type="button" aria-label="图谱显示设置" title="显示设置">⚙</button>
+          <button class="tool-icon-btn" id="reset-3d-btn" type="button" aria-label="重置 3D 视角" title="重置视角与缩放">↻</button>
+        </div>
+
+        <!-- 2D Controls -->
+        <div class="toolbar-group hidden" id="controls-2d">
+          <div class="seg-group">
+            <button class="tool-pill active" id="view-schema" type="button" title="显示类的数据属性、XSD 类型与实例数量">架构卡片</button>
+            <button class="tool-pill" id="view-compact" type="button" title="紧凑卡片总览类与关系网络">紧凑图谱</button>
+          </div>
+          <div class="tool-divider"></div>
+          <button class="tool-pill layout-active" id="layout-hierarchical" type="button">分层</button>
+          <button class="tool-pill" id="layout-force" type="button">力导向</button>
+          <button class="tool-pill" id="layout-radial" type="button">环形</button>
+        </div>
+      </div>
+
+      <!-- 3D Settings Popover -->
+      <div class="settings-popover hidden" id="settings-popover" role="dialog" aria-label="3D 图谱显示设置">
+        <div class="settings-title">
+          <span>3D 图谱显示设置</span>
+          <button class="sb-toggle" id="settings-close-btn" type="button" aria-label="关闭设置">✕</button>
+        </div>
+        <label class="setting-row">
+          <span>自动缓慢旋转</span>
+          <input type="checkbox" id="opt-autorotate" checked>
+        </label>
+        <label class="setting-row">
+          <span>常显节点名称</span>
+          <input type="checkbox" id="opt-labels" checked>
+        </label>
+        <label class="setting-row">
+          <span>高亮时显示边关系</span>
+          <input type="checkbox" id="opt-edge-labels">
+        </label>
+        <label class="setting-row">
+          <span>展示实例节点（紫）</span>
+          <input type="checkbox" id="opt-show-ind" checked>
+        </label>
+        <label class="setting-row">
+          <span>展示数据属性节点（青）</span>
+          <input type="checkbox" id="opt-show-dp">
+        </label>
+        <div class="settings-foot">
+          <button class="btn-ghost" id="export-png-3d" type="button" style="flex:1;padding:6px 8px;font-size:11.5px">导出 3D 高清 PNG</button>
+        </div>
       </div>
 
       <div class="hl-banner hidden" id="hl-banner">
@@ -1191,9 +1501,24 @@ table.triple-table {
         <button class="hl-clear" id="hl-clear" type="button">清除</button>
       </div>
 
-      <svg id="graph" role="img" aria-label="OWL 本体类关系图"></svg>
+      <!-- 3D Interactive Canvas -->
+      <canvas id="graph-3d" role="img" aria-label="3D OWL 本体知识图谱" tabindex="0"></canvas>
 
-      <div class="zoom-bar">
+      <!-- 2D Pure-SVG Canvas -->
+      <svg id="graph" class="hidden" role="img" aria-label="OWL 本体类关系图"></svg>
+
+      <!-- Hover Tooltip -->
+      <div class="graph-tooltip hidden" id="graph-tooltip"></div>
+
+      <!-- 3D Gesture Hint -->
+      <div class="hint-3d" id="hint-3d">左键拖拽 3D 旋转 · 滚轮缩放 · 右键/Shift 拖拽平移 · 点击查看详情</div>
+
+      <!-- Bottom Centered 3D Legend Bar -->
+      <div class="legend-3d" id="legend-3d" aria-label="图谱图例"></div>
+      <div class="scope-popover hidden" id="scope-popover"></div>
+
+      <!-- 2D Zoom & Export Bar -->
+      <div class="zoom-bar hidden" id="zoom-bar-2d">
         <button class="zoom-btn" id="zoom-out" type="button" aria-label="缩小关系图" title="缩小">−</button>
         <span class="zoom-pct" id="zoom-pct">100%</span>
         <button class="zoom-btn" id="zoom-in" type="button" aria-label="放大关系图" title="放大">+</button>
@@ -1205,7 +1530,8 @@ table.triple-table {
         <button class="zoom-btn" id="export-svg" type="button" title="导出 SVG 矢量图">SVG</button>
       </div>
 
-      <div class="legend-box" id="legend-box">
+      <!-- 2D Collapsible Legend -->
+      <div class="legend-box hidden" id="legend-box">
         <button class="legend-toggle" id="legend-toggle" type="button">
           <span id="legend-title">图例</span>
           <span id="legend-arrow">▴</span>
@@ -1359,8 +1685,29 @@ table.triple-table {
     onDataRange: "http://www.w3.org/2002/07/owl#onDataRange",
   };
 
+  // Bailian-inspired Blue · Violet · Teal color system
+  const CAT_STYLE = {
+    class: {
+      name: "类",
+      light: { main: "#3B82F6", hi: "#78B2FF", deep: "#1D4ED8", ring: "#2563EB", glow: "rgba(59, 130, 246, 0.18)" },
+      dark:  { main: "#60A5FA", hi: "#BFDBFE", deep: "#2563EB", ring: "#60A5FA", glow: "rgba(96, 165, 250, 0.28)" },
+    },
+    individual: {
+      name: "实例",
+      light: { main: "#7C3AED", hi: "#A78BFA", deep: "#5B21B6", ring: "#6D28D9", glow: "rgba(124, 58, 237, 0.20)" },
+      dark:  { main: "#A78BFA", hi: "#DDD6FE", deep: "#6D28D9", ring: "#A78BFA", glow: "rgba(167, 139, 250, 0.30)" },
+    },
+    axiom: {
+      name: "公理与属性",
+      light: { main: "#14B8A6", hi: "#5EEAD4", deep: "#0F766E", ring: "#0D9488", glow: "rgba(20, 184, 166, 0.18)" },
+      dark:  { main: "#2DD4BF", hi: "#99F6E4", deep: "#0D9488", ring: "#2DD4BF", glow: "rgba(45, 212, 191, 0.28)" },
+    },
+  };
+
+  // 2D card accents harmonized with the same cool Blue · Violet · Teal spectrum
+  const PALETTE_2D = ["#3B82F6", "#7C3AED", "#14B8A6", "#6366F1", "#2563EB", "#0D9488", "#8B5CF6", "#0284C7"];
+
   // Client-side OWL Semantic Indexer (derived strictly from model.triples)
-  const PALETTE = ["#2563EB", "#0D9488", "#6366F1", "#D97706", "#059669", "#DC2626", "#0284C7", "#475569"];
   const triplesOut = new Map();
   const triplesIn = new Map();
   for (const row of model.triples) {
@@ -1395,9 +1742,10 @@ table.triple-table {
   const classNodes = model.nodes.filter((n) => n.kinds.includes("类") && !n.id.startsWith("_:"));
   const classIds = new Set(classNodes.map((n) => n.id));
   const classColor = new Map();
-  classNodes.forEach((n, idx) => classColor.set(n.id, PALETTE[idx % PALETTE.length]));
+  classNodes.forEach((n, idx) => classColor.set(n.id, PALETTE_2D[idx % PALETTE_2D.length]));
 
   const dataPropsByClass = new Map();
+  const allDataProps = [];
   const looseDataProps = [];
   for (const n of model.nodes.filter((x) => x.kinds.includes("数据属性"))) {
     const out = triplesOut.get(n.id) || [];
@@ -1407,9 +1755,11 @@ table.triple-table {
       id: n.id,
       label: n.label,
       short: n.short,
+      domains,
       rangeShort: ranges.join(" ∩ ") || "Literal",
       comment: pickComments(n.id)[0] || "",
     };
+    allDataProps.push(info);
     const matched = domains.filter((d) => classIds.has(d));
     if (matched.length) {
       for (const d of matched) {
@@ -1431,6 +1781,7 @@ table.triple-table {
 
   const individualsByClass = new Map();
   const allIndividuals = model.nodes.filter((n) => n.kinds.includes("实例") && !n.literal);
+  const individualIds = new Set(allIndividuals.map((n) => n.id));
   for (const ind of allIndividuals) {
     const types = (triplesOut.get(ind.id) || [])
       .filter((r) => r[1] === IRI.type && classIds.has(r[2]))
@@ -1441,7 +1792,7 @@ table.triple-table {
     }
   }
 
-  // Decode anonymous owl:Restriction blank nodes into concise Chinese descriptions
+  // Decode anonymous owl:Restriction blank nodes
   function decodeRestriction(bnodeId) {
     const out = triplesOut.get(bnodeId) || [];
     const isRestr = out.some((r) => r[1] === IRI.type && r[2] === IRI.restriction);
@@ -1449,9 +1800,10 @@ table.triple-table {
     const propRow = out.find((r) => r[1] === IRI.onProperty);
     const propText = propRow ? displayLabel(propRow[2]) : "未知属性";
     const parts = [];
+    const targetClasses = [];
     for (const [, p, o] of out) {
-      if (p === IRI.someValuesFrom) parts.push(`至少存在 1 个 ${displayLabel(o)}`);
-      else if (p === IRI.allValuesFrom) parts.push(`全部取值属于 ${displayLabel(o)}`);
+      if (p === IRI.someValuesFrom) { parts.push(`至少存在 1 个 ${displayLabel(o)}`); if (classIds.has(o)) targetClasses.push({ cls: o, pred: p, label: "存在值" }); }
+      else if (p === IRI.allValuesFrom) { parts.push(`全部取值属于 ${displayLabel(o)}`); if (classIds.has(o)) targetClasses.push({ cls: o, pred: p, label: "全称限定" }); }
       else if (p === IRI.hasValue) parts.push(`固定取值为 ${displayLabel(o)}`);
       else if (p === IRI.cardinality) parts.push(`精确基数 ${unquoteLiteral(o)}`);
       else if (p === IRI.minCardinality) parts.push(`最小基数 ${unquoteLiteral(o)}`);
@@ -1459,19 +1811,21 @@ table.triple-table {
       else if (p === IRI.qualifiedCardinality) parts.push(`限定精确基数 ${unquoteLiteral(o)}`);
       else if (p === IRI.minQualifiedCardinality) parts.push(`限定最小基数 ${unquoteLiteral(o)}`);
       else if (p === IRI.maxQualifiedCardinality) parts.push(`限定最大基数 ${unquoteLiteral(o)}`);
-      else if (p === IRI.onClass) parts.push(`限定类 ${displayLabel(o)}`);
+      else if (p === IRI.onClass) { parts.push(`限定类 ${displayLabel(o)}`); if (classIds.has(o)) targetClasses.push({ cls: o, pred: p, label: "限定类" }); }
       else if (p === IRI.onDataRange) parts.push(`限定类型 ${shortName(o)}`);
     }
     return {
       bnodeId,
       propId: propRow ? propRow[2] : null,
       propText,
+      targetClasses,
       summary: parts.length ? `${propText}：${parts.join("，")}` : `针对 ${propText} 的匿名限制`,
     };
   }
 
   const restrictionsByClass = new Map();
   const allRestrictions = [];
+  const restrictionById = new Map();
   for (const cls of classNodes) {
     const out = triplesOut.get(cls.id) || [];
     for (const [, p, o] of out) {
@@ -1480,13 +1834,15 @@ table.triple-table {
         if (dec) {
           if (!restrictionsByClass.has(cls.id)) restrictionsByClass.set(cls.id, []);
           restrictionsByClass.get(cls.id).push(dec);
-          allRestrictions.push({ clsId: cls.id, ...dec });
+          const item = { clsId: cls.id, ...dec };
+          allRestrictions.push(item);
+          restrictionById.set(o, item);
         }
       }
     }
   }
 
-  // Assign stable IDs to projected edges
+  // Assign stable IDs to projected class edges
   const edges = model.edges.map((e, i) => ({
     ...e,
     edgeId: `e${i}`,
@@ -1507,15 +1863,36 @@ table.triple-table {
     searchable.set(s, prev + " " + add);
   }
 
+  function hashStr(s) {
+    let x = 2166136261;
+    for (let i = 0; i < s.length; i++) {
+      x ^= s.charCodeAt(i);
+      x = Math.imul(x, 16777619);
+    }
+    return Math.abs(x);
+  }
+
+  function entityDotColor(n) {
+    if (n.kinds.includes("类")) return "#3B82F6";
+    if (n.kinds.includes("实例")) return "#7C3AED";
+    if (n.kinds.includes("匿名表达式") || n.kinds.includes("数据属性") || n.kinds.includes("对象属性")) return "#14B8A6";
+    return "#64748B";
+  }
+
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const defaultShowDataProps = allRestrictions.length === 0 && allDataProps.length > 0 && allDataProps.length <= 24;
+
   // App state
   const state = {
     theme: "light",
     mode: "studio",
+    engine: "3d", // "3d" (default Bailian constellation) | "2d" (schema cards / compact SVG)
     rtab: "inspector",
     viewMode: "schema",
     layoutMode: "hierarchical",
     selectedType: null, // "node" | "edge" | null
     selectedId: null,
+    neighborDepth: 1, // 1 or 2 when user clicks "展开邻居"
     query: "",
     kind: "",
     page: 0,
@@ -1530,11 +1907,14 @@ table.triple-table {
     scale: 1,
     hoveredNode: null,
     hoveredEdge: null,
+    // 3D display toggles
+    autoRotate: !prefersReducedMotion,
+    showLabels3d: true,
+    showEdgeLabels3d: false,
+    showIndividuals3d: allIndividuals.length > 0,
+    showDataProps3d: defaultShowDataProps,
+    hiddenCats3d: new Set(),
   };
-
-  try {
-    if (localStorage.getItem("wuming-ontology-theme") === "dark") state.theme = "dark";
-  } catch (_) {}
 
   let toastTimer = null;
   function showToast(msg) {
@@ -1545,23 +1925,21 @@ table.triple-table {
     toastTimer = setTimeout(() => el.classList.add("hidden"), 2300);
   }
 
-  function applyTheme() {
-    document.documentElement.setAttribute("data-theme", state.theme);
-    $("theme-btn").textContent = state.theme === "dark" ? "☀" : "☾";
-    try { localStorage.setItem("wuming-ontology-theme", state.theme); } catch (_) {}
-    renderGraph();
-  }
-
+  let cachedPal = null;
+  let cachedFont = '"PingFang SC", "Noto Sans SC", -apple-system, BlinkMacSystemFont, system-ui, sans-serif';
   function getPalette() {
+    if (cachedPal) return cachedPal;
     const cs = getComputedStyle(document.documentElement);
     const v = (name, fb) => (cs.getPropertyValue(name).trim() || fb);
-    return {
-      bgCanvas: v("--bg-canvas", "#F4F7FA"),
+    cachedFont = getComputedStyle(document.body).fontFamily || cachedFont;
+    cachedPal = {
+      bgCanvas: v("--bg-canvas", "#F8FAFC"),
+      bgCanvas3d: v("--bg-canvas-3d", "#FFFFFF"),
       cardBg: v("--svg-card-bg", "#FFFFFF"),
       headerBg: v("--svg-header-bg", "#F8FAFC"),
       cardBorder: v("--svg-card-border", "#CBD5E1"),
-      edgeDefault: v("--svg-edge-default", "#8A9BB0"),
-      edgeInherit: v("--svg-edge-inherit", "#6366F1"),
+      edgeDefault: v("--svg-edge-default", "#94A3B8"),
+      edgeInherit: v("--svg-edge-inherit", "#7C3AED"),
       labelBg: v("--svg-label-bg", "#FFFFFF"),
       labelBorder: v("--svg-label-border", "#CBD5E1"),
       textPrimary: v("--svg-text-primary", "#0F172A"),
@@ -1569,13 +1947,14 @@ table.triple-table {
       textMuted: v("--svg-text-muted", "#64748B"),
       chipBg: v("--svg-chip-bg", "#F1F5F9"),
       divider: v("--svg-divider", "#E2E8F0"),
-      accent: v("--accent-primary", "#1D4ED8"),
-      teal: v("--accent-teal", "#0D9488"),
-      shadow: v("--svg-shadow", "rgba(15,23,42,0.08)"),
+      accent: v("--accent-primary", "#3B82F6"),
+      purple: v("--accent-purple", "#7C3AED"),
+      teal: v("--accent-teal", "#14B8A6"),
+      shadow: v("--svg-shadow", "rgba(15,23,42,0.07)"),
     };
+    return cachedPal;
   }
 
-  // CJK-aware text truncation for pure SVG
   function trunc(str, maxUnits) {
     if (!str) return "";
     let u = 0;
@@ -1590,6 +1969,1034 @@ table.triple-table {
     return out;
   }
 
+  // =========================================================================
+  // 3D ONTOLOGY KNOWLEDGE GRAPH ENGINE (Pure Offline Canvas 2D, Zero External Libs)
+  // =========================================================================
+  const g3d = {
+    nodes: [],
+    nodeMap: new Map(),
+    edges: [],
+    adj: new Map(), // id -> Set<neighborId>
+    boundR: 185,
+    rotY: 0.44,
+    rotX: 0.26,
+    zoom: 1.0,
+    panX: 0,
+    panY: 0,
+    velY: 0,
+    velX: 0,
+    anim: null,
+    projected: [], // cached last-frame projected nodes for accurate hit-testing
+    hoverId: null,
+    drag: null,
+    rafId: null,
+    dirty: true,
+    width: 800,
+    height: 600,
+  };
+
+  function build3DGraph() {
+    const nodes = [];
+    const nodeMap = new Map();
+    const addNode = (id, label, short, category, kindLabel) => {
+      if (nodeMap.has(id)) return;
+      const item = { id, label, short, category, kindLabel, x: 0, y: 0, z: 0, deg: 0, baseR: 9 };
+      nodeMap.set(id, item);
+      nodes.push(item);
+    };
+
+    // 1. Classes (Blue)
+    for (const c of classNodes) {
+      addNode(c.id, c.label, c.short, "class", "类");
+    }
+    // 2. Named Individuals (Violet/Purple)
+    if (state.showIndividuals3d) {
+      for (const ind of allIndividuals) {
+        addNode(ind.id, ind.label, ind.short, "individual", "实例");
+      }
+    }
+    // 3. Anonymous Restrictions & optional Datatype Properties (Teal)
+    for (const r of allRestrictions) {
+      addNode(r.bnodeId, r.propText + " 限制", r.bnodeId, "axiom", "匿名限制");
+    }
+    if (state.showDataProps3d) {
+      for (const dp of allDataProps) {
+        addNode(dp.id, dp.label, dp.short, "axiom", "数据属性");
+      }
+    }
+
+    const gEdges = [];
+    const seenEdge = new Set();
+    const addEdge = (source, target, label, kind, property, edgeId) => {
+      if (!nodeMap.has(source) || !nodeMap.has(target) || source === target) return;
+      const sig = `${source}|${target}|${property || label}|${kind}`;
+      if (seenEdge.has(sig)) return;
+      seenEdge.add(sig);
+      gEdges.push({ source, target, label, kind, property: property || "", edgeId: edgeId || null });
+    };
+
+    // Class-level projected edges
+    for (const e of edges) {
+      addEdge(e.source, e.target, e.label, e.isInherit ? "inherit" : "objectProp", e.property, e.edgeId);
+    }
+
+    // Instance rdf:type + explicit instance-to-instance relations from model.triples
+    if (state.showIndividuals3d) {
+      for (const ind of allIndividuals) {
+        const out = triplesOut.get(ind.id) || [];
+        for (const [, p, o] of out) {
+          if (p === IRI.type && nodeMap.has(o)) {
+            addEdge(ind.id, o, "属于", "type", p, null);
+          } else if (
+            p !== IRI.type && p !== IRI.label && p !== IRI.comment &&
+            p !== IRI.subClassOf && p !== IRI.domain && p !== IRI.range &&
+            nodeMap.has(o)
+          ) {
+            addEdge(ind.id, o, displayLabel(p), "instRel", p, null);
+          }
+        }
+      }
+    }
+
+    // Restriction edges
+    for (const r of allRestrictions) {
+      addEdge(r.clsId, r.bnodeId, "匿名限制", "axiom", IRI.subClassOf, null);
+      for (const tc of r.targetClasses || []) {
+        addEdge(r.bnodeId, tc.cls, tc.label, "axiom", tc.pred, null);
+      }
+    }
+
+    // DatatypeProperty -> domain Class edges
+    if (state.showDataProps3d) {
+      for (const dp of allDataProps) {
+        for (const d of dp.domains) {
+          if (nodeMap.has(d)) addEdge(dp.id, d, "数据属性", "dataProp", IRI.domain, null);
+        }
+      }
+    }
+
+    // Adjacency & degrees
+    const adj = new Map(nodes.map((n) => [n.id, new Set()]));
+    for (const e of gEdges) {
+      adj.get(e.source).add(e.target);
+      adj.get(e.target).add(e.source);
+    }
+    let maxDeg = 1;
+    for (const n of nodes) {
+      n.deg = adj.get(n.id).size;
+      if (n.deg > maxDeg) maxDeg = n.deg;
+    }
+    for (const n of nodes) {
+      const ratio = Math.log1p(n.deg) / Math.log1p(maxDeg);
+      if (n.category === "class") n.baseR = 6.2 + ratio * 5.2;
+      else if (n.category === "individual") n.baseR = 4.8 + ratio * 4.4;
+      else n.baseR = 4.5 + ratio * 3.0;
+    }
+
+    g3d.nodes = nodes;
+    g3d.nodeMap = nodeMap;
+    g3d.edges = gEdges;
+    g3d.adj = adj;
+
+    layout3DSphere();
+    renderLegend3D();
+    g3d.dirty = true;
+  }
+
+  function layout3DSphere() {
+    const nodes = g3d.nodes;
+    const n = nodes.length;
+    if (n === 0) return;
+    if (n === 1) {
+      nodes[0].x = 0; nodes[0].y = 0; nodes[0].z = 0;
+      g3d.boundR = 140;
+      return;
+    }
+
+    // Deterministic Fibonacci-sphere initialization
+    const initR = Math.max(115, Math.min(200, 78 + Math.cbrt(n) * 32));
+    const golden = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < n; i++) {
+      const y = 1 - (i / Math.max(1, n - 1)) * 2;
+      const rad = Math.sqrt(Math.max(0, 1 - y * y));
+      const theta = golden * i + (hashStr(nodes[i].id) % 628) * 0.0008;
+      const jitter = 0.88 + ((hashStr(nodes[i].id + "r") % 24) * 0.01);
+      nodes[i].x = Math.cos(theta) * rad * initR * jitter;
+      nodes[i].y = y * initR * jitter;
+      nodes[i].z = Math.sin(theta) * rad * initR * jitter;
+    }
+
+    // 3D Force-Directed Spherical Relaxation
+    const idealLen = Math.max(58, Math.min(110, 130 - Math.sqrt(n) * 4.5));
+    const repK = Math.max(3600, Math.min(11500, 9600 - n * 35));
+    const iters = n > 140 ? 95 : 155;
+    const fx = new Float64Array(n);
+    const fy = new Float64Array(n);
+    const fz = new Float64Array(n);
+    const idxMap = new Map(nodes.map((nd, idx) => [nd.id, idx]));
+    const edgeIdx = g3d.edges.map((e) => ({
+      a: idxMap.get(e.source),
+      b: idxMap.get(e.target),
+      strength: e.kind === "type" ? 0.095 : e.kind === "dataProp" || e.kind === "axiom" ? 0.08 : 0.055,
+      rest: e.kind === "type" ? idealLen * 0.74 : e.kind === "dataProp" || e.kind === "axiom" ? idealLen * 0.72 : idealLen,
+    }));
+
+    for (let it = 0; it < iters; it++) {
+      fx.fill(0); fy.fill(0); fz.fill(0);
+      // Pairwise 3D repulsion
+      for (let i = 0; i < n; i++) {
+        const a = nodes[i];
+        for (let j = i + 1; j < n; j++) {
+          const b = nodes[j];
+          const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+          const d2 = dx * dx + dy * dy + dz * dz + 36;
+          const d = Math.sqrt(d2);
+          const mag = repK / d2;
+          const ux = (dx / d) * mag, uy = (dy / d) * mag, uz = (dz / d) * mag;
+          fx[i] -= ux; fy[i] -= uy; fz[i] -= uz;
+          fx[j] += ux; fy[j] += uy; fz[j] += uz;
+        }
+      }
+      // Spring attraction
+      for (const e of edgeIdx) {
+        const a = nodes[e.a], b = nodes[e.b];
+        const dx = b.x - a.x, dy = b.y - a.y, dz = b.z - a.z;
+        const d = Math.sqrt(dx * dx + dy * dy + dz * dz) + 0.01;
+        const mag = (d - e.rest) * e.strength;
+        const ux = (dx / d) * mag, uy = (dy / d) * mag, uz = (dz / d) * mag;
+        fx[e.a] += ux; fy[e.a] += uy; fz[e.a] += uz;
+        fx[e.b] -= ux; fy[e.b] -= uy; fz[e.b] -= uz;
+      }
+      // Gentle spherical gravity + step integration
+      const step = 0.75 * (1 - it / (iters * 1.15));
+      for (let i = 0; i < n; i++) {
+        const nd = nodes[i];
+        // Pull hubs slightly toward inner volume, leaves gently outward for organic constellation
+        const grav = 0.022 + Math.min(0.02, nd.deg * 0.002);
+        fx[i] -= nd.x * grav;
+        fy[i] -= nd.y * grav;
+        fz[i] -= nd.z * grav;
+        const mag = Math.hypot(fx[i], fy[i], fz[i]);
+        const cap = 28;
+        const scale = mag > cap ? cap / mag : 1;
+        nd.x += fx[i] * scale * step;
+        nd.y += fy[i] * scale * step;
+        nd.z += fz[i] * scale * step;
+      }
+    }
+
+    // Center & normalize radius to ~175 units
+    let cx = 0, cy = 0, cz = 0;
+    for (const nd of nodes) { cx += nd.x; cy += nd.y; cz += nd.z; }
+    cx /= n; cy /= n; cz /= n;
+    let maxR = 1;
+    for (const nd of nodes) {
+      nd.x -= cx; nd.y -= cy; nd.z -= cz;
+      const r = Math.hypot(nd.x, nd.y, nd.z);
+      if (r > maxR) maxR = r;
+    }
+    const targetR = n <= 12 ? 145 : n <= 40 ? 175 : 195;
+    const norm = targetR / maxR;
+    for (const nd of nodes) {
+      nd.x *= norm; nd.y *= norm; nd.z *= norm;
+    }
+    g3d.boundR = targetR;
+  }
+
+  function getNeighborsAtDepth(rootId, depth) {
+    const visited = new Set([rootId]);
+    let frontier = [rootId];
+    for (let d = 0; d < depth; d++) {
+      const next = [];
+      for (const cur of frontier) {
+        for (const nb of g3d.adj.get(cur) || []) {
+          if (!visited.has(nb)) {
+            visited.add(nb);
+            next.push(nb);
+          }
+        }
+      }
+      frontier = next;
+    }
+    return visited;
+  }
+
+  function get3DHighlight() {
+    const pathObj = state.pathResults.find((p) => p.id === state.selectedPathId);
+    if (pathObj) {
+      return {
+        mode: "path",
+        nodes: new Set(pathObj.nodeIds),
+        edgeIds: new Set(pathObj.edgeIds),
+        focusId: null,
+      };
+    }
+    if (state.selectedType === "node" && state.selectedId && g3d.nodeMap.has(state.selectedId)) {
+      const ns = getNeighborsAtDepth(state.selectedId, state.neighborDepth);
+      return { mode: "node", nodes: ns, edgeIds: null, focusId: state.selectedId };
+    }
+    if (state.selectedType === "edge" && state.selectedId) {
+      const ed = edges.find((x) => x.edgeId === state.selectedId);
+      if (ed) return { mode: "edge", nodes: new Set([ed.source, ed.target]), edgeIds: new Set([ed.edgeId]), focusId: null };
+    }
+    if (g3d.hoverId && g3d.nodeMap.has(g3d.hoverId)) {
+      const ns = getNeighborsAtDepth(g3d.hoverId, 1);
+      return { mode: "hover", nodes: ns, edgeIds: null, focusId: g3d.hoverId };
+    }
+    return { mode: "none", nodes: new Set(), edgeIds: null, focusId: null };
+  }
+
+  function shortestAngleDelta(from, to) {
+    let diff = (to - from) % (Math.PI * 2);
+    if (diff > Math.PI) diff -= Math.PI * 2;
+    if (diff < -Math.PI) diff += Math.PI * 2;
+    return diff;
+  }
+
+  function focus3DNode(nodeId, zoomBump) {
+    const nd = g3d.nodeMap.get(nodeId);
+    if (!nd) return;
+    const tRotY = Math.atan2(nd.x, nd.z);
+    const z1 = Math.hypot(nd.x, nd.z);
+    const tRotX = Math.max(-1.18, Math.min(1.18, Math.atan2(nd.y, z1)));
+    const tZoom = zoomBump ? Math.max(g3d.zoom, zoomBump) : Math.max(g3d.zoom, 1.15);
+    g3d.velY = 0;
+    g3d.velX = 0;
+    g3d.anim = {
+      startY: g3d.rotY,
+      deltaY: shortestAngleDelta(g3d.rotY, tRotY),
+      startX: g3d.rotX,
+      deltaX: tRotX - g3d.rotX,
+      startPanX: g3d.panX,
+      startPanY: g3d.panY,
+      startZoom: g3d.zoom,
+      targetZoom: Math.min(2.2, tZoom),
+      t0: performance.now(),
+      dur: prefersReducedMotion ? 1 : 460,
+    };
+    g3d.dirty = true;
+  }
+
+  function reset3DCamera(announce) {
+    g3d.velY = 0;
+    g3d.velX = 0;
+    g3d.anim = {
+      startY: g3d.rotY,
+      deltaY: shortestAngleDelta(g3d.rotY, 0.44),
+      startX: g3d.rotX,
+      deltaX: 0.26 - g3d.rotX,
+      startPanX: g3d.panX,
+      startPanY: g3d.panY,
+      startZoom: g3d.zoom,
+      targetZoom: 1.0,
+      t0: performance.now(),
+      dur: prefersReducedMotion ? 1 : 380,
+    };
+    g3d.dirty = true;
+    if (announce) showToast("已重置 3D 视角");
+  }
+
+  function resize3DCanvas() {
+    const stage = $("canvas-stage");
+    const cv = $("graph-3d");
+    const rect = stage.getBoundingClientRect();
+    if (rect.width < 10 || rect.height < 10) return;
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    g3d.width = rect.width;
+    g3d.height = rect.height;
+    const targetW = Math.round(rect.width * dpr);
+    const targetH = Math.round(rect.height * dpr);
+    if (cv.width !== targetW || cv.height !== targetH) {
+      cv.width = targetW;
+      cv.height = targetH;
+      g3d.dirty = true;
+    }
+  }
+
+  function drawRoundedRect(ctx, x, y, w, hh, r) {
+    const rr = Math.min(r, w / 2, hh / 2);
+    ctx.beginPath();
+    ctx.moveTo(x + rr, y);
+    ctx.arcTo(x + w, y, x + w, y + hh, rr);
+    ctx.arcTo(x + w, y + hh, x, y + hh, rr);
+    ctx.arcTo(x, y + hh, x, y, rr);
+    ctx.arcTo(x, y, x + w, y, rr);
+    ctx.closePath();
+  }
+
+  function draw3DScene(ctx, w, h, exportMode) {
+    const isDark = state.theme === "dark";
+    const pal = getPalette();
+
+    // Background
+    ctx.fillStyle = pal.bgCanvas3d;
+    ctx.fillRect(0, 0, w, h);
+
+    // Subtle atmospheric radial center glow (clean & airy like Bailian)
+    const bgGrad = ctx.createRadialGradient(w * 0.5, h * 0.48, 20, w * 0.5, h * 0.48, Math.max(w, h) * 0.52);
+    if (isDark) {
+      bgGrad.addColorStop(0, "rgba(79, 70, 229, 0.11)");
+      bgGrad.addColorStop(0.55, "rgba(30, 58, 138, 0.04)");
+      bgGrad.addColorStop(1, "rgba(11, 17, 32, 0)");
+    } else {
+      bgGrad.addColorStop(0, "rgba(124, 58, 237, 0.025)");
+      bgGrad.addColorStop(0.6, "rgba(59, 130, 246, 0.015)");
+      bgGrad.addColorStop(1, "rgba(255, 255, 255, 0)");
+    }
+    ctx.fillStyle = bgGrad;
+    ctx.fillRect(0, 0, w, h);
+
+    const visibleNodes = g3d.nodes.filter((n) => !state.hiddenCats3d.has(n.category));
+    if (!visibleNodes.length) {
+      ctx.fillStyle = pal.textMuted;
+      ctx.font = `500 13px ${cachedFont}`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("当前图例筛选下没有可显示的节点，请点击下方图例重新开启或查看完整三元组。", w / 2, h / 2);
+      g3d.projected = [];
+      return;
+    }
+
+    const visSet = new Set(visibleNodes.map((n) => n.id));
+    const cosY = Math.cos(g3d.rotY), sinY = Math.sin(g3d.rotY);
+    const cosX = Math.cos(g3d.rotX), sinX = Math.sin(g3d.rotX);
+    const fov = Math.max(500, Math.min(860, Math.min(w, h) * 1.16));
+    const camDist = 560;
+    const cx = w * 0.5 + g3d.panX;
+    const cy = h * 0.5 + g3d.panY;
+    const bound = Math.max(120, g3d.boundR);
+
+    const projMap = new Map();
+    const projList = [];
+    for (const nd of visibleNodes) {
+      const x1 = nd.x * cosY - nd.z * sinY;
+      const z1 = nd.x * sinY + nd.z * cosY;
+      const y2 = nd.y * cosX - z1 * sinX;
+      const z2 = nd.y * sinX + z1 * cosX;
+      const persp = fov / Math.max(140, camDist - z2);
+      const sx = cx + x1 * persp * g3d.zoom;
+      const sy = cy + y2 * persp * g3d.zoom;
+      const sr = Math.max(3.5, nd.baseR * persp * g3d.zoom);
+      const depth01 = Math.max(0, Math.min(1, (z2 + bound) / (2 * bound)));
+      const p = { node: nd, sx, sy, sr, z2, depth01 };
+      projMap.set(nd.id, p);
+      projList.push(p);
+    }
+
+    const hl = get3DHighlight();
+    const isFiltering = hl.mode !== "none";
+    const activeEdges = [];
+
+    for (const e of g3d.edges) {
+      if (!visSet.has(e.source) || !visSet.has(e.target)) continue;
+      const a = projMap.get(e.source), b = projMap.get(e.target);
+      if (!a || !b) continue;
+      let isHi = false;
+      if (hl.mode === "path" || hl.mode === "edge") {
+        isHi = Boolean(e.edgeId && hl.edgeIds && hl.edgeIds.has(e.edgeId));
+      } else if (hl.mode === "node" || hl.mode === "hover") {
+        if (state.neighborDepth === 1 || hl.mode === "hover") {
+          isHi = e.source === hl.focusId || e.target === hl.focusId;
+        } else {
+          isHi = hl.nodes.has(e.source) && hl.nodes.has(e.target);
+        }
+      }
+      activeEdges.push({ edge: e, a, b, midZ: (a.z2 + b.z2) * 0.5, isHi });
+    }
+
+    // Sort edges back-to-front; highlighted edges on top
+    activeEdges.sort((u, v) => (u.isHi === v.isHi ? u.midZ - v.midZ : u.isHi ? 1 : -1));
+
+    const fontFamily = cachedFont;
+    const edgeLabelsToDraw = [];
+
+    // 1. Draw Edges
+    for (const item of activeEdges) {
+      const { edge: e, a, b, isHi } = item;
+      const depthAvg = (a.depth01 + b.depth01) * 0.5;
+      ctx.save();
+      if (e.kind === "inherit" || e.kind === "axiom") {
+        ctx.setLineDash([4, 3]);
+      }
+
+      if (isHi) {
+        if (hl.mode === "path") {
+          ctx.strokeStyle = isDark ? "rgba(45, 212, 191, 0.92)" : "rgba(13, 148, 136, 0.88)";
+          ctx.lineWidth = 2.4;
+        } else if (e.kind === "inherit") {
+          ctx.strokeStyle = isDark ? "rgba(167, 139, 250, 0.86)" : "rgba(124, 58, 237, 0.72)";
+          ctx.lineWidth = 1.9;
+        } else if (e.kind === "type") {
+          ctx.strokeStyle = isDark ? "rgba(167, 139, 250, 0.65)" : "rgba(124, 58, 237, 0.48)";
+          ctx.lineWidth = 1.5;
+        } else if (e.kind === "axiom" || e.kind === "dataProp") {
+          ctx.strokeStyle = isDark ? "rgba(45, 212, 191, 0.78)" : "rgba(20, 184, 166, 0.68)";
+          ctx.lineWidth = 1.6;
+        } else {
+          ctx.strokeStyle = isDark ? "rgba(96, 165, 250, 0.85)" : "rgba(99, 102, 241, 0.68)";
+          ctx.lineWidth = 1.85;
+        }
+      } else if (isFiltering) {
+        ctx.strokeStyle = isDark ? "rgba(148, 163, 184, 0.06)" : "rgba(148, 163, 184, 0.09)";
+        ctx.lineWidth = 0.8;
+      } else {
+        const baseAlpha = isDark ? (0.09 + depthAvg * 0.2) : (0.11 + depthAvg * 0.22);
+        ctx.strokeStyle = isDark
+          ? `rgba(148, 163, 184, ${baseAlpha.toFixed(3)})`
+          : `rgba(148, 163, 184, ${baseAlpha.toFixed(3)})`;
+        ctx.lineWidth = 0.8 + depthAvg * 0.45;
+      }
+
+      ctx.beginPath();
+      ctx.moveTo(a.sx, a.sy);
+      ctx.lineTo(b.sx, b.sy);
+      ctx.stroke();
+
+      // Subtle directional arrowhead on highlighted edges
+      if (isHi) {
+        const dx = b.sx - a.sx, dy = b.sy - a.sy;
+        const dist = Math.hypot(dx, dy);
+        if (dist > a.sr + b.sr + 14) {
+          const ux = dx / dist, uy = dy / dist;
+          const tipX = b.sx - ux * (b.sr + 5);
+          const tipY = b.sy - uy * (b.sr + 5);
+          const sz = 5.5;
+          ctx.setLineDash([]);
+          ctx.fillStyle = ctx.strokeStyle;
+          ctx.beginPath();
+          ctx.moveTo(tipX, tipY);
+          ctx.lineTo(tipX - ux * sz - uy * (sz * 0.55), tipY - uy * sz + ux * (sz * 0.55));
+          ctx.lineTo(tipX - ux * sz + uy * (sz * 0.55), tipY - uy * sz - ux * (sz * 0.55));
+          ctx.closePath();
+          ctx.fill();
+
+          if ((state.showEdgeLabels3d || hl.mode === "path") && e.label && dist > 68 && edgeLabelsToDraw.length < 10) {
+            edgeLabelsToDraw.push({
+              x: (a.sx + b.sx) * 0.5,
+              y: (a.sy + b.sy) * 0.5,
+              text: trunc(e.label, 10),
+              isPath: hl.mode === "path",
+            });
+          }
+        }
+      }
+      ctx.restore();
+    }
+
+    // 2. Sort nodes back-to-front (selected node rendered last for crisp halo)
+    projList.sort((u, v) => {
+      const uFocus = hl.focusId === u.node.id && hl.mode === "node";
+      const vFocus = hl.focusId === v.node.id && hl.mode === "node";
+      if (uFocus !== vFocus) return uFocus ? 1 : -1;
+      return u.z2 - v.z2;
+    });
+
+    // Save front-to-back hit-testing order
+    if (!exportMode) g3d.projected = projList;
+
+    // 3. Draw 3D Spheres
+    const labelBoxes = [];
+    const labelCandidates = [];
+
+    for (const p of projList) {
+      const nd = p.node;
+      const cs = CAT_STYLE[nd.category][isDark ? "dark" : "light"];
+      const isSelected = state.selectedType === "node" && state.selectedId === nd.id;
+      const isHovered = g3d.hoverId === nd.id;
+      const isPathNode = hl.mode === "path" && hl.nodes.has(nd.id);
+      const isActive = isSelected || isHovered || !isFiltering || hl.nodes.has(nd.id);
+
+      const alpha = isSelected || isHovered || isPathNode
+        ? 1.0
+        : isActive
+          ? (isFiltering ? 0.94 : 0.34 + p.depth01 * 0.66)
+          : (0.14 + p.depth01 * 0.14);
+
+      ctx.save();
+      ctx.globalAlpha = alpha;
+
+      // Concentric focus halo for selected / path / hovered node (exact Image #2 look!)
+      if (isSelected || isPathNode) {
+        const ringColor = isPathNode && !isSelected ? (isDark ? "#2DD4BF" : "#14B8A6") : cs.ring;
+        // Soft ambient glow
+        const aura = ctx.createRadialGradient(p.sx, p.sy, p.sr, p.sx, p.sy, p.sr + 19);
+        aura.addColorStop(0, isPathNode && !isSelected ? "rgba(20, 184, 166, 0.28)" : cs.glow);
+        aura.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = aura;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.sr + 19, 0, Math.PI * 2);
+        ctx.fill();
+
+        // Crisp white buffer ring
+        ctx.strokeStyle = isDark ? "#0B1120" : "#FFFFFF";
+        ctx.lineWidth = 3.2;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.sr + 3.2, 0, Math.PI * 2);
+        ctx.stroke();
+
+        // Vivid concentric outer ring
+        ctx.strokeStyle = ringColor;
+        ctx.lineWidth = 2.1;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.sr + 7.2, 0, Math.PI * 2);
+        ctx.stroke();
+      } else if (isHovered) {
+        ctx.strokeStyle = cs.ring;
+        ctx.lineWidth = 1.8;
+        ctx.beginPath();
+        ctx.arc(p.sx, p.sy, p.sr + 4.5, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+
+      // Soft drop shadow for front spheres
+      if (alpha > 0.45 && p.sr > 5) {
+        ctx.save();
+        ctx.fillStyle = isDark ? "rgba(0, 0, 0, 0.32)" : cs.glow;
+        ctx.beginPath();
+        ctx.arc(p.sx + 0.5, p.sy + p.sr * 0.22, p.sr * 0.96, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.restore();
+      }
+
+      // 3D Shaded Sphere Gradient (refined jewel-like matte-satin shading)
+      const gx = p.sx - p.sr * 0.28;
+      const gy = p.sy - p.sr * 0.30;
+      const grad = ctx.createRadialGradient(gx, gy, p.sr * 0.08, p.sx, p.sy, p.sr);
+      grad.addColorStop(0, cs.hi);
+      grad.addColorStop(0.45, cs.main);
+      grad.addColorStop(1, cs.deep);
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(p.sx, p.sy, p.sr, 0, Math.PI * 2);
+      ctx.fill();
+
+      // Subtle top-left specular gleam
+      if (p.sr >= 6) {
+        ctx.fillStyle = "rgba(255, 255, 255, 0.16)";
+        ctx.beginPath();
+        ctx.ellipse(p.sx - p.sr * 0.26, p.sy - p.sr * 0.30, p.sr * 0.22, p.sr * 0.12, -0.55, 0, Math.PI * 2);
+        ctx.fill();
+      }
+      ctx.restore();
+
+      // Collect label candidates (rendered after spheres so labels are crisp & collision-checked front-to-back)
+      if (isSelected || isHovered || isPathNode || (state.showLabels3d && (isActive || !isFiltering))) {
+        const prio = isSelected ? 1000 : isHovered ? 900 : isPathNode ? 850 : (isActive && isFiltering ? 600 + p.z2 : p.z2);
+        labelCandidates.push({ p, nd, isSelected, isHovered, isPathNode, isActive, prio });
+      }
+    }
+
+    // 4. Draw Node Labels first (front-most & selected win collision checks)
+    labelCandidates.sort((a, b) => b.prio - a.prio);
+    for (const c of labelCandidates) {
+      const { p, nd, isSelected, isHovered, isPathNode, isActive } = c;
+      if (isSelected) {
+        // Prominent Bailian-style floating label badge below the selected node (like "A-408")
+        const text = trunc(nd.label, 18);
+        ctx.save();
+        ctx.font = `700 13.5px ${fontFamily}`;
+        const tw = ctx.measureText(text).width;
+        const padX = 12, ph = 28, pw = tw + padX * 2;
+        const bx = p.sx - pw / 2;
+        const by = p.sy + p.sr + 13;
+        ctx.shadowColor = isDark ? "rgba(0,0,0,0.55)" : "rgba(15, 23, 42, 0.12)";
+        ctx.shadowBlur = 12;
+        ctx.shadowOffsetY = 3;
+        ctx.fillStyle = isDark ? "#1E293B" : "#FFFFFF";
+        ctx.strokeStyle = isDark ? "#475569" : "#E2E8F0";
+        ctx.lineWidth = 1;
+        drawRoundedRect(ctx, bx, by, pw, ph, 7);
+        ctx.fill();
+        ctx.shadowColor = "transparent";
+        ctx.stroke();
+        ctx.fillStyle = isDark ? "#F8FAFC" : "#0F172A";
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(text, p.sx, by + ph / 2 + 0.5);
+        ctx.restore();
+        labelBoxes.push({ x1: bx - 6, y1: by - 4, x2: bx + pw + 6, y2: by + ph + 4 });
+        continue;
+      }
+
+      const fontSize = isHovered || isPathNode ? 11.5 : (isFiltering && isActive ? 11 : Math.round((9.2 + p.depth01 * 2.0) * 10) / 10);
+      const text = trunc(nd.label, isHovered || isActive ? 14 : 11);
+      ctx.save();
+      ctx.font = `${isHovered || isPathNode ? 600 : 500} ${fontSize}px ${fontFamily}`;
+      const tw = ctx.measureText(text).width;
+      const lx = p.sx;
+      const ly = p.sy + p.sr + 11;
+      const box = { x1: lx - tw / 2 - 4, y1: ly - fontSize * 0.65, x2: lx + tw / 2 + 4, y2: ly + fontSize * 0.65 };
+
+      if (!isHovered && !isPathNode) {
+        let hit = false;
+        for (const b of labelBoxes) {
+          if (box.x1 < b.x2 && box.x2 > b.x1 && box.y1 < b.y2 && box.y2 > b.y1) { hit = true; break; }
+        }
+        if (hit) { ctx.restore(); continue; }
+      }
+      labelBoxes.push(box);
+
+      const lblAlpha = isHovered || isPathNode
+        ? 0.96
+        : isFiltering
+          ? (isActive ? 0.88 : 0.16)
+          : (0.28 + p.depth01 * 0.62);
+
+      ctx.globalAlpha = lblAlpha;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = isDark ? "rgba(11, 17, 32, 0.85)" : "rgba(255, 255, 255, 0.88)";
+      ctx.strokeText(text, lx, ly);
+      ctx.fillStyle = isHovered || isPathNode
+        ? (isDark ? "#F8FAFC" : "#0F172A")
+        : (isDark ? "#CBD5E1" : "#64748B");
+      ctx.fillText(text, lx, ly);
+      ctx.restore();
+    }
+
+    // 5. Draw Highlighted Edge Relation Pills (collision-checked against node labels)
+    for (const el of edgeLabelsToDraw) {
+      ctx.save();
+      ctx.font = `500 10px ${fontFamily}`;
+      const tw = ctx.measureText(el.text).width;
+      const pw = tw + 12, ph = 18;
+      const ebox = { x1: el.x - pw / 2 - 2, y1: el.y - ph / 2 - 2, x2: el.x + pw / 2 + 2, y2: el.y + ph / 2 + 2 };
+      if (!el.isPath) {
+        let hit = false;
+        for (const b of labelBoxes) {
+          if (ebox.x1 < b.x2 && ebox.x2 > b.x1 && ebox.y1 < b.y2 && ebox.y2 > b.y1) { hit = true; break; }
+        }
+        if (hit) { ctx.restore(); continue; }
+      }
+      labelBoxes.push(ebox);
+      ctx.fillStyle = el.isPath
+        ? (isDark ? "#0F766E" : "#14B8A6")
+        : (isDark ? "rgba(17, 24, 39, 0.92)" : "rgba(255, 255, 255, 0.92)");
+      ctx.strokeStyle = el.isPath
+        ? (isDark ? "#2DD4BF" : "#0D9488")
+        : (isDark ? "#334155" : "#E2E8F0");
+      ctx.lineWidth = 1;
+      drawRoundedRect(ctx, el.x - pw / 2, el.y - ph / 2, pw, ph, 9);
+      ctx.fill();
+      ctx.stroke();
+      ctx.fillStyle = el.isPath ? "#FFFFFF" : (isDark ? "#CBD5E1" : "#475569");
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(el.text, el.x, el.y + 0.5);
+      ctx.restore();
+    }
+  }
+
+  function step3D(now) {
+    g3d.rafId = null;
+    if (state.mode !== "studio" || state.engine !== "3d") return;
+
+    let needNext = false;
+
+    // Smooth camera focus animation
+    if (g3d.anim) {
+      const a = g3d.anim;
+      const t = Math.min(1, (now - a.t0) / a.dur);
+      const ease = 1 - Math.pow(1 - t, 3);
+      g3d.rotY = a.startY + a.deltaY * ease;
+      g3d.rotX = a.startX + a.deltaX * ease;
+      g3d.panX = a.startPanX * (1 - ease);
+      g3d.panY = a.startPanY * (1 - ease);
+      g3d.zoom = a.startZoom + (a.targetZoom - a.startZoom) * ease;
+      g3d.dirty = true;
+      if (t >= 1) g3d.anim = null;
+      else needNext = true;
+    } else if (!g3d.drag) {
+      // Rotational inertia
+      if (Math.abs(g3d.velY) > 0.0002 || Math.abs(g3d.velX) > 0.0002) {
+        g3d.rotY += g3d.velY;
+        g3d.rotX = Math.max(-1.42, Math.min(1.42, g3d.rotX + g3d.velX));
+        g3d.velY *= 0.92;
+        g3d.velX *= 0.92;
+        g3d.dirty = true;
+        needNext = true;
+      } else if (state.autoRotate && !g3d.hoverId && state.selectedType !== "node" && !state.selectedPathId) {
+        // Gentle slow auto-orbit when idle
+        g3d.rotY += 0.0022;
+        g3d.dirty = true;
+        needNext = true;
+      }
+    }
+
+    if (g3d.dirty) {
+      const cv = $("graph-3d");
+      if (cv.width < 2 || cv.height < 2) resize3DCanvas();
+      const ctx = cv.getContext("2d");
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      ctx.save();
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      draw3DScene(ctx, g3d.width, g3d.height, false);
+      ctx.restore();
+      const nextZoomTxt = Math.round(g3d.zoom * 100) + "%";
+      if ($("zoom-pct-3d").textContent !== nextZoomTxt) $("zoom-pct-3d").textContent = nextZoomTxt;
+      g3d.dirty = false;
+    }
+
+    if (!document.hidden && (needNext || (state.autoRotate && !g3d.drag && !g3d.hoverId && state.selectedType !== "node" && !state.selectedPathId))) {
+      g3d.rafId = requestAnimationFrame(step3D);
+    }
+  }
+
+  function kick3D() {
+    g3d.dirty = true;
+    if (state.mode === "studio" && state.engine === "3d" && !g3d.rafId) {
+      g3d.rafId = requestAnimationFrame(step3D);
+    }
+  }
+
+  function hitTest3D(mx, my) {
+    // Check front-to-back (reverse of projected painter order)
+    for (let i = g3d.projected.length - 1; i >= 0; i--) {
+      const p = g3d.projected[i];
+      const hitR = Math.max(p.sr + 5, 11);
+      const dx = mx - p.sx, dy = my - p.sy;
+      if (dx * dx + dy * dy <= hitR * hitR) return p;
+    }
+    return null;
+  }
+
+  function updateTooltip3D(hit, mx, my) {
+    const tt = $("graph-tooltip");
+    if (!hit || g3d.drag) {
+      tt.classList.add("hidden");
+      return;
+    }
+    const nd = hit.node;
+    const isDark = state.theme === "dark";
+    const col = CAT_STYLE[nd.category][isDark ? "dark" : "light"].main;
+    const nbCount = (g3d.adj.get(nd.id) || new Set()).size;
+    tt.replaceChildren(
+      h("div", { class: "tt-head" }, [
+        h("span", { class: "tt-dot", style: { background: col } }),
+        h("span", { class: "tt-title", text: nd.label }),
+      ]),
+      h("div", { class: "tt-meta", text: `${nd.kindLabel} · 相邻节点 ${nbCount} · 点击查看详情` }),
+      nd.short && nd.short !== nd.label ? h("div", { class: "tt-meta mono", text: trunc(nd.short, 28) }) : null
+    );
+    const pad = 14;
+    let left = mx + 16;
+    let top = my - 12;
+    if (left + 250 > g3d.width) left = Math.max(pad, mx - 256);
+    if (top + 84 > g3d.height) top = Math.max(pad, g3d.height - 92);
+    if (top < pad) top = pad;
+    tt.style.left = left + "px";
+    tt.style.top = top + "px";
+    tt.classList.remove("hidden");
+  }
+
+  // 3D Canvas Pointer & Wheel Events
+  const cv3d = $("graph-3d");
+  cv3d.addEventListener("contextmenu", (ev) => ev.preventDefault());
+  cv3d.addEventListener("pointerdown", (ev) => {
+    if (ev.button !== 0 && ev.button !== 2) return;
+    const rect = cv3d.getBoundingClientRect();
+    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    const hit = ev.button === 0 && !ev.shiftKey ? hitTest3D(mx, my) : null;
+    cv3d.setPointerCapture(ev.pointerId);
+    g3d.anim = null;
+    g3d.velY = 0;
+    g3d.velX = 0;
+    g3d.drag = {
+      mode: (ev.button === 2 || ev.shiftKey) ? "pan" : "orbit",
+      hitId: hit ? hit.node.id : null,
+      sx: ev.clientX,
+      sy: ev.clientY,
+      lx: ev.clientX,
+      ly: ev.clientY,
+      origPanX: g3d.panX,
+      origPanY: g3d.panY,
+      moved: false,
+    };
+    $("graph-tooltip").classList.add("hidden");
+  });
+
+  cv3d.addEventListener("pointermove", (ev) => {
+    const rect = cv3d.getBoundingClientRect();
+    const mx = ev.clientX - rect.left, my = ev.clientY - rect.top;
+    if (!g3d.drag) {
+      const hit = hitTest3D(mx, my);
+      const nextHover = hit ? hit.node.id : null;
+      cv3d.classList.toggle("pointer-hover", Boolean(nextHover));
+      updateTooltip3D(hit, mx, my);
+      if (nextHover !== g3d.hoverId) {
+        g3d.hoverId = nextHover;
+        kick3D();
+      }
+      return;
+    }
+    const dxTotal = ev.clientX - g3d.drag.sx;
+    const dyTotal = ev.clientY - g3d.drag.sy;
+    if (Math.hypot(dxTotal, dyTotal) > 4) g3d.drag.moved = true;
+    const ddx = ev.clientX - g3d.drag.lx;
+    const ddy = ev.clientY - g3d.drag.ly;
+    g3d.drag.lx = ev.clientX;
+    g3d.drag.ly = ev.clientY;
+
+    if (g3d.drag.mode === "pan") {
+      g3d.panX = g3d.drag.origPanX + dxTotal;
+      g3d.panY = g3d.drag.origPanY + dyTotal;
+    } else if (g3d.drag.moved) {
+      const ry = ddx * 0.0075;
+      const rx = ddy * 0.0075;
+      g3d.rotY += ry;
+      g3d.rotX = Math.max(-1.42, Math.min(1.42, g3d.rotX + rx));
+      g3d.velY = ry * 0.7;
+      g3d.velX = rx * 0.7;
+    }
+    kick3D();
+  });
+
+  function end3DDrag(ev) {
+    if (!g3d.drag) return;
+    const d = g3d.drag;
+    g3d.drag = null;
+    try { cv3d.releasePointerCapture(ev.pointerId); } catch (_) {}
+    if (!d.moved) {
+      if (d.hitId) {
+        selectNode(d.hitId);
+      } else {
+        state.selectedType = null;
+        state.selectedId = null;
+        state.neighborDepth = 1;
+        renderEntities();
+        renderInspector();
+        updateBanner();
+        kick3D();
+      }
+    } else {
+      kick3D();
+    }
+  }
+  cv3d.addEventListener("pointerup", end3DDrag);
+  cv3d.addEventListener("pointercancel", end3DDrag);
+  cv3d.addEventListener("pointerleave", () => {
+    if (!g3d.drag && g3d.hoverId) {
+      g3d.hoverId = null;
+      cv3d.classList.remove("pointer-hover");
+      $("graph-tooltip").classList.add("hidden");
+      kick3D();
+    }
+  });
+  cv3d.addEventListener("dblclick", (ev) => {
+    const rect = cv3d.getBoundingClientRect();
+    const hit = hitTest3D(ev.clientX - rect.left, ev.clientY - rect.top);
+    if (hit) {
+      state.neighborDepth = state.selectedId === hit.node.id && state.neighborDepth === 2 ? 1 : 2;
+      selectNode(hit.node.id);
+      if (state.neighborDepth === 2) showToast("已展开 2 跳关联邻居");
+    }
+  });
+  cv3d.addEventListener("wheel", (ev) => {
+    ev.preventDefault();
+    g3d.anim = null;
+    const factor = ev.deltaY < 0 ? 1.11 : 0.90;
+    g3d.zoom = Math.max(0.35, Math.min(2.8, g3d.zoom * factor));
+    kick3D();
+  }, { passive: false });
+
+  function zoom3DBy(factor) {
+    g3d.anim = null;
+    g3d.zoom = Math.max(0.35, Math.min(2.8, g3d.zoom * factor));
+    kick3D();
+  }
+
+  function exportPng3D() {
+    const sc = 2;
+    const w = Math.max(960, Math.round(g3d.width));
+    const hh = Math.max(640, Math.round(g3d.height));
+    const cv = document.createElement("canvas");
+    cv.width = w * sc;
+    cv.height = hh * sc;
+    const ctx = cv.getContext("2d");
+    ctx.scale(sc, sc);
+    draw3DScene(ctx, w, hh, true);
+    const a = h("a", { href: cv.toDataURL("image/png"), download: `${model.title}-3D本体图谱.png` });
+    a.click();
+    showToast("已导出 3D 高清 PNG (2×)");
+  }
+
+  // Bottom Centered 3D Legend Bar
+  function renderLegend3D() {
+    const bar = $("legend-3d");
+    bar.replaceChildren();
+    const isDark = state.theme === "dark";
+    const counts = { class: 0, individual: 0, axiom: 0 };
+    for (const nd of g3d.nodes) counts[nd.category] = (counts[nd.category] || 0) + 1;
+
+    const visNodes = g3d.nodes.filter((n) => !state.hiddenCats3d.has(n.category));
+    const visSet = new Set(visNodes.map((n) => n.id));
+    const visDeg = new Map(visNodes.map((n) => [n.id, 0]));
+    for (const e of g3d.edges) {
+      if (visSet.has(e.source) && visSet.has(e.target)) {
+        visDeg.set(e.source, (visDeg.get(e.source) || 0) + 1);
+        visDeg.set(e.target, (visDeg.get(e.target) || 0) + 1);
+      }
+    }
+    let isolated = 0;
+    for (const d of visDeg.values()) if (d === 0) isolated++;
+
+    const axiomLabel = allRestrictions.length > 0 && state.showDataProps3d
+      ? "公理/属性"
+      : allRestrictions.length > 0
+        ? "公理"
+        : "属性";
+
+    const cats = [
+      { key: "class", label: "类", count: counts.class },
+      { key: "individual", label: "实例", count: counts.individual },
+      { key: "axiom", label: axiomLabel, count: counts.axiom },
+    ];
+
+    bar.append(h("span", { class: "legend-3d-label", text: "图例" }));
+    for (const c of cats) {
+      if (c.count === 0 && c.key !== "class") continue;
+      const col = CAT_STYLE[c.key][isDark ? "dark" : "light"].main;
+      const hidden = state.hiddenCats3d.has(c.key);
+      bar.append(h("button", {
+        class: "legend-3d-item" + (hidden ? " muted-off" : ""),
+        type: "button",
+        title: hidden ? `点击显示${c.label}` : `点击隐藏${c.label}`,
+        onclick: () => {
+          if (state.hiddenCats3d.has(c.key)) state.hiddenCats3d.delete(c.key);
+          else state.hiddenCats3d.add(c.key);
+          renderLegend3D();
+          kick3D();
+        },
+      }, [
+        h("span", { class: "legend-3d-dot", style: { background: col } }),
+        h("span", { text: `${c.label} ${c.count}` }),
+      ]));
+    }
+    bar.append(h("span", { class: "tool-divider" }));
+    bar.append(h("span", { class: "legend-3d-stat", text: `节点 ${visNodes.length}` }));
+    bar.append(h("span", { class: "legend-3d-stat", text: `孤立节点 ${isolated}` }));
+    bar.append(h("button", {
+      class: "legend-3d-info-btn",
+      type: "button",
+      title: "查看投影范围与校验边界",
+      "aria-label": "投影范围说明",
+      text: "i",
+      onclick: (ev) => {
+        ev.stopPropagation();
+        const pop = $("scope-popover");
+        pop.replaceChildren(
+          h("div", { style: { fontWeight: 700, color: "var(--ink-primary)", marginBottom: "4px" }, text: "图谱投影范围与边界" }),
+          h("div", { text: "3D 图谱基于 TTL 中显式声明的类（蓝）、命名实例（紫）与匿名限制/属性（青）及其真实三元组边（继承、对象属性 domain→range、rdf:type、实例对象关系）构建；并列 domain/range 仍表示交集。未运行 OWL 推理器或 Foundry 导入。" })
+        );
+        pop.classList.toggle("hidden");
+      },
+    }));
+  }
+
+  // =========================================================================
+  // 2D SVG ARCHITECTURE CARDS & COMPACT GRAPH (Preserved & Palette-Harmonized)
+  // =========================================================================
   function pillWidth(label, tag) {
     let w = 0;
     for (const ch of label) w += (ch.codePointAt(0) || 0) > 0x2e80 ? 11.4 : 6.6;
@@ -1597,14 +3004,7 @@ table.triple-table {
     return Math.max(46, Math.round(w + 18));
   }
 
-  // Node dimensions
-  const CARD_W = 224;
-  const CARD_HEAD = 48;
-  const ROW_H = 22;
-  const MAX_PROPS = 4;
-  const CMP_W = 168;
-  const CMP_H = 54;
-
+  const CARD_W = 224, CARD_HEAD = 48, ROW_H = 22, MAX_PROPS = 4, CMP_W = 168, CMP_H = 54;
   function nodeSize(clsId) {
     if (state.viewMode === "compact") return { width: CMP_W, height: CMP_H };
     const props = dataPropsByClass.get(clsId) || [];
@@ -1615,15 +3015,6 @@ table.triple-table {
     const rows = Math.max(vis, 1) + (hasMore ? 1 : 0);
     const hasFoot = inds.length > 0 || restrs.length > 0;
     return { width: CARD_W, height: CARD_HEAD + rows * ROW_H + (hasFoot ? 25 : 8) + 4 };
-  }
-
-  function hashStr(s) {
-    let x = 2166136261;
-    for (let i = 0; i < s.length; i++) {
-      x ^= s.charCodeAt(i);
-      x = Math.imul(x, 16777619);
-    }
-    return Math.abs(x);
   }
 
   function resolveCollisions(posMap, padding) {
@@ -1643,12 +3034,10 @@ table.triple-table {
             moved = true;
             if (ox < oy) {
               const s = dx >= 0 ? 1 : -1;
-              pa.x -= s * (ox / 2 + 2);
-              pb.x += s * (ox / 2 + 2);
+              pa.x -= s * (ox / 2 + 2); pb.x += s * (ox / 2 + 2);
             } else {
               const s = dy >= 0 ? 1 : -1;
-              pa.y -= s * (oy / 2 + 2);
-              pb.y += s * (oy / 2 + 2);
+              pa.y -= s * (oy / 2 + 2); pb.y += s * (oy / 2 + 2);
             }
           }
         }
@@ -1663,10 +3052,7 @@ table.triple-table {
         minY = Math.min(minY, p.y); maxY = Math.max(maxY, p.y);
       }
       const cx = (minX + maxX) / 2, cy = (minY + maxY) / 2;
-      for (const id of ids) {
-        const p = posMap.get(id);
-        p.x -= cx; p.y -= cy;
-      }
+      for (const id of ids) { const p = posMap.get(id); p.x -= cx; p.y -= cy; }
     }
     return posMap;
   }
@@ -1706,7 +3092,6 @@ table.triple-table {
       const inDeg = new Map(classNodes.map((c) => [c.id, 0]));
       const outAdj = new Map(classNodes.map((c) => [c.id, []]));
       const undir = new Map(classNodes.map((c) => [c.id, []]));
-      // Use non-inheritance edges top-down and place parents above children cleanly
       for (const e of edges) {
         if (e.source === e.target) continue;
         const from = e.isInherit ? e.target : e.source;
@@ -1716,8 +3101,7 @@ table.triple-table {
           outAdj.get(from).push(to);
           inDeg.set(to, inDeg.get(to) + 1);
         }
-        undir.get(from).push(to);
-        undir.get(to).push(from);
+        undir.get(from).push(to); undir.get(to).push(from);
       }
       const layer = new Map();
       const roots = classNodes.filter((c) => inDeg.get(c.id) === 0).map((c) => c.id);
@@ -1760,7 +3144,6 @@ table.triple-table {
       return resolveCollisions(pos, 50);
     }
 
-    // Force-directed
     const initR = state.viewMode === "schema" ? 270 : 190;
     classNodes.forEach((c, i) => {
       const ang = (i / n) * Math.PI * 2 + (hashStr(c.id) % 100) * 0.008;
@@ -1817,21 +3200,14 @@ table.triple-table {
       const x1 = sp.x + ss.width / 2, y1 = sp.y - 14;
       const x2 = sp.x + ss.width / 2, y2 = sp.y + 16;
       const lx = x1 + 72 + pairIdx * 28;
-      return {
-        d: `M ${x1} ${y1} C ${lx} ${y1 - 56}, ${lx} ${y2 + 56}, ${x2} ${y2}`,
-        lx: lx - 4,
-        ly: sp.y + 1,
-      };
+      return { d: `M ${x1} ${y1} C ${lx} ${y1 - 56}, ${lx} ${y2 + 56}, ${x2} ${y2}`, lx: lx - 4, ly: sp.y + 1 };
     }
-    // Use canonical (sorted-ID) normal so opposite-direction parallel edges (e.g. owl:inverseOf)
-    // ALWAYS bow to opposite sides instead of collapsing onto the same Bezier control point.
     const canon = edge.source < edge.target;
     const cdx = canon ? tp.x - sp.x : sp.x - tp.x;
     const cdy = canon ? tp.y - sp.y : sp.y - tp.y;
     const dist = Math.hypot(cdx, cdy) || 1;
     const nx = -cdy / dist, ny = cdx / dist;
     let offset = pairTotal > 1 ? (pairIdx - (pairTotal - 1) / 2) * 96 : Math.min(22, dist * 0.05);
-
     const hits = (off) => {
       const cx = (sp.x + tp.x) / 2 + nx * off;
       const cy = (sp.y + tp.y) / 2 + ny * off;
@@ -1849,7 +3225,6 @@ table.triple-table {
       const cands = [115, -115, 165, -165, 215, -215, 270, -270];
       offset = cands.find((c) => !hits(c)) ?? 170;
     }
-
     const cx = (sp.x + tp.x) / 2 + nx * offset;
     const cy = (sp.y + tp.y) / 2 + ny * offset;
     const s = rectBorder(sp.x, sp.y, ss.width, ss.height, cx, cy, 0);
@@ -1862,6 +3237,7 @@ table.triple-table {
   }
 
   function fitToView() {
+    if (state.engine === "3d") { resize3DCanvas(); kick3D(); return; }
     const stage = $("canvas-stage");
     const rect = stage.getBoundingClientRect();
     if (!classNodes.length || rect.width < 20 || rect.height < 20) return;
@@ -1870,10 +3246,8 @@ table.triple-table {
       const p = state.positions.get(c.id);
       if (!p) continue;
       const s = nodeSize(c.id);
-      minX = Math.min(minX, p.x - s.width / 2);
-      maxX = Math.max(maxX, p.x + s.width / 2);
-      minY = Math.min(minY, p.y - s.height / 2);
-      maxY = Math.max(maxY, p.y + s.height / 2);
+      minX = Math.min(minX, p.x - s.width / 2); maxX = Math.max(maxX, p.x + s.width / 2);
+      minY = Math.min(minY, p.y - s.height / 2); maxY = Math.max(maxY, p.y + s.height / 2);
     }
     if (!isFinite(minX)) return;
     const gw = Math.max(maxX - minX, 120), gh = Math.max(maxY - minY, 120);
@@ -1895,20 +3269,12 @@ table.triple-table {
 
   function getActiveHighlight() {
     const pathObj = state.pathResults.find((p) => p.id === state.selectedPathId);
-    if (pathObj) {
-      return {
-        explicit: true,
-        nodes: new Set(pathObj.nodeIds),
-        edges: new Set(pathObj.edgeIds),
-      };
-    }
+    if (pathObj) return { explicit: true, nodes: new Set(pathObj.nodeIds), edges: new Set(pathObj.edgeIds) };
     if (state.selectedType === "node" && state.selectedId && classIds.has(state.selectedId)) {
       const ns = new Set([state.selectedId]);
       const es = new Set();
       for (const e of edges) {
-        if (e.source === state.selectedId || e.target === state.selectedId) {
-          es.add(e.edgeId); ns.add(e.source); ns.add(e.target);
-        }
+        if (e.source === state.selectedId || e.target === state.selectedId) { es.add(e.edgeId); ns.add(e.source); ns.add(e.target); }
       }
       return { explicit: false, nodes: ns, edges: es };
     }
@@ -1920,9 +3286,7 @@ table.triple-table {
       const ns = new Set([state.hoveredNode]);
       const es = new Set();
       for (const e of edges) {
-        if (e.source === state.hoveredNode || e.target === state.hoveredNode) {
-          es.add(e.edgeId); ns.add(e.source); ns.add(e.target);
-        }
+        if (e.source === state.hoveredNode || e.target === state.hoveredNode) { es.add(e.edgeId); ns.add(e.source); ns.add(e.target); }
       }
       return { explicit: false, nodes: ns, edges: es };
     }
@@ -1930,11 +3294,13 @@ table.triple-table {
   }
 
   function renderGraph() {
+    updateBanner();
+    if (state.engine === "3d") { kick3D(); return; }
+
     const svg = $("graph");
     const pal = getPalette();
     svg.replaceChildren();
 
-    // Marker defs
     const defs = sv("defs", {}, [
       sv("marker", { id: "m-def", viewBox: "0 0 10 10", refX: 8.5, refY: 5, markerWidth: 6.5, markerHeight: 6.5, orient: "auto-start-reverse" }, [
         sv("path", { d: "M 0 1.2 L 9 5 L 0 8.8 z", fill: pal.edgeDefault }),
@@ -1961,12 +3327,10 @@ table.triple-table {
 
     const hl = getActiveHighlight();
     const dimming = hl.nodes.size > 0 || hl.edges.size > 0;
-
     const world = sv("g", { id: "world-group", transform: `translate(${state.tx.toFixed(1)}, ${state.ty.toFixed(1)}) scale(${state.scale.toFixed(4)})` });
     const edgeLayer = sv("g");
     const nodeLayer = sv("g");
 
-    // Group parallel edges
     const pairMap = new Map();
     for (const e of edges) {
       const key = e.source < e.target ? `${e.source}__${e.target}` : `${e.target}__${e.source}`;
@@ -1974,7 +3338,6 @@ table.triple-table {
       pairMap.get(key).push(e.edgeId);
     }
 
-    // Render edges
     for (const e of edges) {
       const sp = state.positions.get(e.source), tp = state.positions.get(e.target);
       if (!sp || !tp) continue;
@@ -1982,41 +3345,26 @@ table.triple-table {
       const list = pairMap.get(key) || [e.edgeId];
       const obs = classNodes
         .filter((c) => c.id !== e.source && c.id !== e.target && state.positions.has(c.id))
-        .map((c) => {
-          const p = state.positions.get(c.id), sz = nodeSize(c.id);
-          return { x: p.x, y: p.y, width: sz.width, height: sz.height };
-        });
+        .map((c) => { const p = state.positions.get(c.id), sz = nodeSize(c.id); return { x: p.x, y: p.y, width: sz.width, height: sz.height }; });
       const g = edgeGeom(e, sp, tp, nodeSize(e.source), nodeSize(e.target), list.indexOf(e.edgeId), list.length, obs);
-
       const isSel = state.selectedType === "edge" && state.selectedId === e.edgeId;
       const isHov = state.hoveredEdge === e.edgeId;
       const inExp = hl.explicit && hl.edges.has(e.edgeId);
       const isAct = isSel || isHov || hl.edges.has(e.edgeId);
-
       const stroke = inExp ? pal.teal : isSel || isHov ? pal.accent : e.isInherit ? pal.edgeInherit : hl.edges.has(e.edgeId) ? pal.accent : pal.edgeDefault;
       const marker = inExp ? "m-teal" : isSel || isHov || (hl.edges.has(e.edgeId) && !e.isInherit) ? "m-acc" : e.isInherit ? "m-inh" : "m-def";
       const sw = inExp ? 2.8 : isSel || isHov ? 2.4 : isAct ? 2 : 1.5;
-
       const labelTxt = e.label || shortName(e.property);
       const tagTxt = e.isInherit ? "继承" : "";
       const pw = pillWidth(labelTxt, tagTxt);
 
-      const eg = sv("g", {
-        style: `opacity:${dimming && !isAct ? 0.18 : 1};cursor:pointer;transition:opacity 0.15s`,
-      });
+      const eg = sv("g", { style: `opacity:${dimming && !isAct ? 0.18 : 1};cursor:pointer;transition:opacity 0.15s` });
       eg.append(sv("path", { d: g.d, fill: "none", stroke: "transparent", "stroke-width": 14 }));
-      const pathEl = sv("path", {
-        d: g.d,
-        fill: "none",
-        stroke,
-        "stroke-width": sw,
-        "stroke-linecap": "round",
-        "marker-end": `url(#${marker})`,
-        "stroke-dasharray": inExp ? "7 5" : e.isInherit ? "5 4" : null,
+      eg.append(sv("path", {
+        d: g.d, fill: "none", stroke, "stroke-width": sw, "stroke-linecap": "round",
+        "marker-end": `url(#${marker})`, "stroke-dasharray": inExp ? "7 5" : e.isInherit ? "5 4" : null,
         class: inExp ? "edge-flow" : null,
-      });
-      eg.append(pathEl);
-
+      }));
       const pill = sv("g", { transform: `translate(${g.lx.toFixed(1)}, ${g.ly.toFixed(1)})` });
       pill.append(sv("rect", {
         x: -pw / 2, y: -10.5, width: pw, height: 21, rx: 10.5,
@@ -2025,22 +3373,18 @@ table.triple-table {
         "stroke-width": isSel || isHov || inExp ? 1.5 : 1,
       }));
       pill.append(sv("text", {
-        x: tagTxt ? -pw / 2 + 9 : 0, y: 3.8,
-        "text-anchor": tagTxt ? "start" : "middle",
+        x: tagTxt ? -pw / 2 + 9 : 0, y: 3.8, "text-anchor": tagTxt ? "start" : "middle",
         "font-size": 10.5, "font-weight": isAct ? 600 : 500,
-        fill: inExp || isSel ? "#FFFFFF" : e.isInherit ? pal.edgeInherit : pal.textPrimary,
-        text: labelTxt,
+        fill: inExp || isSel ? "#FFFFFF" : e.isInherit ? pal.edgeInherit : pal.textPrimary, text: labelTxt,
       }));
       if (tagTxt) {
         pill.append(sv("text", {
           x: pw / 2 - 8, y: 3.6, "text-anchor": "end", "font-size": 9, "font-weight": 600,
-          fill: inExp || isSel ? "rgba(255,255,255,0.88)" : pal.textMuted,
-          text: tagTxt,
+          fill: inExp || isSel ? "rgba(255,255,255,0.88)" : pal.textMuted, text: tagTxt,
         }));
       }
       pill.append(sv("title", { text: `${labelTxt} · ${shortName(e.property)}\n${displayLabel(e.source)} → ${displayLabel(e.target)}` }));
       eg.append(pill);
-
       eg.addEventListener("pointerdown", (ev) => ev.stopPropagation());
       eg.addEventListener("click", (ev) => { ev.stopPropagation(); selectEdge(e.edgeId); });
       eg.addEventListener("mouseenter", () => { state.hoveredEdge = e.edgeId; updateHighlightStyles(); });
@@ -2049,12 +3393,11 @@ table.triple-table {
       edgeLayer.append(eg);
     }
 
-    // Render class nodes
     for (const c of classNodes) {
       const p = state.positions.get(c.id);
       if (!p) continue;
       const sz = nodeSize(c.id);
-      const color = classColor.get(c.id) || "#2563EB";
+      const color = classColor.get(c.id) || "#3B82F6";
       const left = -sz.width / 2, top = -sz.height / 2;
       const isSel = !hl.explicit && state.selectedType === "node" && state.selectedId === c.id;
       const inExp = hl.explicit && hl.nodes.has(c.id);
@@ -2065,25 +3408,20 @@ table.triple-table {
 
       const ng = sv("g", {
         transform: `translate(${p.x.toFixed(1)}, ${p.y.toFixed(1)})`,
-        tabindex: 0,
-        role: "button",
-        "aria-label": `${c.label} (${c.short})`,
+        tabindex: 0, role: "button", "aria-label": `${c.label} (${c.short})`,
         style: `opacity:${dimming && !isAct ? 0.22 : 1};cursor:pointer;transition:opacity 0.15s`,
       });
       ng.dataset.nodeId = c.id;
-
       if (isSel || inExp) {
         ng.append(sv("rect", {
           x: left - 4, y: top - 4, width: sz.width + 8, height: sz.height + 8, rx: state.viewMode === "compact" ? 15 : 14,
-          fill: "none", stroke: inExp ? pal.teal : pal.accent, "stroke-width": 2.4, "stroke-opacity": 0.4,
+          fill: "none", stroke: inExp ? pal.teal : pal.purple, "stroke-width": 2.4, "stroke-opacity": 0.45,
         }));
       }
-
       ng.append(sv("rect", {
         x: left, y: top, width: sz.width, height: sz.height, rx: state.viewMode === "compact" ? 12 : 11,
-        fill: pal.cardBg, stroke: inExp ? pal.teal : isSel ? pal.accent : pal.cardBorder,
-        "stroke-width": isSel || inExp ? 2 : 1.25,
-        filter: "url(#card-sh)",
+        fill: pal.cardBg, stroke: inExp ? pal.teal : isSel ? pal.purple : pal.cardBorder,
+        "stroke-width": isSel || inExp ? 2 : 1.25, filter: "url(#card-sh)",
       }));
 
       if (state.viewMode === "compact") {
@@ -2123,7 +3461,7 @@ table.triple-table {
           const parts = [];
           if (inds.length) parts.push(`${inds.length} 个实例`);
           if (restrs.length) parts.push(`${restrs.length} 条限制`);
-          inner.append(sv("circle", { cx: left + 14, cy: top + sz.height - 11.5, r: 2.8, fill: inds.length ? pal.teal : pal.edgeInherit }));
+          inner.append(sv("circle", { cx: left + 14, cy: top + sz.height - 11.5, r: 2.8, fill: inds.length ? pal.purple : pal.teal }));
           inner.append(sv("text", { x: left + 22, y: top + sz.height - 8, "font-size": 9.8, fill: pal.textMuted, text: parts.join(" · ") }));
         }
         ng.append(inner);
@@ -2133,19 +3471,15 @@ table.triple-table {
       ng.addEventListener("pointerdown", (ev) => startNodeDrag(ev, c.id));
       ng.addEventListener("mouseenter", () => { state.hoveredNode = c.id; updateHighlightStyles(); });
       ng.addEventListener("mouseleave", () => { state.hoveredNode = null; updateHighlightStyles(); });
-      ng.addEventListener("keydown", (ev) => {
-        if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectNode(c.id); }
-      });
+      ng.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selectNode(c.id); } });
       nodeLayer.append(ng);
     }
 
     world.append(edgeLayer, nodeLayer);
     svg.append(world);
-    updateBanner();
   }
 
   function updateHighlightStyles() {
-    // Fast opacity-only pass for hover without resetting drag handlers
     const hl = getActiveHighlight();
     const dimming = hl.nodes.size > 0 || hl.edges.size > 0;
     for (const g of $("graph").querySelectorAll("[data-node-id]")) {
@@ -2160,17 +3494,27 @@ table.triple-table {
   }
 
   function updateBanner() {
-    const p = state.pathResults.find((x) => x.id === state.selectedPathId);
     const banner = $("hl-banner");
+    const p = state.pathResults.find((x) => x.id === state.selectedPathId);
     if (p) {
+      banner.className = "hl-banner teal";
       $("hl-text").textContent = `路径追踪 (${p.hops.length} 跳) · 高亮 ${p.nodeIds.length} 个类`;
+      $("hl-clear").textContent = "清除";
       banner.classList.remove("hidden");
-    } else {
-      banner.classList.add("hidden");
+      return;
     }
+    if (state.engine === "3d" && state.selectedType === "node" && state.selectedId && state.neighborDepth > 1 && g3d.nodeMap.has(state.selectedId)) {
+      const count = getNeighborsAtDepth(state.selectedId, state.neighborDepth).size - 1;
+      banner.className = "hl-banner";
+      $("hl-text").textContent = `已展开 ${state.neighborDepth} 跳邻居 · 高亮 ${count} 个关联节点`;
+      $("hl-clear").textContent = "收起为 1 跳";
+      banner.classList.remove("hidden");
+      return;
+    }
+    banner.classList.add("hidden");
   }
 
-  // Drag & Pan / Wheel Zoom
+  // 2D Drag & Pan / Wheel Zoom
   let drag = null;
   function startNodeDrag(ev, nodeId) {
     if (ev.button !== 0) return;
@@ -2234,7 +3578,6 @@ table.triple-table {
     applyTransform();
   }
 
-  // Export pure SVG / 2x PNG (CSP img-src data: compliant)
   function buildExportSvg() {
     if (!classNodes.length) return null;
     let minX = Infinity, maxX = -Infinity, minY = Infinity, maxY = -Infinity;
@@ -2260,6 +3603,9 @@ table.triple-table {
     return { svg: `<?xml version="1.0" encoding="UTF-8"?>\n${new XMLSerializer().serializeToString(clone)}`, vw, vh };
   }
   function exportSvg() {
+    if (state.engine !== "2d") {
+      setEngine("2d");
+    }
     const res = buildExportSvg(); if (!res) return;
     const url = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(res.svg);
     const a = h("a", { href: url, download: `${model.title}-本体图谱.svg` });
@@ -2267,6 +3613,7 @@ table.triple-table {
     showToast("已导出 SVG 矢量图");
   }
   function exportPng() {
+    if (state.engine === "3d") { exportPng3D(); return; }
     const res = buildExportSvg(); if (!res) return;
     const img = new Image();
     img.onload = () => {
@@ -2284,18 +3631,31 @@ table.triple-table {
     img.src = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(res.svg);
   }
 
-  // Selection helpers
+  // =========================================================================
+  // SELECTION, INSPECTOR, SIDEBARS & TRIPLES
+  // =========================================================================
   function selectNode(id, switchToStudio) {
     if (!byId.has(id)) return;
+    const sameNode = state.selectedType === "node" && state.selectedId === id;
     state.selectedType = "node";
     state.selectedId = id;
+    if (!sameNode) state.neighborDepth = 1;
     if (switchToStudio && state.mode !== "studio") setMode("studio");
     setRightTab("inspector");
     $("sb-right").classList.remove("collapsed");
     renderEntities();
     renderInspector();
+    if (state.engine === "3d" && g3d.nodeMap.has(id)) {
+      const nd = g3d.nodeMap.get(id);
+      if (state.hiddenCats3d.has(nd.category)) {
+        state.hiddenCats3d.delete(nd.category);
+        renderLegend3D();
+      }
+      focus3DNode(id, state.neighborDepth > 1 ? 1.05 : 1.18);
+    }
     renderGraph();
   }
+
   function selectEdge(edgeId) {
     state.selectedType = "edge";
     state.selectedId = edgeId;
@@ -2316,8 +3676,8 @@ table.triple-table {
     });
   }
 
-  // Render Left Sidebar: Pills & Entities
-  const KIND_ORDER = ["", "类", "对象属性", "数据属性", "注释属性", "实例", "匿名表达式", "资源"];
+  // Left Sidebar: Filter Pills & Entities
+  const KIND_ORDER = ["", "类", "实例", "对象属性", "数据属性", "注释属性", "匿名表达式", "资源"];
   function renderKindPills() {
     const wrap = $("kind-pills");
     wrap.replaceChildren();
@@ -2332,6 +3692,7 @@ table.triple-table {
       }));
     }
   }
+
   function renderEntities() {
     const q = state.query;
     const matches = indexNodes.filter((n) => (!state.kind || n.kinds.includes(state.kind)) && (!q || (searchable.get(n.id) || "").includes(q)));
@@ -2344,13 +3705,12 @@ table.triple-table {
     }
     for (const n of matches) {
       const active = state.selectedType === "node" && state.selectedId === n.id;
-      const dotColor = classColor.get(n.id) || (n.kinds.includes("对象属性") ? "#0D9488" : n.kinds.includes("数据属性") ? "#6366F1" : n.kinds.includes("实例") ? "#D97706" : "#64748B");
       list.append(h("button", {
         class: "entity-item" + (active ? " active" : ""),
         type: "button",
         onclick: () => selectNode(n.id),
       }, [
-        h("span", { class: "entity-dot", style: { background: dotColor } }),
+        h("span", { class: "entity-dot", style: { background: entityDotColor(n) } }),
         h("div", { class: "entity-item-body" }, [
           h("div", { class: "entity-item-name", text: n.label }),
           h("div", { class: "entity-item-sub mono", text: n.short }),
@@ -2360,8 +3720,8 @@ table.triple-table {
     }
   }
 
-  // Render Legend
-  function renderLegend() {
+  // 2D Legend
+  function renderLegend2D() {
     $("legend-title").textContent = `图例 · ${classNodes.length} 类`;
     const body = $("legend-body");
     body.replaceChildren();
@@ -2375,13 +3735,9 @@ table.triple-table {
     body.append(mkLine("", pal.edgeDefault, "对象属性 (domain → range)"));
     body.append(mkLine("4 3", pal.edgeInherit, "类继承 (是一种 / subClassOf)"));
     body.append(h("div", { style: { marginTop: "6px" } }, classNodes.map((c) =>
-      h("button", {
-        class: "legend-cls-btn",
-        type: "button",
-        onclick: () => selectNode(c.id),
-      }, [
+      h("button", { class: "legend-cls-btn", type: "button", onclick: () => selectNode(c.id) }, [
         h("span", { style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 } }, [
-          h("span", { style: { width: "9px", height: "9px", borderRadius: "2px", background: classColor.get(c.id), flexShrink: 0 } }),
+          h("span", { style: { width: "9px", height: "9px", borderRadius: "50%", background: classColor.get(c.id), flexShrink: 0 } }),
           h("span", { text: c.label, style: { overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" } }),
         ]),
         h("span", { class: "mono muted", text: `${(dataPropsByClass.get(c.id) || []).length}属` }),
@@ -2390,7 +3746,6 @@ table.triple-table {
     body.append(h("div", { class: "legend-note", text: "投影范围：仅展示命名类直接继承及显式 domain → range；并列声明仍表示交集。匿名限制、实例与其他公理请见右侧详情及完整三元组。" }));
   }
 
-  // Render Raw Triples collapsible helper
   function buildRawTriplesDetails(id) {
     const rows = model.triples.filter((r) => r[0] === id || r[2] === id);
     const det = h("details", { class: "raw-triples" }, [
@@ -2426,7 +3781,7 @@ table.triple-table {
     ]);
   }
 
-  // Render Inspector Tab
+  // Right Inspector Tab
   function renderInspector() {
     const box = $("rtab-inspector");
     box.replaceChildren();
@@ -2436,13 +3791,13 @@ table.triple-table {
       const ed = edges.find((x) => x.edgeId === state.selectedId);
       if (ed) {
         box.append(h("div", { class: "detail-heading" }, [
-          h("span", { style: { fontSize: "12px", fontWeight: 700, color: ed.isInherit ? "var(--accent-indigo)" : "var(--accent-primary)" }, text: ed.isInherit ? "类继承关系 (rdfs:subClassOf)" : "对象属性关系 (owl:ObjectProperty)" }),
+          h("span", { style: { fontSize: "12px", fontWeight: 700, color: ed.isInherit ? "var(--accent-purple)" : "var(--accent-primary)" }, text: ed.isInherit ? "类继承关系 (rdfs:subClassOf)" : "对象属性关系 (owl:ObjectProperty)" }),
           h("button", { class: "copy-btn", type: "button", text: "返回总览", onclick: () => { state.selectedType = null; state.selectedId = null; renderInspector(); renderGraph(); } }),
         ]));
         box.append(h("div", { class: "info-card soft" }, [
           h("div", { style: { display: "flex", alignItems: "center", justifyContent: "space-between", gap: "8px", marginBottom: "10px" } }, [
             h("button", { class: "btn-ghost", type: "button", text: displayLabel(ed.source), onclick: () => selectNode(ed.source) }),
-            h("span", { style: { color: "var(--accent-primary)", fontWeight: 700 }, text: "→" }),
+            h("span", { style: { color: "var(--accent-purple)", fontWeight: 700 }, text: "→" }),
             h("button", { class: "btn-ghost", type: "button", text: displayLabel(ed.target), onclick: () => selectNode(ed.target) }),
           ]),
           h("div", { style: { textAlign: "center" } }, [
@@ -2454,7 +3809,7 @@ table.triple-table {
           box.append(buildCopyIriBox(ed.property));
           const inv = inverseMap.get(ed.property);
           if (inv) {
-            box.append(h("div", { class: "info-card indigo" }, [
+            box.append(h("div", { class: "info-card purple" }, [
               h("div", { class: "card-title", text: "互逆属性 (owl:inverseOf)" }),
               linkBtn(inv),
             ]));
@@ -2470,29 +3825,92 @@ table.triple-table {
       }
     }
 
-    // Case 2: Specific node selected
+    // Case 2: Specific Node selected (Bailian-inspired header + Neighbor Expand + Full OWL detail)
     if (state.selectedType === "node" && state.selectedId && byId.has(state.selectedId)) {
       const node = byId.get(state.selectedId);
       const isCls = classIds.has(node.id);
-      const accentColor = classColor.get(node.id) || (node.kinds.includes("对象属性") ? "#0D9488" : node.kinds.includes("数据属性") ? "#6366F1" : "#475569");
+      const isInd = individualIds.has(node.id);
+      const accentColor = entityDotColor(node);
+      const in3d = g3d.nodeMap.has(node.id);
+      const nbSet = in3d ? (g3d.adj.get(node.id) || new Set()) : new Set();
+
+      // Bailian-style Neighbor Bar when node is in 3D graph
+      if (in3d) {
+        const expanded = state.neighborDepth > 1;
+        box.append(h("div", { class: "neighbor-bar" }, [
+          h("span", { class: "neighbor-stat" }, [
+            "相邻节点 ",
+            h("strong", { text: String(nbSet.size) }),
+          ]),
+          h("div", { style: { display: "flex", gap: "6px", alignItems: "center" } }, [
+            nbSet.size > 0 ? h("button", {
+              class: "btn-expand-nb" + (expanded ? " expanded" : ""),
+              type: "button",
+              text: expanded ? "收起 2 跳" : "展开邻居",
+              onclick: () => {
+                state.neighborDepth = expanded ? 1 : 2;
+                if (state.engine !== "3d") setEngine("3d");
+                focus3DNode(node.id, state.neighborDepth === 2 ? 1.0 : 1.2);
+                renderInspector();
+                renderGraph();
+                showToast(state.neighborDepth === 2 ? "已展开 2 跳关联邻居" : "已恢复 1 跳直接邻居");
+              },
+            }) : null,
+            h("button", {
+              class: "copy-btn",
+              type: "button",
+              text: "总览",
+              onclick: () => {
+                state.selectedType = null; state.selectedId = null; state.neighborDepth = 1;
+                renderEntities(); renderInspector(); renderGraph();
+              },
+            }),
+          ]),
+        ]));
+      }
 
       box.append(h("div", { class: "detail-heading" }, [
         h("div", { class: "detail-title-row" }, [
           h("div", { class: "detail-badge-icon", style: { background: accentColor }, text: (node.label || "?").slice(0, 1) }),
           h("div", { style: { minWidth: 0 } }, [
             h("h2", { class: "detail-title", text: node.label }),
-            h("div", { class: "mono muted", text: node.kinds.join(" / ") }),
+            h("div", { class: "mono muted", text: node.short }),
           ]),
         ]),
-        h("button", { class: "copy-btn", type: "button", text: "总览", onclick: () => { state.selectedType = null; state.selectedId = null; renderEntities(); renderInspector(); renderGraph(); } }),
+        !in3d ? h("button", { class: "copy-btn", type: "button", text: "总览", onclick: () => { state.selectedType = null; state.selectedId = null; renderEntities(); renderInspector(); renderGraph(); } }) : null,
+      ]));
+
+      box.append(h("div", { class: "detail-tags" }, [
+        ...node.kinds.map((k) => h("span", { class: "kind-tag" }, [
+          h("span", { class: "entity-dot", style: { width: "7px", height: "7px", background: accentColor } }),
+          h("span", { text: k }),
+        ])),
+        in3d ? h("button", {
+          class: "copy-btn",
+          type: "button",
+          text: "镜头定位",
+          onclick: () => {
+            if (state.engine !== "3d") setEngine("3d");
+            focus3DNode(node.id, 1.25);
+          },
+        }) : null,
       ]));
 
       box.append(buildCopyIriBox(node.id));
       const comments = pickComments(node.id);
       for (const c of comments) box.append(h("p", { class: "detail-desc", text: c }));
 
+      // Decoded anonymous restriction card
+      if (restrictionById.has(node.id)) {
+        const r = restrictionById.get(node.id);
+        box.append(h("div", { class: "info-card teal" }, [
+          h("div", { class: "card-title", text: "匿名限制解析" }),
+          h("div", { style: { fontSize: "12.5px", lineHeight: "1.55", marginBottom: "6px" }, text: r.summary }),
+          h("div", { class: "muted" }, ["所属类：", linkBtn(r.clsId)]),
+        ]));
+      }
+
       if (isCls) {
-        // Datatype properties
         const props = dataPropsByClass.get(node.id) || [];
         box.append(h("div", { class: "card-title", style: { marginTop: "8px" } }, [h("span", { text: `数据属性（${props.length}）` })]));
         if (props.length) {
@@ -2510,10 +3928,9 @@ table.triple-table {
           box.append(h("p", { class: "muted", style: { marginBottom: "10px" }, text: "当前类未显式声明数据属性（可能继承自父类或仅通过公理定义）。" }));
         }
 
-        // Restrictions (anonymous blank nodes)
         const restrs = restrictionsByClass.get(node.id) || [];
         if (restrs.length) {
-          box.append(h("div", { class: "info-card indigo" }, [
+          box.append(h("div", { class: "info-card teal" }, [
             h("div", { class: "card-title", text: `匿名限制公理（${restrs.length}）` }),
             ...restrs.map((r) => h("div", { style: { marginBottom: "6px", fontSize: "12px", lineHeight: "1.5" } }, [
               h("div", { text: r.summary }),
@@ -2522,21 +3939,16 @@ table.triple-table {
           ]));
         }
 
-        // Connected projected relations
         const conn = edges.filter((e) => e.source === node.id || e.target === node.id);
         box.append(h("div", { class: "card-title" }, [h("span", { text: `继承与对象属性（${conn.length}）` })]));
         if (conn.length) {
           for (const e of conn) {
             const out = e.source === node.id;
             const other = out ? e.target : e.source;
-            box.append(h("button", {
-              class: "rel-btn",
-              type: "button",
-              onclick: () => selectEdge(e.edgeId),
-            }, [
+            box.append(h("button", { class: "rel-btn", type: "button", onclick: () => selectNode(other) }, [
               h("span", { style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 } }, [
                 h("span", { class: "rel-dir", text: out ? "出向" : "入向" }),
-                h("span", { class: "rel-label", style: e.isInherit ? { color: "var(--accent-indigo)" } : null, text: e.label }),
+                h("span", { class: "rel-label", style: e.isInherit ? { color: "var(--accent-purple)" } : null, text: e.label }),
                 h("span", { class: "muted", text: "→" }),
                 h("span", { class: "rel-target", text: displayLabel(other) }),
               ]),
@@ -2547,17 +3959,61 @@ table.triple-table {
           box.append(h("p", { class: "muted", text: "暂无显式类间投影边。" }));
         }
 
-        // Named Individuals of this class
         const inds = individualsByClass.get(node.id) || [];
         if (inds.length) {
-          box.append(h("div", { class: "info-card teal", style: { marginTop: "10px" } }, [
+          box.append(h("div", { class: "info-card purple", style: { marginTop: "10px" } }, [
             h("div", { class: "card-title", text: `关联实例（${inds.length}）` }),
             ...inds.map((ind) => h("div", { style: { marginBottom: "4px" } }, [linkBtn(ind.id)])),
           ]));
         }
+      } else if (isInd) {
+        // Rich structured detail card for Named Individuals (matches Image #2 A-408!)
+        const out = triplesOut.get(node.id) || [];
+        const inc = triplesIn.get(node.id) || [];
+        const types = out.filter((r) => r[1] === IRI.type && classIds.has(r[2])).map((r) => r[2]);
+        if (types.length) {
+          box.append(h("div", { class: "info-card soft" }, [
+            h("div", { class: "card-title", text: `所属类（${types.length}）` }),
+            h("div", { style: { display: "flex", flexWrap: "wrap", gap: "6px" } }, types.map((cid) =>
+              h("button", { class: "copy-btn", type: "button", text: displayLabel(cid), onclick: () => selectNode(cid) })
+            )),
+          ]));
+        }
+        const literalFacts = out.filter((r) => r[1] !== IRI.type && r[1] !== IRI.label && r[1] !== IRI.comment && byId.get(r[2])?.literal);
+        if (literalFacts.length) {
+          box.append(h("div", { class: "card-title", text: `属性值（${literalFacts.length}）` }));
+          box.append(h("div", { class: "list-box" }, literalFacts.map(([, p, o]) =>
+            h("div", { class: "prop-row" }, [
+              h("div", { style: { minWidth: 0 } }, [
+                h("button", { class: "link-inline prop-name", type: "button", text: displayLabel(p), onclick: () => selectNode(p) }),
+                h("div", { class: "prop-comment", text: byId.get(o).label }),
+              ]),
+              h("span", { class: "type-chip", text: shortName(p) }),
+            ])
+          )));
+        }
+        const relOut = out.filter((r) => r[1] !== IRI.type && r[1] !== IRI.label && r[1] !== IRI.comment && !byId.get(r[2])?.literal);
+        const relIn = inc.filter((r) => r[1] !== IRI.type && !byId.get(r[0])?.literal);
+        const allRel = [
+          ...relOut.map(([, p, o]) => ({ dir: "出向", prop: p, other: o })),
+          ...relIn.map(([s, p]) => ({ dir: "入向", prop: p, other: s })),
+        ];
+        if (allRel.length) {
+          box.append(h("div", { class: "card-title", text: `关联实体与关系（${allRel.length}）` }));
+          for (const rel of allRel) {
+            box.append(h("button", { class: "rel-btn", type: "button", onclick: () => selectNode(rel.other) }, [
+              h("span", { style: { display: "flex", alignItems: "center", gap: "6px", minWidth: 0 } }, [
+                h("span", { class: "rel-dir", text: rel.dir }),
+                h("span", { class: "rel-label", style: { color: "var(--accent-purple)" }, text: displayLabel(rel.prop) }),
+                h("span", { class: "muted", text: "→" }),
+                h("span", { class: "rel-target", text: displayLabel(rel.other) }),
+              ]),
+              h("span", { class: "entity-badge", text: (byId.get(rel.other)?.kinds[0]) || "实体" }),
+            ]));
+          }
+        }
       }
 
-      // Raw triples for complete OWL fidelity
       box.append(buildRawTriplesDetails(node.id));
       return;
     }
@@ -2571,11 +4027,11 @@ table.triple-table {
     }
 
     box.append(h("div", { class: "kpi-grid" }, [
-      ["classes", "类", "#2563EB"],
-      ["objectProperties", "对象属性", "#0D9488"],
+      ["classes", "类", "#3B82F6"],
+      ["individuals", "实例", "#7C3AED"],
+      ["objectProperties", "对象属性", "#14B8A6"],
       ["dataProperties", "数据属性", "#6366F1"],
-      ["individuals", "实例", "#D97706"],
-      ["triples", "三元组", "#475569"],
+      ["triples", "三元组", "#64748B"],
     ].map(([k, lbl, col]) =>
       h("div", { class: "kpi-card" }, [
         h("div", { class: "kpi-num", style: { color: col }, text: model.counts[k] }),
@@ -2583,27 +4039,22 @@ table.triple-table {
       ])
     )));
 
-    // Hub classes
-    const deg = new Map(classNodes.map((c) => [c.id, 0]));
-    for (const e of edges) {
-      deg.set(e.source, (deg.get(e.source) || 0) + 1);
-      deg.set(e.target, (deg.get(e.target) || 0) + 1);
-    }
-    const hubs = [...classNodes].sort((a, b) => (deg.get(b.id) || 0) - (deg.get(a.id) || 0)).slice(0, 4);
+    // Hub nodes in 3D graph
+    const hubs = [...g3d.nodes].sort((a, b) => b.deg - a.deg).slice(0, 5);
     if (hubs.length) {
-      box.append(h("div", { class: "card-title", text: "核心枢纽类（点击定位）" }));
-      for (const c of hubs) {
-        box.append(h("button", { class: "rel-btn", type: "button", onclick: () => selectNode(c.id) }, [
+      box.append(h("div", { class: "card-title", text: "核心枢纽节点（点击 3D 聚焦）" }));
+      for (const nd of hubs) {
+        const col = CAT_STYLE[nd.category][state.theme === "dark" ? "dark" : "light"].main;
+        box.append(h("button", { class: "rel-btn", type: "button", onclick: () => selectNode(nd.id) }, [
           h("span", { style: { display: "flex", alignItems: "center", gap: "8px", minWidth: 0 } }, [
-            h("span", { class: "entity-dot", style: { background: classColor.get(c.id) } }),
-            h("span", { style: { fontWeight: 600 }, text: c.label }),
+            h("span", { class: "entity-dot", style: { background: col } }),
+            h("span", { style: { fontWeight: 600 }, text: nd.label }),
           ]),
-          h("span", { class: "entity-badge mono", text: `${deg.get(c.id) || 0} 连` }),
+          h("span", { class: "entity-badge mono", text: `${nd.deg} 邻` }),
         ]));
       }
     }
 
-    // Validation & provenance summary
     box.append(h("div", { class: "info-card " + (model.warnings.length ? "amber" : "teal"), style: { marginTop: "10px" } }, [
       h("div", { class: "card-title", text: "校验状态" }),
       h("div", { style: { fontSize: "12px", lineHeight: "1.55" }, text: model.validation }),
@@ -2616,7 +4067,7 @@ table.triple-table {
     ]));
   }
 
-  // Render Path Finder Tab
+  // Path Finder
   function findPaths(src, dst, maxPaths) {
     if (!src || !dst || src === dst) return [];
     const adj = new Map(classNodes.map((c) => [c.id, []]));
@@ -2664,7 +4115,7 @@ table.triple-table {
   function renderPathTab() {
     const box = $("rtab-path");
     box.replaceChildren();
-    box.append(h("p", { class: "muted", style: { marginTop: 0 }, text: "在命名类投影图（含对象属性与直接继承）中计算最短及备选路径，并在画布上以流光动画高亮。" }));
+    box.append(h("p", { class: "muted", style: { marginTop: 0 }, text: "在命名类投影图（含对象属性与直接继承）中计算最短及备选路径，并在 3D / 2D 画布上高亮展示。" }));
     if (classNodes.length < 2) {
       box.append(h("div", { class: "info-card soft", text: "至少需要 2 个命名类才能执行路径追踪。" }));
       return;
@@ -2688,12 +4139,13 @@ table.triple-table {
     box.append(h("div", { style: { display: "flex", gap: "8px", marginTop: "12px" } }, [
       h("button", { class: "btn-primary", type: "button", style: { flex: 1 }, text: "追踪路径", onclick: () => {
         if (state.pathSource === state.pathTarget) { showToast("请选择两个不同的类"); return; }
-        state.selectedType = null;
-        state.selectedId = null;
+        state.selectedType = null; state.selectedId = null;
         state.pathResults = findPaths(state.pathSource, state.pathTarget, 3);
         state.selectedPathId = state.pathResults[0] ? state.pathResults[0].id : null;
-        if (state.pathResults.length) showToast(`找到 ${state.pathResults.length} 条路径`);
-        else showToast("未找到连通路径");
+        if (state.pathResults.length) {
+          showToast(`找到 ${state.pathResults.length} 条路径`);
+          if (state.engine === "3d") focus3DNode(state.pathResults[0].nodeIds[Math.floor(state.pathResults[0].nodeIds.length / 2)], 1.1);
+        } else showToast("未找到连通路径");
         renderEntities(); renderInspector(); renderPathTab(); renderGraph(); fitToView();
       } }),
       (state.pathResults.length || state.selectedPathId) ? h("button", { class: "btn-ghost", type: "button", text: "清除", onclick: () => {
@@ -2719,12 +4171,10 @@ table.triple-table {
     }
   }
 
-  // Render Instances & Axioms Tab
+  // Instances & Axioms Tab
   function renderAxiomsTab() {
     const box = $("rtab-axioms");
     box.replaceChildren();
-
-    // Named Individuals
     box.append(h("div", { class: "card-title", text: `命名实例（${allIndividuals.length}）` }));
     if (allIndividuals.length) {
       for (const ind of allIndividuals) {
@@ -2748,11 +4198,10 @@ table.triple-table {
       box.append(h("p", { class: "muted", style: { marginBottom: "12px" }, text: "当前模型未包含命名实例。" }));
     }
 
-    // Anonymous owl:Restriction axioms
     box.append(h("div", { class: "card-title", style: { marginTop: "12px" }, text: `匿名限制公理（${allRestrictions.length}）` }));
     if (allRestrictions.length) {
       for (const r of allRestrictions) {
-        box.append(h("div", { class: "info-card indigo" }, [
+        box.append(h("div", { class: "info-card teal" }, [
           h("div", { style: { fontSize: "11.5px", fontWeight: 700, marginBottom: "3px" } }, [
             linkBtn(r.clsId),
             h("span", { class: "muted", text: " ⊑ 匿名限制" }),
@@ -2764,7 +4213,6 @@ table.triple-table {
       box.append(h("p", { class: "muted", style: { marginBottom: "12px" }, text: "未检测到匿名 owl:Restriction 限制。" }));
     }
 
-    // Loose datatype properties without class domain
     if (looseDataProps.length) {
       box.append(h("div", { class: "card-title", text: `未归属类的数据属性（${looseDataProps.length}）` }));
       for (const lp of looseDataProps) {
@@ -2772,7 +4220,6 @@ table.triple-table {
       }
     }
 
-    // Namespaces & provenance
     const nsEntries = Object.entries(model.namespaces || {});
     if (nsEntries.length) {
       box.append(h("div", { class: "info-card soft", style: { marginTop: "12px" } }, [
@@ -2790,7 +4237,7 @@ table.triple-table {
     ]));
   }
 
-  // Render Full Triples Table
+  // Full Triples Table
   function renderTriples() {
     const q = state.query;
     const rows = model.triples.filter((row) =>
@@ -2802,9 +4249,7 @@ table.triple-table {
     tbody.replaceChildren();
     for (const row of rows.slice(state.page * state.pageSize, (state.page + 1) * state.pageSize)) {
       const tr = h("tr");
-      row.forEach((id) => {
-        tr.append(h("td", {}, [linkBtn(id, shortName(id))]));
-      });
+      row.forEach((id) => tr.append(h("td", {}, [linkBtn(id, shortName(id))])));
       tbody.append(tr);
     }
     $("triple-count").textContent = `显示 ${rows.length} / ${model.triples.length} 条；搜索筛选全部页，不受实体类型筛选影响`;
@@ -2813,16 +4258,48 @@ table.triple-table {
     $("next-page").disabled = state.page >= pages - 1;
   }
 
-  // Switching Modes & Right Tabs
+  // Engine & Mode Switching
+  function setEngine(engine) {
+    state.engine = engine;
+    const is3d = engine === "3d";
+    $("engine-3d").classList.toggle("active", is3d);
+    $("engine-2d").classList.toggle("active", !is3d);
+    $("controls-3d").classList.toggle("hidden", !is3d);
+    $("controls-2d").classList.toggle("hidden", is3d);
+    $("canvas-stage").classList.toggle("mode-2d", !is3d);
+    $("graph-3d").classList.toggle("hidden", !is3d);
+    $("graph").classList.toggle("hidden", is3d);
+    $("legend-3d").classList.toggle("hidden", !is3d);
+    $("hint-3d").classList.toggle("hidden", !is3d);
+    $("zoom-bar-2d").classList.toggle("hidden", is3d);
+    $("legend-box").classList.toggle("hidden", is3d);
+    $("settings-popover").classList.add("hidden");
+    $("scope-popover").classList.add("hidden");
+    $("graph-tooltip").classList.add("hidden");
+    if (is3d) {
+      resize3DCanvas();
+      updateBanner();
+      kick3D();
+    } else {
+      renderGraph();
+      requestAnimationFrame(() => fitToView());
+    }
+  }
+
   function setMode(mode) {
     state.mode = mode;
     $("tab-studio").classList.toggle("active", mode === "studio");
     $("tab-triples").classList.toggle("active", mode === "triples");
     $("view-studio").classList.toggle("hidden", mode !== "studio");
     $("view-triples").classList.toggle("hidden", mode !== "triples");
-    if (mode === "studio") requestAnimationFrame(() => fitToView());
-    else renderTriples();
+    if (mode === "studio") {
+      if (state.engine === "3d") requestAnimationFrame(() => kick3D());
+      else requestAnimationFrame(() => fitToView());
+    } else {
+      renderTriples();
+    }
   }
+
   function setRightTab(tab) {
     state.rtab = tab;
     for (const btn of document.querySelectorAll("[data-rtab]")) {
@@ -2831,6 +4308,16 @@ table.triple-table {
     $("rtab-inspector").hidden = tab !== "inspector";
     $("rtab-path").hidden = tab !== "path";
     $("rtab-axioms").hidden = tab !== "axioms";
+  }
+
+  function applyTheme() {
+    document.documentElement.setAttribute("data-theme", state.theme);
+    cachedPal = null;
+    $("theme-btn").textContent = state.theme === "dark" ? "☀" : "☾";
+    renderLegend3D();
+    renderLegend2D();
+    renderInspector();
+    renderGraph();
   }
 
   // Command Palette
@@ -2844,13 +4331,15 @@ table.triple-table {
   function renderPalette(q) {
     const low = q.trim().toLowerCase();
     const actions = [
-      { label: "切换到图谱工作台", group: "导航", run: () => setMode("studio") },
+      { label: "切换到 3D 本体知识图谱", group: "视图", run: () => { setMode("studio"); setEngine("3d"); } },
+      { label: "切换到 2D 架构卡片图谱", group: "视图", run: () => { setMode("studio"); setEngine("2d"); } },
       { label: "切换到完整三元组", group: "导航", run: () => setMode("triples") },
+      { label: "重置 3D 旋转视角", group: "3D", run: () => { setMode("studio"); setEngine("3d"); reset3DCamera(true); } },
       { label: "打开实例与公理面板", group: "面板", run: () => { setMode("studio"); setRightTab("axioms"); $("sb-right").classList.remove("collapsed"); } },
       { label: "打开路径追踪面板", group: "面板", run: () => { setMode("studio"); setRightTab("path"); $("sb-right").classList.remove("collapsed"); } },
-      { label: state.theme === "dark" ? "切换浅色主题（清瓷蓝图）" : "切换深色主题（深空墨蓝）", group: "外观", run: () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); } },
+      { label: state.theme === "dark" ? "切换浅色主题（纯白图谱）" : "切换深色主题（深空墨蓝）", group: "外观", run: () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); } },
       { label: "导出 2× 高清 PNG", group: "导出", run: exportPng },
-      { label: "导出 SVG 矢量图", group: "导出", run: exportSvg },
+      { label: "导出 2D SVG 矢量图", group: "导出", run: exportSvg },
       ...indexNodes.map((n) => ({ label: `${n.label} (${n.short})`, group: n.kinds[0] || "实体", run: () => selectNode(n.id, true) })),
     ];
     const items = low ? actions.filter((a) => a.label.toLowerCase().includes(low) || a.group.includes(low)) : actions.slice(0, 30);
@@ -2861,11 +4350,7 @@ table.triple-table {
       return;
     }
     for (const it of items) {
-      list.append(h("button", {
-        class: "palette-item",
-        type: "button",
-        onclick: () => { closePalette(); it.run(); },
-      }, [
+      list.append(h("button", { class: "palette-item", type: "button", onclick: () => { closePalette(); it.run(); } }, [
         h("span", { text: it.label }),
         h("span", { class: "palette-group", text: it.group }),
       ]));
@@ -2875,17 +4360,90 @@ table.triple-table {
   // Wire Controls
   $("tab-studio").onclick = () => setMode("studio");
   $("tab-triples").onclick = () => setMode("triples");
+  $("engine-3d").onclick = () => setEngine("3d");
+  $("engine-2d").onclick = () => setEngine("2d");
   $("theme-btn").onclick = () => { state.theme = state.theme === "dark" ? "light" : "dark"; applyTheme(); };
   $("validation-chip").onclick = () => { setMode("studio"); setRightTab("axioms"); $("sb-right").classList.remove("collapsed"); };
   $("cmd-btn").onclick = openPalette;
   $("cmd-modal").onclick = (e) => { if (e.target === $("cmd-modal")) closePalette(); };
   $("cmd-input").oninput = (e) => renderPalette(e.target.value);
+
+  // 3D Toolbar Controls
+  $("zoom-in-3d").onclick = () => zoom3DBy(1.18);
+  $("zoom-out-3d").onclick = () => zoom3DBy(0.84);
+  $("autorotate-btn").onclick = () => {
+    state.autoRotate = !state.autoRotate;
+    $("autorotate-btn").classList.toggle("active", state.autoRotate);
+    $("opt-autorotate").checked = state.autoRotate;
+    kick3D();
+    showToast(state.autoRotate ? "已开启自动缓慢旋转" : "已暂停自动旋转");
+  };
+  $("settings-3d-btn").onclick = (ev) => {
+    ev.stopPropagation();
+    $("scope-popover").classList.add("hidden");
+    $("settings-popover").classList.toggle("hidden");
+  };
+  $("settings-close-btn").onclick = () => $("settings-popover").classList.add("hidden");
+  $("reset-3d-btn").onclick = () => {
+    state.selectedType = null;
+    state.selectedId = null;
+    state.neighborDepth = 1;
+    state.hiddenCats3d.clear();
+    renderLegend3D();
+    renderEntities();
+    renderInspector();
+    updateBanner();
+    reset3DCamera(true);
+  };
+  $("export-png-3d").onclick = () => { $("settings-popover").classList.add("hidden"); exportPng3D(); };
+
+  // 3D Settings Checkboxes
+  $("opt-autorotate").checked = state.autoRotate;
+  $("autorotate-btn").classList.toggle("active", state.autoRotate);
+  $("opt-labels").checked = state.showLabels3d;
+  $("opt-edge-labels").checked = state.showEdgeLabels3d;
+  $("opt-show-ind").checked = state.showIndividuals3d;
+  $("opt-show-dp").checked = state.showDataProps3d;
+
+  $("opt-autorotate").onchange = (e) => {
+    state.autoRotate = e.target.checked;
+    $("autorotate-btn").classList.toggle("active", state.autoRotate);
+    kick3D();
+  };
+  $("opt-labels").onchange = (e) => { state.showLabels3d = e.target.checked; kick3D(); };
+  $("opt-edge-labels").onchange = (e) => { state.showEdgeLabels3d = e.target.checked; kick3D(); };
+  $("opt-show-ind").onchange = (e) => {
+    state.showIndividuals3d = e.target.checked;
+    build3DGraph();
+    renderInspector();
+    kick3D();
+  };
+  $("opt-show-dp").onchange = (e) => {
+    state.showDataProps3d = e.target.checked;
+    build3DGraph();
+    renderInspector();
+    kick3D();
+  };
+
+  document.addEventListener("click", (ev) => {
+    const sp = $("settings-popover");
+    if (!sp.classList.contains("hidden") && !sp.contains(ev.target) && ev.target !== $("settings-3d-btn")) {
+      sp.classList.add("hidden");
+    }
+    const sc = $("scope-popover");
+    if (!sc.classList.contains("hidden") && !sc.contains(ev.target)) {
+      sc.classList.add("hidden");
+    }
+  });
+
   window.addEventListener("keydown", (e) => {
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
       if ($("cmd-modal").classList.contains("hidden")) openPalette(); else closePalette();
     } else if (e.key === "Escape") {
       closePalette();
+      $("settings-popover").classList.add("hidden");
+      $("scope-popover").classList.add("hidden");
     }
   });
 
@@ -2914,6 +4472,7 @@ table.triple-table {
   $("prev-page").onclick = () => { state.page--; renderTriples(); };
   $("next-page").onclick = () => { state.page++; renderTriples(); };
 
+  // 2D Controls
   $("view-schema").onclick = () => {
     state.viewMode = "schema";
     $("view-schema").classList.add("active"); $("view-compact").classList.remove("active");
@@ -2934,7 +4493,13 @@ table.triple-table {
       renderGraph(); fitToView();
     };
   }
-  $("hl-clear").onclick = () => { state.pathResults = []; state.selectedPathId = null; renderPathTab(); renderGraph(); fitToView(); };
+  $("hl-clear").onclick = () => {
+    if (state.selectedPathId) {
+      state.pathResults = []; state.selectedPathId = null; renderPathTab(); renderGraph(); fitToView();
+    } else if (state.neighborDepth > 1) {
+      state.neighborDepth = 1; renderInspector(); renderGraph();
+    }
+  };
   $("zoom-in").onclick = () => zoomBy(1.18);
   $("zoom-out").onclick = () => zoomBy(0.84);
   $("fit-btn").onclick = () => fitToView();
@@ -2948,13 +4513,14 @@ table.triple-table {
   };
 
   window.addEventListener("resize", () => { if (state.mode === "studio") requestAnimationFrame(() => fitToView()); });
+  document.addEventListener("visibilitychange", () => { if (!document.hidden && state.mode === "studio" && state.engine === "3d") kick3D(); });
   if (typeof ResizeObserver !== "undefined") {
     new ResizeObserver(() => { if (state.mode === "studio") requestAnimationFrame(() => fitToView()); }).observe($("canvas-stage"));
   }
 
   // Bootstrap Metadata
   $("title").textContent = model.title;
-  document.title = model.title + " · 本体浏览器";
+  document.title = model.title + " · 本体知识图谱";
   $("top-stats").textContent = `${model.counts.classes} 类 · ${model.counts.objectProperties} 对象属性 · ${model.counts.dataProperties} 数据属性 · ${model.counts.individuals} 实例`;
   $("tab-triples").textContent = `完整三元组 (${model.counts.triples})`;
   $("provenance-inline").textContent = `数据来源：${model.source} · SHA-256：${model.sha256.slice(0, 16)}… · 离线视图，未运行 OWL 推理器`;
@@ -2971,18 +4537,16 @@ table.triple-table {
     chip.textContent = "✓ 基础校验通过";
   }
 
-  // Initial Render
+  // Initial Build & Render
+  build3DGraph();
+  state.positions = computeLayout(state.layoutMode);
   applyTheme();
   renderKindPills();
   renderEntities();
-  renderLegend();
-  renderInspector();
   renderPathTab();
   renderAxiomsTab();
   renderTriples();
-  state.positions = computeLayout(state.layoutMode);
-  renderGraph();
-  requestAnimationFrame(() => fitToView());
+  setEngine("3d");
 })();
 </script>
 </body>
