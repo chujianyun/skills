@@ -2,6 +2,7 @@
 
 import io
 import json
+import shutil
 import sys
 import tempfile
 import unittest
@@ -29,6 +30,14 @@ class PreflightScanTests(unittest.TestCase):
             target.parent.mkdir(parents=True, exist_ok=True)
             target.write_text(content, encoding="utf-8")
         return skill_dir
+
+    def test_packaged_optimizer_requires_its_scanner(self):
+        root = Path(__file__).resolve().parents[1]
+        target = self.make_skill("skill-optimizer", (root / "SKILL.md").read_text())
+        shutil.copytree(root / "references", target / "references")
+        findings = ps.scan_skill(target)["findings"]
+        self.assertTrue(any(f["severity"] == "P0" and "preflight_scan.py" in f["message"]
+                            for f in findings))
 
     def test_clean_minimal_skill_passes_with_zero_findings(self):
         skill_dir = self.make_skill(
